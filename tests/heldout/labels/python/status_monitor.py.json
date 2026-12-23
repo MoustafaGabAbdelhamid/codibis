@@ -1,0 +1,46 @@
+{
+  "file": "python/status_monitor.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 24,
+      "why": "any address",
+      "scope": "function"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 31,
+      "why": "any address",
+      "scope": "function"
+    },
+    {
+      "rule_id": "PY-REDIR-001",
+      "line": 43,
+      "why": "any address",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 18,
+      "why": "address from a fixed table"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 37,
+      "why": "the host is configured by the operator"
+    },
+    {
+      "rule_id": "PY-REDIR-001",
+      "line": 48,
+      "why": "path of this site"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 53,
+      "why": "configured by the operator"
+    }
+  ]
+}

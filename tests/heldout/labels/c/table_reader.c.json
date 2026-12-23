@@ -1,0 +1,35 @@
+{
+  "file": "c/table_reader.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 46,
+      "why": "typed number is the size",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 39,
+      "why": "a negative number is still possible"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 23,
+      "why": "limited to 1000"
+    },
+    {
+      "rule_id": "C-VALID-001",
+      "line": 27,
+      "why": "counter below count"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 31,
+      "why": "only the sum is used"
+    }
+  ]
+}

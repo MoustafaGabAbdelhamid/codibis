@@ -1,0 +1,36 @@
+{
+  "file": "python/link_preview.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 14,
+      "why": "address from the query string is fetched",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 43,
+      "why": "callback address from the body",
+      "scope": "function"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 50,
+      "why": "the value is the start of the host name",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 31,
+      "why": "host is on an allow-list"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 36,
+      "why": "the host is fixed"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "file": "python/members_django.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 23,
+      "why": "city from the request",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-REDIR-001",
+      "line": 44,
+      "why": "not checked",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 17,
+      "why": "the only caller checks the column"
+    },
+    {
+      "rule_id": "PY-REDIR-001",
+      "line": 39,
+      "why": "checked by Django"
+    },
+    {
+      "rule_id": "PY-REDIR-001",
+      "line": 48,
+      "why": "name of a view"
+    }
+  ]
+}
