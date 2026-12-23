@@ -1,0 +1,22 @@
+{
+ "file": "c/temp_stats.c",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 16,
+   "why": "constant of ten characters into sixteen bytes"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 38,
+   "why": "width leaves room for terminator"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 44,
+   "why": "bounded"
+  }
+ ],
+ "unclear": []
+}

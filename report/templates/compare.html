@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Codibis before and after{% if after.project %}: {{ after.project }}{% endif %}{% endblock %}
+{% block content %}
+<header>
+  <h1>Before and after{% if after.project %}: {{ after.project }}{% endif %}</h1>
+  <p class="quiet">Two scans with Codibis {{ after.tool_version }}</p>
+</header>
+
+<section class="versus">
+  <div class="before">
+    <h2>Before, {{ before.created_at | date }}</h2>
+    <div class="score">{{ before.score }}<small> / 100</small></div>
+    <div class="grade">Grade {{ before.grade }}</div>
+    {{ ui.ledger(spent_before, before.score) }}
+    {{ ui.counts(before.summary) }}
+  </div>
+  <div class="after">
+    <h2>After, {{ after.created_at | date }}</h2>
+    <div class="score">{{ after.score }}<small> / 100</small></div>
+    <div class="grade">Grade {{ after.grade }}</div>
+    {{ ui.ledger(spent_after, after.score) }}
+    {{ ui.counts(after.summary) }}
+  </div>
+</section>
+
+<ul class="tally">
+  <li><b>{{ comparison.fixed | length }}</b>fixed</li>
+  <li><b>{{ comparison.remaining | length }}</b>still open</li>
+  <li><b>{{ comparison.new | length }}</b>new</li>
+  <li><b>{{ "%+d" | format(comparison.score_change) }}</b>points</li>
+</ul>
+
+<h2>Fixed</h2>
+{% if comparison.fixed %}{{ ui.finding_table(comparison.fixed) }}{% else %}<p class="empty">No problem from the first scan has been fixed yet.</p>{% endif %}
+<h2>Still open</h2>
+{% if comparison.remaining %}{{ ui.finding_table(comparison.remaining) }}{% else %}<p class="empty">Nothing from the first scan is left.</p>{% endif %}
+<h2>New</h2>
+{% if comparison.new %}{{ ui.finding_table(comparison.new) }}{% else %}<p class="empty">The changes added no new problem.</p>{% endif %}
+<p class="quiet">Score: {{ formula }}.</p>
+{% endblock %}

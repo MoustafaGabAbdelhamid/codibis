@@ -1,0 +1,10 @@
+{
+  "sample": "real_world/cve_2017_9430_dnstracer/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "C-BOF-001",
+      "line": 19,
+      "confidence": "High"
+    }
+  ]
+}

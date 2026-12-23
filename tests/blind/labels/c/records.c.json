@@ -1,0 +1,39 @@
+{
+ "file": "c/records.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 51,
+   "why": "caller supplied layout used as format"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "one struct into a struct"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 30,
+   "why": "one struct into a struct"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 35,
+   "why": "length checked first"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 45,
+   "why": "destination allocated with the same size"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 22,
+   "why": "real overflow from a file length, but fread is not one of the listed functions"
+  }
+ ]
+}

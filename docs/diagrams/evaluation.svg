@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="237.6pt" viewBox="0 0 518.4 237.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-23T20:24:38.932796</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 237.6 
+L 518.4 237.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.104 190.08 
+L 254.304 190.08 
+L 254.304 42.768 
+L 31.104 42.768 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="70.704" y="201.741875" transform="rotate(-0 70.704 201.741875)">Blind set 1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="142.704" y="201.741875" transform="rotate(-0 142.704 201.741875)">Blind set 2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="214.704" y="201.741875" transform="rotate(-0 214.704 201.741875)">Blind set 3</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 31.104 190.08 
+L 254.304 190.08 
+" clip-path="url(#pd2eb89d85e)" style="fill: none; stroke: #dfe6e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: end; fill: #5d6b66" x="27.604" y="194.160937" transform="rotate(-0 27.604 194.160937)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 31.104 124.315714 
+L 254.304 124.315714 
+" clip-path="url(#pd2eb89d85e)" style="fill: none; stroke: #dfe6e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: end; fill: #5d6b66" x="27.604" y="128.396652" transform="rotate(-0 27.604 128.396652)">50</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 31.104 58.551429 
+L 254.304 58.551429 
+" clip-path="url(#pd2eb89d85e)" style="fill: none; stroke: #dfe6e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: end; fill: #5d6b66" x="27.604" y="62.632366" transform="rotate(-0 27.604 62.632366)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 49.104 190.08 
+L 69.984 190.08 
+L 69.984 64.108974 
+L 49.104 64.108974 
+z
+" clip-path="url(#pd2eb89d85e)" style="fill: #00805f"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 71.424 190.08 
+L 92.304 190.08 
+L 92.304 99.776802 
+L 71.424 99.776802 
+z
+" clip-path="url(#pd2eb89d85e)" style="fill: #8b9894"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="81.864" y="94.923574" transform="rotate(-0 81.864 94.923574)">69%</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 121.104 190.08 
+L 141.984 190.08 
+L 141.984 74.789524 
+L 121.104 74.789524 
+z
+" clip-path="url(#pd2eb89d85e)" style="fill: #00805f"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 143.424 190.08 
+L 164.304 190.08 
+L 164.304 100.708022 
+L 143.424 100.708022 
+z
+" clip-path="url(#pd2eb89d85e)" style="fill: #8b9894"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="153.864" y="95.854794" transform="rotate(-0 153.864 95.854794)">68%</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 193.104 190.08 
+L 213.984 190.08 
+L 213.984 62.012707 
+L 193.104 62.012707 
+z
+" clip-path="url(#pd2eb89d85e)" style="fill: #00805f"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 215.424 190.08 
+L 236.304 190.08 
+L 236.304 98.01 
+L 215.424 98.01 
+z
+" clip-path="url(#pd2eb89d85e)" style="fill: #8b9894"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="225.864" y="93.156772" transform="rotate(-0 225.864 93.156772)">70%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #5d6b66" x="31.104" y="36.191571" transform="rotate(-0 31.104 36.191571)">How many reports are right</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Calibri'; text-anchor: start; fill: #14201d" x="31.104" y="22.768" transform="rotate(-0 31.104 22.768)">Precision</text>
+   </g>
+   <g id="line2d_10">
+    <path d="M 31.104 190.08 
+L 254.304 190.08 
+" clip-path="url(#pd2eb89d85e)" style="fill: none; stroke: #a9b5b0; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <g id="patch_9">
+     <path d="M 48.026422 62.103402 
+L 71.061578 62.103402 
+L 71.061578 50.142465 
+L 48.026422 50.142465 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #14201d" x="59.544" y="59.263559" transform="rotate(-0 59.544 59.263559)">96%</text>
+   </g>
+   <g id="text_13">
+    <g id="patch_10">
+     <path d="M 120.026422 72.783952 
+L 143.061578 72.783952 
+L 143.061578 60.823015 
+L 120.026422 60.823015 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #14201d" x="131.544" y="69.944109" transform="rotate(-0 131.544 69.944109)">88%</text>
+   </g>
+   <g id="text_14">
+    <g id="patch_11">
+     <path d="M 192.026422 60.007135 
+L 215.061578 60.007135 
+L 215.061578 48.046198 
+L 192.026422 48.046198 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #14201d" x="203.544" y="57.167292" transform="rotate(-0 203.544 57.167292)">97%</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_12">
+    <path d="M 290.016 190.08 
+L 513.216 190.08 
+L 513.216 42.768 
+L 290.016 42.768 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_11"/>
+     <g id="text_15">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="329.616" y="201.741875" transform="rotate(-0 329.616 201.741875)">Blind set 1</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_12"/>
+     <g id="text_16">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="401.616" y="201.741875" transform="rotate(-0 401.616 201.741875)">Blind set 2</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_13"/>
+     <g id="text_17">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="473.616" y="201.741875" transform="rotate(-0 473.616 201.741875)">Blind set 3</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_14">
+      <path d="M 290.016 190.08 
+L 513.216 190.08 
+" clip-path="url(#p681e813f5d)" style="fill: none; stroke: #dfe6e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_18">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: end; fill: #5d6b66" x="286.516" y="194.160937" transform="rotate(-0 286.516 194.160937)">0</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_16">
+      <path d="M 290.016 124.315714 
+L 513.216 124.315714 
+" clip-path="url(#p681e813f5d)" style="fill: none; stroke: #dfe6e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17"/>
+     <g id="text_19">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: end; fill: #5d6b66" x="286.516" y="128.396652" transform="rotate(-0 286.516 128.396652)">50</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <path d="M 290.016 58.551429 
+L 513.216 58.551429 
+" clip-path="url(#p681e813f5d)" style="fill: none; stroke: #dfe6e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19"/>
+     <g id="text_20">
+      <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: end; fill: #5d6b66" x="286.516" y="62.632366" transform="rotate(-0 286.516 62.632366)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_13">
+    <path d="M 308.016 190.08 
+L 328.896 190.08 
+L 328.896 65.858571 
+L 308.016 65.858571 
+z
+" clip-path="url(#p681e813f5d)" style="fill: #00805f"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 330.336 190.08 
+L 351.216 190.08 
+L 351.216 106.047857 
+L 330.336 106.047857 
+z
+" clip-path="url(#p681e813f5d)" style="fill: #8b9894"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="340.776" y="101.194629" transform="rotate(-0 340.776 101.194629)">64%</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 380.016 190.08 
+L 400.896 190.08 
+L 400.896 82.740591 
+L 380.016 82.740591 
+z
+" clip-path="url(#p681e813f5d)" style="fill: #00805f"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 402.336 190.08 
+L 423.216 190.08 
+L 423.216 109.953399 
+L 402.336 109.953399 
+z
+" clip-path="url(#p681e813f5d)" style="fill: #8b9894"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="412.776" y="105.100171" transform="rotate(-0 412.776 105.100171)">61%</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 452.016 190.08 
+L 472.896 190.08 
+L 472.896 74.209592 
+L 452.016 74.209592 
+z
+" clip-path="url(#p681e813f5d)" style="fill: #00805f"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 474.336 190.08 
+L 495.216 190.08 
+L 495.216 113.355 
+L 474.336 113.355 
+z
+" clip-path="url(#p681e813f5d)" style="fill: #8b9894"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #3a4844" x="484.776" y="108.501772" transform="rotate(-0 484.776 108.501772)">58%</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #5d6b66" x="290.016" y="36.191571" transform="rotate(-0 290.016 36.191571)">How many real problems are found</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Calibri'; text-anchor: start; fill: #14201d" x="290.016" y="22.768" transform="rotate(-0 290.016 22.768)">Recall</text>
+   </g>
+   <g id="line2d_20">
+    <path d="M 290.016 190.08 
+L 513.216 190.08 
+" clip-path="url(#p681e813f5d)" style="fill: none; stroke: #a9b5b0; stroke-linecap: square"/>
+   </g>
+   <g id="text_26">
+    <g id="patch_19">
+     <path d="M 306.938422 63.853 
+L 329.973578 63.853 
+L 329.973578 51.892062 
+L 306.938422 51.892062 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #14201d" x="318.456" y="61.013156" transform="rotate(-0 318.456 61.013156)">94%</text>
+   </g>
+   <g id="text_27">
+    <g id="patch_20">
+     <path d="M 378.938422 80.73502 
+L 401.973578 80.73502 
+L 401.973578 68.774082 
+L 378.938422 68.774082 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #14201d" x="390.456" y="77.895176" transform="rotate(-0 390.456 77.895176)">82%</text>
+   </g>
+   <g id="text_28">
+    <g id="patch_21">
+     <path d="M 450.938422 72.20402 
+L 473.973578 72.20402 
+L 473.973578 60.243083 
+L 450.938422 60.243083 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Calibri'; text-anchor: middle; fill: #14201d" x="462.456" y="69.364177" transform="rotate(-0 462.456 69.364177)">88%</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_22">
+    <path d="M 110.574375 225.500625 
+L 121.374375 225.500625 
+L 121.374375 215.540625 
+L 110.574375 215.540625 
+z
+" style="fill: #00805f"/>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: start; fill: #14201d" x="130.974375" y="224.660625" transform="rotate(-0 130.974375 224.660625)">Codibis, first run</text>
+   </g>
+   <g id="patch_23">
+    <path d="M 235.0425 225.500625 
+L 245.8425 225.500625 
+L 245.8425 215.540625 
+L 235.0425 215.540625 
+z
+" style="fill: #8b9894"/>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 12px; font-family: 'Calibri'; text-anchor: start; fill: #14201d" x="255.4425" y="224.660625" transform="rotate(-0 255.4425 224.660625)">Bandit and Flawfinder together</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd2eb89d85e">
+   <rect x="31.104" y="42.768" width="223.2" height="147.312"/>
+  </clipPath>
+  <clipPath id="p681e813f5d">
+   <rect x="290.016" y="42.768" width="223.2" height="147.312"/>
+  </clipPath>
+ </defs>
+</svg>

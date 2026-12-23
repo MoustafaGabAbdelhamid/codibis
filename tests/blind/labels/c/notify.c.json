@@ -1,0 +1,58 @@
+{
+ "file": "c/notify.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 6,
+   "why": "webhook secret in source"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 15,
+   "why": "parameter copied into fixed field"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 23,
+   "why": "job title from a parameter in shell command"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 28,
+   "why": "stored title used as format"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 38,
+   "why": "user name in shell command"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 16,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 22,
+   "why": "title is at most sixty three characters"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 29,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 35,
+   "why": "bounded and truncation is checked"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 43,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

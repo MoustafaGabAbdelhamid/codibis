@@ -1,0 +1,43 @@
+{
+ "file": "python/inventory.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 8,
+   "why": "database password in source"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 15,
+   "why": "parameter percent-formatted into SQL"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 47,
+   "why": "parameter concatenated and executed in a loop"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 53,
+   "why": "parameters in f-string SQL"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 22,
+   "why": "only placeholders are concatenated"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 29,
+   "why": "column comes from an allow-list"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 36,
+   "why": "integer formatted, sku parameterized"
+  }
+ ],
+ "unclear": []
+}

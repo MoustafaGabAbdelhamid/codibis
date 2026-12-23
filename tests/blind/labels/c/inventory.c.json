@@ -1,0 +1,28 @@
+{
+ "file": "c/inventory.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 40,
+   "why": "field length from input is unchecked"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 21,
+   "why": "length clamped to the field"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "nineteen characters plus an integer fit"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 48,
+   "why": "size matches buffer"
+  }
+ ],
+ "unclear": []
+}

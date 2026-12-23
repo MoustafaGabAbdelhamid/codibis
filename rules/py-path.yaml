@@ -1,0 +1,65 @@
+id: PY-PATH-001
+name: Path Traversal
+language: python
+cwe: CWE-22
+owasp: "A01:2025 Broken Access Control"
+severity: High
+severity_reason: Reads or overwrites files outside the intended folder, limited by the rights of the process.
+kind: taint
+message: "{source} is used in a file path by {sink} and can point outside the intended folder."
+sinks:
+  - call: [open, io.open, codecs.open, aiofiles.open]
+    arg: 0
+    kw: [file, filename]
+  - call: [flask.send_file, send_file, FileResponse, "*.FileResponse"]
+    arg: 0
+    kw: [path_or_file, filename_or_fp, path]
+  - call: [tarfile.open, zipfile.ZipFile, gzip.open, bz2.open, lzma.open]
+    arg: 0
+    kw: [name, file, filename]
+  - call: [pandas.read_csv, pandas.read_json, pandas.read_excel]
+    arg: 0
+  - call: [os.remove, os.unlink, os.rmdir, os.listdir, os.scandir, shutil.rmtree]
+    arg: 0
+    kw: [path]
+  - call: [shutil.copy, shutil.copyfile, shutil.copy2, shutil.move]
+    arg: 0
+    kw: [src]
+  - call: [shutil.copy, shutil.copyfile, shutil.copy2, shutil.move]
+    arg: 1
+    kw: [dst]
+  - call: ["*.read_text", "*.read_bytes", "*.write_text", "*.write_bytes", "*.open", "*.unlink", "*.rmdir"]
+    on_receiver: true
+  - call: "*.save"
+    arg: 0
+    kw: [dst]
+    sources_only: true
+sanitizers:
+  - call: [os.path.basename, ntpath.basename, posixpath.basename]
+  - call: [werkzeug.utils.secure_filename, secure_filename]
+  - call: [werkzeug.utils.safe_join, flask.safe_join, safe_join]
+  - call: [int, float, bool, uuid.UUID, UUID, len]
+  - guard: contained_path
+  - guard: allow_list
+  - guard: charset
+    danger: "/\\"
+origins: {local: built, param: built, other: never, skip_first: true}
+explanation: >
+  A file path is built from a value without checking where the result points. The
+  sequence ../ climbs out of the intended folder, and an absolute path ignores it
+  completely.
+exploit: >
+  Requesting ../../etc/passwd as the file name turns uploads/../../etc/passwd into
+  a path outside the uploads folder, and the server returns that file.
+impact: An attacker can read configuration files, keys and source code, or overwrite files the program can write.
+fix: Resolve the full path and check that it is still inside the base folder before opening it. Strip folders with os.path.basename() when only a name is expected.
+example_vulnerable: |
+  open("uploads/" + name)
+example_fixed: |
+  open(safe_join("uploads", name))
+autofix:
+  strategy: safe_path
+  note: The fix adds a small safe_join() helper that resolves the path and refuses anything outside the base folder.
+references:
+  - https://cwe.mitre.org/data/definitions/22.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html

@@ -1,0 +1,41 @@
+{
+ "file": "c/kv_server.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 23,
+   "why": "key from the client into 16 bytes",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 42,
+   "why": "length comes from the client string",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 44,
+   "why": "client text used as format",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 24,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 32,
+   "why": "leaves room for terminator"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 47,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

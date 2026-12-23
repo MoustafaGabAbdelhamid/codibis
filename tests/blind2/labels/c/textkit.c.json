@@ -1,0 +1,43 @@
+{
+ "file": "c/textkit.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 43,
+   "why": "unbounded parameters"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 50,
+   "why": "unbounded parameter into 24 bytes"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 56,
+   "why": "message parameter used as format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 63,
+   "why": "appends any number of words"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 15,
+   "why": "destination sized for every repetition"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 24,
+   "why": "buffer sized from both strings"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 25,
+   "why": "buffer sized from both strings"
+  }
+ ],
+ "unclear": []
+}

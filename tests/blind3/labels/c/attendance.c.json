@@ -1,0 +1,45 @@
+{
+ "file": "c/attendance.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 15,
+   "why": "line read in main is copied into a 32 byte row",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 22,
+   "why": "course name of any length",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 27,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 36,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 40,
+   "why": "width limits input"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 42,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 49,
+   "why": "bounded"
+  }
+ ],
+ "unclear": []
+}

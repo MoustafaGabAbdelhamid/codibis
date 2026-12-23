@@ -1,0 +1,35 @@
+{
+  "sample": "tricky/positives/hidden_names.py",
+  "findings": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 15,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 22,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 29,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 38,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 47,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 56,
+      "confidence": "High"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "sample": "project/vulnerable/app.py",
+  "findings": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 26,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 33,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 39,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 46,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 52,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 57,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-CODEI-001",
+      "line": 64,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 70,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-DEBUG-001",
+      "line": 80,
+      "confidence": "High"
+    }
+  ]
+}

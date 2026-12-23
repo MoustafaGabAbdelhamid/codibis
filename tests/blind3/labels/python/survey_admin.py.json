@@ -1,0 +1,51 @@
+{
+ "file": "python/survey_admin.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 17,
+   "why": "query value stored on the object reaches the path",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 21,
+   "why": "query value stored on the object reaches the shell",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 37,
+   "why": "request number used as index",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 26,
+   "why": "served as CSV"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 42,
+   "why": "literals only"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 49,
+   "why": "autoescaped template variable"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 54,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 59,
+   "why": "constant expression"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,2 @@
+# Keep every file byte for byte: some samples and tests depend on their line endings.
+* -text

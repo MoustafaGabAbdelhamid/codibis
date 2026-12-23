@@ -1,0 +1,54 @@
+{
+ "file": "python/secure_notes.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "encryption key in source"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 20,
+   "why": "ECB mode with triple DES"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 25,
+   "why": "RC4"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 30,
+   "why": "sha1 of a password"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 38,
+   "why": "MD5 with no harmless purpose shown"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 15,
+   "why": "AES GCM"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 34,
+   "why": "scrypt"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 48,
+   "why": "blake2b"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 44,
+   "why": "HMAC with SHA-1"
+  }
+ ]
+}

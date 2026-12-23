@@ -1,0 +1,39 @@
+{
+ "file": "c/route_table.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 24,
+   "why": "request argument in a shell command",
+   "interprocedural": true
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 50,
+   "why": "request path of any length into 64 bytes"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 16,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 23,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 28,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 42,
+   "why": "leaves room for terminator"
+  }
+ ],
+ "unclear": []
+}

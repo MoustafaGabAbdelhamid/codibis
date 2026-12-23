@@ -1,0 +1,23 @@
+{
+ "file": "python/guestbook.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 19,
+   "why": "query value written into HTML response"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 17,
+   "why": "entry is escaped"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 26,
+   "why": "length is range checked"
+  }
+ ],
+ "unclear": []
+}

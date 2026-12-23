@@ -1,0 +1,17 @@
+{
+ "file": "python/geometry.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 5,
+   "why": "name only appears inside a comment"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 34,
+   "why": "name only appears inside a string"
+  }
+ ],
+ "unclear": []
+}

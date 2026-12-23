@@ -1,0 +1,41 @@
+{
+ "file": "python/chat_history.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 14,
+   "why": "pickle of a file that others could replace",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 30,
+   "why": "bytes received from the peer are unpickled",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 34,
+   "why": "network bytes parsed with the unsafe loader",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 13,
+   "why": "constant file name"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 38,
+   "why": "safe_load"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 53,
+   "why": "json cannot run code"
+  }
+ ],
+ "unclear": []
+}

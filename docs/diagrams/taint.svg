@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" font-family="'Segoe UI', Calibri, Arial, sans-serif" font-size="19" fill="#14201d">
+  <rect width="1200" height="430" fill="#ffffff"/>
+  <g font-weight="700" font-size="21"><text x="24" y="36">Reported</text><text x="24" y="258">Not reported</text></g>
+  <rect x="24" y="52" width="1152" height="158" rx="8" fill="#ffffff" stroke="#9fb0aa" stroke-width="2"/>
+  <rect x="24" y="274" width="1152" height="140" rx="8" fill="#ffffff" stroke="#9fb0aa" stroke-width="2"/>
+  <path d="M100 88V174" stroke="#b3261e" stroke-width="4"/>
+  <circle cx="100" cy="88" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/><circle cx="100" cy="131" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/><circle cx="100" cy="174" r="11" fill="#b3261e"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="19">
+    <text x="50" y="94" fill="#5d6b66">4</text><text x="50" y="137" fill="#5d6b66">7</text><text x="50" y="180" fill="#5d6b66">9</text>
+    <text x="130" y="94">uid = request.args["id"]</text><text x="130" y="137">query = "SELECT * FROM users WHERE id=" + uid</text><text x="130" y="180">cursor.execute(query)</text>
+    <text x="50" y="314" fill="#5d6b66">4</text><text x="50" y="352" fill="#5d6b66">5</text><text x="50" y="390" fill="#5d6b66">6</text>
+    <text x="130" y="314">uid = int(request.args["id"])</text><text x="130" y="352">if column not in ("name", "price"): abort(400)</text><text x="130" y="390">cursor.execute(f"SELECT {column} FROM users WHERE id={uid}")</text>
+  </g>
+  <path d="M100 308V336" stroke="#b3261e" stroke-width="4"/><circle cx="100" cy="308" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/>
+  <path d="M86 336h28" stroke="#0a6b53" stroke-width="5"/>
+  <g fill="#3a4844" font-size="18">
+    <text x="790" y="94">source: data the user controls</text><text x="790" y="137">flows: joined into the SQL text</text><text x="790" y="180">sink: the database runs it</text>
+    <text x="790" y="314">sanitizer: only a number is left</text><text x="790" y="352">sanitizer: only two known values pass</text><text x="790" y="390">sink: nothing harmful can arrive</text>
+  </g>
+</svg>

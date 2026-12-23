@@ -1,0 +1,37 @@
+{
+ "file": "python/weather_client.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "placeholder, not a secret"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 10,
+   "why": "name of a field, not a value"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 17,
+   "why": "json cannot run code"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 24,
+   "why": "values escaped"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 29,
+   "why": "only alphanumerics kept"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 34,
+   "why": "name only appears inside a docstring"
+  }
+ ],
+ "unclear": []
+}

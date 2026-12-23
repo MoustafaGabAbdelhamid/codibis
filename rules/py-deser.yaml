@@ -1,0 +1,71 @@
+id: PY-DESER-001
+name: Insecure Deserialization
+language: python
+cwe: CWE-502
+owasp: "A08:2025 Software or Data Integrity Failures"
+severity: Critical
+severity_reason: Loading one crafted object runs the attacker's code, with no other condition.
+kind: call
+message: "{sink} can run code hidden inside the data it loads ({source})."
+sinks:
+  - call:
+      - pickle.loads
+      - pickle.load
+      - cPickle.loads
+      - cPickle.load
+      - _pickle.loads
+      - _pickle.load
+    arg: 0
+    kw: [data, file]
+  - call:
+      - dill.loads
+      - dill.load
+      - cloudpickle.loads
+      - cloudpickle.load
+      - marshal.loads
+      - marshal.load
+      - joblib.load
+      - shelve.open
+      - pandas.read_pickle
+      - jsonpickle.decode
+      - jsonpickle.loads
+    arg: 0
+    autofix: false
+    note: Store the data in a plain format such as JSON instead.
+  - call: [yaml.load, yaml.load_all]
+    arg: 0
+    kw: [stream]
+    confidence: High
+    unless:
+      - {arg: 1, names: &safe ["*SafeLoader", "*BaseLoader"]}
+      - {kw: Loader, names: *safe}
+  - call: [yaml.unsafe_load, yaml.unsafe_load_all, yaml.full_load, yaml.full_load_all]
+    arg: 0
+    kw: [stream]
+    confidence: High
+  - call: numpy.load
+    arg: 0
+    kw: [file]
+    autofix: false
+    when:
+      - {kw: allow_pickle, equals: true}
+explanation: >
+  These loaders rebuild whole Python objects, not just plain data. The data itself
+  can say which functions to call while it is being loaded, so loading it is the same
+  as running it.
+exploit: >
+  A pickle whose __reduce__ method returns (os.system, ("id",)) runs the id command
+  the moment pickle.loads() reads it.
+impact: Whoever controls the data can run any code on the machine that loads it.
+fix: Use a format that holds only data. Load JSON with json.loads() and YAML with yaml.safe_load().
+example_vulnerable: |
+  config = yaml.load(text)
+  session = pickle.loads(data)
+example_fixed: |
+  config = yaml.safe_load(text)
+  session = json.loads(data)
+autofix:
+  strategy: safe_loader
+references:
+  - https://cwe.mitre.org/data/definitions/502.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html

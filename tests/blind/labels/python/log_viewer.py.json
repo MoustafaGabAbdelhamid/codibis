@@ -1,0 +1,33 @@
+{
+ "file": "python/log_viewer.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 16,
+   "why": "file name from request in shell command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 34,
+   "why": "request value joined to log folder"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 17,
+   "why": "file template escapes the variable"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 26,
+   "why": "file name from a constant table"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 42,
+   "why": "argument list"
+  }
+ ],
+ "unclear": []
+}

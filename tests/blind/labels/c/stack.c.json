@@ -1,0 +1,17 @@
+{
+ "file": "c/stack.c",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 31,
+   "why": "width leaves room for terminator"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 42,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

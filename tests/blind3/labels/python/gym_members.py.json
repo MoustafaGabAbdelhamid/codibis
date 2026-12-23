@@ -1,0 +1,41 @@
+{
+ "file": "python/gym_members.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 18,
+   "why": "phone from the form is concatenated",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 42,
+   "why": "query value formatted into HTML",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 60,
+   "why": "days is taken as text from the query string",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 26,
+   "why": "names are escaped"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 34,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 52,
+   "why": "price comes from a constant table"
+  }
+ ],
+ "unclear": []
+}

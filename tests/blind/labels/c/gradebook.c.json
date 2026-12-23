@@ -1,0 +1,33 @@
+{
+ "file": "c/gradebook.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 20,
+   "why": "unbounded sprintf of parameter into name field"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "gets has no bound"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 36,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 39,
+   "why": "width limits field"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 44,
+   "why": "two integers fit easily"
+  }
+ ],
+ "unclear": []
+}

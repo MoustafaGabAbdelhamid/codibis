@@ -1,0 +1,39 @@
+{
+ "file": "c/http_mini.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "url field has no width"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 24,
+   "why": "query string executed as a command"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 35,
+   "why": "header value of any length"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 36,
+   "why": "request header used as format"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 14,
+   "why": "leaves room for terminator"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "overflow depends on the unbounded url above"
+  }
+ ]
+}

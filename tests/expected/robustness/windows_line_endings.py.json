@@ -1,0 +1,10 @@
+{
+  "sample": "robustness/windows_line_endings.py",
+  "findings": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 5,
+      "confidence": "Medium"
+    }
+  ]
+}

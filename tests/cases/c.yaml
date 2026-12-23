@@ -1,0 +1,1014 @@
+# Each case is one small file. "expect" lists every finding as RULE:Confidence, and nothing else may be reported.
+- name: gets
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        gets(b);
+        return 0;
+    }
+- name: fgets ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        fgets(b, sizeof b, stdin);
+        fgets(b, sizeof(b), stdin);
+        fgets(b, 32, stdin);
+        return 0;
+    }
+- name: fgets big
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        fgets(b, 64, stdin);
+        return 0;
+    }
+- name: strcpy argv
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        strcpy(b, argv[1]);
+        return 0;
+    }
+- name: strcpy param
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s) {
+        char b[32];
+        strcpy(b, s);
+    }
+- name: strcpy lit ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        strcpy(b, "hello");
+        return 0;
+    }
+- name: strcpy lit bad
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[4];
+        strcpy(b, "hello");
+        return 0;
+    }
+- name: strcpy guarded
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s) {
+        char b[32];
+        if (strlen(s) >= sizeof(b)) return;
+        strcpy(b, s);
+    }
+- name: strcpy guarded2
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s) {
+        char b[32];
+        if (strlen(s) < sizeof b) {
+            strcpy(b, s);
+        }
+    }
+- name: strcpy guard+1
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int f(const char *s) {
+        char b[32];
+        if (strlen(s) + 1 > sizeof b) return -1;
+        strcpy(b, s);
+        return 0;
+    }
+- name: strcpy guard wrong
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s) {
+        char b[32];
+        if (strlen(s) > sizeof(b)) return;
+        strcpy(b, s);
+    }
+- name: strcpy malloc ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    char *f(const char *s) {
+        char *p = malloc(strlen(s) + 1);
+        if (!p) return NULL;
+        strcpy(p, s);
+        return p;
+    }
+- name: strcpy malloc bad
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    char *f(const char *s) {
+        char *p = malloc(64);
+        strcpy(p, s);
+        return p;
+    }
+- name: strcpy ptr
+  expect:
+  - C-BOF-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(char *d, const char *s) {
+        strcpy(d, s);
+    }
+- name: strcpy arr fits
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char a[16];
+        char b[32];
+        fgets(a, sizeof a, stdin);
+        strcpy(b, a);
+        return 0;
+    }
+- name: strcpy arr nofit
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char a[64];
+        char b[32];
+        fgets(a, sizeof a, stdin);
+        strcpy(b, a);
+        return 0;
+    }
+- name: strcpy struct
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    struct u { char name[16]; };
+    void f(struct u *p, const char *s) {
+        strcpy(p->name, s);
+    }
+- name: strcat
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32] = "hi ";
+        strcat(b, argv[1]);
+        return 0;
+    }
+- name: strcat ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32] = "hi ";
+        strcat(b, "you");
+        return 0;
+    }
+- name: sprintf s
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        sprintf(b, "hello %s", argv[1]);
+        return 0;
+    }
+- name: sprintf d ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        sprintf(b, "%d items", argc);
+        return 0;
+    }
+- name: sprintf d small
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[8];
+        sprintf(b, "%d items", argc);
+        return 0;
+    }
+- name: sprintf bounded ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char n[16], b[32];
+        fgets(n, sizeof n, stdin);
+        sprintf(b, "hello %s", n);
+        return 0;
+    }
+- name: sprintf precision ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        sprintf(b, "%.10s", argv[1]);
+        return 0;
+    }
+- name: snprintf ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        snprintf(b, sizeof b, "%s", argv[1]);
+        return 0;
+    }
+- name: snprintf big
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        snprintf(b, 100, "%s", argv[1]);
+        return 0;
+    }
+- name: scanf s
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        scanf("%s", b);
+        return 0;
+    }
+- name: scanf 31 ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        scanf("%31s", b);
+        return 0;
+    }
+- name: scanf 32 bad
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        scanf("%32s", b);
+        return 0;
+    }
+- name: scanf d ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        int n;
+        scanf("%d", &n);
+        return 0;
+    }
+- name: scanf mix
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        int n; char b[10];
+        scanf("%d %s", &n, b);
+        return 0;
+    }
+- name: strncpy ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        strncpy(b, argv[1], sizeof b - 1);
+        b[31] = 0;
+        return 0;
+    }
+- name: strncpy strlen
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        strncpy(b, argv[1], strlen(argv[1]));
+        return 0;
+    }
+- name: memcpy ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        memcpy(b, argv[1], sizeof b);
+        return 0;
+    }
+- name: memcpy n
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        int n = atoi(argv[1]);
+        memcpy(b, argv[2], n);
+        return 0;
+    }
+- name: memcpy n checked
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        int n = atoi(argv[1]);
+        if (n < 0 || n > (int)sizeof b) return 1;
+        memcpy(b, argv[2], n);
+        return 0;
+    }
+- name: memcpy param
+  expect:
+  - C-BOF-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s, size_t n) {
+        char b[32];
+        memcpy(b, s, n);
+    }
+- name: memcpy param chk
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s, size_t n) {
+        char b[32];
+        if (n > sizeof(b)) n = sizeof(b);
+        memcpy(b, s, n);
+    }
+- name: memcpy tern ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(const char *s, size_t n) {
+        char b[32];
+        memcpy(b, s, n < sizeof b ? n : sizeof b);
+    }
+- name: strncat ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32] = "x";
+        strncat(b, argv[1], sizeof b - strlen(b) - 1);
+        return 0;
+    }
+- name: strncat bad
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32] = "x";
+        strncat(b, argv[1], sizeof b);
+        return 0;
+    }
+- name: fmt argv
+  expect:
+  - C-FMT-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        printf(argv[1]);
+        return 0;
+    }
+- name: fmt ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        printf("%s", argv[1]);
+        printf("hello\n");
+        return 0;
+    }
+- name: fmt param
+  expect:
+  - C-FMT-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(char *m) { printf(m); }
+- name: fmt const var ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        const char *f = "%d\n";
+        printf(f, argc);
+        return 0;
+    }
+- name: fmt tern ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        printf(argc > 1 ? "a\n" : "b\n");
+        return 0;
+    }
+- name: fmt macro ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    #define BANNER "hi\n"
+    #define F2 "x"
+    int main(int argc, char *argv[]) {
+        printf(BANNER);
+        printf(F2 "%d\n", 3);
+        return 0;
+    }
+- name: fmt fgets
+  expect:
+  - C-FMT-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[64];
+        fgets(b, sizeof b, stdin);
+        printf(b);
+        return 0;
+    }
+- name: fmt fprintf
+  expect:
+  - C-FMT-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        fprintf(stderr, argv[1]);
+        return 0;
+    }
+- name: fmt syslog
+  expect:
+  - C-FMT-001:Medium
+  code: |
+    #include <syslog.h>
+    void f(char *m) { syslog(LOG_ERR, m); }
+- name: cmd argv
+  expect:
+  - C-CMDI-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char c[128];
+        snprintf(c, sizeof c, "ls %s", argv[1]);
+        system(c);
+        return 0;
+    }
+- name: cmd lit ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        system("ls -l");
+        return 0;
+    }
+- name: cmd const ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        const char *c = "ls";
+        system(c);
+        return 0;
+    }
+- name: cmd num ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char c[64];
+        snprintf(c, sizeof c, "kill %d", atoi(argv[1]));
+        system(c);
+        return 0;
+    }
+- name: cmd strcmp ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        if (strcmp(argv[1], "ls") == 0) system(argv[1]);
+        return 0;
+    }
+- name: cmd strcmp2 ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char *c = argv[1];
+        if (strcmp(c, "ls") != 0 && strcmp(c, "df") != 0) return 1;
+        system(c);
+        return 0;
+    }
+- name: cmd isalnum ok
+  expect:
+  - C-CMDI-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char c[128];
+        for (char *p = argv[1]; *p; p++) {
+            if (!isalnum((unsigned char)*p)) return 1;
+        }
+        snprintf(c, sizeof c, "id %s", argv[1]);
+        system(c);
+        return 0;
+    }
+- name: cmd ptrwalk ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int f(const char *s) {
+        char c[128];
+        for (const char *p = s; *p; p++) {
+            if (!isalnum((unsigned char)*p)) return 1;
+        }
+        snprintf(c, sizeof c, "id %s", s);
+        return system(c);
+    }
+- name: argv two
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        if (strlen(argv[1]) > 10) return 1;
+        char b[32];
+        strcpy(b, argv[2]);
+        return 0;
+    }
+- name: argv len ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char b[32];
+        if (strlen(argv[1]) > 31) return 1;
+        strcpy(b, argv[1]);
+        return 0;
+    }
+- name: names 2d
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char names[4][16];
+        strcpy(names[0], argv[1]);
+        return 0;
+    }
+- name: execv ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char *a[3];
+        a[0] = "/bin/ls";
+        a[1] = argv[1];
+        a[2] = NULL;
+        execv(a[0], a);
+        return 0;
+    }
+- name: cmd isalnum idx ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int f(const char *s) {
+        char c[128];
+        for (size_t i = 0; s[i]; i++) {
+            if (!isalnum((unsigned char)s[i])) return 1;
+        }
+        snprintf(c, sizeof c, "id %s", s);
+        return system(c);
+    }
+- name: cmd strspn ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int f(const char *s) {
+        char c[128];
+        if (strspn(s, "abcdefghijklmnopqrstuvwxyz") != strlen(s)) return 1;
+        snprintf(c, sizeof c, "id %s", s);
+        return system(c);
+    }
+- name: cmd popen getenv
+  expect:
+  - C-CMDI-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char c[128];
+        snprintf(c, sizeof c, "cat %s", getenv("F"));
+        FILE *p = popen(c, "r");
+        return 0;
+    }
+- name: cmd param
+  expect:
+  - C-CMDI-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void f(char *c) { system(c); }
+- name: sec ptr
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        const char *password = "S3cr3t!";
+        return 0;
+    }
+- name: sec define
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    #define API_KEY "sk_live_51HxYzAbC"
+    int main(void) { return use(API_KEY); }
+- name: sec global
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    static const char db_password[] = "Hunter2024!";
+- name: sec strcmp
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char password[32];
+        fgets(password, 32, stdin);
+        if (strcmp(password, "Hunter2024!") == 0) puts("ok");
+        return 0;
+    }
+- name: sec env ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        const char *password = getenv("DB_PASSWORD");
+        return 0;
+    }
+- name: sec prompt ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        printf("Password: ");
+        const char *password_prompt = "Enter it";
+        return 0;
+    }
+- name: md5 pw
+  expect:
+  - ALL-CRYPTO-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void hash_password(const char *p) {
+        unsigned char d[16];
+        MD5((const unsigned char *)p, strlen(p), d);
+    }
+- name: sha256 ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void hash_password(const char *p) {
+        unsigned char d[32];
+        SHA256((const unsigned char *)p, strlen(p), d);
+    }
+- name: ecb
+  expect:
+  - ALL-CRYPTO-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    void enc(void) { EVP_EncryptInit_ex(ctx, EVP_aes_128_ecb(), NULL, key, NULL); }
+- name: comment ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        /* gets(buf); strcpy(a, b); */
+        // system(argv[1]);
+        puts("strcpy(a, b); gets(x);");
+        return 0;
+    }
+- name: if0 ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    #if 0
+    void f(char *a, char *b) { char c[2]; strcpy(c, a); }
+    #endif
+- name: own function ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    static void gets_line(char *b) { b[0] = 0; }
+    int main(void) { char b[2]; gets_line(b); return 0; }
+- name: ifdef unbal
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <stdlib.h>
+    #ifdef A
+    int f(char *s) {
+    #else
+    int f(const char *s) {
+    #endif
+        char b[8];
+        strcpy(b, s);
+        return 0;
+    }
+- name: checked field ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct h { unsigned id; unsigned len; };
+    int f(FILE *s, char *out) { struct h h; char name[40];
+     if (fread(&h, sizeof h, 1, s) != 1) return 0;
+     if (h.len >= sizeof name) return 0;
+     fread(name, 1, h.len, s); return 1; }
+- name: check on one path only
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct h { unsigned id; unsigned len; };
+    int f(FILE *s, char *out) { struct h h; char name[40];
+     if (fread(&h, sizeof h, 1, s) != 1) return 0;
+     if (h.len < sizeof name) { puts("short"); }
+     fread(name, 1, h.len, s); return 1; }
+- name: no check
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct h { unsigned id; unsigned len; };
+    int f(FILE *s, char *out) { struct h h; char name[40];
+     if (fread(&h, sizeof h, 1, s) != 1) return 0;
+     fread(name, 1, h.len, s); return 1; }
+- name: field read again after the check
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct h { unsigned id; unsigned len; };
+    int f(FILE *s, char *out) { struct h h; char name[40];
+     if (fread(&h, sizeof h, 1, s) != 1) return 0;
+     if (h.len >= sizeof name) return 0;
+     if (fread(&h, sizeof h, 1, s) != 1) return 0;
+     fread(name, 1, h.len, s); return 1; }
+- name: exact size ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    int f(FILE *s, unsigned n) { char key[16];
+     if (fread(&n, sizeof n, 1, s) != 1) return 0;
+     if (n != sizeof key) return 0;
+     fread(key, 1, n, s); return 1; }
+- name: command compared  then used after the branch
+  expect:
+  - C-CMDI-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct r { char cmd[64]; };
+    void f(int fd) { struct r r; recv(fd, &r, sizeof r, 0);
+     if (strcmp(r.cmd, "start") == 0) { puts("go"); }
+     system(r.cmd); }
+- name: command compared  used inside ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct r { char cmd[64]; };
+    void f(int fd) { struct r r; recv(fd, &r, sizeof r, 0);
+     if (strcmp(r.cmd, "start") == 0) { system(r.cmd); } }
+- name: strlen of a field ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct r { char *name; };
+    void f(int fd) { struct r r; char b[8]; recv(fd, &r, sizeof r, 0);
+     if (strlen(r.name) < sizeof b) { strcpy(b, r.name); } }
+- name: strlen of a field on one path
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    struct r { char *name; };
+    void f(int fd) { struct r r; char b[8]; recv(fd, &r, sizeof r, 0);
+     if (strlen(r.name) < sizeof b) { puts("ok"); }
+     strcpy(b, r.name); }
+- name: text cut with strtok twice
+  expect:
+  - C-BOF-001:High
+  - C-FMT-001:High
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <sys/socket.h>
+    void serve(int fd) {
+        char buf[512], small[8];
+        int n = recv(fd, buf, sizeof buf - 1, 0);
+        if (n <= 0) return;
+        buf[n] = 0;
+        char *cmd = strtok(buf, " ");
+        char *key = strtok(NULL, " ");
+        if (!cmd || !key) return;
+        printf(key);
+        strcpy(small, key);
+    }

@@ -1,0 +1,25 @@
+{
+  "sample": "c/all-secret/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 5,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 7,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 10,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 14,
+      "confidence": "High"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "file": "python/task_worker.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 26,
+   "why": "bytes from the socket"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 28,
+   "why": "bytes from the socket"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 30,
+   "why": "unsafe loader on socket data"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 32,
+   "why": "json cannot run code"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 39,
+   "why": "round trip of a constant built here"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 43,
+   "why": "safe C loader"
+  }
+ ],
+ "unclear": []
+}

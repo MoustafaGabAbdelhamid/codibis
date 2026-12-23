@@ -1,0 +1,10 @@
+{
+  "sample": "real_world/cve_2022_31502_wormnest/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 19,
+      "confidence": "High"
+    }
+  ]
+}

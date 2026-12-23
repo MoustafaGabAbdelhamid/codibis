@@ -1,0 +1,43 @@
+{
+ "file": "python/files_api.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 14,
+   "why": "request value joined to base folder"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 22,
+   "why": "request value in served path"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 35,
+   "why": "request value in delete path"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 43,
+   "why": "client file name used in write path"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 58,
+   "why": "query value in HTMLResponse"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 30,
+   "why": "resolved path is checked for containment"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 51,
+   "why": "basename strips directories"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,10 @@
+{
+  "sample": "real_world/cve_2026_21892_parsl/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 18,
+      "confidence": "High"
+    }
+  ]
+}

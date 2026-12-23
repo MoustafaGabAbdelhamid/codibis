@@ -1,0 +1,51 @@
+{
+ "file": "python/disk_janitor.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 18,
+   "why": "argument in a shell command",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 38,
+   "why": "name joined to the cache folder",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 56,
+   "why": "environment value executed by the shell",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 12,
+   "why": "command name only appears in a docstring"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 24,
+   "why": "argument is shell quoted"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 30,
+   "why": "click converts the value to an integer"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 45,
+   "why": "argument list"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 50,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,41 @@
+{
+ "file": "python/convert_images.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 11,
+   "why": "file names go into a shell command",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 24,
+   "why": "folder name in a shell command",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 15,
+   "why": "argument list"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 20,
+   "why": "argument list"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 28,
+   "why": "constant command"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 32,
+   "why": "whole path is a helper parameter"
+  }
+ ]
+}

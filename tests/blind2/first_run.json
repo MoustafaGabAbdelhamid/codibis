@@ -1,0 +1,267 @@
+{
+ "per_rule": {
+  "C-BOF-001": {
+   "tp": 12,
+   "fn": 1,
+   "fp": 1,
+   "safe": 28
+  },
+  "C-FMT-001": {
+   "tp": 6,
+   "fn": 0,
+   "fp": 0,
+   "safe": 6
+  },
+  "ALL-SECRET-001 (c)": {
+   "tp": 1,
+   "fn": 2,
+   "fp": 0,
+   "safe": 3
+  },
+  "C-CMDI-001": {
+   "tp": 5,
+   "fn": 0,
+   "fp": 0,
+   "safe": 4
+  },
+  "ALL-CRYPTO-001 (c)": {
+   "tp": 3,
+   "fn": 1,
+   "fp": 0,
+   "safe": 3
+  },
+  "PY-PATH-001": {
+   "tp": 5,
+   "fn": 4,
+   "fp": 3,
+   "safe": 8
+  },
+  "PY-XSS-001": {
+   "tp": 7,
+   "fn": 2,
+   "fp": 3,
+   "safe": 9
+  },
+  "PY-CMDI-001": {
+   "tp": 8,
+   "fn": 0,
+   "fp": 1,
+   "safe": 12
+  },
+  "PY-CODEI-001": {
+   "tp": 4,
+   "fn": 0,
+   "fp": 0,
+   "safe": 4
+  },
+  "PY-VALID-001": {
+   "tp": 3,
+   "fn": 2,
+   "fp": 0,
+   "safe": 5
+  },
+  "PY-SQLI-001": {
+   "tp": 7,
+   "fn": 2,
+   "fp": 1,
+   "safe": 13
+  },
+  "ALL-SECRET-001 (python)": {
+   "tp": 3,
+   "fn": 1,
+   "fp": 0,
+   "safe": 4
+  },
+  "PY-DESER-001": {
+   "tp": 4,
+   "fn": 0,
+   "fp": 1,
+   "safe": 3
+  },
+  "ALL-CRYPTO-001 (python)": {
+   "tp": 3,
+   "fn": 1,
+   "fp": 0,
+   "safe": 3
+  }
+ },
+ "total": {
+  "tp": 71,
+  "fn": 16,
+  "fp": 10,
+  "safe": 105
+ },
+ "precision": 0.8765432098765432,
+ "recall": 0.8160919540229885,
+ "f1": 0.8452380952380952,
+ "missed": [
+  [
+   "c/blob_loader.c",
+   23,
+   "C-BOF-001",
+   "size from the file into a fixed field"
+  ],
+  [
+   "c/keybox.c",
+   6,
+   "ALL-SECRET-001",
+   "unlock phrase in source"
+  ],
+  [
+   "c/keybox.c",
+   9,
+   "ALL-SECRET-001",
+   "encryption key bytes in source"
+  ],
+  [
+   "c/sumtool.c",
+   18,
+   "ALL-CRYPTO-001",
+   "md5 chosen to make a token"
+  ],
+  [
+   "python/aio_gateway.py",
+   31,
+   "PY-PATH-001",
+   "route value joined to the media folder"
+  ],
+  [
+   "python/archive_walker.py",
+   10,
+   "PY-PATH-001",
+   "parameter joined after the work folder"
+  ],
+  [
+   "python/archive_walker.py",
+   42,
+   "PY-PATH-001",
+   "names read from a file are joined unchecked"
+  ],
+  [
+   "python/catalog_api.py",
+   19,
+   "PY-VALID-001",
+   "query numbers set range size and index"
+  ],
+  [
+   "python/catalog_api.py",
+   29,
+   "PY-VALID-001",
+   "query number used as repeat size"
+  ],
+  [
+   "python/fleet_db.py",
+   41,
+   "PY-SQLI-001",
+   "dict keys and values joined into SQL"
+  ],
+  [
+   "python/media_typer.py",
+   23,
+   "PY-PATH-001",
+   "parameter joined after the library folder, files deleted"
+  ],
+  [
+   "python/payroll_repo.py",
+   24,
+   "PY-SQLI-001",
+   "dataclass field formatted into SQL passed to the helper"
+  ],
+  [
+   "python/report_export.py",
+   52,
+   "PY-XSS-001",
+   "query value written into HTML response"
+  ],
+  [
+   "python/secure_notes.py",
+   9,
+   "ALL-SECRET-001",
+   "encryption key in source"
+  ],
+  [
+   "python/secure_notes.py",
+   38,
+   "ALL-CRYPTO-001",
+   "MD5 with no harmless purpose shown"
+  ],
+  [
+   "python/tornado_board.py",
+   17,
+   "PY-XSS-001",
+   "argument written into HTML"
+  ]
+ ],
+ "false_alarms": [
+  [
+   "c/textkit.c",
+   25,
+   "C-BOF-001",
+   "Medium",
+   "strcat() can write past the end of out: the parameter 'b' has no length limit."
+  ],
+  [
+   "python/admin_blueprint.py",
+   24,
+   "PY-PATH-001",
+   "High",
+   "The URL parameter 'relpath' is used in a file path by send_file() and can point outside the intended folder."
+  ],
+  [
+   "python/aio_gateway.py",
+   31,
+   "PY-XSS-001",
+   "High",
+   "Input from request.match_info reaches the page returned by clip() without HTML escaping."
+  ],
+  [
+   "python/aio_gateway.py",
+   37,
+   "PY-XSS-001",
+   "High",
+   "Input from request.match_info reaches the page returned by poster() without HTML escaping."
+  ],
+  [
+   "python/archive_walker.py",
+   25,
+   "PY-PATH-001",
+   "Medium",
+   "The parameter 'job' is used in a file path by source.read_bytes() and can point outside the intended folder."
+  ],
+  [
+   "python/archive_walker.py",
+   31,
+   "PY-PATH-001",
+   "Medium",
+   "The parameter 'job' is used in a file path by shutil.rmtree() and can point outside the intended folder."
+  ],
+  [
+   "python/library_api.py",
+   17,
+   "PY-SQLI-001",
+   "High",
+   "The URL parameter 'author' becomes part of the SQL text run by text(). Use named parameters: text('... WHERE i"
+  ],
+  [
+   "python/release_cli.py",
+   47,
+   "PY-CMDI-001",
+   "Medium",
+   "The result of click.progressbar() becomes part of a shell command run by subprocess.run()."
+  ],
+  [
+   "python/report_export.py",
+   53,
+   "PY-XSS-001",
+   "High",
+   "Input from request.GET reaches the page returned by preview() without HTML escaping."
+  ],
+  [
+   "python/task_worker.py",
+   39,
+   "PY-DESER-001",
+   "Low",
+   "pickle.loads() can run code hidden inside the data it loads (a fixed file or value)."
+  ]
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "file": "python/grade_book.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 12,
+   "why": "course attribute set by the caller from input",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 19,
+   "why": "file name typed by the user is joined to the folder",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 39,
+   "why": "eval of typed formula",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 15,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 25,
+   "why": "integer only"
+  }
+ ],
+ "unclear": []
+}

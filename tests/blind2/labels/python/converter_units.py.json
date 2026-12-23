@@ -1,0 +1,12 @@
+{
+ "file": "python/converter_units.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 41,
+   "why": "name only appears inside a string"
+  }
+ ],
+ "unclear": []
+}

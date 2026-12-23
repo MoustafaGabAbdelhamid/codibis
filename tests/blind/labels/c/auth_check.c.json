@@ -1,0 +1,43 @@
+{
+ "file": "c/auth_check.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 7,
+   "why": "administrator password in source"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 17,
+   "why": "md5 password hash"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 22,
+   "why": "sha1 session token"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 27,
+   "why": "sha256"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 33,
+   "why": "macro expands to a literal"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 34,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 37,
+   "why": "read from the environment"
+  }
+ ],
+ "unclear": []
+}

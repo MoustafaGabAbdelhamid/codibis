@@ -1,0 +1,33 @@
+{
+ "file": "c/spool_ring.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 20,
+   "why": "datagram may be larger than a slot"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 36,
+   "why": "receive size is four slots wide"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 17,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "length clamped to the slot"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 42,
+   "why": "both sides are one slot"
+  }
+ ],
+ "unclear": []
+}

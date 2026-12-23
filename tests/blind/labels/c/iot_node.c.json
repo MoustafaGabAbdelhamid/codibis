@@ -1,0 +1,48 @@
+{
+ "file": "c/iot_node.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 7,
+   "why": "wifi password in source"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 18,
+   "why": "payload length unchecked"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 23,
+   "why": "message payload in shell command"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 25,
+   "why": "message payload used as format"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 8,
+   "why": "placeholder"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 17,
+   "why": "bounded copy into zeroed static buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 22,
+   "why": "bounded by destination size"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 32,
+   "why": "bounded"
+  }
+ ],
+ "unclear": []
+}

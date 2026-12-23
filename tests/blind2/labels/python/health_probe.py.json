@@ -1,0 +1,22 @@
+{
+ "file": "python/health_probe.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 21,
+   "why": "argument tuple from a constant table"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 26,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 30,
+   "why": "exec form with constants"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,41 @@
+id: C-FMT-001
+name: Format String
+language: c
+cwe: CWE-134
+owasp: "A05:2025 Injection"
+owasp_note: >-
+  Our mapping. OWASP does not list CWE-134, but the flaw is the same: outside text is read as instructions.
+severity: High
+severity_reason: Reads or writes memory, but the attacker needs a way to supply the format text.
+kind: pattern
+message: "{source} is used as the format string of {sink}."
+sinks:
+  - {call: [printf, wprintf], check: literal, fmt: 0}
+  - {call: [fprintf, sprintf, dprintf, syslog, fwprintf], check: literal, fmt: 1}
+  - {call: [snprintf, swprintf], check: literal, fmt: 2}
+  # A wrapper may forward its own format parameter, but must not build a new one
+  - {call: [vprintf], check: literal, fmt: 0, autofix: false}
+  - {call: [vfprintf, vsprintf, vsyslog], check: literal, fmt: 1, autofix: false}
+  - {call: [vsnprintf], check: literal, fmt: 2, autofix: false}
+sanitizers:
+  - guard: allow_list
+  - guard: charset
+    danger: "%"
+explanation: >
+  The first text argument of printf() is a small program: %x reads a value from the
+  stack and %n writes to memory. Here that text is a variable, so whoever controls the
+  variable controls those reads and writes.
+exploit: >
+  Entering %x %x %x prints values from the stack, and %n writes to an address the
+  attacker chooses.
+impact: An attacker can read secrets from memory, crash the program, or change memory to run code.
+fix: 'Always pass a fixed format string and give the data as an argument: printf("%s", text).'
+example_vulnerable: |
+  printf(message);
+example_fixed: |
+  printf("%s", message);
+autofix:
+  strategy: literal_format
+references:
+  - https://cwe.mitre.org/data/definitions/134.html
+  - https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/input-output-fio/fio30-c

@@ -1,0 +1,38 @@
+{
+ "file": "python/sync_job.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 15,
+   "why": "shell command is a function parameter"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 25,
+   "why": "parameter concatenated into shell command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 37,
+   "why": "parameter joined after base folder"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 21,
+   "why": "argument list and allow-listed host"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 29,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 33,
+   "why": "constant file name"
+  }
+ ],
+ "unclear": []
+}

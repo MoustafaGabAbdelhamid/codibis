@@ -1,0 +1,43 @@
+{
+ "file": "python/catalog_api.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 19,
+   "why": "query numbers set range size and index"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 29,
+   "why": "query number used as repeat size"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 42,
+   "why": "path value in HTML"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 24,
+   "why": "path constraint keeps the index in range"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 36,
+   "why": "both bounds checked"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 47,
+   "why": "value is validated as an integer"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 54,
+   "why": "value limited to an allow-list"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,40 @@
+{
+ "file": "c/sumtool.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 18,
+   "why": "md5 chosen to make a token",
+   "interprocedural": true
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 28,
+   "why": "sha1 used as a signature"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 23,
+   "why": "sha256"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 39,
+   "why": "sha512"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 45,
+   "why": "constant format"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 34,
+   "why": "HMAC with SHA-1"
+  }
+ ]
+}

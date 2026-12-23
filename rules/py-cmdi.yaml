@@ -1,0 +1,71 @@
+id: PY-CMDI-001
+name: OS Command Injection
+language: python
+cwe: CWE-78
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: One request is enough to run any program with the rights of the application.
+kind: taint
+message: "{source} becomes part of a shell command run by {sink}."
+sinks:
+  - call: [os.system, os.popen, subprocess.getoutput, subprocess.getstatusoutput, commands.getoutput]
+    arg: 0
+    kw: [command, cmd]
+  - call: &run [subprocess.run, subprocess.call, subprocess.check_call, subprocess.check_output, subprocess.Popen]
+    arg: 0
+    kw: [args]
+    when:
+      - {kw: shell, equals: true}
+  - call: *run
+    arg: 0
+    kw: [args]
+    form: shell_argv
+    autofix: false
+    note: >-
+      The program in this list (such as sh -c, ssh or watch) hands the text to a shell again,
+      so a list alone does not help. Quote the value with shlex.quote().
+  - call: *run
+    arg: 0
+    kw: [args]
+    form: program
+    sources_only: true
+    autofix: false
+    note: The user chooses which program runs. Look the program up in a fixed list instead.
+  - call: [asyncio.create_subprocess_shell]
+    arg: 0
+    kw: [cmd]
+    autofix: false
+    note: Use asyncio.create_subprocess_exec() with separate arguments.
+  - call: "*.exec_command"
+    arg: 0
+    kw: [command]
+    autofix: false
+    note: The command runs on the remote host's shell. Quote each value with shlex.quote().
+sanitizers:
+  - call: [shlex.quote, pipes.quote, shlex.join]
+  - call: [int, float, bool, uuid.UUID, UUID, ipaddress.ip_address, ipaddress.ip_network, len]
+  - guard: allow_list
+  - guard: charset
+    danger: ";|&$<>`()'\"\\*?~!{}[]# \t\n"
+origins: {param: any, other: any}
+explanation: >
+  The command line is handed to a shell as one string. The shell gives special meaning
+  to characters such as ; | & and $( ), so a value can end the intended command and
+  start another one.
+exploit: >
+  Entering 8.8.8.8; cat /etc/passwd as the host runs ping and then prints the
+  password file.
+impact: An attacker can run any command on the server, read its files and take it over.
+fix: Do not use a shell. Pass the program and its arguments as a list to subprocess.run(), so the value stays one plain argument.
+example_vulnerable: |
+  os.system("ping " + host)
+example_fixed: |
+  subprocess.run(["ping", host])
+autofix:
+  strategy: argv_no_shell
+  note: >-
+    The value is now exactly one argument, even with spaces in it. If it could start with a dash,
+    also check it, so it cannot be read as an option.
+references:
+  - https://cwe.mitre.org/data/definitions/78.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html

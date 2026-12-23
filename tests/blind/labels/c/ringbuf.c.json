@@ -1,0 +1,27 @@
+{
+ "file": "c/ringbuf.c",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 20,
+   "why": "clamped to space before wrap"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 21,
+   "why": "remainder is within the ring"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 30,
+   "why": "capacity supplied with buffer"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 39,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

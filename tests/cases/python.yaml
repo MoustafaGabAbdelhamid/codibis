@@ -1,0 +1,1272 @@
+# Each case is one small file. "expect" lists every finding as RULE:Confidence, and nothing else may be reported.
+- name: f-string over several lines
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        uid=request.args.get("id")
+        q=f"""SELECT *
+          FROM users
+          WHERE id = {uid}"""
+        cur.execute(q)
+        return "ok"
+- name: str.format
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        n=request.form["n"]
+        cur.execute("SELECT * FROM u WHERE n='{}'".format(n))
+        return "ok"
+- name: percent formatting
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        n=request.form["n"]
+        cur.execute("SELECT * FROM u WHERE n='%s'" % n)
+        return "ok"
+- name: through four variables
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        a=request.args["a"]
+        b=a.strip()
+        c=b.lower()
+        d="x"+c
+        q="SELECT * FROM t WHERE a='"+d+"'"
+        cur.execute(q)
+        return "ok"
+- name: parameterized query is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        cur.execute("SELECT * FROM u WHERE id=%s",(request.args["id"],))
+        return "ok"
+- name: int() is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        uid=int(request.args["id"])
+        cur.execute(f"SELECT * FROM u WHERE id={uid}")
+        return "ok"
+- name: allow-list with early return is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        c=request.args["c"]
+        if c not in ("name","age"):
+            return "bad"
+        cur.execute(f"SELECT * FROM u ORDER BY {c}")
+        return "ok"
+- name: use inside the allow-list branch is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        c=request.args["c"]
+        if c in ALLOWED:
+            cur.execute(f"SELECT * FROM u ORDER BY {c}")
+        return "ok"
+- name: use in the branch that failed the allow-list
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        c=request.args["c"]
+        if c in ALLOWED:
+            pass
+        else:
+            cur.execute(f"SELECT * FROM u ORDER BY {c}")
+        return "ok"
+- name: parameter of a normal function
+  expect:
+  - PY-SQLI-001:Medium
+  code: |
+    def f(cur, uid):
+        cur.execute("SELECT * FROM u WHERE id="+uid)
+- name: helper that passes parameters on is safe
+  expect: []
+  code: |
+    def q(cur, sql, args):
+        cur.execute(sql, args)
+- name: constant table name is safe
+  expect: []
+  code: |
+    def f(cur):
+        t="users"
+        cur.execute("SELECT * FROM "+t)
+- name: generated placeholders for IN are safe
+  expect: []
+  code: |
+    def f(cur, ids):
+        m=",".join("?"*len(ids))
+        cur.execute(f"SELECT * FROM u WHERE id IN ({m})", ids)
+- name: SQL in a comment or string is not code
+  expect: []
+  code: |
+    # cur.execute("SELECT "+x)
+    s="cur.execute('SELECT ' + x)"
+- name: execute() on a task executor is not SQL
+  expect: []
+  code: |
+    def f(executor, task):
+        executor.execute(task)
+- name: SQLAlchemy expressions are safe
+  expect: []
+  code: |
+    from sqlalchemy import select, insert
+    def f(session, name):
+        session.execute(insert(User).values(name=name))
+- name: anchored pattern check is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import re
+        c=request.args["c"]
+        if not re.fullmatch(r"[A-Za-z_]+", c):
+            return "bad"
+        cur.execute(f"SELECT {c} FROM u")
+        return "ok"
+- name: pattern without an end anchor does not protect
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import re
+        c=request.args["c"]
+        if not re.match(r"[A-Za-z_]+", c):
+            return "bad"
+        cur.execute(f"SELECT {c} FROM u")
+        return "ok"
+- name: built with +=
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        q="SELECT * FROM u WHERE 1=1"
+        if request.args.get("n"):
+            q+=" AND n='"+request.args["n"]+"'"
+        cur.execute(q)
+        return "ok"
+- name: isdigit() check is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        u=request.args["u"]
+        if not u.isdigit():
+            return "no"
+        cur.execute("SELECT * FROM u WHERE id="+u)
+        return "ok"
+- name: Flask int converter is safe
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/u/<int:uid>")
+    def u(uid):
+        cur.execute(f"SELECT * FROM u WHERE id={uid}")
+        return "ok"
+- name: Flask URL parameter
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/u/<uid>")
+    def u(uid):
+        cur.execute(f"SELECT * FROM u WHERE id={uid}")
+        return "ok"
+- name: xss escape ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from html import escape
+        n=request.args.get("n","")
+        return f"<p>{escape(n)}</p>"
+- name: xss direct
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        return "Hello "+request.args.get("n","")
+- name: xss json ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        return {"n": request.args.get("n")}
+- name: xss jsonify ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import jsonify
+        return jsonify(n=request.args["n"])
+- name: xss template ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import render_template
+        return render_template("a.html", n=request.args["n"])
+- name: xss plain ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import Response
+        return Response(request.args["n"], mimetype="text/plain")
+- name: xss tuple plain ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        return request.args["n"], 200, {"Content-Type":"text/plain"}
+- name: xss tuple
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        return "<b>"+request.args["n"]+"</b>", 200
+- name: xss rts var ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import render_template_string
+        return render_template_string("<p>{{ n }}</p>", n=request.args["n"])
+- name: xss rts
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import render_template_string
+        n=request.args["n"]
+        return render_template_string("<p>"+n+"</p>")
+- name: xss rts escaped still
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import render_template_string
+        import html
+        n=html.escape(request.args["n"])
+        return render_template_string("<p>"+n+"</p>")
+- name: xss markup
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from markupsafe import Markup
+        return Markup("<p>%s</p>") % request.args["n"]
+- name: xss markup bad
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from markupsafe import Markup
+        return str(Markup("<p>" + request.args["n"] + "</p>"))
+- name: xss fastapi json ok
+  expect: []
+  code: |
+    from fastapi import FastAPI
+    app=FastAPI()
+    @app.get("/")
+    def h(n: str):
+        return f"<p>{n}</p>"
+- name: xss fastapi html
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from fastapi import FastAPI
+    from fastapi.responses import HTMLResponse
+    app=FastAPI()
+    @app.get("/")
+    def h(n: str):
+        return HTMLResponse(f"<p>{n}</p>")
+- name: xss django
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from django.http import HttpResponse
+    def v(request):
+        n=request.GET.get("n")
+        return HttpResponse("<p>"+n+"</p>")
+- name: repr ok
+  expect: []
+  code: |
+    class A:
+        def __repr__(self):
+            return f"<A {self.x}>"
+- name: html helper
+  expect:
+  - PY-XSS-001:Medium
+  code: |
+    def row(name):
+        return f"<tr><td>{name}</td></tr>"
+- name: cmd list ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import subprocess
+        subprocess.run(["ping",request.args["h"]])
+        return "ok"
+- name: cmd quote ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os,shlex
+        os.system("ping "+shlex.quote(request.args["h"]))
+        return "ok"
+- name: cmd const ok
+  expect: []
+  code: |
+    import os
+    os.system("clear")
+- name: cmd input
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import os
+    h=input("host: ")
+    os.system("ping "+h)
+- name: cmd param
+  expect:
+  - PY-CMDI-001:Medium
+  code: |
+    import subprocess
+    def r(c):
+        subprocess.run(c, shell=True)
+- name: cmd shell false ok
+  expect: []
+  code: |
+    import subprocess
+    def r(c):
+        subprocess.run(c, shell=False)
+- name: cmd sh -c
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import subprocess
+        subprocess.run(["sh","-c","ls "+request.args["d"]])
+        return "ok"
+- name: cmd alias
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    from os import system as s
+    s("ls "+input())
+- name: cmd argv
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import sys,os
+    os.popen("cat "+sys.argv[1]).read()
+- name: cmd dict lookup ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os
+        C={"l":"ls","d":"df"}
+        os.system(C[request.args["c"]])
+        return "ok"
+- name: cmd ipaddress ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os,ipaddress
+        h=request.args["h"]
+        try:
+            ipaddress.ip_address(h)
+        except ValueError:
+            return "bad"
+        os.system("ping "+h)
+        return "ok"
+- name: cmd while validate ok
+  expect: []
+  code: |
+    import os
+    n=input()
+    while not n.isalnum():
+        n=input()
+    os.system("echo "+n)
+- name: path basename ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os
+        n=os.path.basename(request.args["n"])
+        return open("up/"+n).read()
+- name: path resolve ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os
+        B="/srv/up"
+        p=os.path.realpath(os.path.join(B,request.args["n"]))
+        if not p.startswith(B+os.sep):
+            return "no"
+        open(p)
+        return "ok"
+- name: path startswith no resolve
+  expect:
+  - PY-PATH-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os
+        B="/srv/up"
+        p=os.path.join(B,request.args["n"])
+        if not p.startswith(B+os.sep):
+            return "no"
+        open(p)
+        return "ok"
+- name: path pathlib ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from pathlib import Path
+        B=Path("/srv/up")
+        p=(B/request.args["n"]).resolve()
+        if not p.is_relative_to(B):
+            return "no"
+        p.read_text()
+        return "ok"
+- name: path pathlib bad
+  expect:
+  - PY-PATH-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from pathlib import Path
+        B=Path("/srv/up")
+        p=B/request.args["n"]
+        p.read_text()
+        return "ok"
+- name: path sendfile
+  expect:
+  - PY-PATH-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import send_file
+        import os
+        return send_file(os.path.join("up",request.args["n"]))
+- name: path sfd ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from flask import send_from_directory
+        return send_from_directory("up",request.args["n"])
+- name: path cli ok
+  expect: []
+  code: |
+    import sys
+    open(sys.argv[1])
+- name: path param join
+  expect:
+  - PY-PATH-001:Medium
+  code: |
+    import os
+    def r(name):
+        return open(os.path.join("data",name))
+- name: path param whole ok
+  expect: []
+  code: |
+    def r(p):
+        return open(p)
+- name: path const last ok
+  expect: []
+  code: |
+    import os
+    def r(d):
+        return open(os.path.join(d,"config.json"))
+- name: path upload
+  expect:
+  - PY-PATH-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        f=request.files["f"]
+        f.save("up/"+f.filename)
+        return "ok"
+- name: path upload ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        from werkzeug.utils import secure_filename
+        f=request.files["f"]
+        f.save("up/"+secure_filename(f.filename))
+        return "ok"
+- name: eval
+  expect:
+  - PY-CODEI-001:High
+  code: |
+    eval(input())
+- name: eval lit ok
+  expect: []
+  code: |
+    import ast
+    ast.literal_eval(input())
+- name: eval const ok
+  expect: []
+  code: |
+    eval("1+1")
+- name: eval param
+  expect:
+  - PY-CODEI-001:Medium
+  code: |
+    def c(e):
+        return eval(e)
+- name: model.eval ok
+  expect: []
+  code: |
+    model.eval()
+    df.eval("a+b")
+- name: pickle dumps ok
+  expect: []
+  code: |
+    import pickle
+    def c(o):
+        return pickle.loads(pickle.dumps(o))
+- name: yaml safe ok
+  expect: []
+  code: |
+    import yaml
+    def l(s):
+        return yaml.load(s, Loader=yaml.SafeLoader)
+- name: yaml load
+  expect:
+  - PY-DESER-001:High
+  code: |
+    import yaml
+    def l(s):
+        return yaml.load(s)
+- name: pickle param
+  expect:
+  - PY-DESER-001:Medium
+  code: |
+    import pickle
+    def l(s):
+        return pickle.loads(s)
+- name: pickle file
+  expect:
+  - PY-DESER-001:Low
+  code: |
+    import pickle
+    with open("m.pkl","rb") as f:
+        m=pickle.load(f)
+- name: valid range
+  expect:
+  - PY-VALID-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        n=int(request.args["n"])
+        for i in range(n):
+            pass
+        return "ok"
+- name: valid range ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        n=int(request.args["n"])
+        if n>100:
+            return "no"
+        for i in range(n):
+            pass
+        return "ok"
+- name: valid min ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        n=min(int(request.args["n"]),100)
+        for i in range(n):
+            pass
+        return "ok"
+- name: valid idx ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        i=int(request.args["i"])
+        if 0<=i<len(L):
+            return L[i]
+        return "no"
+- name: valid idx
+  expect:
+  - PY-VALID-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        return L[int(request.args["i"])]
+- name: valid mod ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        i=int(request.args["i"])
+        return L[i%len(L)]
+- name: valid try ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        try:
+            return L[int(request.args["i"])]
+        except IndexError:
+            return "no"
+- name: valid cli ok
+  expect: []
+  code: |
+    n=int(input())
+    for i in range(n): print(i)
+- name: valid repeat
+  expect:
+  - PY-VALID-001:High
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        return "="*int(request.args["n"])
+- name: sec
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    PASSWORD="S3cr3t!"
+- name: sec short
+  expect:
+  - ALL-SECRET-001:Low
+  code: |
+    password="admin"
+- name: sec env ok
+  expect: []
+  code: |
+    import os
+    PASSWORD=os.environ["PASSWORD"]
+- name: sec placeholder ok
+  expect: []
+  code: |
+    API_KEY="your-api-key-here"
+    TOKEN=""
+    password="<password>"
+- name: sec msg ok
+  expect: []
+  code: |
+    password_error="Password is too short!"
+    prompt_password="Enter password: "
+- name: sec field ok
+  expect: []
+  code: |
+    PASSWORD_FIELD="user_password1"
+    token_url="https://example.com/token"
+- name: sec kw
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    connect(host="db", password="Hunter2024!")
+- name: sec dict
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    C={"user":"a","password":"Hunter2024!"}
+- name: sec cmp
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    if password=="Hunter2024!":
+        pass
+- name: sec conn
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    URL="postgres://admin:Hunter2024@db.local/app"
+- name: sec fallback
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    import os
+    SECRET_KEY=os.environ.get("SECRET_KEY","dev-secret-42")
+- name: md5 pw
+  expect:
+  - ALL-CRYPTO-001:High
+  code: |
+    import hashlib
+    def h(password):
+        return hashlib.md5(password).hexdigest()
+- name: md5 etag
+  expect:
+  - ALL-CRYPTO-001:Medium
+  code: |
+    import hashlib
+    def etag(b):
+        return hashlib.md5(b).hexdigest()
+- name: md5 notsec ok
+  expect: []
+  code: |
+    import hashlib
+    def etag(b):
+        return hashlib.md5(b, usedforsecurity=False).hexdigest()
+- name: sha256 ok
+  expect: []
+  code: |
+    import hashlib
+    hashlib.sha256(b"x")
+- name: ecb
+  expect:
+  - ALL-CRYPTO-001:High
+  code: |
+    from Crypto.Cipher import AES
+    c=AES.new(k, AES.MODE_ECB)
+- name: gcm ok
+  expect: []
+  code: |
+    from Crypto.Cipher import AES
+    c=AES.new(k, AES.MODE_GCM)
+- name: new md5
+  expect:
+  - ALL-CRYPTO-001:High
+  code: |
+    import hashlib
+    hashlib.new("md5", token)
+- name: argparse str
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import argparse,os
+    p=argparse.ArgumentParser()
+    p.add_argument("--to")
+    p.add_argument("-n","--count",type=int)
+    a=p.parse_args()
+    os.system(f"mail {a.to}")
+    os.system(f"sleep {a.count}")
+- name: argparse int ok
+  expect: []
+  code: |
+    import argparse,os
+    p=argparse.ArgumentParser()
+    p.add_argument("--count",type=int)
+    p.add_argument("mode",choices=["a","b"])
+    a=p.parse_args()
+    os.system(f"sleep {a.count}")
+    os.system("run "+a.mode)
+- name: asyncpg
+  expect:
+  - PY-SQLI-001:Medium
+  code: |
+    async def m(conn, host):
+        return await conn.fetch(f"SELECT * FROM m WHERE h='{host}'")
+- name: fetch url ok
+  expect: []
+  code: |
+    async def m(client, host):
+        return await client.fetch(f"https://{host}/")
+- name: http server
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from http.server import BaseHTTPRequestHandler
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.wfile.write(("<p>"+self.path+"</p>").encode())
+- name: self.path elsewhere ok
+  expect: []
+  code: |
+    class H:
+        def f(self):
+            return "<p>x</p>"
+        def g(self):
+            print(self.path)
+- name: class const ok
+  expect: []
+  code: |
+    class R:
+        table="users"
+        def __init__(self):
+            self.kind="a"
+        def f(self,cur):
+            cur.execute(f"SELECT * FROM {self.table} WHERE k='{self.kind}'")
+- name: own check
+  expect:
+  - PY-CMDI-001:Medium
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os
+        h=request.args["h"]
+        if not is_valid_host(h):
+            return "no"
+        os.system("ping "+h)
+        return "ok"
+- name: or values ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    app=Flask(__name__)
+    @app.route("/x")
+    def x():
+        import os
+        h=request.args["h"]
+        if h=="a" or h=="b":
+            os.system("ping "+h)
+        return "ok"
+- name: verify
+  expect:
+  - PY-TLS-001:High
+  code: |
+    import requests
+    requests.get(u, verify=False)
+- name: random token
+  expect:
+  - PY-RANDOM-001:High
+  code: |
+    import random
+    token="".join(random.choice("abc") for _ in range(9))
+- name: random game ok
+  expect: []
+  code: |
+    import random
+    roll=random.randint(1,6)
+- name: debug
+  expect:
+  - PY-DEBUG-001:High
+  code: |
+    app.run(debug=True)
+- name: debug false ok
+  expect: []
+  code: |
+    app.run(debug=False)
+- name: escaped value as a whole address
+  expect:
+  - PY-XSS-001:Medium
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return f'<a href="{html.escape(q)}">go</a>'
+- name: escaped value after the start of an address
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return f'<a href="/user/{html.escape(q)}">go</a>'
+- name: address checked and escaped
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        if not q.startswith(("https://", "http://")):
+            return "no"
+        return f'<a href="{html.escape(q)}">go</a>'
+- name: escaped value without quotes
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return "<div class=" + html.escape(q) + ">x</div>"
+- name: escaped value in a script
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return f"<script>var x = '{html.escape(q)}';</script>"
+- name: escaped value in quotes
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return f'<input value="{html.escape(q)}">'
+- name: number in a script
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return f'<script>var x = {int(q)};</script>'
+- name: json returned as a page
+  expect:
+  - PY-XSS-001:High
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        return json.dumps({'n': q})
+- name: database rows returned as data
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        db = sqlite3.connect('a.db')
+        return db.execute('SELECT 1 FROM t WHERE a = ?', (q,)).fetchall()
+- name: database rows inside a page
+  expect:
+  - PY-XSS-001:Medium
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        db = sqlite3.connect('a.db')
+        row = db.execute('SELECT a FROM t WHERE a = ?', (q,)).fetchone()
+        return f'<p>{row[0]}</p>'
+- name: ssh reads its text with a shell
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        subprocess.run(["ssh", "admin@server", "uptime", q])
+        return "ok"
+- name: ssh with a quoted value
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        subprocess.run(["ssh", "admin@server", "uptime " + shlex.quote(q)])
+        return "ok"
+- name: sudo starts a shell
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        subprocess.run(["sudo", "/bin/bash", "-lc", "ls " + q])
+        return "ok"
+- name: a script gets the value as an argument
+  expect: []
+  code: |
+    from flask import Flask, request
+    import html, os, shlex, subprocess, json, sqlite3
+    app = Flask(__name__)
+    @app.route("/")
+    def show():
+        q = request.args["q"]
+        subprocess.run(["sh", "backup.sh", q])
+        return "ok"
+- name: condition in extra
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    def show(request):
+        return Users.objects.extra(where=["name = '%s'" % request.GET['n']])
+- name: open imported by name
+  expect:
+  - PY-CODEI-001:High
+  code: |
+    from io import open
+    open('a')
+    eval(input())
+- name: web address in documentation
+  expect: []
+  code: |
+    """Connect with https://admin:letmein@example.org/ first."""
+    x = 1
+- name: example login in an address
+  expect: []
+  code: |
+    URL = "postgres://user:password@localhost/db"
+- name: login in an address
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    URL = "postgres://app:v8Kq2ZrT@db.internal/db"
+- name: names of classes and settings
+  expect: []
+  code: |
+    PASSWORD_HASHERS = 'django.contrib.auth.hashers.PBKDF2PasswordHasher'
+    KEY_PASSWORD = 'user.password'
+- name: kind of a token in a parser
+  expect: []
+  code: |
+    def read(token):
+        return token == "#begin*x1"
+- name: password compared with fixed text
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    def login(password):
+        return password == "Hunter2!x"
+- name: event loop in debug mode
+  expect: []
+  code: |
+    import asyncio
+    async def main():
+        pass
+    asyncio.run(main(), debug=True)
+- name: mail boundary
+  expect: []
+  code: |
+    import random, sys
+    def make_boundary():
+        token = random.randrange(sys.maxsize)
+        return '=' * 15 + str(token)
+- name: arguments appended to a fixed program
+  expect: []
+  code: |
+    import subprocess
+    from flask import request
+
+    def show():
+        q = request.args["q"]
+        command = ["ping", "-c", "1"]
+        command.append(q)
+        subprocess.run(command)
+- name: arguments added in a loop
+  expect: []
+  code: |
+    import subprocess
+    from flask import request
+
+    def show():
+        q = request.args["q"]
+        command = ["ld", "-t"]
+        for part in q.split(":"):
+            command.extend(["-L", part])
+        subprocess.run(command)
+- name: shell text appended
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import subprocess
+    from flask import request
+
+    def show():
+        q = request.args["q"]
+        command = ["sh", "-c"]
+        command.append("ls " + q)
+        subprocess.run(command)
+- name: program chosen by appending it first
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import subprocess
+    from flask import request
+
+    def show():
+        q = request.args["q"]
+        command = []
+        command.append(q)
+        command.append("--version")
+        subprocess.run(command)
+- name: number and choice of a click command
+  expect: []
+  code: |
+    import click, subprocess
+    @click.command()
+    @click.argument("days", type=int)
+    @click.option("--size", "-s", type=click.IntRange(1, 9))
+    @click.option("--file-mode", type=click.Choice(["fast", "slow"]))
+    def expire(days, size, file_mode):
+        subprocess.run(f"clean +{days} -n {size} --{file_mode}", shell=True)
+- name: free text of a click command
+  expect:
+  - PY-CMDI-001:Medium
+  code: |
+    import click, subprocess
+    @click.command()
+    @click.argument("name")
+    def expire(name):
+        subprocess.run(f"clean {name}", shell=True)
+- name: pepper of a password hash
+  expect:
+  - ALL-SECRET-001:High
+  code: |
+    PEPPER = b"copper-lantern-meadow-31"
+- name: password from the environment is no page content
+  expect: []
+  code: |
+    import os
+    from flask import Flask
+    app = Flask(__name__)
+    @app.route("/stock")
+    def connect():
+        return driver.connect(user="shop", password=os.environ["PASSWORD"])
+- name: environment value inside a page
+  expect:
+  - PY-XSS-001:High
+  code: |
+    import os
+    from flask import Flask
+    app = Flask(__name__)
+    @app.route("/stock")
+    def show():
+        return "<p>" + os.environ["NAME"] + "</p>"

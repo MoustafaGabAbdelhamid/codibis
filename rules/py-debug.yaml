@@ -1,0 +1,29 @@
+id: PY-DEBUG-001
+name: Debug Mode Enabled
+language: python
+cwe: CWE-489
+owasp: "A02:2025 Security Misconfiguration"
+severity: Low
+severity_reason: Only matters if the program is deployed with this setting.
+kind: call
+hardening: true
+message: "{sink} starts the application in debug mode."
+sinks:
+  - call: "*.run"
+    except_call: [asyncio.run, trio.run, anyio.run, curio.run, uvloop.run, subprocess.run]
+    confidence: High
+    when:
+      - {kw: debug, equals: true}
+explanation: Debug mode shows stack traces and, in Flask, an interactive console to anyone who causes an error.
+exploit: An attacker triggers an error on a public server and opens the debugger page to look around in the running code.
+impact: Source code, settings and sometimes a Python console are exposed.
+fix: Turn debug off in the code and enable it only on your own machine, through an environment variable.
+example_vulnerable: |
+  app.run(debug=True)
+example_fixed: |
+  app.run(debug=False)
+autofix:
+  strategy: set_argument
+references:
+  - https://cwe.mitre.org/data/definitions/489.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html

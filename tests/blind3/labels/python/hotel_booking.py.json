@@ -1,0 +1,41 @@
+{
+ "file": "python/hotel_booking.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 30,
+   "why": "city reaches SQL through a dataclass and a builder",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 50,
+   "why": "query value formatted into SQL",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 37,
+   "why": "allow-listed column"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 42,
+   "why": "bound parameter"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 57,
+   "why": "value is validated as an integer"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 19,
+   "why": "shared helper, each caller decides"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "file": "python/parking_views.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 16,
+   "why": "plate is formatted into SQL that the helper executes",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 28,
+   "why": "query value concatenated",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 34,
+   "why": "posted value in HTML",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 54,
+   "why": "caller controls the whole link target",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 21,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 39,
+   "why": "escaped"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 44,
+   "why": "format_html escapes"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 49,
+   "why": "template autoescaping"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 9,
+   "why": "shared helper, the risk is decided by each caller"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "file": "python/contest_uploads.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 20,
+   "why": "category is still unchecked inside the path",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 35,
+   "why": "one pass replace can be bypassed",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 27,
+   "why": "random server chosen name"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 40,
+   "why": "send_from_directory"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 48,
+   "why": "digits only"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 49,
+   "why": "plain text"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 57,
+   "why": "upper bound checked and a negative count gives an empty string"
+  }
+ ],
+ "unclear": []
+}

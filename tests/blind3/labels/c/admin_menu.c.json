@@ -1,0 +1,74 @@
+{
+ "file": "c/admin_menu.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 5,
+   "why": "database password in source",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 16,
+   "why": "typed table name goes to the shell",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 24,
+   "why": "gets has no bound",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 26,
+   "why": "appends typed text of any length",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 27,
+   "why": "typed file name goes to the shell",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 36,
+   "why": "user name from the environment is part of the format",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 6,
+   "why": "prompt text"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 13,
+   "why": "width limits input"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 15,
+   "why": "constant password and a 31 character name fit"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 25,
+   "why": "constant fits"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 35,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 51,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

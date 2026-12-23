@@ -1,0 +1,69 @@
+{
+ "file": "python/net_diag.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 16,
+   "why": "request value in shell command"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 25,
+   "why": "request value through variables into shell"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 57,
+   "why": "request value formatted into shell pipeline"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 17,
+   "why": "plain text response"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 34,
+   "why": "argument list with validated value"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 35,
+   "why": "plain text response"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 41,
+   "why": "value parsed as an IP address first"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 42,
+   "why": "plain text response"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 50,
+   "why": "command picked from a constant table"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 51,
+   "why": "plain text response"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 59,
+   "why": "plain text response"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 26,
+   "why": "command output, which can echo request data, placed in HTML"
+  }
+ ]
+}

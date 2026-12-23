@@ -1,0 +1,32 @@
+{
+ "file": "python/todo_cli.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 13,
+   "why": "constant statement"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 18,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 23,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 28,
+   "why": "constant statement"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 32,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

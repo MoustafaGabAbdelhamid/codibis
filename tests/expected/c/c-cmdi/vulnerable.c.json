@@ -1,0 +1,15 @@
+{
+  "sample": "c/c-cmdi/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 9,
+      "confidence": "Medium"
+    },
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 21,
+      "confidence": "High"
+    }
+  ]
+}

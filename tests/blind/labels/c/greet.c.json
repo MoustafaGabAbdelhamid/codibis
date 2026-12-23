@@ -1,0 +1,43 @@
+{
+ "file": "c/greet.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 9,
+   "why": "unbounded append of parameter"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 22,
+   "why": "scanf string without width"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 25,
+   "why": "user input used as format"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 8,
+   "why": "constant fits the buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "width limits input"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "bounded copy"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 31,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,32 @@
+{
+ "file": "python/bank_models.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 19,
+   "why": "constant statement"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 22,
+   "why": "constant statement with parameters"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 28,
+   "why": "only a fixed keyword is interpolated"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 33,
+   "why": "only placeholders are formatted"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 36,
+   "why": "sha256"
+  }
+ ],
+ "unclear": []
+}

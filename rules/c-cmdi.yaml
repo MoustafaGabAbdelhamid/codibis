@@ -1,0 +1,33 @@
+id: C-CMDI-001
+name: OS Command Injection
+language: c
+cwe: CWE-78
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: One crafted value is enough to run any program with the rights of the application.
+kind: pattern
+message: "{source} is part of a command line that {sink} gives to the shell."
+sinks:
+  - {call: [system, popen, _popen, _wsystem], check: literal, arg: 0}
+sanitizers:
+  - guard: allow_list          # strcmp(cmd, "start") == 0
+  - guard: charset             # isalnum() on every character, or strspn()
+    danger: ";|&$<>`()'\"\\*?~!{}[]# \t\n"
+explanation: >
+  system() and popen() pass their text to a shell. The command here is not a fixed
+  string, so characters such as ; | and $( ) inside the value start extra commands.
+exploit: >
+  A file name of x; rm -rf ~ makes the shell run the intended command and then delete
+  the user's files.
+impact: An attacker can run any command with the rights of the program.
+fix: Do not use a shell. Call execv() or posix_spawn() with a fixed program path and pass the value as one argument in an array.
+example_vulnerable: |
+  snprintf(cmd, sizeof cmd, "ls -l %s", argv[1]);
+  system(cmd);
+example_fixed: |
+  char *args[] = {"/bin/ls", "-l", "--", argv[1], NULL};
+  execv("/bin/ls", args);
+references:
+  - https://cwe.mitre.org/data/definitions/78.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html
+  - https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/environment-env/env33-c

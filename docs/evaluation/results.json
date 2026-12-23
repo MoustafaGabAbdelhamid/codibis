@@ -1,0 +1,2214 @@
+{
+  "python": "3.12.0",
+  "system": "Windows",
+  "corpora": {
+    "own samples": {
+      "files": 82,
+      "vulnerable": 94,
+      "safe": 0,
+      "codibis": {
+        "found": 94,
+        "missed": 0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "per_rule": {
+          "ALL-CRYPTO-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-SECRET-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-BOF-001": {
+            "found": 15,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-CMDI-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-SQLI-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-XSS-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CMDI-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-DESER-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CODEI-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "missed": [],
+      "false_alarms": [],
+      "bandit_supported": {
+        "codibis": {
+          "found": 48,
+          "missed": 0,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "found": 34,
+          "missed": 14,
+          "false_alarms": 28,
+          "precision": 0.548387,
+          "recall": 0.708333,
+          "f1": 0.618182
+        }
+      },
+      "bandit": {
+        "found": 34,
+        "missed": 26,
+        "false_alarms": 28,
+        "precision": 0.548387,
+        "recall": 0.566667,
+        "f1": 0.557377,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 2,
+            "missed": 4,
+            "false_alarms": 8,
+            "precision": 0.2,
+            "recall": 0.333333,
+            "f1": 0.25
+          },
+          "ALL-CRYPTO-001": {
+            "found": 4,
+            "missed": 1,
+            "false_alarms": 2,
+            "precision": 0.666667,
+            "recall": 0.8,
+            "f1": 0.727273
+          },
+          "PY-SQLI-001": {
+            "found": 8,
+            "missed": 2,
+            "false_alarms": 7,
+            "precision": 0.533333,
+            "recall": 0.8,
+            "f1": 0.64
+          },
+          "PY-XSS-001": {
+            "found": 1,
+            "missed": 4,
+            "false_alarms": 1,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.285714
+          },
+          "PY-CMDI-001": {
+            "found": 8,
+            "missed": 2,
+            "false_alarms": 6,
+            "precision": 0.571429,
+            "recall": 0.8,
+            "f1": 0.666667
+          },
+          "PY-PATH-001": {
+            "found": 0,
+            "missed": 8,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "PY-DESER-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857143
+          },
+          "PY-CODEI-001": {
+            "found": 5,
+            "missed": 1,
+            "false_alarms": 2,
+            "precision": 0.714286,
+            "recall": 0.833333,
+            "f1": 0.769231
+          },
+          "PY-VALID-001": {
+            "found": 0,
+            "missed": 4,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          }
+        }
+      },
+      "codibis_python": {
+        "found": 60,
+        "missed": 0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-SQLI-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-XSS-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CMDI-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-DESER-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CODEI-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_supported": {
+        "codibis": {
+          "found": 29,
+          "missed": 0,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "found": 25,
+          "missed": 4,
+          "false_alarms": 30,
+          "precision": 0.454545,
+          "recall": 0.862069,
+          "f1": 0.595238
+        }
+      },
+      "flawfinder": {
+        "found": 25,
+        "missed": 9,
+        "false_alarms": 30,
+        "precision": 0.454545,
+        "recall": 0.735294,
+        "f1": 0.561798,
+        "per_rule": {
+          "ALL-CRYPTO-001": {
+            "found": 0,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "ALL-SECRET-001": {
+            "found": 0,
+            "missed": 5,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "C-BOF-001": {
+            "found": 14,
+            "missed": 1,
+            "false_alarms": 17,
+            "precision": 0.451613,
+            "recall": 0.933333,
+            "f1": 0.608696
+          },
+          "C-CMDI-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 7,
+            "precision": 0.461538,
+            "recall": 1.0,
+            "f1": 0.631579
+          },
+          "C-FMT-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 6,
+            "precision": 0.454545,
+            "recall": 1.0,
+            "f1": 0.625
+          }
+        }
+      },
+      "codibis_c": {
+        "found": 34,
+        "missed": 0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "per_rule": {
+          "ALL-CRYPTO-001": {
+            "found": 3,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-SECRET-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-BOF-001": {
+            "found": 15,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-CMDI-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_level3": {
+        "found": 22,
+        "missed": 12,
+        "false_alarms": 20,
+        "precision": 0.52381,
+        "recall": 0.647059,
+        "f1": 0.578947
+      }
+    },
+    "blind set 1": {
+      "files": 50,
+      "vulnerable": 144,
+      "safe": 169,
+      "codibis": {
+        "found": 140,
+        "missed": 4,
+        "false_alarms": 1,
+        "precision": 0.992908,
+        "recall": 0.972222,
+        "f1": 0.982456,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 17,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.944444,
+            "f1": 0.971429
+          },
+          "C-CMDI-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.947368
+          },
+          "C-BOF-001": {
+            "found": 20,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-SQLI-001": {
+            "found": 12,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CMDI-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CODEI-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-DESER-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 6,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.666667,
+            "f1": 0.8
+          },
+          "PY-XSS-001": {
+            "found": 12,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 15,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "missed": [
+        {
+          "file": "python/plot_server.py",
+          "line": 19,
+          "rule": "PY-VALID-001",
+          "kind": "vulnerable",
+          "cross": false
+        },
+        {
+          "file": "python/plot_server.py",
+          "line": 26,
+          "rule": "PY-VALID-001",
+          "kind": "vulnerable",
+          "cross": false
+        },
+        {
+          "file": "python/plot_server.py",
+          "line": 35,
+          "rule": "PY-VALID-001",
+          "kind": "vulnerable",
+          "cross": false
+        },
+        {
+          "file": "python/tokens.py",
+          "line": 23,
+          "rule": "ALL-CRYPTO-001",
+          "kind": "vulnerable",
+          "cross": false
+        }
+      ],
+      "false_alarms": [
+        {
+          "file": "c/ping_tool.c",
+          "line": 39,
+          "rule": "C-CMDI-001",
+          "end_line": 39
+        }
+      ],
+      "first_run": {
+        "total": {
+          "tp": 136,
+          "fn": 8,
+          "fp": 6,
+          "safe": 169
+        },
+        "precision": 0.9577464788732394,
+        "recall": 0.9444444444444444,
+        "f1": 0.951048951048951,
+        "per_rule": {
+          "ALL-SECRET-001 (c)": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "safe": 2
+          },
+          "ALL-CRYPTO-001 (c)": {
+            "tp": 7,
+            "fn": 0,
+            "fp": 0,
+            "safe": 2
+          },
+          "C-FMT-001": {
+            "tp": 8,
+            "fn": 0,
+            "fp": 0,
+            "safe": 13
+          },
+          "C-BOF-001": {
+            "tp": 19,
+            "fn": 1,
+            "fp": 4,
+            "safe": 43
+          },
+          "C-CMDI-001": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 1,
+            "safe": 4
+          },
+          "ALL-SECRET-001 (python)": {
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "safe": 6
+          },
+          "ALL-CRYPTO-001 (python)": {
+            "tp": 10,
+            "fn": 1,
+            "fp": 0,
+            "safe": 8
+          },
+          "PY-SQLI-001": {
+            "tp": 11,
+            "fn": 1,
+            "fp": 1,
+            "safe": 24
+          },
+          "PY-CMDI-001": {
+            "tp": 10,
+            "fn": 1,
+            "fp": 0,
+            "safe": 15
+          },
+          "PY-CODEI-001": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "safe": 6
+          },
+          "PY-DESER-001": {
+            "tp": 10,
+            "fn": 0,
+            "fp": 0,
+            "safe": 6
+          },
+          "PY-VALID-001": {
+            "tp": 6,
+            "fn": 3,
+            "fp": 0,
+            "safe": 8
+          },
+          "PY-XSS-001": {
+            "tp": 11,
+            "fn": 1,
+            "fp": 0,
+            "safe": 21
+          },
+          "PY-PATH-001": {
+            "tp": 15,
+            "fn": 0,
+            "fp": 0,
+            "safe": 11
+          }
+        }
+      },
+      "first_run_by_language": {
+        "Python": {
+          "found": 88,
+          "missed": 7,
+          "false_alarms": 1,
+          "precision": 0.988764,
+          "recall": 0.926316,
+          "f1": 0.956522
+        },
+        "C": {
+          "found": 48,
+          "missed": 1,
+          "false_alarms": 5,
+          "precision": 0.90566,
+          "recall": 0.979592,
+          "f1": 0.941176
+        }
+      },
+      "bandit_supported": {
+        "codibis": {
+          "found": 70,
+          "missed": 1,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.985915,
+          "f1": 0.992908
+        },
+        "other": {
+          "found": 56,
+          "missed": 15,
+          "false_alarms": 22,
+          "precision": 0.717949,
+          "recall": 0.788732,
+          "f1": 0.751678
+        }
+      },
+      "bandit": {
+        "found": 56,
+        "missed": 39,
+        "false_alarms": 22,
+        "precision": 0.717949,
+        "recall": 0.589474,
+        "f1": 0.647399,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857143
+          },
+          "ALL-CRYPTO-001": {
+            "found": 9,
+            "missed": 2,
+            "false_alarms": 2,
+            "precision": 0.818182,
+            "recall": 0.818182,
+            "f1": 0.818182
+          },
+          "PY-SQLI-001": {
+            "found": 9,
+            "missed": 3,
+            "false_alarms": 8,
+            "precision": 0.529412,
+            "recall": 0.75,
+            "f1": 0.62069
+          },
+          "PY-CMDI-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 3,
+            "precision": 0.785714,
+            "recall": 1.0,
+            "f1": 0.88
+          },
+          "PY-CODEI-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.818182,
+            "recall": 1.0,
+            "f1": 0.9
+          },
+          "PY-DESER-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "f1": 0.909091
+          },
+          "PY-VALID-001": {
+            "found": 0,
+            "missed": 9,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "PY-XSS-001": {
+            "found": 2,
+            "missed": 10,
+            "false_alarms": 3,
+            "precision": 0.4,
+            "recall": 0.166667,
+            "f1": 0.235294
+          },
+          "PY-PATH-001": {
+            "found": 0,
+            "missed": 15,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          }
+        }
+      },
+      "codibis_python": {
+        "found": 91,
+        "missed": 4,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 0.957895,
+        "f1": 0.978495,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 10,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.909091,
+            "f1": 0.952381
+          },
+          "PY-SQLI-001": {
+            "found": 12,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CMDI-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CODEI-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-DESER-001": {
+            "found": 10,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 6,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.666667,
+            "f1": 0.8
+          },
+          "PY-XSS-001": {
+            "found": 12,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 15,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_supported": {
+        "codibis": {
+          "found": 44,
+          "missed": 0,
+          "false_alarms": 1,
+          "precision": 0.977778,
+          "recall": 1.0,
+          "f1": 0.988764
+        },
+        "other": {
+          "found": 36,
+          "missed": 8,
+          "false_alarms": 20,
+          "precision": 0.642857,
+          "recall": 0.818182,
+          "f1": 0.72
+        }
+      },
+      "flawfinder": {
+        "found": 36,
+        "missed": 13,
+        "false_alarms": 20,
+        "precision": 0.642857,
+        "recall": 0.734694,
+        "f1": 0.685714,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 0,
+            "missed": 5,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "ALL-CRYPTO-001": {
+            "found": 0,
+            "missed": 7,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "C-CMDI-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.818182,
+            "recall": 1.0,
+            "f1": 0.9
+          },
+          "C-BOF-001": {
+            "found": 19,
+            "missed": 1,
+            "false_alarms": 15,
+            "precision": 0.558824,
+            "recall": 0.95,
+            "f1": 0.703704
+          },
+          "C-FMT-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 3,
+            "precision": 0.727273,
+            "recall": 1.0,
+            "f1": 0.842105
+          }
+        }
+      },
+      "codibis_c": {
+        "found": 49,
+        "missed": 0,
+        "false_alarms": 1,
+        "precision": 0.98,
+        "recall": 1.0,
+        "f1": 0.989899,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 7,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-CMDI-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.947368
+          },
+          "C-BOF-001": {
+            "found": 20,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_level3": {
+        "found": 28,
+        "missed": 21,
+        "false_alarms": 9,
+        "precision": 0.756757,
+        "recall": 0.571429,
+        "f1": 0.651163
+      }
+    },
+    "blind set 2": {
+      "files": 34,
+      "vulnerable": 87,
+      "safe": 105,
+      "codibis": {
+        "found": 84,
+        "missed": 3,
+        "false_alarms": 1,
+        "precision": 0.988235,
+        "recall": 0.965517,
+        "f1": 0.976744,
+        "per_rule": {
+          "C-BOF-001": {
+            "found": 13,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-SECRET-001": {
+            "found": 7,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-CMDI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 8,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.888889,
+            "f1": 0.941176
+          },
+          "PY-XSS-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CMDI-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.888889,
+            "recall": 1.0,
+            "f1": 0.941176
+          },
+          "PY-CODEI-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 4,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888889
+          },
+          "PY-SQLI-001": {
+            "found": 8,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.888889,
+            "f1": 0.941176
+          },
+          "PY-DESER-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "missed": [
+        {
+          "file": "python/archive_walker.py",
+          "line": 42,
+          "rule": "PY-PATH-001",
+          "kind": "vulnerable",
+          "cross": false
+        },
+        {
+          "file": "python/catalog_api.py",
+          "line": 19,
+          "rule": "PY-VALID-001",
+          "kind": "vulnerable",
+          "cross": false
+        },
+        {
+          "file": "python/payroll_repo.py",
+          "line": 24,
+          "rule": "PY-SQLI-001",
+          "kind": "vulnerable",
+          "cross": false
+        }
+      ],
+      "false_alarms": [
+        {
+          "file": "python/release_cli.py",
+          "line": 47,
+          "rule": "PY-CMDI-001",
+          "end_line": 47
+        }
+      ],
+      "first_run": {
+        "total": {
+          "tp": 71,
+          "fn": 16,
+          "fp": 10,
+          "safe": 105
+        },
+        "precision": 0.8765432098765432,
+        "recall": 0.8160919540229885,
+        "f1": 0.8452380952380952,
+        "per_rule": {
+          "C-BOF-001": {
+            "tp": 12,
+            "fn": 1,
+            "fp": 1,
+            "safe": 28
+          },
+          "C-FMT-001": {
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "safe": 6
+          },
+          "ALL-SECRET-001 (c)": {
+            "tp": 1,
+            "fn": 2,
+            "fp": 0,
+            "safe": 3
+          },
+          "C-CMDI-001": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "safe": 4
+          },
+          "ALL-CRYPTO-001 (c)": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "safe": 3
+          },
+          "PY-PATH-001": {
+            "tp": 5,
+            "fn": 4,
+            "fp": 3,
+            "safe": 8
+          },
+          "PY-XSS-001": {
+            "tp": 7,
+            "fn": 2,
+            "fp": 3,
+            "safe": 9
+          },
+          "PY-CMDI-001": {
+            "tp": 8,
+            "fn": 0,
+            "fp": 1,
+            "safe": 12
+          },
+          "PY-CODEI-001": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "safe": 4
+          },
+          "PY-VALID-001": {
+            "tp": 3,
+            "fn": 2,
+            "fp": 0,
+            "safe": 5
+          },
+          "PY-SQLI-001": {
+            "tp": 7,
+            "fn": 2,
+            "fp": 1,
+            "safe": 13
+          },
+          "ALL-SECRET-001 (python)": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "safe": 4
+          },
+          "PY-DESER-001": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 1,
+            "safe": 3
+          },
+          "ALL-CRYPTO-001 (python)": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "safe": 3
+          }
+        }
+      },
+      "first_run_by_language": {
+        "Python": {
+          "found": 44,
+          "missed": 12,
+          "false_alarms": 9,
+          "precision": 0.830189,
+          "recall": 0.785714,
+          "f1": 0.807339
+        },
+        "C": {
+          "found": 27,
+          "missed": 4,
+          "false_alarms": 1,
+          "precision": 0.964286,
+          "recall": 0.870968,
+          "f1": 0.915254
+        }
+      },
+      "bandit_supported": {
+        "codibis": {
+          "found": 41,
+          "missed": 1,
+          "false_alarms": 1,
+          "precision": 0.97619,
+          "recall": 0.97619,
+          "f1": 0.97619
+        },
+        "other": {
+          "found": 30,
+          "missed": 12,
+          "false_alarms": 11,
+          "precision": 0.731707,
+          "recall": 0.714286,
+          "f1": 0.722892
+        }
+      },
+      "bandit": {
+        "found": 30,
+        "missed": 26,
+        "false_alarms": 11,
+        "precision": 0.731707,
+        "recall": 0.535714,
+        "f1": 0.618557,
+        "per_rule": {
+          "PY-PATH-001": {
+            "found": 0,
+            "missed": 9,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "PY-XSS-001": {
+            "found": 2,
+            "missed": 7,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.222222,
+            "f1": 0.363636
+          },
+          "PY-CMDI-001": {
+            "found": 5,
+            "missed": 3,
+            "false_alarms": 3,
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1": 0.625
+          },
+          "PY-CODEI-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.666667,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "PY-VALID-001": {
+            "found": 0,
+            "missed": 5,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "PY-SQLI-001": {
+            "found": 8,
+            "missed": 1,
+            "false_alarms": 4,
+            "precision": 0.666667,
+            "recall": 0.888889,
+            "f1": 0.761905
+          },
+          "ALL-SECRET-001": {
+            "found": 3,
+            "missed": 1,
+            "false_alarms": 1,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          "PY-DESER-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888889
+          },
+          "ALL-CRYPTO-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "codibis_python": {
+        "found": 53,
+        "missed": 3,
+        "false_alarms": 1,
+        "precision": 0.981481,
+        "recall": 0.946429,
+        "f1": 0.963636,
+        "per_rule": {
+          "PY-PATH-001": {
+            "found": 8,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.888889,
+            "f1": 0.941176
+          },
+          "PY-XSS-001": {
+            "found": 9,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CMDI-001": {
+            "found": 8,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.888889,
+            "recall": 1.0,
+            "f1": 0.941176
+          },
+          "PY-CODEI-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 4,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888889
+          },
+          "PY-SQLI-001": {
+            "found": 8,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.888889,
+            "f1": 0.941176
+          },
+          "ALL-SECRET-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-DESER-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_supported": {
+        "codibis": {
+          "found": 28,
+          "missed": 0,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "found": 23,
+          "missed": 5,
+          "false_alarms": 14,
+          "precision": 0.621622,
+          "recall": 0.821429,
+          "f1": 0.707692
+        }
+      },
+      "flawfinder": {
+        "found": 23,
+        "missed": 8,
+        "false_alarms": 14,
+        "precision": 0.621622,
+        "recall": 0.741935,
+        "f1": 0.676471,
+        "per_rule": {
+          "C-BOF-001": {
+            "found": 11,
+            "missed": 2,
+            "false_alarms": 11,
+            "precision": 0.5,
+            "recall": 0.846154,
+            "f1": 0.628571
+          },
+          "C-FMT-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-SECRET-001": {
+            "found": 0,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "C-CMDI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 3,
+            "precision": 0.625,
+            "recall": 1.0,
+            "f1": 0.769231
+          },
+          "ALL-CRYPTO-001": {
+            "found": 1,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          }
+        }
+      },
+      "codibis_c": {
+        "found": 31,
+        "missed": 0,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "per_rule": {
+          "C-BOF-001": {
+            "found": 13,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 6,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-SECRET-001": {
+            "found": 3,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-CMDI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_level3": {
+        "found": 20,
+        "missed": 11,
+        "false_alarms": 5,
+        "precision": 0.8,
+        "recall": 0.645161,
+        "f1": 0.714286
+      }
+    },
+    "blind set 3": {
+      "files": 30,
+      "vulnerable": 84,
+      "safe": 118,
+      "codibis": {
+        "found": 76,
+        "missed": 8,
+        "false_alarms": 1,
+        "precision": 0.987013,
+        "recall": 0.904762,
+        "f1": 0.944099,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 6,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.857143,
+            "f1": 0.923077
+          },
+          "C-CMDI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-BOF-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 7,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-DESER-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 4,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "f1": 0.727273
+          },
+          "PY-CMDI-001": {
+            "found": 7,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CODEI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-SQLI-001": {
+            "found": 7,
+            "missed": 2,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.777778,
+            "f1": 0.875
+          },
+          "PY-XSS-001": {
+            "found": 10,
+            "missed": 2,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.833333,
+            "f1": 0.909091
+          },
+          "PY-VALID-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "f1": 0.909091
+          }
+        }
+      },
+      "missed": [
+        {
+          "file": "c/license_check.c",
+          "line": 7,
+          "rule": "ALL-SECRET-001",
+          "kind": "vulnerable",
+          "cross": false
+        },
+        {
+          "file": "python/contest_uploads.py",
+          "line": 20,
+          "rule": "PY-PATH-001",
+          "kind": "vulnerable",
+          "cross": true
+        },
+        {
+          "file": "python/forum_render.py",
+          "line": 43,
+          "rule": "PY-XSS-001",
+          "kind": "vulnerable",
+          "cross": true
+        },
+        {
+          "file": "python/hotel_booking.py",
+          "line": 30,
+          "rule": "PY-SQLI-001",
+          "kind": "vulnerable",
+          "cross": true
+        },
+        {
+          "file": "python/parking_views.py",
+          "line": 16,
+          "rule": "PY-SQLI-001",
+          "kind": "vulnerable",
+          "cross": true
+        },
+        {
+          "file": "python/poll_server.py",
+          "line": 28,
+          "rule": "PY-XSS-001",
+          "kind": "vulnerable",
+          "cross": true
+        },
+        {
+          "file": "python/rental_api.py",
+          "line": 18,
+          "rule": "PY-PATH-001",
+          "kind": "vulnerable",
+          "cross": true
+        },
+        {
+          "file": "python/survey_admin.py",
+          "line": 17,
+          "rule": "PY-PATH-001",
+          "kind": "vulnerable",
+          "cross": true
+        }
+      ],
+      "false_alarms": [
+        {
+          "file": "python/poll_server.py",
+          "line": 25,
+          "rule": "PY-VALID-001",
+          "end_line": 25
+        }
+      ],
+      "first_run": {
+        "total": {
+          "tp": 74,
+          "fn": 10,
+          "fp": 2,
+          "safe": 118
+        },
+        "precision": 0.9736842105263158,
+        "recall": 0.8809523809523809,
+        "f1": 0.925,
+        "per_rule": {
+          "ALL-SECRET-001 (c)": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 0,
+            "safe": 2
+          },
+          "C-CMDI-001": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "safe": 5
+          },
+          "C-BOF-001": {
+            "tp": 11,
+            "fn": 0,
+            "fp": 0,
+            "safe": 25
+          },
+          "C-FMT-001": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "safe": 8
+          },
+          "ALL-CRYPTO-001 (c)": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "safe": 3
+          },
+          "PY-DESER-001": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "safe": 4
+          },
+          "PY-PATH-001": {
+            "tp": 4,
+            "fn": 3,
+            "fp": 0,
+            "safe": 10
+          },
+          "PY-XSS-001": {
+            "tp": 10,
+            "fn": 2,
+            "fp": 0,
+            "safe": 17
+          },
+          "PY-VALID-001": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 1,
+            "safe": 5
+          },
+          "PY-CMDI-001": {
+            "tp": 7,
+            "fn": 0,
+            "fp": 1,
+            "safe": 12
+          },
+          "ALL-SECRET-001 (python)": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "safe": 5
+          },
+          "PY-CODEI-001": {
+            "tp": 5,
+            "fn": 0,
+            "fp": 0,
+            "safe": 4
+          },
+          "PY-SQLI-001": {
+            "tp": 7,
+            "fn": 2,
+            "fp": 0,
+            "safe": 14
+          },
+          "ALL-CRYPTO-001 (python)": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "safe": 4
+          }
+        }
+      },
+      "first_run_by_language": {
+        "Python": {
+          "found": 50,
+          "missed": 8,
+          "false_alarms": 2,
+          "precision": 0.961538,
+          "recall": 0.862069,
+          "f1": 0.909091
+        },
+        "C": {
+          "found": 24,
+          "missed": 2,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.923077,
+          "f1": 0.96
+        }
+      },
+      "inside_one_function": {
+        "found": 54,
+        "missed": 1,
+        "false_alarms": 1,
+        "precision": 0.981818,
+        "recall": 0.981818,
+        "f1": 0.981818
+      },
+      "bandit_supported": {
+        "codibis": {
+          "found": 42,
+          "missed": 4,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 0.913043,
+          "f1": 0.954545
+        },
+        "other": {
+          "found": 30,
+          "missed": 16,
+          "false_alarms": 12,
+          "precision": 0.714286,
+          "recall": 0.652174,
+          "f1": 0.681818
+        }
+      },
+      "bandit": {
+        "found": 30,
+        "missed": 28,
+        "false_alarms": 12,
+        "precision": 0.714286,
+        "recall": 0.517241,
+        "f1": 0.6,
+        "per_rule": {
+          "PY-DESER-001": {
+            "found": 4,
+            "missed": 1,
+            "false_alarms": 1,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8
+          },
+          "PY-PATH-001": {
+            "found": 0,
+            "missed": 7,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "PY-CMDI-001": {
+            "found": 7,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.777778,
+            "recall": 1.0,
+            "f1": 0.875
+          },
+          "ALL-SECRET-001": {
+            "found": 3,
+            "missed": 1,
+            "false_alarms": 1,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          "PY-CODEI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 2,
+            "precision": 0.714286,
+            "recall": 1.0,
+            "f1": 0.833333
+          },
+          "PY-SQLI-001": {
+            "found": 8,
+            "missed": 1,
+            "false_alarms": 5,
+            "precision": 0.615385,
+            "recall": 0.888889,
+            "f1": 0.727273
+          },
+          "PY-XSS-001": {
+            "found": 0,
+            "missed": 12,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "ALL-CRYPTO-001": {
+            "found": 3,
+            "missed": 1,
+            "false_alarms": 1,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          "PY-VALID-001": {
+            "found": 0,
+            "missed": 5,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          }
+        }
+      },
+      "codibis_python": {
+        "found": 51,
+        "missed": 7,
+        "false_alarms": 1,
+        "precision": 0.980769,
+        "recall": 0.87931,
+        "f1": 0.927273,
+        "per_rule": {
+          "PY-DESER-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-PATH-001": {
+            "found": 4,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "f1": 0.727273
+          },
+          "PY-CMDI-001": {
+            "found": 7,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-SECRET-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-CODEI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-SQLI-001": {
+            "found": 7,
+            "missed": 2,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.777778,
+            "f1": 0.875
+          },
+          "PY-XSS-001": {
+            "found": 10,
+            "missed": 2,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.833333,
+            "f1": 0.909091
+          },
+          "ALL-CRYPTO-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PY-VALID-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 1,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "f1": 0.909091
+          }
+        }
+      },
+      "flawfinder_supported": {
+        "codibis": {
+          "found": 23,
+          "missed": 0,
+          "false_alarms": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "found": 19,
+          "missed": 4,
+          "false_alarms": 9,
+          "precision": 0.678571,
+          "recall": 0.826087,
+          "f1": 0.745098
+        }
+      },
+      "flawfinder": {
+        "found": 19,
+        "missed": 7,
+        "false_alarms": 9,
+        "precision": 0.678571,
+        "recall": 0.730769,
+        "f1": 0.703704,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 0,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          },
+          "C-CMDI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667
+          },
+          "C-BOF-001": {
+            "found": 10,
+            "missed": 1,
+            "false_alarms": 4,
+            "precision": 0.714286,
+            "recall": 0.909091,
+            "f1": 0.8
+          },
+          "C-FMT-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 0,
+            "missed": 3,
+            "false_alarms": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null
+          }
+        }
+      },
+      "codibis_c": {
+        "found": 25,
+        "missed": 1,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 0.961538,
+        "f1": 0.980392,
+        "per_rule": {
+          "ALL-SECRET-001": {
+            "found": 2,
+            "missed": 1,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 0.666667,
+            "f1": 0.8
+          },
+          "C-CMDI-001": {
+            "found": 5,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-BOF-001": {
+            "found": 11,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C-FMT-001": {
+            "found": 4,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ALL-CRYPTO-001": {
+            "found": 3,
+            "missed": 0,
+            "false_alarms": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "flawfinder_level3": {
+        "found": 18,
+        "missed": 8,
+        "false_alarms": 6,
+        "precision": 0.75,
+        "recall": 0.692308,
+        "f1": 0.72
+      }
+    }
+  },
+  "first_runs_together": {
+    "found": 281,
+    "missed": 34,
+    "false_alarms": 18,
+    "precision": 0.939799,
+    "recall": 0.892063,
+    "f1": 0.915309
+  },
+  "speed": {
+    "live_snippet_ms": 10.5,
+    "single_file_ms": 3.1,
+    "project_200_files_ms": 552.9,
+    "file_5000_lines_ms": 540.3
+  },
+  "library": {
+    "files": 557,
+    "lines": 283639,
+    "seconds": 31.4,
+    "slowest_file_ms": 439,
+    "by_confidence": {
+      "Medium": 135,
+      "High": 3,
+      "Low": 3
+    },
+    "high": [
+      {
+        "file": "dis.py",
+        "line": 802,
+        "rule": "PY-CODEI-001"
+      },
+      {
+        "file": "pydoc.py",
+        "line": 1672,
+        "rule": "PY-VALID-001"
+      },
+      {
+        "file": "site.py",
+        "line": 515,
+        "rule": "PY-PATH-001"
+      }
+    ]
+  }
+}

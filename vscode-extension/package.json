@@ -1,0 +1,110 @@
+{
+  "name": "codibis",
+  "displayName": "Codibis",
+  "description": "Secure coding assistant: finds security problems in Python and C as you type and offers verified fixes.",
+  "version": "1.0.0",
+  "publisher": "codibis",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:c",
+    "onLanguage:cpp"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Scanning works in restricted mode. Settings of the workspace are ignored, so it cannot hide findings, redirect your code or run a command.",
+      "restrictedConfigurations": [
+        "codibis.backendUrl",
+        "codibis.startCommand",
+        "codibis.minimumSeverity",
+        "codibis.liveMode"
+      ]
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codibis.scanWorkspace",
+        "title": "Scan Workspace",
+        "category": "Codibis"
+      },
+      {
+        "command": "codibis.openReport",
+        "title": "Open Security Report",
+        "category": "Codibis"
+      },
+      {
+        "command": "codibis.scanFile",
+        "title": "Scan Current File",
+        "category": "Codibis"
+      },
+      {
+        "command": "codibis.nextFinding",
+        "title": "Next Finding",
+        "category": "Codibis"
+      },
+      {
+        "command": "codibis.startBackend",
+        "title": "Start Backend",
+        "category": "Codibis"
+      }
+    ],
+    "configuration": {
+      "title": "Codibis",
+      "properties": {
+        "codibis.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "scope": "machine",
+          "description": "Address of the Codibis backend (http or https). Your code is sent to this server."
+        },
+        "codibis.liveMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan while you type. When off, files are scanned when you save them."
+        },
+        "codibis.minimumSeverity": {
+          "type": "string",
+          "enum": [
+            "Critical",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "default": "Low",
+          "description": "Hide findings that are less severe than this."
+        },
+        "codibis.startCommand": {
+          "type": "string",
+          "default": "sca serve",
+          "scope": "machine",
+          "description": "Command that \"Codibis: Start Backend\" runs in a terminal in your home folder. If the terminal does not find sca, use the full path, for example C:\\Codibis\\.venv\\Scripts\\sca.exe serve"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "sample": "real_world/cve_2023_29374_langchain/fixed.py",
+  "findings": []
+}

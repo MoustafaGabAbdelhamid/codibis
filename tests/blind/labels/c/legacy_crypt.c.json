@@ -1,0 +1,49 @@
+{
+ "file": "c/legacy_crypt.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 9,
+   "why": "DES in ECB mode"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 15,
+   "why": "RC4 key setup"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 16,
+   "why": "RC4 encryption"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 21,
+   "why": "AES in ECB mode"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 32,
+   "why": "md5 used for a signature"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 26,
+   "why": "AES GCM"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 33,
+   "why": "same md5 operation as the init line"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 34,
+   "why": "same md5 operation as the init line"
+  }
+ ]
+}

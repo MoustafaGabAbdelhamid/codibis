@@ -1,0 +1,43 @@
+{
+ "file": "python/plot_server.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 19,
+   "why": "class attribute from request used as index"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 26,
+   "why": "request number controls range size"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 35,
+   "why": "request number controls repeat size"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 41,
+   "why": "request number used as allocation size"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 52,
+   "why": "both bounds checked"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 58,
+   "why": "modulo keeps index in range"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 64,
+   "why": "value clamped"
+  }
+ ],
+ "unclear": []
+}

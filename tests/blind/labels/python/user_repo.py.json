@@ -1,0 +1,58 @@
+{
+ "file": "python/user_repo.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 16,
+   "why": "parameter concatenated into SQL"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 41,
+   "why": "parameter keys and values formatted into SQL"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 45,
+   "why": "sha1 password hash"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 58,
+   "why": "md5 used to make a reset token"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 21,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 26,
+   "why": "table name is a class constant"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 32,
+   "why": "identifier is quoted by psycopg2.sql"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 47,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 52,
+   "why": "pbkdf2 with sha256"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 54,
+   "why": "parameterized"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,63 @@
+/* A lab bench in daylight: paper, glass and ink. Green means clean and is used
+   for actions that make code clean. The four severity colours mean only severity. */
+:root {
+  --bench: #edf2f0;
+  --slide: #ffffff;
+  --well: #f4f7f6;
+  --edge: rgb(20 32 29 / 16%);
+  --edge-soft: rgb(20 32 29 / 9%);
+  --ink: #14201d;
+  --ink-2: #3a4844;
+  --ink-3: #5d6b66;
+  --clean: #0a6b53;
+  --clean-strong: #075240;
+  --on-clean: #ffffff;
+  --clean-wash: #e2f2ec;
+  --removed-wash: #fbe9e7;
+  --critical: #b3261e;
+  --high: #e0661a;
+  --medium: #d9b310;
+  --low: #2f6fb5;
+  --shade: rgb(20 32 29 / 45%);
+  --focus: #14201d;
+  --text: "Atkinson Hyperlegible Next Variable", "Segoe UI", system-ui, sans-serif;
+  --code: "Atkinson Hyperlegible Mono Variable", "Cascadia Mono", Consolas, monospace;
+  --radius: 6px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bench: #0f1513;
+  --slide: #161e1b;
+  --well: #101714;
+  --edge: rgb(226 243 236 / 17%);
+  --edge-soft: rgb(226 243 236 / 9%);
+  --ink: #e8efec;
+  --ink-2: #c0ccc7;
+  --ink-3: #93a29c;
+  --clean: #46cfa6;
+  --clean-strong: #74dfbf;
+  --on-clean: #06231b;
+  --clean-wash: #17332a;
+  --removed-wash: #3a1f1e;
+  --critical: #de3f47;
+  --high: #f0883a;
+  --medium: #ecd66a;
+  --low: #5b9be6;
+  --shade: rgb(0 0 0 / 60%);
+  --focus: #e8efec;
+  color-scheme: dark;
+}
+
+:root { font-size: 16px; }
+:root[data-size="large"] { font-size: 20px; }
+
+.fill-clean { background: var(--clean); }
+.fill-critical { background: var(--critical); }
+.fill-high { background: var(--high); }
+.fill-medium { background: var(--medium); }
+.fill-low { background: var(--low); }
+.trace-critical { --line: var(--critical); }
+.trace-high { --line: var(--high); }
+.trace-medium { --line: var(--medium); }
+.trace-low { --line: var(--low); }

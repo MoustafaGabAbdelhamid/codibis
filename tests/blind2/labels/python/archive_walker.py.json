@@ -1,0 +1,38 @@
+{
+ "file": "python/archive_walker.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 10,
+   "why": "parameter joined after the work folder"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 18,
+   "why": "parameters joined after the work folder"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 42,
+   "why": "names read from a file are joined unchecked"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 25,
+   "why": "relative_to raises when the path leaves the base"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 31,
+   "why": "separators and dot names are rejected"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 35,
+   "why": "constant name"
+  }
+ ],
+ "unclear": []
+}

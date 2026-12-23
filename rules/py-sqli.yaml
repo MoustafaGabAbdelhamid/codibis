@@ -1,0 +1,75 @@
+id: PY-SQLI-001
+name: SQL Injection
+language: python
+cwe: CWE-89
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: Remote, usually needs no login, and gives full read and write access to the database.
+kind: taint
+message: "{source} becomes part of the SQL text run by {sink}."
+sinks:
+  - call: ["*.execute", "*.executemany"]
+    arg: 0
+    kw: [sql, query, operation, statement]
+    receiver: &db '(?i)((^|[._])(c|cc|cur|curs|con|cnx|db|dbh|engine|tx|transaction|pool)\d*|\w*(cursor|conn|connection|database|session|sqlite|mysql|postgres|db))(\(\)|\[\])?$'
+    evidence: &sql '(?is)\b(select|insert|update|delete|replace|create|drop|alter|where|from|into|union|exec|call|pragma|grant)\b'
+  - call: "*.executescript"
+    arg: 0
+    receiver: *db
+    evidence: *sql
+    autofix: false
+    note: executescript() cannot take parameters. Use execute() for statements that contain values.
+  - call: ["*.fetch", "*.fetchrow", "*.fetchval", "*.fetch_all", "*.fetch_one", "*.query"]
+    arg: 0
+    kw: [query]
+    evidence: *sql
+    evidence_required: true
+    autofix: false
+    note: "Use the placeholder of your driver, for example $1 with asyncpg: fetch('... WHERE id = $1', value)."
+  - call: "*.objects.raw"
+    arg: 0
+    evidence: *sql
+  - call: "*.extra"
+    kw: [where]
+    receiver: '(?i)(objects|queryset|\bqs)$|\b(filter|exclude|all|order_by)\(\)$'
+    receiver_required: true
+    autofix: false
+    note: "Use filter(), or pass the values separately: extra(where=['name = %s'], params=[name])."
+  - call: [pandas.read_sql, pandas.read_sql_query]
+    arg: 0
+    kw: [sql]
+    evidence: *sql
+    autofix: false
+  - call: [sqlalchemy.text, sqlalchemy.sql.text]
+    arg: 0
+    evidence: *sql
+    autofix: false
+    note: "Use named parameters: text('... WHERE id = :id') with {'id': value}."
+sanitizers:
+  - call: [int, float, bool, complex, uuid.UUID, UUID, decimal.Decimal, Decimal, len]
+  - call: ["psycopg2.sql.*", "psycopg.sql.*"]
+  - guard: allow_list
+  - guard: charset
+    danger: "'\";()=/*# \t\n"
+  - parameterized: true          # execute(query, params) is safe
+origins: {param: any, other: built}
+explanation: >
+  The SQL statement is built by joining text with a value, so the database cannot
+  tell which part is the command and which part is data. Anything typed into that
+  value is read as SQL.
+exploit: >
+  Sending 1 OR 1=1 as the id turns "WHERE id=1" into a condition that is always
+  true, so the query returns every row. A payload such as
+  1 UNION SELECT username, password FROM users reads other tables.
+impact: An attacker can read, change or delete any row in the database, and often log in as another user.
+fix: Use a parameterized query. Keep the SQL text constant and pass the values separately, so the driver never treats them as SQL.
+example_vulnerable: |
+  cursor.execute("SELECT * FROM users WHERE id=" + uid)
+example_fixed: |
+  cursor.execute("SELECT * FROM users WHERE id = %s", (uid,))
+autofix:
+  strategy: parameterize_query
+  note: The placeholder is ? for sqlite3 and %s for the MySQL and PostgreSQL drivers.
+references:
+  - https://cwe.mitre.org/data/definitions/89.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html

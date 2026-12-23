@@ -1,0 +1,37 @@
+{
+ "file": "python/loyalty_ledger.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 14,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 16,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 21,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 27,
+   "why": "table names come from a constant tuple"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 37,
+   "why": "name is built from digits only"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 45,
+   "why": "sha3"
+  }
+ ],
+ "unclear": []
+}

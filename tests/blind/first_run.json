@@ -1,0 +1,191 @@
+{
+ "per_rule": {
+  "ALL-SECRET-001 (c)": {
+   "tp": 5,
+   "fn": 0,
+   "fp": 0,
+   "safe": 2
+  },
+  "ALL-CRYPTO-001 (c)": {
+   "tp": 7,
+   "fn": 0,
+   "fp": 0,
+   "safe": 2
+  },
+  "C-FMT-001": {
+   "tp": 8,
+   "fn": 0,
+   "fp": 0,
+   "safe": 13
+  },
+  "C-BOF-001": {
+   "tp": 19,
+   "fn": 1,
+   "fp": 4,
+   "safe": 43
+  },
+  "C-CMDI-001": {
+   "tp": 9,
+   "fn": 0,
+   "fp": 1,
+   "safe": 4
+  },
+  "ALL-SECRET-001 (python)": {
+   "tp": 6,
+   "fn": 0,
+   "fp": 0,
+   "safe": 6
+  },
+  "ALL-CRYPTO-001 (python)": {
+   "tp": 10,
+   "fn": 1,
+   "fp": 0,
+   "safe": 8
+  },
+  "PY-SQLI-001": {
+   "tp": 11,
+   "fn": 1,
+   "fp": 1,
+   "safe": 24
+  },
+  "PY-CMDI-001": {
+   "tp": 10,
+   "fn": 1,
+   "fp": 0,
+   "safe": 15
+  },
+  "PY-CODEI-001": {
+   "tp": 9,
+   "fn": 0,
+   "fp": 0,
+   "safe": 6
+  },
+  "PY-DESER-001": {
+   "tp": 10,
+   "fn": 0,
+   "fp": 0,
+   "safe": 6
+  },
+  "PY-VALID-001": {
+   "tp": 6,
+   "fn": 3,
+   "fp": 0,
+   "safe": 8
+  },
+  "PY-XSS-001": {
+   "tp": 11,
+   "fn": 1,
+   "fp": 0,
+   "safe": 21
+  },
+  "PY-PATH-001": {
+   "tp": 15,
+   "fn": 0,
+   "fp": 0,
+   "safe": 11
+  }
+ },
+ "total": {
+  "tp": 136,
+  "fn": 8,
+  "fp": 6,
+  "safe": 169
+ },
+ "precision": 0.9577464788732394,
+ "recall": 0.9444444444444444,
+ "f1": 0.951048951048951,
+ "missed": [
+  [
+   "c/echo_server.c",
+   19,
+   "C-BOF-001",
+   "received length can exceed the destination"
+  ],
+  [
+   "python/backup_tool.py",
+   49,
+   "PY-CMDI-001",
+   "command line argument in shell command"
+  ],
+  [
+   "python/dashboard_api.py",
+   28,
+   "PY-SQLI-001",
+   "query value in f-string SQL"
+  ],
+  [
+   "python/guestbook.py",
+   19,
+   "PY-XSS-001",
+   "query value written into HTML response"
+  ],
+  [
+   "python/plot_server.py",
+   19,
+   "PY-VALID-001",
+   "class attribute from request used as index"
+  ],
+  [
+   "python/plot_server.py",
+   26,
+   "PY-VALID-001",
+   "request number controls range size"
+  ],
+  [
+   "python/plot_server.py",
+   35,
+   "PY-VALID-001",
+   "request number controls repeat size"
+  ],
+  [
+   "python/tokens.py",
+   23,
+   "ALL-CRYPTO-001",
+   "sha1 signature"
+  ]
+ ],
+ "false_alarms": [
+  [
+   "c/fileutil.c",
+   40,
+   "C-BOF-001",
+   "Medium",
+   "strcpy() can write past the end of dst: the parameter 'src' has no length limit."
+  ],
+  [
+   "c/inventory.c",
+   29,
+   "C-BOF-001",
+   "High",
+   "sprintf() can write past the end of p, which holds 48 bytes: the value of it->label has no length limit."
+  ],
+  [
+   "c/notify.c",
+   22,
+   "C-BOF-001",
+   "High",
+   "sprintf() can write past the end of cmd, which holds 128 bytes: the value of j->title has no length limit."
+  ],
+  [
+   "c/ping_tool.c",
+   39,
+   "C-CMDI-001",
+   "High",
+   "Input from argv[1] is part of a command line that system() gives to the shell."
+  ],
+  [
+   "c/ringbuf.c",
+   21,
+   "C-BOF-001",
+   "Medium",
+   "memcpy() can write past the end of r->data, which holds 64 bytes: the size comes from r->used."
+  ],
+  [
+   "python/user_repo.py",
+   26,
+   "PY-SQLI-001",
+   "Medium",
+   "The attribute self.table becomes part of the SQL text run by cur.execute()."
+  ]
+ ]
+}

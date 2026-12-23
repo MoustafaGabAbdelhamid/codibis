@@ -1,0 +1,74 @@
+{
+ "file": "python/recipe_site.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 16,
+   "why": "title is not escaped",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 22,
+   "why": "whole href is user controlled, javascript scheme survives escaping",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 34,
+   "why": "escaped value in an unquoted attribute",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 46,
+   "why": "HTML escaping does not protect a script context",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 58,
+   "why": "tag formatted into SQL",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 71,
+   "why": "json.dumps does not escape a closing script tag",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 14,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 28,
+   "why": "fixed path prefix and quoted attribute"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 40,
+   "why": "escaped and quoted"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 52,
+   "why": "integer only"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 60,
+   "why": "every title is escaped"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 65,
+   "why": "static_file keeps the path under root"
+  }
+ ],
+ "unclear": []
+}

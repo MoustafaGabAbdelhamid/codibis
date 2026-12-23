@@ -1,0 +1,10 @@
+{
+  "sample": "python/py-tls/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-TLS-001",
+      "line": 7,
+      "confidence": "High"
+    }
+  ]
+}

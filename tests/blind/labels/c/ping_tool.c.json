@@ -1,0 +1,48 @@
+{
+ "file": "c/ping_tool.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 26,
+   "why": "environment value of any length"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 27,
+   "why": "environment value in shell command"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 34,
+   "why": "command line arguments in shell command"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 20,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 33,
+   "why": "bounded by destination size"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 38,
+   "why": "bounded by destination size"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 39,
+   "why": "host restricted to letters digits dot and dash"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 42,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

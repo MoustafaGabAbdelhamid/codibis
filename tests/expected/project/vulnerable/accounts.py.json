@@ -1,0 +1,30 @@
+{
+  "sample": "project/vulnerable/accounts.py",
+  "findings": [
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 9,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 13,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 18,
+      "confidence": "Medium"
+    },
+    {
+      "rule_id": "PY-RANDOM-001",
+      "line": 22,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-TLS-001",
+      "line": 26,
+      "confidence": "High"
+    }
+  ]
+}

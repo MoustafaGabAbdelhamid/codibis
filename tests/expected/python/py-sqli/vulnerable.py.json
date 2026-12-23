@@ -1,0 +1,20 @@
+{
+  "sample": "python/py-sqli/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 19,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 27,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 35,
+      "confidence": "High"
+    }
+  ]
+}

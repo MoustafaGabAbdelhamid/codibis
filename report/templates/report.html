@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Codibis report{% if result.project %}: {{ result.project }}{% endif %}{% endblock %}
+{% block content %}
+<header>
+  <h1>Security report{% if result.project %} for {{ result.project }}{% endif %}</h1>
+  <dl class="facts">
+    <div><dt>Scanned</dt><dd>{{ result.created_at | date }}</dd></div>
+    <div><dt>Files</dt><dd>{{ result.files_scanned }}</dd></div>
+    <div><dt>Languages</dt><dd>{{ languages }}</dd></div>
+    <div><dt>Tool</dt><dd>Codibis {{ result.tool_version }}</dd></div>
+  </dl>
+</header>
+
+<section class="verdict">
+  <div>
+    <div class="score">{{ result.score }}<small> / 100</small></div>
+    <div class="grade">Grade {{ result.grade }}</div>
+  </div>
+  <div>
+    {{ ui.ledger(spent, result.score) }}
+    {{ ui.counts(result.summary) }}
+    <p class="ledger-note">
+      {% if lost > 100 %}The open problems cost {{ lost }} points together. {% endif %}
+      Score: {{ formula }}.
+    </p>
+  </div>
+</section>
+
+{% if top %}
+<h2>Fix these first</h2>
+<ol class="risks">
+  {% for finding in top %}
+  <li><span><b>{{ finding.name }}</b> in <span class="where">{{ finding.file }}:{{ finding.line }}</span>. {{ finding.impact }}</span></li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">No problems were found with the {{ rules_run | length }} rules that ran. This does not prove that the code is secure. See “Coverage” below.</p>
+{% endif %}
+
+{% for severity, group in groups %}
+<h2>{{ severity.value }} <span class="quiet">({{ group | length }})</span></h2>
+{% for finding in group %}
+<article class="finding" id="{{ finding.id }}">
+  <header>
+    {{ ui.severity(severity.value) }}
+    <h3>{{ finding.name }}</h3>
+    <div class="meta">
+      <span class="where">{{ finding.file }}:{{ finding.line }}</span>
+      <a target="_blank" rel="noopener noreferrer" href="{{ cwe_url(finding.cwe) }}">{{ finding.cwe }}</a>
+      <a target="_blank" rel="noopener noreferrer" href="{{ owasp_url(finding.owasp) }}">{{ finding.owasp }}</a>
+      <span>Confidence: {{ finding.confidence.value | lower }}</span>
+    </div>
+  </header>
+  <p class="says">{{ finding.message }}</p>
+  <div class="code line-{{ severity.value }}">
+    {% for line in finding | context_lines %}
+    <div class="row{% if line.hit %} hit{% endif %}"><i>{{ line.number }}</i><pre>{{ line.code }}</pre></div>
+    {% endfor %}
+  </div>
+  {% if finding.path | length > 1 %}
+  <h4>Attack path</h4>
+  {{ ui.trace(finding) }}
+  {% endif %}
+  <dl class="why">
+    <dt>What it is</dt><dd>{{ finding.explanation }}</dd>
+    <dt>Example attack</dt><dd>{{ finding.exploit }}</dd>
+    <dt>Impact</dt><dd>{{ finding.impact }}</dd>
+    <dt>{{ severity.value }} because</dt><dd>{{ finding.severity_reason }}</dd>
+    <dt>Confidence: {{ finding.confidence.value | lower }}</dt><dd>{{ finding.confidence_reason }}</dd>
+    <dt>How to fix it</dt><dd>{{ finding.fix }}{% if finding.autofix.note %} <span class="quiet">{{ finding.autofix.note }}</span>{% endif %}</dd>
+  </dl>
+  <div class="pair">
+    <div><h4>{% if finding.autofix.after %}Your code{% else %}Vulnerable example{% endif %}</h4><pre>{{ finding.vulnerable_example }}</pre></div>
+    <div class="after"><h4>{% if finding.autofix.after %}Your code, fixed{% else %}Secure example{% endif %}</h4><pre>{{ finding.fixed_example }}</pre></div>
+  </div>
+  {% if finding.autofix.warning %}<p class="caution"><b>The automatic fix changes what the program accepts.</b> {{ finding.autofix.warning }}</p>{% endif %}
+  {% if finding.owasp_note %}<p class="quiet">{{ finding.owasp }}: {{ finding.owasp_note }}</p>{% endif %}
+  <p class="quiet">Read more: {% for link in finding.references %}<a target="_blank" rel="noopener noreferrer" href="{{ link }}">{{ link }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+</article>
+{% endfor %}
+{% endfor %}
+
+<h2>Problems by file</h2>
+{% if files %}
+<table>
+  <thead><tr><th>File</th><th>Language</th><th>Worst</th><th class="num">Problems</th><th class="num">Lines</th></tr></thead>
+  <tbody>
+  {% for stat in files %}
+  <tr><td class="where">{{ stat.file }}</td><td>{{ language_names[stat.language.value] }}</td><td>{{ ui.severity(stat.worst.value) }}</td><td class="num">{{ stat.findings }}</td><td class="num">{{ stat.lines }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% if clean_files %}<p class="quiet">No problems in {{ clean_files | length }} {{ "file" if clean_files | length == 1 else "files" }}: {{ clean_files[:40] | join(", ") }}{% if clean_files | length > 40 %} and more{% endif %}.</p>{% endif %}
+
+<h2>Coverage</h2>
+<p>{{ rules_run | length }} rules ran on {{ result.files_scanned }} {{ "file" if result.files_scanned == 1 else "files" }} in {{ (result.duration_ms / 1000) | round(2) }} seconds. Data is followed inside one function at a time, so a problem that is spread over several functions can be missed.</p>
+{% if result.errors %}
+<table>
+  <thead><tr><th>File</th><th>What happened</th></tr></thead>
+  <tbody>
+  {% for issue in result.errors %}<tr><td class="where">{{ issue.file }}</td><td>{{ issue.message }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="quiet">Every file could be read completely.</p>
+{% endif %}
+
+<h2>Suppressed problems</h2>
+{% if suppressed %}
+<table>
+  <thead><tr><th>Problem</th><th>File</th><th class="num">Line</th><th>Reason</th></tr></thead>
+  <tbody>
+  {% for finding in suppressed %}<tr><td>{{ finding.name }} <span class="quiet">{{ finding.cwe }}</span></td><td class="where">{{ finding.file }}</td><td class="num">{{ finding.line }}</td><td>{{ finding.suppress_reason }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="quiet">These lines carry an sca-ignore comment. They do not count towards the score.</p>
+{% else %}
+<p class="quiet">None. Nothing was hidden from this report.</p>
+{% endif %}
+
+<h2>Rules</h2>
+<table>
+  <thead><tr><th>Rule</th><th>Problem</th><th>Severity</th><th>CWE</th><th>OWASP Top 10:2025</th><th>Ran</th></tr></thead>
+  <tbody>
+  {% for rule in rules %}
+  <tr><td class="where">{{ rule.id }}</td><td>{{ rule.name }}{% if rule.hardening %} <span class="quiet">(note)</span>{% endif %}</td><td>{{ ui.severity(rule.severity.value) }}</td><td>{{ ([rule.cwe] + rule.also_cwe) | join(", ") }}</td><td>{{ rule.owasp }}{% if rule.owasp_note %}*{% endif %}</td><td>{{ "yes" if rule.id in rules_run else "no" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="quiet">* Our mapping: OWASP does not list this weakness in a 2025 category.</p>
+
+<h2>Scales</h2>
+<table>
+  <thead><tr><th>Severity</th><th>Meaning</th><th class="num">Points</th></tr></thead>
+  <tbody>{% for severity, meaning in severity_scale %}<tr><td>{{ ui.severity(severity.value) }}</td><td>{{ meaning }}</td><td class="num">{{ penalty[severity.value] }}</td></tr>{% endfor %}</tbody>
+</table>
+<table>
+  <thead><tr><th>Confidence</th><th>Meaning</th></tr></thead>
+  <tbody>{% for name, meaning in confidence_scale %}<tr><td><b>{{ name }}</b></td><td>{{ meaning }}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="quiet">Grades: A 90 to 100, B 75 to 89, C 60 to 74, D 40 to 59, F below 40.</p>
+{% endblock %}

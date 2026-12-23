@@ -1,0 +1,25 @@
+{
+  "sample": "python/py-xss/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 12,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 19,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 25,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 30,
+      "confidence": "High"
+    }
+  ]
+}

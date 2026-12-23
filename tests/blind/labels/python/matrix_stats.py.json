@@ -1,0 +1,18 @@
+{
+ "file": "python/matrix_stats.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 36,
+   "why": "local command line number, not a web request"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 26,
+   "why": "whole path is a helper parameter"
+  }
+ ]
+}

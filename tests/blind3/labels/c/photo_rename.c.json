@@ -1,0 +1,40 @@
+{
+ "file": "c/photo_rename.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 10,
+   "why": "directory argument and file names go to the shell",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 27,
+   "why": "command line prefix into 16 bytes",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 9,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 36,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 37,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 41,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

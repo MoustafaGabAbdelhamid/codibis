@@ -1,0 +1,33 @@
+{
+ "file": "c/sigwatch.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 38,
+   "why": "command line label used as format"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 41,
+   "why": "command taken from the environment"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 32,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 39,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 42,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

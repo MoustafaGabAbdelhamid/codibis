@@ -1,0 +1,43 @@
+{
+ "file": "python/aio_gateway.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 15,
+   "why": "query value in a shell command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 31,
+   "why": "route value joined to the media folder"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 46,
+   "why": "author is not escaped"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 17,
+   "why": "default content type is plain text"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 23,
+   "why": "exec form, no shell"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 37,
+   "why": "only the final path component is kept"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 51,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,40 @@
+{
+ "file": "c/license_check.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 7,
+   "why": "master license key in source",
+   "scope": "function"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 12,
+   "why": "md5 to verify a license key",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 8,
+   "why": "file path, not a key"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 26,
+   "why": "sha256"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 31,
+   "why": "sha512"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 41,
+   "why": "read size leaves room for terminator"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,33 @@
+{
+ "file": "python/mailer.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "mail password in source"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 29,
+   "why": "recipient parameter in shell command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 36,
+   "why": "parameter joined after base folder"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 21,
+   "why": "autoescaping environment and file template"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 33,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

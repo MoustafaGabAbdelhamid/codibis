@@ -1,0 +1,43 @@
+{
+ "file": "python/export_cli.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 21,
+   "why": "parameter appended to SQL"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 26,
+   "why": "parameter joined after base folder"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 31,
+   "why": "parameter formatted into shell command"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 15,
+   "why": "table checked against allow-list"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 35,
+   "why": "argument list"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 39,
+   "why": "name only appears inside a help string"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 49,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

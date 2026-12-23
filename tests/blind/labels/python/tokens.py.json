@@ -1,0 +1,49 @@
+{
+ "file": "python/tokens.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "cloud secret key in source"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 19,
+   "why": "md5 token"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 23,
+   "why": "sha1 signature"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 32,
+   "why": "md5 with no harmless purpose shown"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 36,
+   "why": "ECB mode"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 10,
+   "why": "obvious placeholder"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 41,
+   "why": "authenticated mode"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 28,
+   "why": "sha1 for git object ids"
+  }
+ ]
+}

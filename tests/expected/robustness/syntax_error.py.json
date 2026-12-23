@@ -1,0 +1,15 @@
+{
+  "sample": "robustness/syntax_error.py",
+  "findings": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 5,
+      "confidence": "Medium"
+    },
+    {
+      "rule_id": "PY-CODEI-001",
+      "line": 13,
+      "confidence": "Medium"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sample": "robustness/unbalanced.c",
+  "findings": [
+    {
+      "rule_id": "C-BOF-001",
+      "line": 3,
+      "confidence": "High"
+    }
+  ]
+}

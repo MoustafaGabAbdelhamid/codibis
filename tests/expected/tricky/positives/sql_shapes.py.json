@@ -1,0 +1,25 @@
+{
+  "sample": "tricky/positives/sql_shapes.py",
+  "findings": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 18,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 24,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 42,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 51,
+      "confidence": "High"
+    }
+  ]
+}

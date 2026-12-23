@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+build/
+/dist/
+node_modules/
+vscode-extension/out/
+vscode-extension/out-test/
+.vscode-test/
+.DS_Store
+# web/dist and the .vsix stay in the repository, so the tool runs without Node.js.

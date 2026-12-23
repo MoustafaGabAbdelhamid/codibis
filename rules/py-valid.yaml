@@ -1,0 +1,53 @@
+id: PY-VALID-001
+name: Improper Input Validation
+language: python
+cwe: CWE-20
+owasp: "A05:2025 Injection"
+severity: Medium
+severity_reason: Usually ends in an error or a slow server, not in a direct takeover.
+kind: taint
+message: "{source} is used as {sink} without a range check."
+sinks:
+  - call: [range, bytearray, bytes, os.urandom, time.sleep, asyncio.sleep, secrets.token_bytes, secrets.token_hex]
+    arg: 0
+    sources_only: true
+    numeric: true
+  - call: [range]
+    arg: 1
+    sources_only: true
+    numeric: true
+  - call: [numpy.zeros, numpy.ones, numpy.empty]
+    arg: 0
+    sources_only: true
+    numeric: true
+  - syntax: index
+    sources_only: true
+    numeric: true
+  - syntax: repeat
+    sources_only: true
+    numeric: true
+sanitizers:
+  - guard: range_check
+  - guard: allow_list
+  - call: [min]
+origins: {local: never}
+explanation: >
+  A number from outside decides a size, a position or how often a loop runs, and
+  nothing checks that it is in a sensible range first. Converting text to int only
+  proves that it is a number, not that it is a reasonable one.
+exploit: >
+  Sending count=9999999999 to code that runs range(int(count)) keeps the server busy
+  until it stops answering. An index of -1 or 99999 returns the wrong record or
+  causes a crash.
+impact: An attacker can exhaust memory or processor time, crash the request, or reach data at an unexpected position.
+fix: Check the range before using the number, and reject anything outside it.
+example_vulnerable: |
+  item = items[int(request.args["i"])]
+example_fixed: |
+  i = int(request.args["i"])
+  if not 0 <= i < len(items):
+      abort(400)
+  item = items[i]
+references:
+  - https://cwe.mitre.org/data/definitions/20.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html

@@ -1,0 +1,43 @@
+{
+ "file": "python/admin_blueprint.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 15,
+   "why": "path route value joined with no containment check"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 31,
+   "why": "form field used in the file name"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 44,
+   "why": "query value interpolated before Markup"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 50,
+   "why": "request value in an attribute without escaping"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 24,
+   "why": "resolved path must sit under the root"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 38,
+   "why": "Markup.format escapes its arguments"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 55,
+   "why": "constant file beside the module"
+  }
+ ],
+ "unclear": []
+}

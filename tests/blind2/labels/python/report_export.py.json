@@ -1,0 +1,54 @@
+{
+ "file": "python/report_export.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 16,
+   "why": "caller builds the clause from the request",
+   "interprocedural": true
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 26,
+   "why": "query value formatted into raw()"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 33,
+   "why": "query values form the path"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 45,
+   "why": "query value inside eval"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 52,
+   "why": "query value written into HTML response"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 59,
+   "why": "query value joined to the report folder"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 40,
+   "why": "digits only"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 46,
+   "why": "value escaped"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 60,
+   "why": "plain text"
+  }
+ ],
+ "unclear": []
+}

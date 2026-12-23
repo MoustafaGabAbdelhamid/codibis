@@ -1,0 +1,20 @@
+{
+  "sample": "c/all-crypto/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 8,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 12,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 16,
+      "confidence": "High"
+    }
+  ]
+}

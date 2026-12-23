@@ -1,0 +1,53 @@
+{
+ "file": "python/greeting_app.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 6,
+   "why": "hard-coded Flask session key"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 26,
+   "why": "request value concatenated into HTML"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 39,
+   "why": "request data used as template source"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 45,
+   "why": "request number used as list index without range check"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 53,
+   "why": "request number used as repeat size"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 20,
+   "why": "constant template with autoescaped variable"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 32,
+   "why": "value was escaped"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 46,
+   "why": "value comes from a constant list"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 61,
+   "why": "index is range checked"
+  }
+ ],
+ "unclear": []
+}

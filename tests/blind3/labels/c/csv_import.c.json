@@ -1,0 +1,35 @@
+{
+ "file": "c/csv_import.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 18,
+   "why": "field from the file into 12 bytes",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 28,
+   "why": "code and title together exceed the buffer",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "bounded copy"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 44,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 51,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

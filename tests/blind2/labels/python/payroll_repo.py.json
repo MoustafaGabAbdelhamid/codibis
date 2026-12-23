@@ -1,0 +1,40 @@
+{
+ "file": "python/payroll_repo.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 24,
+   "why": "dataclass field formatted into SQL passed to the helper",
+   "interprocedural": true
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 36,
+   "why": "parameter in f-string SQL"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 27,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 31,
+   "why": "identifier composed by psycopg.sql"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 41,
+   "why": "only placeholders are composed"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 19,
+   "why": "generic helper, safety depends on the caller"
+  }
+ ]
+}

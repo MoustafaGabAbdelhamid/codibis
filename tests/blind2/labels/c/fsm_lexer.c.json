@@ -1,0 +1,23 @@
+{
+ "file": "c/fsm_lexer.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 49,
+   "why": "word of any length copied into a fixed buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 64,
+   "why": "quoted length is never compared with the buffer"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 12,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

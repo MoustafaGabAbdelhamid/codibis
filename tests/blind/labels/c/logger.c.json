@@ -1,0 +1,44 @@
+{
+ "file": "c/logger.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 12,
+   "why": "message parameter used as format"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 25,
+   "why": "built string containing parameters used as format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 45,
+   "why": "unbounded parameter"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 18,
+   "why": "parameter passed as argument"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 24,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 39,
+   "why": "variable only holds constant formats"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "C-FMT-001",
+   "line": 32,
+   "why": "wrapper forwards a caller format"
+  }
+ ]
+}

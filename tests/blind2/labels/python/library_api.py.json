@@ -1,0 +1,48 @@
+{
+ "file": "python/library_api.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 18,
+   "why": "query parameter concatenated inside text()"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 30,
+   "why": "query parameter formatted into text()"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 46,
+   "why": "unchecked query number used as index"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 52,
+   "why": "query number used as repeat size"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 24,
+   "why": "bound parameter"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 36,
+   "why": "expression builder binds the value"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 45,
+   "why": "constant statement"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 47,
+   "why": "framework limits depth to 1..5"
+  }
+ ],
+ "unclear": []
+}

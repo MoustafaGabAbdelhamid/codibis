@@ -1,0 +1,47 @@
+{
+ "file": "python/poll_server.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 24,
+   "why": "request number used as index",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 28,
+   "why": "query value passes through page() into the response",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 37,
+   "why": "request number used as repeat size",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 25,
+   "why": "escaped constant choice"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 34,
+   "why": "membership check bounds the index"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 10,
+   "why": "generic page builder, the risk is decided by each caller"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 18,
+   "why": "generic writer, the risk is decided by each caller"
+  }
+ ]
+}

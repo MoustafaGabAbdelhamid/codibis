@@ -1,0 +1,20 @@
+{
+  "sample": "python/py-valid/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 12,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 18,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 24,
+      "confidence": "High"
+    }
+  ]
+}

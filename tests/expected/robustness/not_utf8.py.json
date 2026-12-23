@@ -1,0 +1,10 @@
+{
+  "sample": "robustness/not_utf8.py",
+  "findings": [
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 3,
+      "confidence": "High"
+    }
+  ]
+}

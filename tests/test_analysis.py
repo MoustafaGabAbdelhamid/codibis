@@ -1,0 +1,145 @@
+"""Detection cases: what must be reported, with which confidence, and what must stay clean."""
+
+from __future__ import annotations
+
+import pytest
+from conftest import load_cases
+
+from engine import analyze
+
+
+def reported(name: str, code: str) -> list[str]:
+    result = analyze({name: code})
+    assert result.errors == []
+    return sorted({f"{f.rule_id}:{f.confidence.value}" for f in result.findings})
+
+
+@pytest.mark.parametrize(("code", "expect"), load_cases("python.yaml"))
+def test_python(code, expect):
+    assert reported("case.py", code) == expect
+
+
+@pytest.mark.parametrize(("code", "expect"), load_cases("c.yaml"))
+def test_c(code, expect):
+    assert reported("case.c", code) == expect
+
+
+def only(result):
+    assert len(result.findings) == 1
+    return result.findings[0]
+
+
+def test_the_attack_path_goes_from_source_to_sink():
+    code = (
+        "from flask import request\n"
+        "def view(cursor):\n"
+        "    uid = request.args['id']\n"
+        "    query = 'SELECT * FROM users WHERE id=' + uid\n"
+        "    cursor.execute(query)\n"
+    )
+    finding = only(analyze({"app/users.py": code}))
+    assert [(step.line, step.label) for step in finding.path] == [(3, "source"), (4, "flows"), (5, "sink")]
+    assert finding.path[0].code == "uid = request.args['id']"
+    assert (finding.line, finding.column, finding.end_line) == (5, 4, 5)
+    assert finding.snippet == "cursor.execute(query)"
+    assert finding.file == "app/users.py"
+
+
+def test_every_finding_carries_name_severity_explanation_and_fix():
+    finding = only(analyze({"a.py": "import os\nos.system('ls ' + input())\n"}))
+    assert finding.name == "OS Command Injection"
+    assert finding.severity.value == "Critical"
+    assert finding.cwe == "CWE-78"
+    for text in (finding.explanation, finding.exploit, finding.impact, finding.fix, finding.confidence_reason):
+        assert text
+
+
+def test_columns_count_characters_not_bytes():
+    code = "import os\ndef f(x):\n    name = 'é😀'; os.system('echo ' + x)\n"
+    finding = only(analyze({"a.py": code}))
+    line = code.splitlines()[2]
+    assert line[finding.column : finding.end_column] == "os.system('echo ' + x)"
+
+
+class TestSuppression:
+    CODE = "import os\ndef f(x):\n    os.system('ls ' + x){}\n"
+
+    def scan(self, comment: str):
+        return analyze({"a.py": self.CODE.format(comment)})
+
+    def test_the_right_cwe_hides_the_finding_but_keeps_it_listed(self):
+        result = self.scan("  # sca-ignore: CWE-78 only used by the build server")
+        finding = only(result)
+        assert finding.suppressed
+        assert finding.suppress_reason == "only used by the build server"
+        assert (result.score, result.summary.total, result.summary.suppressed) == (100, 0, 1)
+
+    def test_another_cwe_does_not(self):
+        assert not only(self.scan("  # sca-ignore: CWE-89")).suppressed
+
+    def test_a_list_of_cwes(self):
+        assert only(self.scan("  # sca-ignore: CWE-89, CWE-78")).suppressed
+
+    def test_a_missing_reason_is_stated(self):
+        assert only(self.scan("  # sca-ignore: CWE-78")).suppress_reason == "No reason given."
+
+    def test_text_in_a_string_is_not_a_comment(self):
+        code = "import os\ndef f(x):\n    os.system('ls ' + x); y = '# sca-ignore: CWE-78'\n"
+        assert not only(analyze({"a.py": code})).suppressed
+
+    def test_a_comment_on_the_line_above(self):
+        code = "import os\ndef f(x):\n    # sca-ignore: CWE-78 checked by hand\n    os.system('ls ' + x)\n"
+        assert only(analyze({"a.py": code})).suppressed
+
+    @pytest.mark.parametrize("comment", ["// sca-ignore: CWE-120 ok", "/* sca-ignore: CWE-120 ok */"])
+    def test_c_comments(self, comment):
+        code = f"void f(const char *s) {{\n    char b[8];\n    strcpy(b, s); {comment}\n}}\n"
+        finding = only(analyze({"a.c": code}))
+        assert finding.suppressed and finding.suppress_reason == "ok"
+
+
+class TestLanguageChoice:
+    def test_auto_goes_by_extension(self):
+        result = analyze({"a.py": "", "b.c": "", "c.h": "", "d.js": ""})
+        assert result.files_scanned == 3
+        assert [issue.file for issue in result.errors] == ["d.js"]
+
+    def test_a_language_filters_a_project(self):
+        result = analyze({"a.py": "", "b.c": ""}, "c")
+        assert [stat.file for stat in result.files] == ["b.c"]
+        assert "only C files were selected" in result.errors[0].message
+
+    def test_a_single_file_is_read_as_the_chosen_language(self):
+        assert analyze({"script.txt": "eval(input())"}, "python").summary.total == 1
+
+
+def test_two_findings_of_one_rule_on_one_line_are_merged():
+    result = analyze({"a.py": "def f(x, y):\n    return eval(x) + eval(y)\n"})
+    assert len(result.findings) == 1
+
+
+def test_the_result_does_not_depend_on_the_client():
+    """The web app sends text, the command line sends bytes. Both must give the same findings."""
+    code = "import os\r\nos.system('ls ' + input())\r\n"
+    first, second = analyze({"a.py": code}), analyze({"a.py": code.encode()})
+    assert [f.model_dump() for f in first.findings] == [f.model_dump() for f in second.findings]
+
+
+@pytest.mark.parametrize(
+    ("counts", "score", "grade"),
+    [((0, 0, 0, 0), 100, "A"), ((0, 0, 1, 0), 92, "A"), ((1, 0, 0, 0), 75, "B"), ((1, 1, 0, 0), 60, "C"),
+     ((2, 0, 1, 0), 42, "D"), ((2, 1, 0, 0), 35, "F"), ((9, 9, 9, 9), 0, "F")],
+)  # fmt: skip
+def test_score_and_grade(counts, score, grade):
+    from engine.models import Severity
+    from engine.scoring import grade as grade_of
+    from engine.scoring import score as score_of
+
+    template = only(analyze({"a.py": "eval(input())"}))
+    findings = [
+        template.model_copy(update={"severity": severity})
+        for severity, count in zip(Severity, counts, strict=True)
+        for _ in range(count)
+    ]
+    assert score_of(findings) == score
+    assert grade_of(score) == grade

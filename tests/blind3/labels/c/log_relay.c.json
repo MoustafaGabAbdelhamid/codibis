@@ -1,0 +1,51 @@
+{
+ "file": "c/log_relay.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 21,
+   "why": "environment value of any length into 16 bytes",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 27,
+   "why": "standard input line used as format",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 35,
+   "why": "configured host and input line go to the shell",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 28,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 34,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 43,
+   "why": "getline sizes its own buffer"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 50,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,48 @@
+{
+ "file": "python/plugin_runner.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 19,
+   "why": "parameter joined after base folder"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 21,
+   "why": "exec of file content chosen at run time"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 25,
+   "why": "marshal of caller data"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 26,
+   "why": "exec of loaded code object"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 30,
+   "why": "dill load of stream data"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 39,
+   "why": "pickle of standard input"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 43,
+   "why": "eval of parameter"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 14,
+   "why": "constant source from module table"
+  }
+ ],
+ "unclear": []
+}

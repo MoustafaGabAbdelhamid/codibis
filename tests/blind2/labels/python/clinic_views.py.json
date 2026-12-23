@@ -1,0 +1,43 @@
+{
+ "file": "python/clinic_views.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 20,
+   "why": "surname from the query string reaches the SQL text"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 33,
+   "why": "URL value placed in the heading unescaped"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 39,
+   "why": "posted text marked safe"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 15,
+   "why": "format_html_join escapes every value"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 30,
+   "why": "ordering comes from a fixed mapping"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 42,
+   "why": "served as plain text"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 53,
+   "why": "chained comparison bounds the index"
+  }
+ ],
+ "unclear": []
+}

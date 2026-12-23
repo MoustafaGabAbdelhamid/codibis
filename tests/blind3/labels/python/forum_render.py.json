@@ -1,0 +1,56 @@
+{
+ "file": "python/forum_render.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 22,
+   "why": "nickname passes through bold() unescaped",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 43,
+   "why": "subject stored on the object is returned unescaped",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 15,
+   "why": "escaped"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 28,
+   "why": "helper escapes"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 48,
+   "why": "escaped before the helper"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 59,
+   "why": "integer in an unquoted attribute"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 11,
+   "why": "helper builds the HTML, the route that returns it is labelled"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 37,
+   "why": "method builds the HTML, the route that returns it is labelled"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 53,
+   "why": "helper lives in another file that is not shown"
+  }
+ ]
+}

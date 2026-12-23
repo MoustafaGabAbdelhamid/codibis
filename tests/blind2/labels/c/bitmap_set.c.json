@@ -1,0 +1,22 @@
+{
+ "file": "c/bitmap_set.c",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 20,
+   "why": "same type and size"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 27,
+   "why": "remaining space passed and loop guarded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 42,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

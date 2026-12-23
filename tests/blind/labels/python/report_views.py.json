@@ -1,0 +1,49 @@
+{
+ "file": "python/report_views.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 19,
+   "why": "request value percent-formatted into SQL"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 26,
+   "why": "request value marked safe"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 43,
+   "why": "request path formatted into HTML"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 10,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 32,
+   "why": "format_html escapes"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 37,
+   "why": "value escaped before mark_safe"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 47,
+   "why": "constant string"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 27,
+   "why": "returns the already marked string"
+  }
+ ]
+}

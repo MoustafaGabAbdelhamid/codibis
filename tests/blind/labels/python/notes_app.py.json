@@ -1,0 +1,53 @@
+{
+ "file": "python/notes_app.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 29,
+   "why": "form text wrapped in Markup"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 35,
+   "why": "client file name used in save path"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 50,
+   "why": "request value concatenated into path"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 63,
+   "why": "search term unescaped in HTML"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 18,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 22,
+   "why": "both values escaped"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 43,
+   "why": "secure_filename applied"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 55,
+   "why": "send_from_directory contains the path"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 61,
+   "why": "parameterized"
+  }
+ ],
+ "unclear": []
+}

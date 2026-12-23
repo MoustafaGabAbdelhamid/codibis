@@ -1,0 +1,59 @@
+{
+ "file": "python/config_loader.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 17,
+   "why": "FullLoader is not a safe loader"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 31,
+   "why": "unsafe loader on parameter data"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 37,
+   "why": "eval of override text"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 43,
+   "why": "eval of environment data, empty builtins is no sandbox"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 12,
+   "why": "constant input"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 22,
+   "why": "safe_load"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 26,
+   "why": "SafeLoader"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 47,
+   "why": "constant expression"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 16,
+   "why": "whole path is a helper parameter"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 21,
+   "why": "whole path is a helper parameter"
+  }
+ ]
+}

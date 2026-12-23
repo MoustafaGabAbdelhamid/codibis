@@ -1,0 +1,175 @@
+{
+ "per_rule": {
+  "ALL-SECRET-001 (c)": {
+   "tp": 2,
+   "fn": 1,
+   "fp": 0,
+   "safe": 2
+  },
+  "C-CMDI-001": {
+   "tp": 5,
+   "fn": 0,
+   "fp": 0,
+   "safe": 5
+  },
+  "C-BOF-001": {
+   "tp": 11,
+   "fn": 0,
+   "fp": 0,
+   "safe": 25
+  },
+  "C-FMT-001": {
+   "tp": 3,
+   "fn": 1,
+   "fp": 0,
+   "safe": 8
+  },
+  "ALL-CRYPTO-001 (c)": {
+   "tp": 3,
+   "fn": 0,
+   "fp": 0,
+   "safe": 3
+  },
+  "PY-DESER-001": {
+   "tp": 5,
+   "fn": 0,
+   "fp": 0,
+   "safe": 4
+  },
+  "PY-PATH-001": {
+   "tp": 4,
+   "fn": 3,
+   "fp": 0,
+   "safe": 10
+  },
+  "PY-XSS-001": {
+   "tp": 10,
+   "fn": 2,
+   "fp": 0,
+   "safe": 17
+  },
+  "PY-VALID-001": {
+   "tp": 5,
+   "fn": 0,
+   "fp": 1,
+   "safe": 5
+  },
+  "PY-CMDI-001": {
+   "tp": 7,
+   "fn": 0,
+   "fp": 1,
+   "safe": 12
+  },
+  "ALL-SECRET-001 (python)": {
+   "tp": 3,
+   "fn": 1,
+   "fp": 0,
+   "safe": 5
+  },
+  "PY-CODEI-001": {
+   "tp": 5,
+   "fn": 0,
+   "fp": 0,
+   "safe": 4
+  },
+  "PY-SQLI-001": {
+   "tp": 7,
+   "fn": 2,
+   "fp": 0,
+   "safe": 14
+  },
+  "ALL-CRYPTO-001 (python)": {
+   "tp": 4,
+   "fn": 0,
+   "fp": 0,
+   "safe": 4
+  }
+ },
+ "total": {
+  "tp": 74,
+  "fn": 10,
+  "fp": 2,
+  "safe": 118
+ },
+ "precision": 0.9736842105263158,
+ "recall": 0.8809523809523809,
+ "f1": 0.925,
+ "missed": [
+  [
+   "c/kv_server.c",
+   44,
+   "C-FMT-001",
+   "client text used as format"
+  ],
+  [
+   "c/license_check.c",
+   7,
+   "ALL-SECRET-001",
+   "master license key in source"
+  ],
+  [
+   "python/contest_uploads.py",
+   20,
+   "PY-PATH-001",
+   "category is still unchecked inside the path"
+  ],
+  [
+   "python/forum_render.py",
+   43,
+   "PY-XSS-001",
+   "subject stored on the object is returned unescaped"
+  ],
+  [
+   "python/hotel_booking.py",
+   30,
+   "PY-SQLI-001",
+   "city reaches SQL through a dataclass and a builder"
+  ],
+  [
+   "python/parking_views.py",
+   16,
+   "PY-SQLI-001",
+   "plate is formatted into SQL that the helper executes"
+  ],
+  [
+   "python/password_utils.py",
+   8,
+   "ALL-SECRET-001",
+   "password pepper in source"
+  ],
+  [
+   "python/poll_server.py",
+   28,
+   "PY-XSS-001",
+   "query value passes through page() into the response"
+  ],
+  [
+   "python/rental_api.py",
+   18,
+   "PY-PATH-001",
+   "reference is turned into a path by a helper"
+  ],
+  [
+   "python/survey_admin.py",
+   17,
+   "PY-PATH-001",
+   "query value stored on the object reaches the path"
+  ]
+ ],
+ "false_alarms": [
+  [
+   "python/disk_janitor.py",
+   30,
+   "PY-CMDI-001",
+   "Medium",
+   "The parameter 'days' becomes part of a shell command run by subprocess.run()."
+  ],
+  [
+   "python/poll_server.py",
+   25,
+   "PY-VALID-001",
+   "High",
+   "Input from self.path is used as an index into CHOICES without a range check."
+  ]
+ ]
+}

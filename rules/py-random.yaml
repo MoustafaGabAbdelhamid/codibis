@@ -1,0 +1,38 @@
+id: PY-RANDOM-001
+name: Predictable Random Value
+language: python
+cwe: CWE-330
+owasp: "A04:2025 Cryptographic Failures"
+severity: Low
+severity_reason: Needs several observed values and some work before the next one can be predicted.
+kind: call
+hardening: true
+message: "{sink} is predictable, so it must not create a token or password."
+sinks:
+  - call:
+      - random.random
+      - random.randint
+      - random.randrange
+      - random.choice
+      - random.choices
+      - random.sample
+      - random.getrandbits
+      - random.uniform
+    confidence: High
+    evidence: '(?i)(token|password|passwd|secret|otp|nonce|salt|session|csrf|api_?key|reset_code|pin_?code|verification)'
+    evidence_required: true
+    # MIME boundaries, words of a text, waiting times
+    not_evidence: '(?i)(boundary|\bsplit\b|\bwords?\b|sentence|corpus|vocab|jitter|backoff|retry|delay)'
+explanation: The random module is made for games and simulations. Its output can be worked out from earlier output.
+exploit: After seeing enough reset tokens, an attacker calculates the next one and resets someone else's password.
+impact: Tokens, passwords or codes that should be secret can be guessed.
+fix: Use the secrets module, for example secrets.token_urlsafe(32) or secrets.choice().
+example_vulnerable: |
+  token = "".join(random.choice(letters) for _ in range(32))
+example_fixed: |
+  token = "".join(secrets.choice(letters) for _ in range(32))
+autofix:
+  strategy: secure_random
+references:
+  - https://cwe.mitre.org/data/definitions/330.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html

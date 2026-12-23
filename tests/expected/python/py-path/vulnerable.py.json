@@ -1,0 +1,25 @@
+{
+  "sample": "python/py-path/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 16,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 23,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 29,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 35,
+      "confidence": "High"
+    }
+  ]
+}

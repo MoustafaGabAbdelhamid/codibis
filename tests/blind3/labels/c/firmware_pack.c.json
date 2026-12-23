@@ -1,0 +1,68 @@
+{
+ "file": "c/firmware_pack.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 8,
+   "why": "signing secret in source",
+   "scope": "function"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 18,
+   "why": "sha1 signature",
+   "scope": "function"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 26,
+   "why": "ECB mode",
+   "scope": "function"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 50,
+   "why": "length from the image into a 512 byte block",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 31,
+   "why": "AES CBC with an IV"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 37,
+   "why": "one header into a header"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 41,
+   "why": "length checked against capacity"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 48,
+   "why": "one header into a header"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 19,
+   "why": "same sha1 operation as the init line"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 20,
+   "why": "same sha1 operation as the init line"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 21,
+   "why": "same sha1 operation as the init line"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "file": "python/gallery.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 16,
+   "why": "name is unchecked although album is allow-listed"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 37,
+   "why": "request value in recursive delete path"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 47,
+   "why": "request value reaches HTML through a list"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 53,
+   "why": "request number indexes a list"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 25,
+   "why": "realpath containment check"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 31,
+   "why": "album is allow-listed"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 38,
+   "why": "value escaped"
+  }
+ ],
+ "unclear": []
+}

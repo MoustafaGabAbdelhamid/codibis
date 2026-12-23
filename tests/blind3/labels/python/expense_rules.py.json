@@ -1,0 +1,41 @@
+{
+ "file": "python/expense_rules.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 17,
+   "why": "formula stored in the database is evaluated",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 24,
+   "why": "compiled parameter is evaluated",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 32,
+   "why": "parameter items concatenated in a loop",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 13,
+   "why": "constant statement"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 20,
+   "why": "formula from a constant table"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 27,
+   "why": "parameterized"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,10 @@
+{
+  "sample": "python/py-debug/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-DEBUG-001",
+      "line": 9,
+      "confidence": "High"
+    }
+  ]
+}

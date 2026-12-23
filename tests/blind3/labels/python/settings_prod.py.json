@@ -1,0 +1,40 @@
+{
+ "file": "python/settings_prod.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 8,
+   "why": "framework secret key in source",
+   "scope": "function"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 14,
+   "why": "database password in source",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 19,
+   "why": "read from the environment"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 20,
+   "why": "placeholder default"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 23,
+   "why": "class path, not a password"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 27,
+   "why": "header name"
+  }
+ ],
+ "unclear": []
+}

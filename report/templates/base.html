@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"{% if large %} class="large"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Codibis">
+<title>{% block title %}Codibis report{% endblock %}</title>
+<style>
+{% for face in fonts() %}
+@font-face { font-family: "{{ face.family }}"; font-weight: {{ face.weight }}; font-style: normal; src: url(data:font/woff2;base64,{{ face.data }}) format("woff2"); }
+{% endfor %}
+{% include "report.css" %}
+</style>
+</head>
+<body>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

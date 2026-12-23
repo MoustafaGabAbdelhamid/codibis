@@ -1,0 +1,28 @@
+{
+ "file": "c/echo_server.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "received length can exceed the destination"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 22,
+   "why": "network data used as format"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 14,
+   "why": "receive size leaves room for terminator"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 23,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

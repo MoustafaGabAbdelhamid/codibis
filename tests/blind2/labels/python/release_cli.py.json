@@ -1,0 +1,39 @@
+{
+ "file": "python/release_cli.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 17,
+   "why": "command line argument in a shell string"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 40,
+   "why": "options joined into a shell command"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 23,
+   "why": "argument list"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 30,
+   "why": "value is shell quoted"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 47,
+   "why": "commands come from a constant list"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 53,
+   "why": "user of the command line chooses the whole path"
+  }
+ ]
+}

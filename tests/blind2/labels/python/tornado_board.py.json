@@ -1,0 +1,43 @@
+{
+ "file": "python/tornado_board.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 11,
+   "why": "request number indexes the list"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 17,
+   "why": "argument written into HTML"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 30,
+   "why": "eval of posted text"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 51,
+   "why": "cookie signing secret in source"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 23,
+   "why": "value escaped"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 36,
+   "why": "literal_eval"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 45,
+   "why": "range checked above"
+  }
+ ],
+ "unclear": []
+}

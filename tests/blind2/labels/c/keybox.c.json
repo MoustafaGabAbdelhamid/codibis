@@ -1,0 +1,48 @@
+{
+ "file": "c/keybox.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 6,
+   "why": "unlock phrase in source"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "encryption key bytes in source"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 21,
+   "why": "single DES"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 26,
+   "why": "RC4"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 7,
+   "why": "name of an environment variable"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 13,
+   "why": "read from the environment"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 31,
+   "why": "authenticated cipher"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 37,
+   "why": "width limits input"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,37 @@
+{
+ "file": "python/seat_map.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 10,
+   "why": "constant sizes"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 16,
+   "why": "both indexes checked"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 23,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 29,
+   "why": "constant path"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 34,
+   "why": "constant path"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 35,
+   "why": "json cannot run code"
+  }
+ ],
+ "unclear": []
+}

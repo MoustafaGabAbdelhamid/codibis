@@ -1,0 +1,48 @@
+{
+ "file": "c/ini_scan.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 28,
+   "why": "scanset without a width"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 30,
+   "why": "line of any length into the value field"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 31,
+   "why": "file content used as format"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 33,
+   "why": "command read from the file"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 50,
+   "why": "command line argument used as format"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 25,
+   "why": "getline grows its own buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 35,
+   "why": "bounded by the macro size"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 36,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

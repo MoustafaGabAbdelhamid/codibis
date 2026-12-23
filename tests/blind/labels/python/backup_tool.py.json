@@ -1,0 +1,38 @@
+{
+ "file": "python/backup_tool.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 17,
+   "why": "parameters formatted into a shell command"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 36,
+   "why": "function parameter in shell command"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 49,
+   "why": "command line argument in shell command"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 23,
+   "why": "both values are shell quoted"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 27,
+   "why": "argument list, no shell"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 32,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

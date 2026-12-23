@@ -1,0 +1,38 @@
+{
+ "file": "python/orders.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 34,
+   "why": "request value concatenated into the clause"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 41,
+   "why": "route value in f-string SQL"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 43,
+   "why": "route value returned in HTML unescaped"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 24,
+   "why": "sort is allow-listed and status is parameterized"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 53,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 54,
+   "why": "size is clamped to 1..100"
+  }
+ ],
+ "unclear": []
+}

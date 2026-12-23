@@ -1,0 +1,38 @@
+{
+ "file": "c/config_reader.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 15,
+   "why": "size taken from the source"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 29,
+   "why": "api key literal copied into config"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 30,
+   "why": "fgets size is larger than the buffer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 32,
+   "why": "key scanset has no width"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 17,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "literal fits the field"
+  }
+ ],
+ "unclear": []
+}

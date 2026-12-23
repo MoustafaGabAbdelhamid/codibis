@@ -1,0 +1,50 @@
+id: PY-CODEI-001
+name: Code Injection
+language: python
+cwe: CWE-95
+also_cwe: [CWE-94]
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: The input is run as Python, so one request gives full control of the process.
+kind: taint
+message: "{source} is run as Python code by {sink}."
+sinks:
+  - call: [eval, builtins.eval]
+    arg: 0
+  - call: [exec, builtins.exec]
+    arg: 0
+    cwe: CWE-94
+    autofix: false
+    note: There is no safe version of exec() for user input. Map the allowed actions to functions instead.
+  - call: [compile, builtins.compile]
+    arg: 0
+    kw: [source]
+    cwe: CWE-94
+    autofix: false
+    sources_only: true
+    note: Compiled user input becomes code as soon as it is run.
+sanitizers:
+  - call: [int, float, bool, len]
+  - guard: allow_list
+  - guard: charset
+    danger: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_'\""
+origins: {param: any, other: any}
+explanation: >
+  eval() and exec() treat text as Python code. If a user can influence that text,
+  the user writes part of your program.
+exploit: >
+  Entering __import__('os').system('id') into a calculator field runs a system
+  command instead of doing arithmetic.
+impact: An attacker can run any Python code, read secrets from memory and files, and take over the server.
+fix: Use ast.literal_eval() for plain values such as numbers and lists, or map each allowed action to a function.
+example_vulnerable: |
+  result = eval(expr)
+example_fixed: |
+  result = ast.literal_eval(expr)
+autofix:
+  strategy: literal_eval
+  note: Only plain values such as 42, 'text' or [1, 2] are accepted from now on. Calculations such as 2*3 raise a ValueError.
+references:
+  - https://cwe.mitre.org/data/definitions/95.html
+  - https://cwe.mitre.org/data/definitions/94.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html

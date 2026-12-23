@@ -1,0 +1,29 @@
+{
+ "file": "c/playlist.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 20,
+   "why": "title from input copied into a fixed field",
+   "interprocedural": true
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "bounded by the macro size"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 37,
+   "why": "getline grows its own buffer"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 46,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

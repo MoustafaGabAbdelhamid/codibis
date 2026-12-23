@@ -1,0 +1,10 @@
+{
+  "sample": "real_world/cve_2012_0809_sudo/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "C-FMT-001",
+      "line": 16,
+      "confidence": "Medium"
+    }
+  ]
+}

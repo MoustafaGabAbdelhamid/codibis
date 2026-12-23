@@ -1,0 +1,50 @@
+id: PY-TLS-001
+name: TLS Certificate Check Disabled
+language: python
+cwe: CWE-295
+owasp: "A07:2025 Authentication Failures"
+severity: Low
+severity_reason: Needs an attacker on the network path between the two machines.
+kind: call
+hardening: true
+message: "{sink} accepts any certificate, so the other side is not checked."
+sinks:
+  - call:
+      - requests.get
+      - requests.post
+      - requests.put
+      - requests.patch
+      - requests.delete
+      - requests.head
+      - requests.options
+      - requests.request
+      - httpx.get
+      - httpx.post
+      - httpx.put
+      - httpx.patch
+      - httpx.delete
+      - httpx.request
+      - httpx.Client
+      - httpx.AsyncClient
+      - "*session.get"
+      - "*session.post"
+      - "*session.request"
+    confidence: High
+    when:
+      - {kw: verify, equals: false}
+  - call: ssl._create_unverified_context
+    confidence: High
+    autofix: false
+explanation: With verify=False the program talks to any server that answers, even one that only pretends to be the right one.
+exploit: Someone on the same Wi-Fi network answers in place of the real server and reads the tokens your program sends.
+impact: Traffic can be read or changed while it still looks encrypted.
+fix: Remove verify=False. For a private certificate authority, pass its file with verify="ca.pem".
+example_vulnerable: |
+  requests.get(url, verify=False)
+example_fixed: |
+  requests.get(url, verify=True)
+autofix:
+  strategy: set_argument
+references:
+  - https://cwe.mitre.org/data/definitions/295.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html

@@ -1,0 +1,38 @@
+{
+ "file": "c/blob_loader.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 23,
+   "why": "size from the file into a fixed field"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 47,
+   "why": "format supplied by the caller"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 21,
+   "why": "reads one integer into an integer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 25,
+   "why": "reads one integer into an integer"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 32,
+   "why": "allocation matches the read size"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 46,
+   "why": "bounded"
+  }
+ ],
+ "unclear": []
+}

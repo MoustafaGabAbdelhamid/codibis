@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codibis"
+version = "1.0.0"
+description = "A secure coding assistant that finds, explains and fixes security problems in Python and C code"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "report/assets/FONT-LICENSE.txt"]
+authors = [{ name = "Codibis contributors" }]
+keywords = ["security", "sast", "static-analysis", "taint-analysis", "python", "c"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "jinja2>=3.1.6,<4",
+    "pydantic>=2.9,<3",
+    "python-multipart>=0.0.18,<1",
+    "pyyaml>=6.0.2,<7",
+    "uvicorn>=0.32,<1",
+]
+
+[project.scripts]
+sca = "cli.sca:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["engine", "api", "report", "cli"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "engine/_rules"
+"web/dist" = "api/_web"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--no-header"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+markers = ["engine_error: the test breaks the engine on purpose, so an error in its log is expected"]

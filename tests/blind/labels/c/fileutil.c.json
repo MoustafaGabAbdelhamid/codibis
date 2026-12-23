@@ -1,0 +1,53 @@
+{
+ "file": "c/fileutil.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 11,
+   "why": "parameter inside shell command"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 23,
+   "why": "parameter appended to shell command"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 47,
+   "why": "parameter copied without length check"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 48,
+   "why": "append can pass the end of the buffer"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 10,
+   "why": "snprintf bounded by destination"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 16,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 22,
+   "why": "remaining space computed correctly"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 32,
+   "why": "buffer sized from both inputs"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 40,
+   "why": "length checked before copy"
+  }
+ ],
+ "unclear": []
+}

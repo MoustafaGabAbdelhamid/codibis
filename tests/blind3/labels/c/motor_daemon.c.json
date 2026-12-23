@@ -1,0 +1,50 @@
+{
+ "file": "c/motor_daemon.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 20,
+   "why": "script name from the control pipe goes to the shell",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 25,
+   "why": "control pipe text is used as format",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 12,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 13,
+   "why": "only an integer is formatted in"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 19,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 35,
+   "why": "size matches buffer"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 44,
+   "why": "constant command"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 46,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

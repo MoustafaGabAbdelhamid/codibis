@@ -1,0 +1,43 @@
+{% macro ledger(spent, score) %}
+<div class="ledger" role="img" aria-label="{{ score }} of 100 points left">
+  {% if score %}<span class="fill-left" style="width: {{ score }}%"></span>{% endif %}
+  {% for part in spent %}<span class="fill-{{ part.name }}" style="width: {{ part.width }}%"></span>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro counts(summary) %}
+<ul class="keys">
+  {% for name in severities %}
+  <li><span class="dot fill-{{ name }}"></span><b>{{ summary[name] }}</b> {{ name }}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro severity(name) %}<span class="sev"><span class="dot fill-{{ name }}"></span>{{ name }}</span>{% endmacro %}
+
+{% macro trace(finding) %}
+<ol class="trace line-{{ finding.severity.value }}">
+  {% for step in finding.path %}
+  <li>
+    <span class="step">{{ {"source": "comes in", "flows": "is passed on", "sink": "does damage"}[step.label] }}</span>
+    <span class="at"><span class="where quiet">line {{ step.line }}</span> <pre>{{ step.code }}</pre>{% if step.note %}<small>{{ step.note }}</small>{% endif %}</span>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro finding_table(findings) %}
+<table>
+  <thead><tr><th>Severity</th><th>Problem</th><th>File</th><th class="num">Line</th></tr></thead>
+  <tbody>
+  {% for finding in findings %}
+  <tr>
+    <td>{{ severity(finding.severity.value) }}</td>
+    <td>{{ finding.name }} <span class="quiet">{{ finding.cwe }}</span></td>
+    <td class="where">{{ finding.file }}</td>
+    <td class="num">{{ finding.line }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}

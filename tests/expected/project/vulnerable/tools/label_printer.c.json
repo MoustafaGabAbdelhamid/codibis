@@ -1,0 +1,30 @@
+{
+  "sample": "project/vulnerable/tools/label_printer.c",
+  "findings": [
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 9,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-BOF-001",
+      "line": 13,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-BOF-001",
+      "line": 20,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-FMT-001",
+      "line": 32,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 34,
+      "confidence": "High"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sample": "real_world/cve_2017_18342_pyyaml/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 12,
+      "confidence": "High"
+    }
+  ]
+}

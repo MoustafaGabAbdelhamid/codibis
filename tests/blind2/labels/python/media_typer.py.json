@@ -1,0 +1,44 @@
+{
+ "file": "python/media_typer.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 16,
+   "why": "argument concatenated into a shell command"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 23,
+   "why": "parameter joined after the library folder, files deleted"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 43,
+   "why": "file name in quotes can still break out"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 31,
+   "why": "name restricted by full match"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 42,
+   "why": "only a fixed option string is appended"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 49,
+   "why": "argument list"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 22,
+   "why": "directory listing of the joined path, the deletion below is the sink"
+  }
+ ]
+}

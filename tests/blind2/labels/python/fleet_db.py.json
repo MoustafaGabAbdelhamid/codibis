@@ -1,0 +1,43 @@
+{
+ "file": "python/fleet_db.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "database password in a settings dict"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 34,
+   "why": "parameter formatted into SQL"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 41,
+   "why": "dict keys and values joined into SQL"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 11,
+   "why": "read from the environment"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 12,
+   "why": "mask characters"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 27,
+   "why": "named parameter"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 47,
+   "why": "clamped integer"
+  }
+ ],
+ "unclear": []
+}

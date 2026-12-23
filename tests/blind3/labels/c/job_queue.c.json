@@ -1,0 +1,22 @@
+{
+ "file": "c/job_queue.c",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 20,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 35,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 44,
+   "why": "width matches the buffer"
+  }
+ ],
+ "unclear": []
+}

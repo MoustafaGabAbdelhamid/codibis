@@ -1,0 +1,54 @@
+id: C-BOF-001
+name: Buffer Overflow
+language: c
+cwe: CWE-120
+also_cwe: [CWE-787]
+owasp: "A06:2025 Insecure Design"
+owasp_note: >-
+  Our mapping. OWASP lists no memory-safety weakness in its 2025 categories. A06 is the closest,
+  because it lists CWE-676, use of a potentially dangerous function.
+severity: Critical
+severity_reason: Overwriting memory next to the buffer often leads to running the attacker's code.
+kind: pattern
+message: "{sink} can write past the end of {target}: {source}."
+sinks:
+  # No safe way to call it
+  - {call: gets, check: always, dst: 0, strategy: replace_gets}
+  # Copies until the source ends, whatever the size of the destination
+  - {call: [strcpy, stpcpy, lstrcpyA, _mbscpy], check: copy, dst: 0, src: 1}
+  - {call: [strcat, lstrcatA, _mbscat], check: append, dst: 0, src: 1}
+  - {call: sprintf, check: format_copy, dst: 0, fmt: 1}
+  - {call: vsprintf, check: format_copy, dst: 0, fmt: 1}
+  # %s without a width reads a word of any length
+  - {call: scanf, check: scanf_width, fmt: 0}
+  - {call: [fscanf, sscanf], check: scanf_width, fmt: 1}
+  # The size argument is larger than the destination, or comes from outside
+  - {call: [memcpy, memmove], check: size, dst: 0, src: 1, size: 2, cwe: CWE-787}
+  - {call: strncpy, check: size, dst: 0, src: 1, size: 2, cwe: CWE-787}
+  - {call: strncat, check: size, dst: 0, src: 1, size: 2, cwe: CWE-787, note: "The limit of strncat is the free space that is left, not the size of the buffer."}
+  - {call: [snprintf, vsnprintf], check: size, dst: 0, size: 1, cwe: CWE-787}
+  - {call: fgets, check: size, dst: 0, size: 1, cwe: CWE-787}
+  - {call: [read, recv, recvfrom], check: size, dst: 1, size: 2, cwe: CWE-787}
+  - {call: fread, check: size, dst: 0, size: 2, cwe: CWE-787, autofix: false, note: "fread() stores size times count bytes."}
+explanation: >
+  The program copies data into a fixed-size buffer without checking that it fits. When
+  the data is longer than the buffer, the rest overwrites whatever is stored next to
+  it, including the address the function returns to.
+exploit: >
+  Passing 200 characters to a program that copies its argument into char name[32]
+  overwrites the return address, and the attacker chooses where execution continues.
+impact: An attacker can crash the program or run code with its rights.
+fix: Use functions that take the size of the destination, such as snprintf() and fgets(), and check lengths before copying.
+example_vulnerable: |
+  char name[32];
+  strcpy(name, argv[1]);
+example_fixed: |
+  char name[32];
+  snprintf(name, sizeof name, "%s", argv[1]);
+autofix:
+  strategy: bounded_copy
+  note: Longer input is cut to fit the buffer. Check the return value of snprintf() if you need to detect that.
+references:
+  - https://cwe.mitre.org/data/definitions/120.html
+  - https://cwe.mitre.org/data/definitions/787.html
+  - https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str31-c

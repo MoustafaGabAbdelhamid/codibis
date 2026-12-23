@@ -1,0 +1,48 @@
+{
+ "file": "python/plugin_settings.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 18,
+   "why": "downloaded manifest loaded unsafely",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 21,
+   "why": "code from the downloaded manifest",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 31,
+   "why": "pickle of a caller chosen file",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 49,
+   "why": "statement built from the parameter",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 26,
+   "why": "constant document"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 36,
+   "why": "literals only"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 30,
+   "why": "whole path is a helper parameter"
+  }
+ ]
+}

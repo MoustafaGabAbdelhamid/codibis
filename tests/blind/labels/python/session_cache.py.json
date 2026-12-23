@@ -1,0 +1,54 @@
+{
+ "file": "python/session_cache.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 23,
+   "why": "pickle of data read from redis"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 31,
+   "why": "pickle of cookie content"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 36,
+   "why": "parameter joined after base folder"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 37,
+   "why": "pickle of a file chosen by the caller"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 44,
+   "why": "sha1 used as a signature"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 27,
+   "why": "json cannot run code"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 41,
+   "why": "constant bytes"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 47,
+   "why": "sha256"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 17,
+   "why": "md5 as a cache key, purpose arguably harmless"
+  }
+ ]
+}

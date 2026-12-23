@@ -1,0 +1,28 @@
+{
+ "file": "c/backup.c",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 5,
+   "why": "sftp password in source"
+  },
+  {
+   "rule_id": "C-CMDI-001",
+   "line": 11,
+   "why": "command is a function parameter"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 33,
+   "why": "bounded by destination size"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 35,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

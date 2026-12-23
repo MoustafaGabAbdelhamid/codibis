@@ -1,0 +1,44 @@
+{
+ "file": "python/scraper.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 6,
+   "why": "chat bot token in source"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 14,
+   "why": "pickle loaded from a file on disk"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 26,
+   "why": "pickle of a network response"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 48,
+   "why": "eval of downloaded text"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 7,
+   "why": "prompt text"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 13,
+   "why": "constant path"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 41,
+   "why": "last URL segment cannot contain a slash, base is a parameter"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "file": "python/ops_console.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 8,
+   "why": "shell line is a function parameter"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 19,
+   "why": "typed text in a shell command"
+  },
+  {
+   "rule_id": "PY-DESER-001",
+   "line": 29,
+   "why": "dill on a parameter"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 24,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

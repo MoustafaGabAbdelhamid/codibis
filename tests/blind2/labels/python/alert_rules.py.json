@@ -1,0 +1,34 @@
+{
+ "file": "python/alert_rules.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 16,
+   "why": "condition text from the config file"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 23,
+   "why": "action code from the config file"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 41,
+   "why": "constant source"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 47,
+   "why": "constant expression"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 34,
+   "why": "whole path is a helper parameter"
+  }
+ ]
+}

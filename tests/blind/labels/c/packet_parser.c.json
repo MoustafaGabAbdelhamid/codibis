@@ -1,0 +1,38 @@
+{
+ "file": "c/packet_parser.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 36,
+   "why": "length field from the packet is unchecked"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 46,
+   "why": "read size comes from input without a bound"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 23,
+   "why": "fixed size after length check"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 27,
+   "why": "length checked against both buffers"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 34,
+   "why": "copies exactly the header struct"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 43,
+   "why": "size of the destination"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,27 @@
+.editor { width: 100%; height: 100%; }
+.editor-box { position: relative; }
+
+/* Squiggles in the colour of the severity */
+.squiggle { text-decoration: underline wavy; text-decoration-thickness: 2.5px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
+.squiggle-low { text-decoration-color: var(--low); }
+.squiggle-medium { text-decoration-color: var(--medium); }
+.squiggle-high { text-decoration-color: var(--high); }
+.squiggle-critical { text-decoration-color: var(--critical); }
+.squiggle-on { background: color-mix(in srgb, var(--medium) 24%, transparent); }
+
+/* One icon per line with a finding: a shape for each severity, not only a colour */
+.glyph { cursor: pointer; }
+.glyph::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; transform: translate(-50%, -50%); }
+.glyph-low::before { background: var(--low); border-radius: 50%; }
+.glyph-medium::before { background: var(--medium); border-radius: 2px; }
+.glyph-high::before { background: var(--high); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.glyph-critical::before { background: var(--critical); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+
+/* The trace runs down the margin, from where data enters to where it lands */
+.rail { position: relative; }
+.rail::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px; background: var(--line); }
+.rail-first::before { top: 50%; }
+.rail-last::before { bottom: 50%; }
+.rail-node::after { content: ""; position: absolute; left: 2px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); border: 3px solid var(--line); border-radius: 50%; background: var(--slide); }
+.rail-sink::after { background: var(--line); }
+.trace-line { background: color-mix(in srgb, var(--line) 9%, transparent); }

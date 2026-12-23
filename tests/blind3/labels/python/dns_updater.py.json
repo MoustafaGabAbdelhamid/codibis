@@ -1,0 +1,41 @@
+{
+ "file": "python/dns_updater.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 10,
+   "why": "API token in source",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 20,
+   "why": "message parameter in a shell command",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 34,
+   "why": "address fetched from a web service goes into the shell",
+   "scope": "cross"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 11,
+   "why": "URL, not a secret"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 26,
+   "why": "argument list with input on stdin"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 30,
+   "why": "constant command"
+  }
+ ],
+ "unclear": []
+}

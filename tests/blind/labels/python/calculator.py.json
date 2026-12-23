@@ -1,0 +1,33 @@
+{
+ "file": "python/calculator.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 27,
+   "why": "eval of user text"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 42,
+   "why": "exec of keyboard input"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 48,
+   "why": "exec of string built from input"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 22,
+   "why": "parses only, nothing is executed"
+  },
+  {
+   "rule_id": "PY-CODEI-001",
+   "line": 31,
+   "why": "literal_eval only parses literals"
+  }
+ ],
+ "unclear": []
+}

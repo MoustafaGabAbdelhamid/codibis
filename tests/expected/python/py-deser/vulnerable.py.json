@@ -1,0 +1,20 @@
+{
+  "sample": "python/py-deser/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 15,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 21,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 26,
+      "confidence": "Medium"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+# Where outside data enters a program. Shared by every taint rule.
+# This is not a rule file: names that start with "_" are skipped by the rule list.
+
+python:
+  # Reading one of these gives data the user controls.
+  attributes:
+    - request.args
+    - request.form
+    - request.json
+    - request.values
+    - request.data
+    - request.files
+    - request.cookies
+    - request.headers
+    - request.query_string
+    - request.view_args
+    - request.path
+    - request.url
+    - request.full_path
+    - request.stream
+    # Django
+    - request.GET
+    - request.POST
+    - request.FILES
+    - request.COOKIES
+    - request.META
+    - request.body
+    # FastAPI, Starlette, aiohttp
+    - request.query_params
+    - request.path_params
+    - request.query
+    - request.match_info
+    - request.rel_url
+    # Process input
+    - sys.argv
+    - sys.stdin
+    - os.environ
+  calls:
+    - input
+    - raw_input
+    - request.get_json
+    - request.get_data
+    - request.body
+    - request.json
+    - request.form
+    - request.text
+    - request.post
+    - os.getenv
+    - os.environ.get
+    - sys.stdin.read
+    - sys.stdin.readline
+    - sys.stdin.readlines
+    - "*.parse_args"
+    - "*.parse_known_args"
+    - "*.get_argument"
+    - "*.get_query_argument"
+    - "*.get_body_argument"
+  # Input typed by the person who runs the program, not by a remote user.
+  local: [sys.argv, sys.stdin, os.environ, os.getenv, input, raw_input, "*.parse_args", "*.parse_known_args"]
+  # Parts of a request object that an attacker cannot use to inject text.
+  safe_attributes:
+    - request.method
+    - request.is_json
+    - request.content_length
+    - request.endpoint
+    - request.blueprint
+    - request.is_secure
+  # A first parameter with this name is the request object of a Django view.
+  request_objects: [request, req]
+  # Parameters of functions with these decorators come from the URL or body.
+  route_decorators: [route, get, post, put, delete, patch, websocket, api_route, api_view]
+  # Classes whose get/post/put/... methods receive URL parameters.
+  view_classes: [MethodView, View, Resource, APIView, RequestHandler, HTTPEndpoint, ViewSet]
+  # Classes of the standard library's web server, and the parts of them that hold the request.
+  server_classes: [BaseHTTPRequestHandler, SimpleHTTPRequestHandler, CGIHTTPRequestHandler]
+  server_attributes: [self.path, self.headers, self.rfile, self.requestline]
+  # Returning a plain string from these frameworks sends JSON, not HTML.
+  json_frameworks: [fastapi, starlette, litestar]
+  # Handler parameters the framework creates itself.
+  injected_types:
+    - Request
+    - Response
+    - WebSocket
+    - BackgroundTasks
+    - Session
+    - AsyncSession
+    - Connection
+    - Cursor
+    - Engine
+
+c:
+  # Functions whose return value is outside data.
+  returns: [getenv, secure_getenv, readline, getpass]
+  # Functions that write outside data into an argument (counted from 0).
+  # "rest: true" means that argument and every one after it.
+  fills:
+    - {call: gets, arg: 0}
+    - {call: fgets, arg: 0}
+    - {call: getline, arg: 0}
+    - {call: scanf, arg: 1, rest: true}
+    - {call: fscanf, arg: 2, rest: true}
+    - {call: read, arg: 1}
+    - {call: recv, arg: 1}
+    - {call: recvfrom, arg: 1}
+    - {call: fread, arg: 0}
+  main_params: [argv, envp, av, args]

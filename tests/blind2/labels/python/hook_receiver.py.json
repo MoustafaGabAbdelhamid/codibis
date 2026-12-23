@@ -1,0 +1,44 @@
+{
+ "file": "python/hook_receiver.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 11,
+   "why": "token in source"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 33,
+   "why": "JSON field in a shell command"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 41,
+   "why": "query value in SVG markup that browsers execute"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "read from the environment"
+  },
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 10,
+   "why": "field name, not a value"
+  },
+  {
+   "rule_id": "PY-CMDI-001",
+   "line": 26,
+   "why": "script path from a constant table"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 16,
+   "why": "HMAC with MD5"
+  }
+ ]
+}

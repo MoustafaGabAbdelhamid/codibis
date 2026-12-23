@@ -1,0 +1,33 @@
+{
+ "file": "c/report.c",
+ "vulnerable": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 18,
+   "why": "vsprintf has no bound and arguments include command line text"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 10,
+   "why": "bounded"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 18,
+   "why": "callers pass a constant format"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 30,
+   "why": "constant format"
+  },
+  {
+   "rule_id": "C-BOF-001",
+   "line": 38,
+   "why": "size matches buffer"
+  }
+ ],
+ "unclear": []
+}

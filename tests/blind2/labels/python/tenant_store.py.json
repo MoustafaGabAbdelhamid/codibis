@@ -1,0 +1,33 @@
+{
+ "file": "python/tenant_store.py",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 17,
+   "why": "named parameter"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 22,
+   "why": "column checked against a set"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 26,
+   "why": "only question marks are formatted"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 30,
+   "why": "parameterized"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 14,
+   "why": "generic helper, all callers here are safe"
+  }
+ ]
+}

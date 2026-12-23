@@ -1,0 +1,15 @@
+{
+  "sample": "real_world/cve_2023_1389_tplink/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 14,
+      "confidence": "Medium"
+    },
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 29,
+      "confidence": "High"
+    }
+  ]
+}

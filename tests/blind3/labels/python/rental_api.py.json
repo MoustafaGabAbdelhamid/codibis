@@ -1,0 +1,53 @@
+{
+ "file": "python/rental_api.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 18,
+   "why": "reference is turned into a path by a helper",
+   "scope": "cross"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 31,
+   "why": "two query values joined into the path",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 46,
+   "why": "path number used as index",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 58,
+   "why": "query number sizes the grid",
+   "scope": "function"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 64,
+   "why": "query value returned as HTML",
+   "scope": "function"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 23,
+   "why": "number is an integer"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 41,
+   "why": "realpath then prefix check with separator"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 53,
+   "why": "clamped on both sides"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,17 @@
+{
+ "file": "c/matrix.c",
+ "vulnerable": [],
+ "safe": [
+  {
+   "rule_id": "C-BOF-001",
+   "line": 29,
+   "why": "dimensions verified equal"
+  },
+  {
+   "rule_id": "C-FMT-001",
+   "line": 36,
+   "why": "constant format"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,48 @@
+{
+ "file": "python/dashboard_api.py",
+ "vulnerable": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 12,
+   "why": "path number used as list index"
+  },
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 22,
+   "why": "query number controls range size"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 28,
+   "why": "query value in f-string SQL"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 42,
+   "why": "request header in HTML"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "PY-VALID-001",
+   "line": 17,
+   "why": "framework enforces the range"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 35,
+   "why": "parameterized"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 47,
+   "why": "JSON response, not HTML"
+  },
+  {
+   "rule_id": "PY-XSS-001",
+   "line": 53,
+   "why": "value escaped"
+  }
+ ],
+ "unclear": []
+}

@@ -1,0 +1,74 @@
+{
+ "file": "python/auth_service.py",
+ "vulnerable": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 9,
+   "why": "hard-coded signing secret"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 20,
+   "why": "md5 password hash"
+  },
+  {
+   "rule_id": "PY-SQLI-001",
+   "line": 27,
+   "why": "username formatted into SQL"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 31,
+   "why": "ECB mode"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 41,
+   "why": "DES"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 45,
+   "why": "RC4"
+  }
+ ],
+ "safe": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 10,
+   "why": "read from the environment"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 16,
+   "why": "HS256 is an acceptable signature"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 36,
+   "why": "authenticated mode"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 49,
+   "why": "hmac sha256"
+  },
+  {
+   "rule_id": "ALL-CRYPTO-001",
+   "line": 54,
+   "why": "declared non-security checksum"
+  }
+ ],
+ "unclear": [
+  {
+   "rule_id": "ALL-SECRET-001",
+   "line": 11,
+   "why": "weak default placeholder"
+  },
+  {
+   "rule_id": "PY-PATH-001",
+   "line": 55,
+   "why": "whole path is a helper parameter"
+  }
+ ]
+}

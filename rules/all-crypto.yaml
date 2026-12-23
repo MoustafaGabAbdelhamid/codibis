@@ -1,0 +1,139 @@
+id: ALL-CRYPTO-001
+name: Weak Cryptography
+language: [python, c]
+cwe: CWE-327
+also_cwe: [CWE-328]
+owasp: "A04:2025 Cryptographic Failures"
+severity: Medium
+severity_reason: The attacker first needs the hashes or the encrypted data, then can break them offline.
+kind: call
+message: "{sink} is too weak to protect data."
+sinks:
+  # Broken hash functions. A security context (password, token, signature) raises
+  # confidence to High; without one the hash may be a harmless checksum.
+  - call: [hashlib.md5, hashlib.sha1, hashlib.md4]
+    language: python
+    cwe: CWE-328
+    evidence: &context '(?i)(passw|pwd|passphrase|secret|token|credential|auth|sign(?!al|ific)|session|otp|api_?key)'
+    unless:
+      - {kw: usedforsecurity, equals: false}
+    note: Use SHA-256 for integrity. For passwords use bcrypt or Argon2, because any fast hash can be guessed quickly.
+  - call: [hashes.MD5, hashes.SHA1]
+    language: python
+    cwe: CWE-328
+    evidence: *context
+    autofix: false
+    note: Use hashes.SHA256(). For passwords use bcrypt or Argon2.
+  - call: hashlib.new
+    language: python
+    cwe: CWE-328
+    evidence: *context
+    when:
+      - {arg: 0, names: [md5, sha1, md4, MD5, SHA1, MD4, "ripemd160"]}
+    unless:
+      - {kw: usedforsecurity, equals: false}
+  # Broken or outdated ciphers
+  - call:
+      - Crypto.Cipher.DES.new
+      - Crypto.Cipher.DES3.new
+      - Crypto.Cipher.ARC2.new
+      - Crypto.Cipher.ARC4.new
+      - Crypto.Cipher.Blowfish.new
+      - Cryptodome.Cipher.DES.new
+      - Cryptodome.Cipher.DES3.new
+      - Cryptodome.Cipher.ARC4.new
+      - DES.new
+      - DES3.new
+      - ARC4.new
+    language: python
+    confidence: High
+    autofix: false
+    note: Use AES in GCM mode, which also detects tampering.
+  - call:
+      - algorithms.TripleDES
+      - algorithms.ARC4
+      - algorithms.Blowfish
+      - algorithms.IDEA
+      - algorithms.CAST5
+      - algorithms.SEED
+    language: python
+    confidence: High
+    autofix: false
+    note: Use algorithms.AES with modes.GCM, or the simpler Fernet class.
+  # ECB mode shows patterns of the plain text
+  - call: [Crypto.Cipher.AES.new, Cryptodome.Cipher.AES.new, AES.new]
+    language: python
+    confidence: High
+    autofix: false
+    when:
+      - {arg: 1, names: ["*.MODE_ECB"]}
+    note: ECB encrypts equal blocks to equal output, so patterns stay visible. Use AES.MODE_GCM.
+  - call: modes.ECB
+    language: python
+    confidence: High
+    autofix: false
+    note: ECB encrypts equal blocks to equal output, so patterns stay visible. Use modes.GCM.
+  # OpenSSL in C
+  - call: [MD5, MD5_Init, MD4, MD4_Init, SHA1, SHA1_Init, EVP_md5, EVP_md4, EVP_sha1]
+    language: c
+    cwe: CWE-328
+    evidence: *context
+    autofix: false
+    note: >-
+      Use SHA-256 for integrity, and give the output buffer 32 bytes: swapping only the function
+      name would overflow a 16-byte MD5 buffer. For passwords use Argon2 or bcrypt.
+  - call:
+      - DES_ecb_encrypt
+      - DES_ncbc_encrypt
+      - DES_cbc_encrypt
+      - DES_set_key
+      - DES_set_key_checked
+      - DES_set_key_unchecked
+      - DES_ecb3_encrypt
+      - EVP_des_ecb
+      - EVP_des_cbc
+      - EVP_des_ede3_cbc
+      - EVP_des_ede3_ecb
+      - EVP_rc4
+      - EVP_rc2_cbc
+      - EVP_bf_ecb
+      - EVP_bf_cbc
+      - RC4
+      - RC4_set_key
+    language: c
+    confidence: High
+    autofix: false
+    note: Use AES-256-GCM through EVP_aes_256_gcm().
+  - call: [EVP_aes_128_ecb, EVP_aes_192_ecb, EVP_aes_256_ecb, AES_ecb_encrypt]
+    language: c
+    confidence: High
+    autofix: false
+    note: ECB encrypts equal blocks to equal output, so patterns stay visible. Use EVP_aes_256_gcm().
+explanation: >
+  The code uses a hash or cipher that can be broken with ordinary hardware. MD5 and
+  SHA-1 allow two inputs with the same hash, DES keys can be tried one by one, and ECB
+  mode shows patterns of the original data.
+exploit: >
+  With a leaked table of MD5 password hashes, a graphics card tries billions of guesses
+  per second, and common passwords fall in minutes.
+impact: Passwords, signatures or encrypted data that look protected can be recovered or forged.
+fix: Use SHA-256 for integrity, bcrypt or Argon2 for passwords, and AES-GCM for encryption.
+example_vulnerable: |
+  digest = hashlib.md5(password.encode()).hexdigest()
+example_fixed: |
+  digest = hashlib.sha256(password.encode()).hexdigest()
+  # better for passwords: bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+example_vulnerable_c: |
+  unsigned char digest[MD5_DIGEST_LENGTH];
+  MD5(password, strlen(password), digest);
+example_fixed_c: |
+  unsigned char digest[SHA256_DIGEST_LENGTH];
+  SHA256(password, strlen(password), digest);
+autofix:
+  strategy: strong_hash
+  note: SHA-256 is fine for integrity checks. For passwords use bcrypt or Argon2.
+references:
+  - https://cwe.mitre.org/data/definitions/327.html
+  - https://cwe.mitre.org/data/definitions/328.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
