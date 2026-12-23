@@ -10,7 +10,7 @@ import sys
 import pytest
 from conftest import SAMPLES
 
-from engine import Language, analyze, fix_all, fix_finding
+from engine import Language, analyze, detect_language, fix_all, fix_finding
 from engine.models import STRATEGIES
 
 FLASK = "from flask import Flask, request\napp = Flask(__name__)\n\n@app.route('/')\ndef view():\n"
@@ -34,7 +34,7 @@ STRATEGY_CASES = {
 
 
 def name_for(language: Language) -> str:
-    return "case.py" if language is Language.PYTHON else "case.c"
+    return {Language.PYTHON: "case.py", Language.C: "case.c", Language.JAVASCRIPT: "case.js"}[language]
 
 
 def test_every_strategy_is_tested():
@@ -55,13 +55,61 @@ def test_strategy(strategy):
     assert outcome.diff.startswith(f"--- a/{name}")
 
 
-VULNERABLE = sorted(p.relative_to(SAMPLES).as_posix() for p in SAMPLES.rglob("*") if p.suffix in {".py", ".c"})
+JS_ROUTE = "app.get('/x', (req, res) => {{\n  {}\n}});\n"
+JS_FIXES = {
+    "mysql": ('const mysql = require("mysql2");\n' + JS_ROUTE.format("db.query('SELECT * FROM u WHERE id = ' + req.query.id, done);"), "db.query('SELECT * FROM u WHERE id = ?', [req.query.id], done);"),
+    "postgres": ('import pg from "pg";\n' + JS_ROUTE.format("pool.query(`SELECT * FROM u WHERE a = ${req.query.a} AND b = '${req.query.b}'`);"), "pool.query('SELECT * FROM u WHERE a = $1 AND b = $2', [req.query.a, req.query.b]);"),
+    "like": ('const mysql = require("mysql");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE a LIKE '%${req.query.a}%' LIMIT 5`);"), "db.query('SELECT * FROM u WHERE a LIKE ? LIMIT 5', [`%${req.query.a}%`]);"),
+    "page": (JS_ROUTE.format("res.send(`<p>${req.query.name}</p>`);"), "res.send(`<p>${escapeHtml(req.query.name)}</p>`);"),
+    "element": ("box.innerHTML = location.hash;\n", "box.textContent = location.hash;"),
+    "eval": (JS_ROUTE.format("res.json(eval(req.query.x));"), "res.json(JSON.parse(req.query.x));"),
+    "hash": ("const token = require('crypto').createHash('md5');\n", "createHash('sha256')"),
+    "secret": ('const c = connect({ password: "S3cr3t!x" });\n', "connect({ password: process.env.C_PASSWORD })"),
+    "fallback": ('const password = process.env.PW || "S3cr3t!x";\n', "const password = process.env.PW;"),
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", JS_FIXES)
+def test_javascript_fixes(name):
+    code, expected = JS_FIXES[name]
+    [finding] = analyze({"a.js": code}).findings
+    outcome = fix_finding("a.js", code, Language.JAVASCRIPT, finding.id)
+    assert outcome.status == "verified", outcome.message
+    assert expected in outcome.code
+    assert outcome.result.findings == [] and outcome.result.errors == []
+
+
+JS_REFUSED = {
+    "unknown driver": (JS_ROUTE.format("db.query('SELECT * FROM u WHERE id = ' + req.query.id);"), "placeholder"),
+    "table name": ('const mysql = require("mysql");\n' + JS_ROUTE.format("db.query('SELECT * FROM ' + req.query.t);"), "table"),
+    "part of a text": ('const mysql = require("mysql");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE a = 'x-${req.query.t}'`);"), "part of a text"),
+    "script": (JS_ROUTE.format("res.send(`<script>let a = '${req.query.t}'</script>`);"), "script"),
+    "browser secret": ('const password = "S3cr3t!x";\ndocument.title = "a";\n', "browser"),
+    "command": ('const cp = require("child_process");\n' + JS_ROUTE.format("cp.exec('ls ' + req.query.t);"), "no automatic fix"),
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", JS_REFUSED)
+def test_javascript_fixes_that_would_be_a_guess_are_not_offered(name):
+    code, reason = JS_REFUSED[name]
+    [finding] = analyze({"a.js": code}).findings
+    assert not finding.autofix.available
+    assert reason in finding.autofix.note
+
+
+def test_a_secret_in_a_template_string_is_hidden():
+    [finding] = analyze({"a.js": "const password = `S3cr3t!x`;\n"}).findings
+    assert "S3cr3t!x" not in finding.model_dump_json(exclude={"autofix"})
+    assert "S3********" in finding.snippet
+
+
+VULNERABLE = sorted(p.relative_to(SAMPLES).as_posix() for p in SAMPLES.rglob("*") if p.suffix in {".py", ".c", ".js"})
 
 
 @pytest.mark.parametrize("sample", VULNERABLE)
 def test_no_offered_fix_is_ever_rejected(sample):
     """For every sample: apply all offered fixes. Each one must survive its own rescan."""
-    language = Language.PYTHON if sample.endswith(".py") else Language.C
+    language = detect_language(sample)
     text = (SAMPLES / sample).read_bytes().decode("utf-8", "replace")
     broken = bool(analyze({sample: text}).errors)
     offered = sum(finding.autofix.available for finding in analyze({sample: text}).findings)

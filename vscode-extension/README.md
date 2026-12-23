@@ -1,6 +1,6 @@
 # Codibis for VS Code
 
-Finds security problems in Python and C (including `.h` files) while you type. Each finding is underlined,
+Finds security problems in Python, C (including `.h` files) and JavaScript while you type. Each finding is underlined,
 explained on hover with its attack path, and can be fixed with a quick fix that the backend verifies first,
 or suppressed with an `sca-ignore` comment.
 
@@ -14,7 +14,7 @@ Or in VS Code: Extensions view, "..." menu, "Install from VSIX...".
 
 ## Commands
 
-- Codibis: Scan Workspace (`.py`, `.c`, `.h`; up to 500 files, 1 MB each, 10 MB in total)
+- Codibis: Scan Workspace (`.py`, `.c`, `.h`, `.js`, `.mjs`, `.cjs`, `.jsx`; up to 500 files, 1 MB each, 10 MB in total)
 - Codibis: Open Security Report (last workspace scan, otherwise the current file)
 - Codibis: Scan Current File
 - Codibis: Next Finding

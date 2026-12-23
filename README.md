@@ -1,12 +1,12 @@
 # Codibis
 
-Codibis finds security problems in Python and C code, explains each one, and offers a fix that it checks with a second scan.
+Codibis finds security problems in Python, C and JavaScript code, explains each one, and offers a fix that it checks with a second scan.
 One analysis engine works behind three front ends: a web app, a VS Code extension and a command line tool.
 The name joins *code* and *ibis*, the bird of Thoth, the Egyptian god of writing.
 
 ![The web app shows how a value from the visitor reaches an SQL query](docs/images/web-finding.png)
 
-* **15 rules**: 12 main rules for 11 kinds of vulnerabilities, plus 3 small hardening notes. All are mapped to CWE and OWASP Top 10:2025.
+* **20 rules**: 17 main rules for 11 kinds of vulnerabilities, plus 3 small hardening notes. All are mapped to CWE and OWASP Top 10:2025.
 * **It follows data** from where it comes in to where it does damage, and shows that path. Code that checks or escapes its input stays clean.
 * **Fixes are checked.** A fix counts only if the problem is gone, nothing new appeared and the file still parses. If a fix changes what your program accepts, you see a warning first.
 * **Live.** The web editor and VS Code mark problems while you type.
@@ -91,7 +91,7 @@ Exit codes: 0 is fine, 1 means `--fail-on` found something, 2 is a wrong command
 code --install-extension vscode-extension\codibis-1.0.0.vsix
 ```
 
-Start the backend with `.venv\Scripts\sca serve` and open a Python or C file. If you want to start it from inside VS Code, put the full path
+Start the backend with `.venv\Scripts\sca serve` and open a Python, C or JavaScript file. If you want to start it from inside VS Code, put the full path
 into the setting `codibis.startCommand`, for example `C:\Codibis\.venv\Scripts\sca.exe serve`. You get squiggles while typing, a hover card with the attack path,
 a quick fix (Ctrl+.), entries in the Problems panel and the score in the status bar.
 More in [vscode-extension/README.md](vscode-extension/README.md).
@@ -108,15 +108,24 @@ More in [vscode-extension/README.md](vscode-extension/README.md).
 | PY-DESER-001 | Insecure Deserialization | 502 | Python | Critical | yes (pickle: with a warning) |
 | C-BOF-001 | Buffer Overflow | 120, 787 | C | Critical | yes |
 | C-CMDI-001 | OS Command Injection | 78 | C | Critical | advice only |
+| JS-SQLI-001 | SQL Injection | 89 | JavaScript | Critical | yes |
+| JS-CMDI-001 | OS Command Injection | 78 | JavaScript | Critical | advice only |
+| JS-CODEI-001 | Code Injection | 94, 95 | JavaScript | Critical | yes, with a warning |
 | PY-XSS-001 | Cross-Site Scripting | 79 | Python | High | yes |
 | PY-PATH-001 | Path Traversal | 22 | Python | High | yes |
+| JS-XSS-001 | Cross-Site Scripting | 79 | JavaScript | High | yes |
+| JS-PATH-001 | Path Traversal | 22 | JavaScript | High | advice only |
 | C-FMT-001 | Format String | 134 | C | High | yes |
-| ALL-SECRET-001 | Hardcoded Credentials | 798 | both | High | yes |
-| ALL-CRYPTO-001 | Weak Cryptography | 327, 328 | both | Medium | yes, with a warning |
+| ALL-SECRET-001 | Hardcoded Credentials | 798 | all | High | yes |
+| ALL-CRYPTO-001 | Weak Cryptography | 327, 328 | all | Medium | yes, with a warning |
 | PY-VALID-001 | Improper Input Validation | 20 | Python | Medium | advice only |
 | PY-TLS-001 | TLS certificate check disabled | 295 | Python | Low | yes |
 | PY-RANDOM-001 | Predictable random value | 330 | Python | Low | yes |
 | PY-DEBUG-001 | Debug mode enabled | 489 | Python | Low | yes |
+
+**JavaScript** means `.js`, `.mjs`, `.cjs` and `.jsx` files: Node.js servers (Express, Koa, the `http` module, AWS Lambda) and code in the browser.
+TypeScript, scripts inside HTML files and minified libraries (`.min.js`) are not scanned. Values are followed inside one function and the callbacks in it,
+not from one function to another. Not covered: NoSQL injection, prototype pollution, open redirects and slow regular expressions.
 
 **Confidence.** High: a known input reaches the dangerous call unprotected, or the call is always unsafe.
 Medium: the value is not constant, but its origin is not known. Low: only the pattern matches.
@@ -131,6 +140,8 @@ os.system(command)  # sca-ignore: CWE-78 command comes from our own config file
 ```
 
 ## How well it works
+
+These measurements cover Python and C. JavaScript is newer and has not had a blind test yet.
 
 Measured on 114 files. A separate AI assistant wrote and labelled them without having seen the tool. All numbers are from the first contact with the code:
 
@@ -149,7 +160,7 @@ All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/r
 
 ![Architecture](docs/diagrams/architecture.png)
 
-1. **Parse.** Python with the standard `ast` module, C with our own lexer. Half-finished code is repaired line by line, so live scans work while you type.
+1. **Parse.** Python with the standard `ast` module, C with our own lexer, JavaScript with [tree-sitter](https://tree-sitter.github.io/). Half-finished code is repaired line by line, so live scans work while you type.
 2. **Follow data.** Each variable knows where its value came from, how it was built and which checks it passed.
 3. **Match rules.** Rules are YAML files in [rules/](rules). They name dangerous calls and the functions that make a value safe.
 4. **Explain and fix.** The finding gets its text from the rule. The fix is built from the syntax tree, applied to a copy and scanned again.
@@ -185,7 +196,7 @@ No Python code is needed unless the rule needs a new kind of check or an automat
 ```
 
 The evaluation takes about a minute. `tests/test_fix_behaviour.py` runs small programs before and after their automatic fix:
-normal input must give the same result, and the attack must work before and fail after. For C this needs `gcc`; without it 8 tests are skipped.
+normal input must give the same result, and the attack must work before and fail after. For C this needs `gcc`; without it 8 tests are skipped. The same check for JavaScript, `tests/test_javascript_behaviour.py`, needs Node.js.
 `python tests/fuzz.py cuts` and `python tests/fuzz.py random` try to make the engine stumble with broken and random files.
 
 The web app and the extension need [Node.js 22](https://nodejs.org/):

@@ -1,0 +1,52 @@
+id: JS-CMDI-001
+name: OS Command Injection
+language: javascript
+cwe: CWE-78
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: One request is enough to run any program with the rights of the application.
+kind: taint
+message: "{source} becomes part of a shell command run by {sink}."
+sinks:
+  - call: [child_process.exec, child_process.execSync, shelljs.exec]
+    arg: 0
+  - call: &run [child_process.spawn, child_process.spawnSync, child_process.execFile, child_process.execFileSync]
+    arg: 0
+    when: &shell
+      - {kw: shell, equals: true}
+  - call: *run
+    arg: 1
+    when: *shell
+    note: With shell set to true, the arguments are joined and read by a shell.
+  - call: *run
+    arg: 1
+    form: shell_argv
+    note: The program in this list (such as sh -c) hands the text to a shell again, so a list alone does not help.
+  - call: *run
+    arg: 0
+    sources_only: true
+    note: The user chooses which program runs. Look the program up in a fixed list instead.
+sanitizers:
+  - call: [Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - call: [shell-quote.quote, shell-escape, shellescape]
+  - guard: allow_list
+  - guard: charset
+    danger: ";|&$<>`()'\"\\*?~!{}[]# \t\n"
+origins: {param: any, other: any}
+explanation: >
+  exec() hands the command line to a shell as one string. The shell gives special
+  meaning to characters such as ; | & and $( ), so a value can end the intended
+  command and start another one.
+exploit: >
+  Entering 8.8.8.8; cat /etc/passwd as the host runs ping and then prints the
+  password file.
+impact: An attacker can run any command on the server, read its files and take it over.
+fix: Do not use a shell. Pass the program and its arguments separately to execFile() or spawn(), so the value stays one plain argument.
+example_vulnerable: |
+  exec("ping -c 1 " + req.query.host, done);
+example_fixed: |
+  execFile("ping", ["-c", "1", req.query.host], done);
+references:
+  - https://cwe.mitre.org/data/definitions/78.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html
+  - https://nodejs.org/api/child_process.html

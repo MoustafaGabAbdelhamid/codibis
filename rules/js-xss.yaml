@@ -1,0 +1,64 @@
+id: JS-XSS-001
+name: Cross-Site Scripting
+language: javascript
+cwe: CWE-79
+owasp: "A05:2025 Injection"
+severity: High
+severity_reason: Runs script in a victim's browser, but the victim first has to open a crafted link or page.
+kind: taint
+message: "{source} reaches {sink} without HTML escaping."
+sinks:
+  # In the browser
+  - assign: ["*.innerHTML", "*.outerHTML", "*.srcdoc", dangerouslySetInnerHTML.__html]
+  - call: [document.write, document.writeln]
+    arg: 0
+  - call: "*.insertAdjacentHTML"
+    arg: 1
+  - call: ["*.html", "*.append", "*.prepend", "*.after", "*.before"]
+    arg: 0
+    receiver: '^(\$|jQuery)\(\)|(^|\.)\$\w+$'
+    receiver_required: true
+    evidence: &html '(?i)</?(a|abbr|article|b|blockquote|body|br|button|code|dd|div|dl|dt|em|font|footer|form|h[1-6]|head|header|hr|html|i|iframe|img|input|label|li|link|main|meta|nav|ol|option|p|pre|script|section|select|small|span|strong|style|sub|sup|svg|table|tbody|td|textarea|th|thead|title|tr|u|ul|video)\b[^<]*>'
+    evidence_required: true
+  - call: "*.html"
+    arg: 0
+    receiver: '^(\$|jQuery)\(\)|(^|\.)\$\w+$'
+    receiver_required: true
+  # On the server. Express sends every text as HTML unless the code says otherwise.
+  - call: res.send
+    arg: 0
+  - call: [res.write, res.end]
+    arg: 0
+    evidence: *html
+    evidence_required: true
+  - assign: [ctx.body]
+    evidence: *html
+    evidence_required: true
+sanitizers:
+  # These protect text and quoted attributes, but not a script or a whole address.
+  - call: [escapeHtml, escapeHTML, htmlEscape, escape-html, "*.escapeHtml", "*.escapeHTML", he.encode, he.escape, lodash.escape, _.escape, validator.escape, html-escaper.escape]
+    escapes_html: true
+  - call: ["*.sanitize", sanitize-html, sanitizeHtml, xss, encodeURIComponent, encodeURI, escape]
+  - call: [Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - guard: allow_list
+  - guard: charset
+    danger: "<>&\"'"
+origins: {local: any, param: built, other: built}
+explanation: >
+  A value is copied into an HTML page as it is. The browser cannot tell the page's
+  own markup from markup that came with the value, so it runs both.
+exploit: >
+  Opening a link with name=<img src=x onerror=alert(document.cookie)> runs the
+  attacker's script inside your page, with the victim's session.
+impact: An attacker can steal sessions, act as the victim, or change what the page shows.
+fix: Write plain text with textContent. When HTML is needed, escape the value first, or clean it with a library such as DOMPurify.
+example_vulnerable: |
+  greeting.innerHTML = "<b>" + location.hash.slice(1) + "</b>";
+example_fixed: |
+  greeting.textContent = location.hash.slice(1);
+autofix:
+  strategy: escape_output
+references:
+  - https://cwe.mitre.org/data/definitions/79.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html

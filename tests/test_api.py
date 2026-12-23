@@ -35,7 +35,7 @@ def test_health(client):
         "status": "ok",
         "tool": "Codibis",
         "version": "1.0.0",
-        "rules": 12,
+        "rules": 17,
         "hardening_notes": 3,
     }
 
@@ -170,7 +170,7 @@ class TestReports:
 
 def test_rules(client):
     catalogue = client.get("/api/rules").json()
-    assert len(catalogue["rules"]) == 15
+    assert len(catalogue["rules"]) == 20
     first = catalogue["rules"][0]
     assert first["explanation"] and first["examples"][0]["vulnerable"] and first["cwe"][0]["url"]
-    assert len(client.get("/api/rules", params={"kind": "main"}).json()["rules"]) == 12
+    assert len(client.get("/api/rules", params={"kind": "main"}).json()["rules"]) == 17

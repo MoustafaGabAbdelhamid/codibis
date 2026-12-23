@@ -1,7 +1,7 @@
 {
   "name": "codibis",
   "displayName": "Codibis",
-  "description": "Secure coding assistant: finds security problems in Python and C as you type and offers verified fixes.",
+  "description": "Secure coding assistant: finds security problems in Python, C and JavaScript as you type and offers verified fixes.",
   "version": "1.0.0",
   "publisher": "codibis",
   "license": "MIT",
@@ -17,7 +17,9 @@
   "activationEvents": [
     "onLanguage:python",
     "onLanguage:c",
-    "onLanguage:cpp"
+    "onLanguage:cpp",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact"
   ],
   "capabilities": {
     "untrustedWorkspaces": {

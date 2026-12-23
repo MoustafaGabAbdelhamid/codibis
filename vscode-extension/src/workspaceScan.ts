@@ -3,7 +3,7 @@
 import * as vscode from "vscode";
 import type { Backend } from "./backend";
 import { ApiError, Client, UploadFile } from "./client";
-import { SKIPPED_FOLDERS_GLOB, WORKSPACE_GLOB, withinLimits } from "./files";
+import { languageOfName, SKIPPED_FOLDERS_GLOB, WORKSPACE_GLOB, withinLimits } from "./files";
 import type { ScanResult } from "./model";
 import { filenameOf, languageOf, Scanner } from "./scanner";
 
@@ -65,7 +65,7 @@ export class Reports {
     const sent = new Map<string, { uri: vscode.Uri; text: string }>();
     const files: UploadFile[] = [];
     for (const { uri, openText } of chosen) {
-      const name = filenameOf(uri, uri.path.endsWith(".py") ? "python" : "c");
+      const name = filenameOf(uri, languageOfName(uri.path));
       const content = openText === undefined ? await vscode.workspace.fs.readFile(uri) : Buffer.from(openText);
       files.push({ name, content });
       // TextDecoder drops a byte order mark, as VS Code does.
@@ -86,7 +86,7 @@ export class Reports {
   private show(result: ScanResult, sent: Map<string, { uri: vscode.Uri; text: string }>): void {
     for (const [filename, { uri, text }] of sent) {
       const findings = result.findings.filter((finding) => finding.file === filename);
-      const language = filename.endsWith(".py") ? "python" : "c";
+      const language = languageOfName(filename);
       const score = result.files.find((stat) => stat.file === filename);
       this.scanner.storeFromWorkspace({ uri, text, filename, language, findings, score, fromWorkspace: true });
     }
@@ -120,7 +120,7 @@ export class Reports {
     const document = vscode.window.activeTextEditor?.document;
     const language = document && languageOf(document);
     if (!document || !language) {
-      void vscode.window.showInformationMessage("Codibis: open a Python or C file, or scan the workspace first.");
+      void vscode.window.showInformationMessage("Codibis: open a Python, C or JavaScript file, or scan the workspace first.");
       return undefined;
     }
     const filename = filenameOf(document.uri, language);

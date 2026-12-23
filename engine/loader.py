@@ -8,6 +8,7 @@ silently missing bugs.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -61,11 +62,33 @@ class CSources(BaseModel):
     main_params: list[str]
 
 
+class JavaScriptCallback(BaseModel):
+    """A function that hands outside data to its callback, such as ``req.on("data", chunk => ...)``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    call: str
+    event: str | None = None  # the first argument, when it matters
+    attribute: str = ""  # the data is in this property of the parameter
+    shown: str
+
+
+class JavaScriptSources(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    attributes: list[str]
+    calls: list[str]
+    local: list[str] = Field(default_factory=list)
+    parameters: dict[str, str]
+    callbacks: list[JavaScriptCallback]
+
+
 class Sources(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     python: PythonSources
     c: CSources
+    javascript: JavaScriptSources
 
 
 @dataclass(frozen=True)
@@ -90,11 +113,16 @@ class RuleSet:
     danger: dict[str, frozenset[str]] = field(default_factory=dict)
     parameterized: frozenset[str] = frozenset()
     escapers: dict[str, frozenset[str]] = field(default_factory=dict)
+    _javascript_only: frozenset[str] = frozenset()
+    _assigned: dict[str, list[IndexedSink]] = field(default_factory=dict)
+    _js_attributes: dict[str, list[NamePattern]] = field(default_factory=dict)
+    _js_calls: dict[str, list[NamePattern]] = field(default_factory=dict)
     _source_attributes: dict[str, list[NamePattern]] = field(default_factory=dict)
     _source_calls: dict[str, list[NamePattern]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.by_id = {rule.id: rule for rule in self.rules}
+        self._javascript_only = frozenset(rule.id for rule in self.rules if rule.language == [Language.JAVASCRIPT])
         calls: dict[Language, dict[str, list[IndexedSink]]] = {
             language: defaultdict(list) for language in Language
         }
@@ -104,6 +132,9 @@ class RuleSet:
             for sink in rule.sinks:
                 if sink.syntax:
                     self._syntax.setdefault(sink.syntax, []).append(IndexedSink(rule, sink))
+                for name in sink.assign:
+                    compiled = pattern(name)
+                    self._assigned.setdefault(compiled.tail, []).append(IndexedSink(rule, sink, compiled))
                 for name in sink.call:
                     compiled = pattern(name)
                     for language in [sink.language] if sink.language else rule.language:
@@ -129,6 +160,8 @@ class RuleSet:
         for table, names in (
             (self._source_attributes, self.sources.python.attributes),
             (self._source_calls, self.sources.python.calls),
+            (self._js_attributes, self.sources.javascript.attributes),
+            (self._js_calls, self.sources.javascript.calls),
         ):
             for name in names:
                 compiled = pattern(name)
@@ -140,6 +173,17 @@ class RuleSet:
 
     def source_call(self, name: str) -> str | None:
         return _find(self._source_calls, name)
+
+    def js_source_attribute(self, name: str) -> str | None:
+        return _find(self._js_attributes, name)
+
+    def js_source_call(self, name: str) -> str | None:
+        return _find(self._js_calls, name)
+
+    def assign_sinks(self, name: str) -> list[IndexedSink]:
+        """Sinks that are written to, such as ``element.innerHTML = text``."""
+        found = self._assigned.get(name.rsplit(".", 1)[-1], ())
+        return [entry for entry in found if entry.pattern is not None and entry.pattern.matches(name)]
 
     def call_sinks(self, language: Language, name: str) -> list[IndexedSink]:
         tail = name.rsplit(".", 1)[-1]
@@ -153,16 +197,20 @@ class RuleSet:
     def syntax_sinks(self, syntax: str) -> list[IndexedSink]:
         return self._syntax.get(syntax, [])
 
-    def sanitized_by_call(self, name: str) -> frozenset[str]:
+    def _spoken_in(self, ids: Iterable[str], javascript: bool) -> frozenset[str]:
+        """JavaScript has its own functions of the same name, so its rules and the others never mix."""
+        return frozenset(rule for rule in ids if (rule in self._javascript_only) is javascript)
+
+    def sanitized_by_call(self, name: str, javascript: bool = False) -> frozenset[str]:
         """Rule ids for which the result of calling ``name`` is safe."""
         tail = name.rsplit(".", 1)[-1]
         hits = {rule for compiled, rule in self._sanitizers.get(tail, ()) if compiled.matches(name)}
         hits.update(rule for compiled, rule in self._wild_sanitizers if compiled.matches(name))
-        return frozenset(hits)
+        return self._spoken_in(hits, javascript)
 
-    def guarded(self, guard: Guard) -> frozenset[str]:
+    def guarded(self, guard: Guard, javascript: bool = False) -> frozenset[str]:
         """Rule ids that accept this kind of check as protection."""
-        return self._guards.get(guard, frozenset())
+        return self._spoken_in(self._guards.get(guard, frozenset()), javascript)
 
     def for_language(self, language: Language) -> list[Rule]:
         return [rule for rule in self.rules if language in rule.language]

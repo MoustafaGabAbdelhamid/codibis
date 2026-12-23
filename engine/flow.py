@@ -1,4 +1,4 @@
-"""Types shared by the Python and the C analyzer: origins of data and hits."""
+"""Types shared by the analyzers of all languages: origins of data and hits."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def merge_taints(*groups: Iterable[Taint]) -> tuple[Taint, ...]:
 class Hit:
     """A sink that received something dangerous, before it becomes a Finding.
 
-    ``node`` is a syntax node in Python and a token range in C; only the
+    ``node`` is a syntax node in Python and JavaScript and a token range in C; only the
     analyzer that made the hit looks inside it.
     """
 

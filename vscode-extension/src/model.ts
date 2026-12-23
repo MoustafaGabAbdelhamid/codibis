@@ -2,7 +2,7 @@
 
 export type Severity = "Critical" | "High" | "Medium" | "Low";
 export type Confidence = "High" | "Medium" | "Low";
-export type Language = "python" | "c";
+export type Language = "python" | "c" | "javascript";
 export type Grade = "A" | "B" | "C" | "D" | "F";
 
 export interface PathStep {

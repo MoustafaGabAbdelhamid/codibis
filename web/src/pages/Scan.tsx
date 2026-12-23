@@ -7,10 +7,10 @@ import { FindingDetail } from "../components/FindingDetail";
 import { FindingsTable } from "../components/FindingsTable";
 import { Overview } from "../components/Overview";
 import { Severity } from "../components/Severity";
-import { droppedFiles, uploadProblem } from "../lib/files";
+import { ACCEPTED, droppedFiles, UNTITLED, uploadProblem } from "../lib/files";
 import { download, makeZip } from "../lib/zip";
 import { baseline, type Action, type State, type Totals } from "../state";
-import type { CompareSummary, FileIssue, Finding, FixOutcome, LanguageChoice, ScanResult } from "../types";
+import type { CompareSummary, FileIssue, Finding, FixOutcome, Language, LanguageChoice, ScanResult } from "../types";
 
 const Editor = lazy(() => import("../components/Editor").then((module) => ({ default: module.Editor })));
 
@@ -256,7 +256,7 @@ export function Scan(props: Props) {
       type="file"
       multiple
       hidden
-      accept=".py,.c,.h,.zip"
+      accept={ACCEPTED}
       onChange={(event) => {
         const files = [...(event.target.files ?? [])].map((file) => ({ name: file.name, content: file }));
         event.target.value = "";
@@ -276,15 +276,15 @@ export function Scan(props: Props) {
         report(new ApiError("The demo project could not be loaded.", 0));
       }
     };
-    const start = (language: "python" | "c") => {
-      dispatch({ type: "started", path: language === "c" ? "untitled.c" : "untitled.py", language });
+    const start = (language: Language) => {
+      dispatch({ type: "started", path: UNTITLED[language], language });
     };
     return (
       <main className="start">
         <div className="start-text">
           <h1>Find the security problems in your code, and see how to fix them.</h1>
           <p>
-            Give Codibis Python or C files. It follows data from where it enters to where it can do damage, explains each problem, and
+            Give Codibis Python, C or JavaScript files. It follows data from where it enters to where it can do damage, explains each problem, and
             offers a fix that it has checked.
           </p>
           <div className="actions">
@@ -299,10 +299,14 @@ export function Scan(props: Props) {
             Or write{" "}
             <button type="button" className="link" aria-label="Write Python" onClick={() => start("python")}>
               Python
-            </button>{" "}
-            or{" "}
+            </button>
+            ,{" "}
             <button type="button" className="link" aria-label="Write C" onClick={() => start("c")}>
               C
+            </button>{" "}
+            or{" "}
+            <button type="button" className="link" aria-label="Write JavaScript" onClick={() => start("javascript")}>
+              JavaScript
             </button>{" "}
             here, or drop files, a folder or a .zip on this page.
           </p>
@@ -399,7 +403,7 @@ function Issues({ issues }: { issues: FileIssue[] }) {
       {skipped.length > 0 && (
         <p>
           <b>Not scanned:</b> {skipped.slice(0, 3).map((issue) => issue.file).join(", ")}
-          {skipped.length > 3 && ` and ${skipped.length - 3} more`}. Codibis reads only Python and C files.
+          {skipped.length > 3 && ` and ${skipped.length - 3} more`}. Codibis reads only Python, C and JavaScript files.
         </p>
       )}
     </div>

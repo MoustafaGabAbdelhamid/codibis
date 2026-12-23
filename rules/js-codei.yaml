@@ -1,0 +1,55 @@
+id: JS-CODEI-001
+name: Code Injection
+language: javascript
+cwe: CWE-95
+also_cwe: [CWE-94]
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: The input is run as JavaScript, so one request gives full control of the process or of the page.
+kind: taint
+message: "{source} is run as JavaScript code by {sink}."
+sinks:
+  - call: eval
+    arg: 0
+  - call: Function
+    arg: -1
+    cwe: CWE-94
+    autofix: false
+    note: There is no safe version of new Function() for user input. Map the allowed actions to functions instead.
+  - call: [vm.runInNewContext, vm.runInThisContext, vm.runInContext, vm.Script, vm.compileFunction]
+    arg: 0
+    cwe: CWE-94
+    autofix: false
+    note: The vm module is not a security boundary. Code inside it can reach the rest of the program.
+  - call: [setTimeout, setInterval]
+    arg: 0
+    sources_only: true
+    autofix: false
+    note: Given a text instead of a function, the timer runs that text as code.
+sanitizers:
+  - call: [Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - guard: allow_list
+  - guard: charset
+    danger: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_'\""
+origins: {param: any, other: any}
+explanation: >
+  eval() and new Function() treat text as JavaScript. If a user can influence that
+  text, the user writes part of your program.
+exploit: >
+  Entering process.mainModule.require('child_process').execSync('id') into a
+  calculator field runs a system command instead of doing arithmetic.
+impact: An attacker can run any JavaScript on the server or in the visitor's page, read secrets, and take over the application.
+fix: Use JSON.parse() for data, or map each allowed action to a function.
+example_vulnerable: |
+  const filter = eval(req.query.filter);
+example_fixed: |
+  const filter = JSON.parse(req.query.filter);
+autofix:
+  strategy: literal_eval
+  note: >-
+    Only JSON such as 42, "text" or {"a": 1} is accepted from now on. Calculations such as 2*3 and
+    names without quotes throw a SyntaxError.
+references:
+  - https://cwe.mitre.org/data/definitions/95.html
+  - https://cwe.mitre.org/data/definitions/94.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html

@@ -62,6 +62,19 @@ test("uploading a single file", async () => {
   assert.equal(await score(), "75");
 });
 
+test("JavaScript is scanned, explained and fixed", async () => {
+  await page.getByRole("button", { name: "Write JavaScript" }).click();
+  await page.locator(".monaco-editor").waitFor();
+  await page.keyboard.insertText("box.innerHTML = location.hash;\n");
+  await rows().first().waitFor();
+  assert.match(await rows().first().innerText(), /Cross-Site Scripting/);
+  await rows().first().click();
+  await page.getByRole("button", { name: "Fix it" }).click();
+  await page.getByRole("button", { name: /^Apply/ }).click();
+  await scoreIs(100);
+  assert.match(await editorText(), /box\.textContent = location\.hash;/);
+});
+
 test("the language list limits the next scan", async () => {
   await upload(VULNERABLE);
   await rows().first().waitFor();
@@ -295,9 +308,10 @@ test("F8 walks through the findings", async () => {
 test("rules can be searched", async () => {
   await page.getByRole("link", { name: "Rules" }).click();
   await page.locator(".rule").first().waitFor();
-  assert.equal(await page.locator(".rule").count(), 15);
+  assert.equal(await page.locator(".rule").count(), 20);
   await page.getByLabel("Search the rules").fill("cwe-22");
-  assert.deepEqual(await page.locator(".rule-name").allInnerTexts(), ["Path Traversal"]);
+  assert.deepEqual(await page.locator(".rule-name").allInnerTexts(), ["Path Traversal", "Path Traversal"]);
+  await page.getByLabel("Language").selectOption("Python");
   await page.locator(".rule summary").click();
   assert.match(await page.locator(".rule-body").innerText(), /safe_join/);
 });

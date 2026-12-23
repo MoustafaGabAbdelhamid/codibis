@@ -24,6 +24,11 @@ def test_c(code, expect):
     assert reported("case.c", code) == expect
 
 
+@pytest.mark.parametrize(("code", "expect"), load_cases("javascript.yaml"))
+def test_javascript(code, expect):
+    assert reported("case.js", code) == expect
+
+
 def only(result):
     assert len(result.findings) == 1
     return result.findings[0]
@@ -98,11 +103,26 @@ class TestSuppression:
         assert finding.suppressed and finding.suppress_reason == "ok"
 
 
+    @pytest.mark.parametrize("comment", ["// sca-ignore: CWE-95 ok", "/* sca-ignore: CWE-95 ok */"])
+    def test_javascript_comments(self, comment):
+        finding = only(analyze({"a.js": f"eval(location.hash); {comment}\n"}))
+        assert finding.suppressed and finding.suppress_reason == "ok"
+
+
 class TestLanguageChoice:
     def test_auto_goes_by_extension(self):
-        result = analyze({"a.py": "", "b.c": "", "c.h": "", "d.js": ""})
-        assert result.files_scanned == 3
-        assert [issue.file for issue in result.errors] == ["d.js"]
+        result = analyze({"a.py": "", "b.c": "", "c.h": "", "d.js": "", "e.rb": ""})
+        assert result.files_scanned == 4
+        assert [issue.file for issue in result.errors] == ["e.rb"]
+
+    @pytest.mark.parametrize("name", ["a.js", "a.mjs", "a.cjs", "a.jsx", "A.JS"])
+    def test_javascript_extensions(self, name):
+        assert analyze({name: "eval(location.hash)"}).summary.total == 1
+
+    def test_minified_libraries_are_skipped_and_named(self):
+        result = analyze({"a.js": "", "jquery.min.js": "eval(location.hash)"})
+        assert result.files_scanned == 1
+        assert "minified" in result.errors[0].message
 
     def test_a_language_filters_a_project(self):
         result = analyze({"a.py": "", "b.c": ""}, "c")
@@ -111,6 +131,25 @@ class TestLanguageChoice:
 
     def test_a_single_file_is_read_as_the_chosen_language(self):
         assert analyze({"script.txt": "eval(input())"}, "python").summary.total == 1
+
+
+def test_the_attack_path_in_javascript():
+    code = (
+        "app.get('/x', (req, res) => {\n"
+        "  const { id } = req.query;\n"
+        "  const sql = `SELECT * FROM users WHERE id = ${id}`;\n"
+        "  db.query(sql);\n"
+        "});\n"
+    )
+    finding = only(analyze({"a.js": code}))
+    assert [(step.line, step.label) for step in finding.path] == [(2, "source"), (3, "flows"), (4, "sink")]
+    assert finding.snippet == "db.query(sql);"
+
+
+def test_javascript_columns_count_characters_not_bytes():
+    code = "const name = 'é😀'; eval(location.hash)\n"
+    finding = only(analyze({"a.js": code}))
+    assert code[finding.column : finding.end_column] == "eval(location.hash)"
 
 
 def test_two_findings_of_one_rule_on_one_line_are_merged():

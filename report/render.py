@@ -17,7 +17,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from engine.links import cwe_url, owasp_url
 from engine.loader import default_rules
-from engine.models import Finding, Language, ScanResult, Severity
+from engine.core import LANGUAGE_NAMES
+from engine.models import Finding, ScanResult, Severity
 from engine.scoring import FORMULA, PENALTY
 
 from .compare import Comparison
@@ -40,7 +41,6 @@ CONFIDENCE_SCALE = [
     ("Medium", "The value is not constant, but where it comes from could not be proven."),
     ("Low", "The pattern matches, but little else supports it."),
 ]
-_LANGUAGE_NAMES = {Language.PYTHON: "Python", Language.C: "C"}
 _FOLDER = Path(__file__).resolve().parent
 
 
@@ -135,8 +135,8 @@ def _view(result: ScanResult) -> dict[str, object]:
         "top": top,
         "spent": points_spent(result),
         "lost": sum(PENALTY[finding.severity] for finding in findings),
-        "languages": ", ".join(_LANGUAGE_NAMES[language] for language in result.languages) or "none",
-        "language_names": {language.value: name for language, name in _LANGUAGE_NAMES.items()},
+        "languages": ", ".join(LANGUAGE_NAMES[language] for language in result.languages) or "none",
+        "language_names": {language.value: name for language, name in LANGUAGE_NAMES.items()},
         "rules": rules.rules,
         "rules_run": set(result.rules_run),
     }

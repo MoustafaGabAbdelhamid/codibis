@@ -1,0 +1,58 @@
+id: JS-SQLI-001
+name: SQL Injection
+language: javascript
+cwe: CWE-89
+owasp: "A05:2025 Injection"
+severity: Critical
+severity_reason: Remote, usually needs no login, and gives full read and write access to the database.
+kind: taint
+message: "{source} becomes part of the SQL text run by {sink}."
+sinks:
+  - call: ["*.query", "*.execute"]
+    arg: 0
+    receiver: &db '(?i)((^|[._])(c|con|cnx|db|dbh|tx|trx|pool|client|pg|sql|knex|sequelize|connection|conn)\d*|\w*(connection|conn|database|sqlite|mysql|postgres|pool|db))(\(\))?$'
+    evidence: &sql '(?is)\b(select\b.*\bfrom|insert\s+into|update\b.*\bset|delete\s+from|replace\s+into|create\s+(table|view|index)|drop\s+\w+|alter\s+table|where|order\s+by|union\s+select|pragma|truncate)\b'
+  # sqlite3 and better-sqlite3 use names that many other objects have too
+  - call: ["*.all", "*.get", "*.run", "*.each", "*.exec", "*.prepare"]
+    arg: 0
+    evidence: '(?is)^\W*(select\b.*\bfrom|insert\s+into|update\b.*\bset|delete\s+from|replace\s+into|create\s+(table|view|index)|drop\s|alter\s+table|pragma)\b'
+    evidence_required: true
+  - call: ["*.raw", "*.whereRaw", "*.havingRaw", "*.orderByRaw"]
+    arg: 0
+    receiver: '(?i)(^|[._])(knex|db|sequelize|trx|qb|query|builder)(\(\))?$|\(\)$'
+    receiver_required: true
+    autofix: false
+    note: "Use the bindings of knex: whereRaw('id = ?', [id])."
+  - call: ["*.$queryRawUnsafe", "*.$executeRawUnsafe"]
+    arg: 0
+    autofix: false
+    note: "Use prisma.$queryRaw`... WHERE id = ${id}` instead. It passes the values separately."
+sanitizers:
+  - call: [Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - call: ["*.escape", "*.escapeId", pg-format.literal, pg-format.ident]
+  - guard: allow_list
+  - guard: charset
+    danger: "'\";()=/*# \t\n"
+  - parameterized: true          # query(text, values) is safe
+origins: {param: built, other: built}
+explanation: >
+  The SQL statement is built by joining text with a value, so the database cannot
+  tell which part is the command and which part is data. Anything typed into that
+  value is read as SQL. A template string such as `... ${id}` only joins text; it does
+  not protect anything.
+exploit: >
+  Sending 1 OR 1=1 as the id turns "WHERE id = 1" into a condition that is always
+  true, so the query returns every row. A payload such as
+  1 UNION SELECT username, password FROM users reads other tables.
+impact: An attacker can read, change or delete any row in the database, and often log in as another user.
+fix: Use a parameterized query. Keep the SQL text constant and pass the values in a separate array, so the driver never treats them as SQL.
+example_vulnerable: |
+  db.query("SELECT * FROM users WHERE id = " + req.query.id);
+example_fixed: |
+  db.query("SELECT * FROM users WHERE id = ?", [req.query.id]);
+autofix:
+  strategy: parameterize_query
+  note: The placeholder is ? for mysql, mysql2 and SQLite, and $1, $2 for PostgreSQL.
+references:
+  - https://cwe.mitre.org/data/definitions/89.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html

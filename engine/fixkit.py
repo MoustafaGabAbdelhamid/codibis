@@ -1,4 +1,4 @@
-"""Shared pieces for the fix builders of both languages."""
+"""Shared pieces for the fix builders of all languages."""
 
 from __future__ import annotations
 

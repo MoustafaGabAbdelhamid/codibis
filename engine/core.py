@@ -18,6 +18,7 @@ from .decode import decode
 from .fixkit import FixPlan, NoFix, preview
 from .flow import Hit
 from .languages.c import CAnalysis
+from .languages.javascript import JavaScriptAnalysis
 from .languages.python import PythonAnalysis
 from .links import cwe_url
 from .loader import RuleSet, default_rules
@@ -39,7 +40,17 @@ from .suppress import read_suppressions
 
 log = logging.getLogger("codibis.engine")
 
-EXTENSIONS = {".py": Language.PYTHON, ".c": Language.C, ".h": Language.C}
+EXTENSIONS = {
+    ".py": Language.PYTHON,
+    ".c": Language.C,
+    ".h": Language.C,
+    ".js": Language.JAVASCRIPT,
+    ".mjs": Language.JAVASCRIPT,
+    ".cjs": Language.JAVASCRIPT,
+    ".jsx": Language.JAVASCRIPT,
+}
+LANGUAGE_NAMES = {Language.PYTHON: "Python", Language.C: "C", Language.JAVASCRIPT: "JavaScript"}
+SUPPORTED = "Python (.py), C (.c, .h) and JavaScript (.js, .mjs, .cjs, .jsx)"
 MAX_FILE_BYTES = 1_000_000
 FILE_TIMEOUT = 10.0
 SCAN_BUDGET = 120.0
@@ -50,7 +61,8 @@ MAX_SAME_LINE = 5
 CONTEXT_LINES = 2
 
 Files = Mapping[str, "str | bytes"] | Iterable[tuple[str, "str | bytes"]]
-Analysis = PythonAnalysis | CAnalysis
+Analysis = PythonAnalysis | CAnalysis | JavaScriptAnalysis
+ANALYZERS = {Language.PYTHON: PythonAnalysis, Language.C: CAnalysis, Language.JAVASCRIPT: JavaScriptAnalysis}
 
 
 def detect_language(path: str) -> Language | None:
@@ -68,8 +80,8 @@ def analyze(
 ) -> ScanResult:
     """Scan source files given as ``{path: content}`` or ``[(path, content), ...]``.
 
-    ``language`` is "auto" to go by file extension, or "python" or "c" to scan
-    only that language. A single file is always read as the chosen language,
+    ``language`` is "auto" to go by file extension, or a language
+    such as "python" to scan only that one. A single file is always read as the chosen language,
     whatever its name. ``timeout`` limits the seconds for one file, ``budget``
     the seconds for the whole scan.
     """
@@ -111,8 +123,14 @@ def analyze(
     return result
 
 
+def _is_minified(path: str) -> bool:
+    return path.lower().endswith((".min.js", ".min.mjs", ".min.cjs"))
+
+
 def _choose(path: str, language: LanguageChoice, single: bool) -> Language | None:
     detected = detect_language(path)
+    if _is_minified(path) and not single:
+        return None
     if language == "auto":
         return detected
     wanted = Language(language)
@@ -120,10 +138,12 @@ def _choose(path: str, language: LanguageChoice, single: bool) -> Language | Non
 
 
 def _unsupported(path: str, language: LanguageChoice) -> FileIssue:
-    if language != "auto" and detect_language(path) is not None:
-        message = f"Skipped, because only {language.capitalize()} files were selected."
+    if _is_minified(path):
+        message = "Skipped, because it is minified. Scan the original source instead."
+    elif language != "auto" and detect_language(path) is not None:
+        message = f"Skipped, because only {LANGUAGE_NAMES[Language(language)]} files were selected."
     else:
-        message = "Skipped, because only Python (.py) and C (.c, .h) files are supported."
+        message = f"Skipped, because only {SUPPORTED} files are supported."
     return FileIssue(file=path, kind="unsupported", message=message)
 
 
@@ -172,9 +192,8 @@ def scan_text(
 ) -> tuple[list[Finding], list[FileIssue]]:
     """Analyse one file and return its findings and problems."""
     source = SourceFile(path, text)
-    analyzer = PythonAnalysis if language is Language.PYTHON else CAnalysis
     deadline = Deadline(timeout)
-    analysis = analyzer(source, rules, deadline)
+    analysis = ANALYZERS[language](source, rules, deadline)
     hits, left_out = _select(analysis.hits, analysis)
     if left_out:
         message = f"Only the first {MAX_FINDINGS_PER_FILE:,} findings of this file are listed."
@@ -186,9 +205,8 @@ def scan_text(
 def mask_secrets(path: str, text: str, language: Language) -> str:
     """The same text with every recognised secret hidden, for output that others may read."""
     source = SourceFile(path, text)
-    analyzer = PythonAnalysis if language is Language.PYTHON else CAnalysis
     try:
-        analysis = analyzer(source, default_rules(), Deadline(FILE_TIMEOUT))
+        analysis = ANALYZERS[language](source, default_rules(), Deadline(FILE_TIMEOUT))
     except ScanTimeout:
         return "(hidden, because the file could not be checked for secrets)"
     builder = _FindingBuilder(source, analysis, Deadline(FILE_TIMEOUT))
@@ -239,7 +257,6 @@ class _FindingBuilder:
 
     def build(self, hit: Hit) -> Finding:
         rule, sink, shown = hit.rule, hit.sink, self.shown
-        in_c = self.analysis.language is Language.C
         line, column, end_line, end_column = self.analysis.span(hit)
         snippet = self.hide(shown.snippet(line, end_line))
         first = max(1, line - CONTEXT_LINES)
@@ -254,8 +271,7 @@ class _FindingBuilder:
         if sink is not None and sink.note:
             message = f"{message} {sink.note}"
         fix = self._autofix(hit)
-        vulnerable = rule.example_vulnerable_c if in_c and rule.example_vulnerable_c else rule.example_vulnerable
-        fixed = rule.example_fixed_c if in_c and rule.example_fixed_c else rule.example_fixed
+        vulnerable, fixed = rule.examples(self.analysis.language)
         finding = Finding(
             id=_identity(self.source.path, rule.id, line, column, snippet),
             rule_id=rule.id,

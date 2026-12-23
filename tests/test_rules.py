@@ -13,6 +13,7 @@ from engine.models import STRATEGIES, Language
 
 RULES = default_rules().rules
 GOLDEN = golden_files()
+SUFFIXES = {Language.PYTHON: ".py", Language.C: ".c", Language.JAVASCRIPT: ".js"}
 
 
 def findings_of(sample: str) -> list[tuple[int, str, str]]:
@@ -28,13 +29,13 @@ def test_sample_matches_its_golden_file(golden):
 
 
 def test_every_sample_has_a_golden_file():
-    samples = {p.relative_to(SAMPLES).as_posix() for p in SAMPLES.rglob("*") if p.suffix in {".py", ".c"}}
+    samples = {p.relative_to(SAMPLES).as_posix() for p in SAMPLES.rglob("*") if p.suffix in SUFFIXES.values()}
     assert samples == {item["sample"] for item in GOLDEN}
 
 
-def test_there_are_twelve_rules_of_eleven_types_and_three_notes():
+def test_there_are_seventeen_rules_of_eleven_types_and_three_notes():
     main = [rule for rule in RULES if not rule.hardening]
-    assert len(main) == 12
+    assert len(main) == 17
     assert len({rule.name for rule in main}) == 11
     assert len(RULES) - len(main) == 3
 
@@ -44,17 +45,17 @@ class TestEveryRule:
     def test_has_three_samples_per_language(self, rule):
         folder = rule.id.rsplit("-", 1)[0].lower()
         for language in rule.language:
-            suffix = "py" if language is Language.PYTHON else "c"
+            suffix = SUFFIXES[language]
             for kind in ("vulnerable", "fixed", "safe_lookalike"):
-                name = f"{language.value}/{folder}/{kind}.{suffix}"
+                name = f"{language.value}/{folder}/{kind}{suffix}"
                 assert (SAMPLES / name).is_file(), name
                 assert (EXPECTED / f"{name}.json").is_file(), name
 
     def test_detects_its_vulnerable_sample_and_nothing_else(self, rule):
         folder = rule.id.rsplit("-", 1)[0].lower()
         for language in rule.language:
-            suffix = "py" if language is Language.PYTHON else "c"
-            found = {rule_id for _, rule_id, _ in findings_of(f"{language.value}/{folder}/vulnerable.{suffix}")}
+            suffix = SUFFIXES[language]
+            found = {rule_id for _, rule_id, _ in findings_of(f"{language.value}/{folder}/vulnerable{suffix}")}
             assert found == {rule.id}
 
     def test_carries_the_required_text(self, rule):
@@ -111,6 +112,34 @@ def test_the_c_examples_are_true(rule):
 
     assert rule.id in scan(vulnerable)
     assert rule.id not in scan(fixed)
+
+
+@pytest.mark.parametrize("rule", [r for r in RULES if Language.JAVASCRIPT in r.language], ids=lambda rule: rule.id)
+def test_the_javascript_examples_are_true(rule):
+    def scan(example: str) -> set[str]:
+        code = (
+            'const { exec, execFile } = require("child_process");\nconst crypto = require("crypto");\n'
+            'const fs = require("fs");\nconst path = require("path");\n'
+            f"function view(req, res) {{\n{example}\n}}\n"
+        )
+        result = analyze({"example.js": code})
+        assert result.errors == []
+        return {f.rule_id for f in result.findings}
+
+    vulnerable, fixed = rule.examples(Language.JAVASCRIPT)
+    assert rule.id in scan(vulnerable)
+    assert rule.id not in scan(fixed)
+
+
+def test_javascript_functions_mean_nothing_in_the_other_languages():
+    """``escape()`` of a JavaScript driver must not change how Python code is read or fixed."""
+    rules = default_rules()
+    for name in ("db.escape", "encodeURIComponent", "parseInt"):
+        assert rules.sanitized_by_call(name, javascript=True)
+        assert not any(rule.startswith("JS-") for rule in rules.sanitized_by_call(name))
+    for guard in ("allow_list", "charset", "contained_path"):
+        assert {rule.split("-")[0] for rule in rules.guarded(guard, javascript=True)} == {"JS"}
+        assert "JS" not in {rule.split("-")[0] for rule in rules.guarded(guard)}
 
 
 def test_every_strategy_in_the_model_is_used_by_a_rule():
