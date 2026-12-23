@@ -538,7 +538,11 @@ def test_c_fix_keeps_the_output_and_bounds_long_input(name: str, workplace: Path
     assert (got.stdout, got.returncode) == (expected.stdout, expected.returncode), got.stderr
     long = "%x%x%n" + "A" * 300
     attack = [long] if arguments else [], f"5 {long}\n" if name == "scanf" else long + "\n"
-    assert name == "secret" or start(before, *attack).returncode != 0  # the original crashes
+    if name != "secret":
+        broken = start(before, *attack)
+        # The original crashes. On Windows, printf() stops at %n instead, after it has printed values from memory.
+        leaked = name == "printf" and long not in broken.stdout
+        assert broken.returncode != 0 or leaked, broken.stdout
     result = start(after, *attack)
     assert result.returncode == 0, result.stderr  # writing past a buffer would stop the program
 
