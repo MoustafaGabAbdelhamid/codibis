@@ -17,7 +17,7 @@ from ...flow import PARAM, Hit, Taint
 from ...models import Confidence
 from .lexer import IDENT, STRING, Token
 from .parser import Function, Range
-from .state import CValue, State, join, merge
+from .state import CValue, Scope, State, join, merge
 
 if TYPE_CHECKING:
     from .checks import CCall, CFlow
@@ -159,6 +159,7 @@ class CCallFollower:
         start = len(flow.hits)
         flow.function, flow._breaks, flow._continues, flow._gotos, flow._checked, flow._seen = function, [], [], {}, [], set()
         self.frames.append(frame)
+        flow._scopes.append(Scope())
         try:
             if not flow.walk(function.body, state):
                 frame.exits.append(state)
@@ -167,6 +168,7 @@ class CCallFollower:
             return None
         finally:
             self.frames.pop()
+            flow._scopes.pop()
             flow.function, flow._statement, flow._breaks, flow._continues, flow._gotos, flow._checked, flow._seen = kept
         if not frame.exits:
             return Outcome(CValue(), {}, returns=False)
@@ -202,6 +204,11 @@ class CCallFollower:
         del flow.hits[start:]
         if not possible:
             return
+        names = {parameter.name for parameter in function.params}
+        if not any(v.freed and re.split(r"[.\[]", key, maxsplit=1)[0] in names for after in possible for key, v in after.items()):
+            for key, value in list(state.items()):  # if (load(&text)) return 1; load() frees the text only when it fails
+                if value.freed is not None and value.freed.index == call.index:
+                    state[key] = replace(value, freed=None)
         final = possible[0]
         for other in possible[1:]:
             merge(final, other)
@@ -307,7 +314,9 @@ class CCallFollower:
         return [
             hit
             for hit in hits
-            if hit.confidence is Confidence.HIGH and not hit.extra.get("only_params") or not any(origin[1:] in closed for origin in hit.extra.get("params", ()))  # type: ignore[attr-defined]
+            if hit.confidence is Confidence.HIGH and not hit.extra.get("only_params")
+            or getattr(hit.arg, "name", "") == "vsprintf" and hit.sink and hit.sink.dst is not None  # the values behind "..." are not followed
+            or not any(origin[1:] in closed for origin in hit.extra.get("params", ()))  # type: ignore[attr-defined]
         ]
 
 

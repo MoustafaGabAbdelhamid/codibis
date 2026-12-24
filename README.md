@@ -172,9 +172,12 @@ On the blind sets, 7 of the 8 problems that version 1.0 missed in set 3 are now 
 In the second half, which was scanned only after the fixes for the first half, Codibis found 33 of 57 problems on the first run and Bandit 17.
 Now it finds 67 of all 114, Bandit 35. It misses most problems where the dangerous value is only a parameter of a function: [details](docs/evaluation/real-python-code.md).
 
-**Real code without known problems.** In 336,545 lines of C from 20 Python packages, the three new C rules gave 4 reports, and by our reading all 4 are real mistakes:
-[details](docs/evaluation/real-c-code.md). In Python's standard library (540 files, 278,201 lines, without its tests and IDLE)
-Codibis gives 9 reports with High and 127 with Medium confidence.
+**Real C packages.** Of 69 published memory problems in packages from PyPI, npm and RubyGems, Codibis finds 6 and Flawfinder 14, but Flawfinder gives 495 reports in these files and Codibis 35.
+The 6 are all the copies without a size check and the one format string problem. The other 63 are wrong size calculations or freed memory shared by several functions, and Codibis finds none of them.
+In 745,615 other lines of C from 25 packages it gives 69 reports. We read the 33 with High confidence or about freed memory: 9 are right, 7 need an extremely long folder name, 17 are wrong.
+In psutil 7.2.2 four reports about freed memory are real mistakes: [details](docs/evaluation/real-c-code.md).
+
+**Python's standard library.** In 540 files with 278,201 lines (without its tests and IDLE) Codibis gives 9 reports with High and 127 with Medium confidence.
 
 A live scan of an 80-line file takes about 12 ms, a project with 200 files about 0.6 seconds.
 All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/results.md).
@@ -276,7 +279,7 @@ Codibis scans its own code without a finding.
 * C-VALID-001 looks for an upper limit. A missing check for negative numbers alone is not reported.
 * A function that only hands its parameter on, such as `def load(url): return requests.get(url)`, is not reported when nothing in the file calls it with input.
 * Code that builds names while it runs (`getattr`, reflection) cannot be followed.
-* In C, the size of a buffer behind a pointer is not known.
+* In C, the size of a buffer behind a pointer is not known, and wrong calculations of a size or an index are not looked for. Most published memory problems in C packages are of this kind.
 * A check that Codibis does not know can cause a false alarm. Use `sca-ignore` for it.
 * Not covered: other languages, race conditions, missing login checks and mistakes in the design of a program.
 * No findings does not mean that the code is secure.

@@ -23,7 +23,7 @@ from .calls import CCallFollower, parameters_of
 from .lexer import CHAR, IDENT, NUMBER, PUNCT, STRING, Token
 from .parser import CHAR_TYPES, KEYWORDS, TYPE_SIZES, TYPE_WORDS, CParser, Declarator, Function, ParsedC, Range, Stmt, evaluate
 from .memory import MemoryChecks
-from .state import CONSTANT, NOTHING, CValue, State, join, limited, merge
+from .state import CONSTANT, NOTHING, CValue, Scope, State, join, limited, merge
 from .state import NUMBER as ANY_NUMBER
 
 log = logging.getLogger("codibis.engine")
@@ -31,7 +31,7 @@ log = logging.getLogger("codibis.engine")
 RETURN_MACRO = re.compile(r"(^|_)RETURN(_|$)")
 STOPPERS = frozenset(
     """exit _exit _Exit abort quick_exit longjmp err errx die fatal usage __builtin_trap Py_FatalError
-    rb_raise rb_enc_raise rb_exc_raise rb_sys_fail rb_bug rb_fatal rb_memerror rb_notimplement rb_throw rb_jump_tag""".split()
+    rb_raise rb_enc_raise rb_exc_raise rb_sys_fail rb_bug rb_fatal rb_memerror rb_notimplement rb_throw rb_jump_tag croak Perl_croak""".split()
 )
 SAME_TEXT = frozenset("strdup strndup strchr strrchr strstr strcasestr strtok strtok_r basename dirname".split())
 TRANSLATORS = frozenset("_ gettext dgettext dcgettext ngettext N_ T_".split())
@@ -102,6 +102,7 @@ class CFlow:
         self.function: Function | None = None
         self._seen: set[tuple[str, int]] = set()
         self._breaks: list[list[State]] = []
+        self._scopes = [Scope()]  # the open blocks
         self._continues: list[list[State]] = []
         self._gotos: dict[str, State] = {}  # what holds where a goto jumps to its label
         self._checked: list[set[str]] = []
@@ -131,17 +132,27 @@ class CFlow:
             self.deadline.check()
             for item in self.parser.declarators(*span):
                 self._declare(item, shared)
-        self.calls.globals = {re.split(r"[.\[]", key, maxsplit=1)[0] for key in shared}
+        self.calls.globals = {re.split(r"[.\[]", key, maxsplit=1)[0] for key in shared} | self._named_with_struct()
         for function in self.parsed.functions:
             self.function = function
             state = dict(shared)
             self._bind_parameters(function, state)
-            self._breaks, self._continues, self._checked, self._gotos = [], [], [], {}
+            self._breaks, self._continues, self._checked, self._gotos, self._scopes = [], [], [], {}, [Scope()]
             try:
                 self.walk(function.body, state)
             except RecursionError:
                 self.failed.append((f"{function.name}()", function.line))
         return self.calls.settle(self.hits, self.source.used_elsewhere)
+
+    def _named_with_struct(self) -> set[str]:
+        """Global variables that are declared together with their type: ``struct { ... } server, *current;``."""
+        names: set[str] = set()
+        for low, high in self.parsed.globals:
+            closing = next((index for index in range(high - 1, low, -1) if self.tokens[index].text == "}"), None)
+            if closing is not None and self.tokens[low].text != "typedef" and "=" not in {t.text for t in self.tokens[low:closing]}:
+                parts = self.parser.split(closing + 1, high, ",")
+                names.update(t.text for part in parts for t in self.tokens[slice(*part)][:3] if t.kind == IDENT)
+        return names
 
     def _bind_parameters(self, function: Function, state: State) -> None:
         for parameter in function.params:
@@ -187,17 +198,35 @@ class CFlow:
                 self.failed_lines.add(line)
         return ended
 
+    def _inside(self, body: list[Stmt], state: State) -> bool:
+        """Walk a block in braces. A variable declared in it hides one of the same name only there."""
+        labels = frozenset(self.tokens[stmt.span[0]].text for stmt in body if stmt.kind == "target")
+        self._scopes.append(Scope(labels=labels))
+        try:
+            ended = self.walk(body, state)
+        finally:
+            scope = self._scopes.pop()
+        self._uncover(scope, state)
+        return ended
+
+    @staticmethod
+    def _uncover(scope: Scope, state: State) -> None:
+        for name, outside in scope.hidden.items():
+            for known in [key for key in state if key == name or key.startswith((name + ".", name + "["))]:
+                del state[known]
+            state.update(outside)
+
     def _step(self, stmt: Stmt, state: State) -> bool:
         if stmt.kind == "expr":
             return self._expression(stmt.span, state)
         if stmt.kind == "block":
-            return self.walk(stmt.body, state)
+            return (self._inside if self.tokens[stmt.span[0]].text == "{" else self.walk)(stmt.body, state)
         if stmt.kind == "if":
             return self._if(stmt, state)
         if stmt.kind == "while":
             self._loop(stmt, state)
         elif stmt.kind == "switch":
-            self._switch(stmt, state)
+            return self._switch(stmt, state)
         elif stmt.kind == "return":
             self._statement = stmt.span
             value = self.value(*stmt.span, state)
@@ -215,10 +244,15 @@ class CFlow:
             return True
         elif stmt.kind == "goto":
             label = self.tokens[stmt.span[0]].text
+            there = dict(state)
+            for scope in reversed(self._scopes):
+                if scope.labels is None or label in scope.labels:
+                    break
+                self._uncover(scope, there)
             if label in self._gotos:
-                merge(self._gotos[label], state)
+                merge(self._gotos[label], there)
             else:
-                self._gotos[label] = dict(state)
+                self._gotos[label] = there
             return True
         return False
 
@@ -246,13 +280,14 @@ class CFlow:
             self.value(*cond, rest)
             inside = dict(rest)
             self.refine(*cond, True, inside)
-            if not self.walk(stmt.body, inside):
+            within = self._inside if cond[0] < cond[1] else self.walk  # #if opens no block
+            if not within(stmt.body, inside):
                 states.append(inside)
             self.refine(*cond, False, rest)
             if len(stmt.orelse) != 1 or stmt.orelse[0].kind != "if":
                 break
             stmt = stmt.orelse[0]  # else if: a loop, so a long chain needs no deep recursion
-        if not self.walk(stmt.orelse, rest):
+        if not within(stmt.orelse, rest):
             states.append(rest)
         state.clear()
         state.update(states[0] if states else rest)
@@ -275,7 +310,7 @@ class CFlow:
                 self.value(*cond, inner)
                 merge(state, inner)
                 self.refine(*cond, True, inner)
-            again = [] if self.walk(stmt.body, inner) else [inner]
+            again = [] if self._inside(stmt.body, inner) else [inner]
             again += self._continues[-1]
             self._continues[-1] = []
             for following in again:
@@ -308,31 +343,41 @@ class CFlow:
                 taints = tuple(replace(t, cleared=t.cleared | cleared) for t in original.taints)
                 state[value.alias] = replace(original, taints=taints)
 
-    def _switch(self, stmt: Stmt, state: State) -> None:
+    def _switch(self, stmt: Stmt, state: State) -> bool:
         cond = stmt.cond or (0, 0)
         self._statement = cond
         self.value(*cond, state)
         before = dict(state)
         self._breaks.append([])
-        alive = False
+        alive = complete = False  # complete: with "default" one of the cases always runs
         current = dict(before)
         for child in stmt.body:
             if child.kind == "label":
+                complete = complete or self.tokens[child.span[0]].text == "default"
                 fresh = dict(before)
                 if alive:
                     merge(fresh, current)
                 current, alive = fresh, True
             elif alive and self.walk([child], current):
                 alive = False
-        merge(state, current)
-        for other in self._breaks.pop():
+        ends = ([current] if alive else []) + self._breaks.pop()
+        if complete and not ends:
+            return True
+        if complete:
+            state.clear()
+            state.update(ends.pop(0))
+        for other in ends:
             merge(state, other)
+        return False
 
     # ----------------------------------------------------------------------
     # Declarations and assignments
     # ----------------------------------------------------------------------
 
     def _declare(self, item: Declarator, state: State) -> None:
+        if item.name not in self._scopes[-1].hidden:
+            outside = {key: value for key, value in state.items() if re.split(r"[.\[]", key, maxsplit=1)[0] == item.name}
+            self._scopes[-1].hidden[item.name] = outside
         (self._pointers.add if item.pointer else self._pointers.discard)(item.name)
         text = item.base in CHAR_TYPES - {"wchar_t", "TCHAR"} and item.pointer != bool(item.sizes) and len(item.sizes) < 2
         stars = sum(token.text == "*" for token in self.tokens[max(item.index - 2, 0) : item.index])
@@ -1362,6 +1407,8 @@ class CFlow:
         left, right = (low, position), (position + 1, high)
         if operator in {"==", "!="}:
             equal = (operator == "==") == truth
+            if not equal and self.memory.differs(left, right, state):
+                return
             for side, other in ((left, right), (right, left)):
                 number = 0 if self.memory.is_null(*other) else self.value(*other, self._again(state)).number
                 if number == 0:

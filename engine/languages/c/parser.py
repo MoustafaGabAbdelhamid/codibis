@@ -243,9 +243,10 @@ class CParser:
                 body, following = self._single(index + 1, high)
                 return Stmt("block", (index, following), body=body), following
             if text in {"case", "default"}:
+                start = index
                 while index < high and self.tokens[index].text != ":":
                     index += 1
-                return Stmt("label"), index + 1
+                return Stmt("label", (start, index)), index + 1
             if index + 1 < high and self.tokens[index + 1].text == ":" and text not in KEYWORDS:
                 return Stmt("target", (index, index + 1)), index + 2
             if text == "goto" and index + 1 < high:
@@ -260,6 +261,9 @@ class CParser:
                 if closing + 1 < high and self.tokens[closing + 1].text == "{":
                     body, following = self._single(closing + 1, high)
                     return Stmt("while", (index, following), cond=(index + 2, closing), body=body), following
+            following = closing + 1 if index + 1 < high and self.tokens[index + 1].text == "(" else index + 1
+            if text.isupper() and following < high and self.tokens[following].text in {"goto", "return", "break", "continue", "if"}:
+                return Stmt("expr", (index, following)), following  # a macro without a semicolon
         end = self._end(index, high)
         return Stmt("expr", (index, end)), end + 1
 

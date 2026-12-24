@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from ...flow import SOURCE, Taint, merge_taints
 
@@ -58,6 +58,14 @@ NOTHING = CValue()
 CONSTANT = CValue(literal=True)
 NUMBER = CValue(numeric=True)
 State = dict[str, CValue]
+
+
+@dataclass(slots=True)
+class Scope:
+    """A block in braces: what the names that are declared in it meant outside, and the ``goto`` targets in it."""
+
+    hidden: dict[str, State] = field(default_factory=dict)
+    labels: frozenset[str] | None = None  # None: the whole function
 
 
 def _largest(a: int | None, b: int | None) -> int | None:

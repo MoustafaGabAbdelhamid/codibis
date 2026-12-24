@@ -1886,6 +1886,21 @@
     #include <stdlib.h>
     #include <string.h>
     char *copy(char *f, int extra) { char *t = malloc(strlen(f) + extra); strcpy(t, f); return t; }
+- name: vsprintf in a private function that is called with a constant format
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdarg.h>
+    #include <stdio.h>
+    static void warnf(const char *fmt, ...) {
+        char buf[128];
+        va_list ap;
+        va_start(ap, fmt);
+        vsprintf(buf, fmt, ap);
+        va_end(ap);
+        fputs(buf, stderr);
+    }
+    int main(int argc, char **argv) { if (argc > 1) { warnf("cannot open %s", argv[1]); } return 0; }
 - name: free inside a condition happens once
   expect: []
   code: |
@@ -1899,3 +1914,120 @@
     #include <stdlib.h>
     static int drop(char *p) { free(p); return 1; }
     int main(void) { char *p = malloc(4); if (drop(p) == 1) free(p); return 0; }
+- name: variable of an inner block hides the outer one
+  expect: []
+  code: |
+    #include <stdlib.h>
+    char *pick(int k) {
+        char *buf = first();
+        if (k) { char *buf = malloc(4); free(buf); }
+        return buf;
+    }
+- name: freed without an inner variable
+  expect:
+  - C-UAF-001:Medium
+  code: |
+    #include <stdlib.h>
+    char *pick(int k) {
+        char *buf = first();
+        if (k) { free(buf); }
+        return buf;
+    }
+- name: goto leaves a block with a variable of the same name
+  expect: []
+  code: |
+    #include <stdlib.h>
+    char *pick(int k) {
+        char *buf = first();
+        if (k) { char *buf = malloc(4); free(buf); goto end; }
+        puts(buf);
+    end:
+        return buf;
+    }
+- name: variable of a loop body is new in every round
+  expect: []
+  code: |
+    #include <stdlib.h>
+    void rounds(int n) {
+        while (n--) {
+            char *part = 0;
+            if (skip(n)) goto next;
+            part = malloc(8);
+    next:
+            if (part) free(part);
+        }
+    }
+- name: macro without a semicolon before goto
+  expect: []
+  code: |
+    #include <stdlib.h>
+    void send_it(int k) {
+        char *b = malloc(3);
+        if (k) { free(b); GIVE_BACK goto out; }
+        if (k > 3) { free(b); GIVE(2) goto out; }
+        free(b);
+    out:
+        puts("done");
+    }
+- name: pointers that were compared are not the same
+  expect: []
+  code: |
+    #include <stdlib.h>
+    static void log_it(char *msg, int n) {
+        char *now = msg;
+        while (n--) { char *next = encode(now); if (now != msg) free(now); now = next; }
+        if (now != msg) { free(now); }
+    }
+    void twice(char *m) { log_it(m, 3); log_it(m, 4); puts(m); }
+- name: switch where the default returns
+  expect: []
+  code: |
+    #include <stdlib.h>
+    char *convert(char *in, int n) {
+        char *buf = malloc(8);
+        while (n > 0) {
+            switch (step(in)) {
+            case 1: n = 0; buf[0] = 0; break;
+            default: free(buf); return NULL;
+            }
+        }
+        return buf;
+    }
+- name: switch where every case frees
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdlib.h>
+    void drop(char *p, int k) {
+        switch (k) { case 1: free(p); break; default: free(p); }
+        free(p);
+    }
+- name: function that frees only when it fails
+  expect: []
+  code: |
+    #include <stdlib.h>
+    static int load(char **out, int n) { *out = malloc(n); if (fill(*out)) { free(*out); return 1; } return 0; }
+    void show(void) { char *t = 0; if (load(&t, 5)) return; puts(t); free(t); }
+- name: function that always frees
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdlib.h>
+    static int eat(char *t) { free(t); return 0; }
+    void show(char *t) { if (eat(t)) return; puts(t); }
+- name: item taken out of a global list
+  expect: []
+  code: |
+    #include <stdlib.h>
+    struct client { struct client *next; int fd; };
+    struct { struct client *head; } all;
+    static void drop(struct client *c) { struct client *n = c->next; if (c == all.head) { all.head = n; } free(c); }
+    void round_trip(void) {
+        for (;;) {
+            struct client *c = all.head;
+            while (c) {
+                if (broken(c->fd)) { struct client *n = c->next; drop(c); c = n; continue; }
+                c = c->next;
+            }
+        }
+    }
