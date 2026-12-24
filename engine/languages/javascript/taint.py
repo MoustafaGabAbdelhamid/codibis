@@ -860,7 +860,7 @@ class JavaScriptFlow:
         carried = merge_taints(*(value.taints for value in values))
         if name == "require" and values and isinstance(values[0].const, str):
             return Value(refs=(known.module_name(values[0].const),))
-        if name in {"util.promisify", "promisify"} and values:
+        if name in known.PROMISIFY and values:
             return values[0]
         if method in known.RESPONSE_CHAIN and receiver is not None and receiver.refs[:1] == ("res",):
             return receiver

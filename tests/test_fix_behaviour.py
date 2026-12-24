@@ -18,6 +18,7 @@ import sqlite3
 import subprocess
 import sys
 import textwrap
+import time
 from pathlib import Path
 
 import pytest
@@ -175,10 +176,15 @@ def programs(workplace: Path) -> None:
     Path("fail.py").write_text(log + "sys.exit(3)\n", encoding="utf-8")
 
 
-def started() -> list[list[str]]:
-    """The arguments of every program start since the last call."""
+def started(expected: int = 0) -> list[list[str]]:
+    """The arguments of every program start since the last call. Waits for programs in the background."""
     log = Path("log.txt")
-    lines = log.read_text().splitlines() if log.exists() else []
+    end = time.monotonic() + 10
+    while True:
+        lines = log.read_text().splitlines() if log.exists() else []
+        if len(lines) >= expected or time.monotonic() > end:
+            break
+        time.sleep(0.02)
     log.unlink(missing_ok=True)
     return [json.loads(line) for line in lines]
 
@@ -194,7 +200,7 @@ def test_command_fix_starts_the_same_program_and_only_that(name: str, programs: 
         assert before[1]
     attack = "x & python show.py injected"
     visit(code, attack)
-    assert ["injected"] in started()
+    assert ["injected"] in started(expected=2)  # "&" starts the first program in the background
     visit(fixed, attack)
     calls = started()
     assert ["injected"] not in calls and len(calls) == 1

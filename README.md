@@ -141,9 +141,7 @@ os.system(command)  # sca-ignore: CWE-78 command comes from our own config file
 
 ## How well it works
 
-These measurements cover Python and C. JavaScript is newer and has not had a blind test yet.
-
-Measured on 114 files. A separate AI assistant wrote and labelled them without having seen the tool. All numbers are from the first contact with the code:
+**Python and C.** Measured on 114 files. A separate AI assistant wrote and labelled them without having seen the tool. All numbers are from the first contact with the code:
 
 | Test set | Codibis | Bandit (Python files) | Flawfinder (C files) |
 |---|---|---|---|
@@ -155,6 +153,23 @@ All three sets together: precision 94.0%, recall 89.2%. In Python's standard lib
 it gives 3 reports with High and 135 with Medium confidence.
 A live scan of an 80-line file takes about 10 ms, a project with 200 files about half a second.
 All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/results.md).
+
+**JavaScript.** Measured in another way, on 123 real npm packages with a published security problem, so the numbers cannot be compared with the table above.
+The packages were written by their own authors. An AI assistant (Claude, which also wrote the JavaScript part) marked the dangerous lines from the published advisories before the scan ran.
+"Found" means that the right problem is named on the line of the dangerous call. All numbers are from the first contact with the package:
+
+| Test set | Codibis | [njsscan](https://github.com/ajinabraham/njsscan) |
+|---|---|---|
+| Set 1, 74 packages | 46 found | 19 found (23) |
+| Set 2, 49 other packages, after fixing what set 1 showed | 35 found | 16 found (17) |
+| Both, data and dangerous call in one function | 66 of 75 | 30 of 75 |
+| Both, data passes through another function first | 15 of 34 | 5 of 34 |
+| Both, no dangerous call that a rule could name | 0 of 14 | 0 of 14 |
+| Repaired version still reported | 14 of 32, all with Medium confidence | 2 of 32 |
+
+In brackets: every report of the right kind in the same file counts, because njsscan often names an earlier line.
+Libraries take their data as function parameters. Codibis reports these with Medium confidence and njsscan does not, which explains most of the difference in both directions.
+`python tests/real_packages/run.py` repeats the measurement of Codibis. It downloads the packages and only reads them.
 
 ## How it works
 
@@ -175,7 +190,7 @@ All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/r
 | `cli/` | The `sca` command |
 | `report/` | HTML, JSON and SARIF reports |
 | `samples/` | Vulnerable, fixed and safe look-alike code for every rule. **Insecure on purpose, do not run it** |
-| `tests/` | Tests, expected results and the blind test sets |
+| `tests/` | Tests, expected results, the blind test sets and the list of npm packages |
 | `docs/` | Report, slides, demo script, checklists, evaluation |
 
 ### Add a rule

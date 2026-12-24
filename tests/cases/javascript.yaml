@@ -312,3 +312,9 @@
   expect: []
   code: |
     $("<div></div>").text(location.hash.slice(1)).appendTo("body");
+- name: exec() turned into a promise by a library
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const Promise = require("promise");
+    const exec = Promise.denodeify(require("child_process").exec);
+    exports.power = mode => exec("/usr/sbin/oled power " + mode);
