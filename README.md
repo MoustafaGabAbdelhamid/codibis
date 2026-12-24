@@ -6,8 +6,8 @@ The name joins *code* and *ibis*, the bird of Thoth, the Egyptian god of writing
 
 ![The web app shows how a value from the visitor reaches an SQL query](docs/images/web-finding.png)
 
-* **26 rules**: 23 main rules for 16 kinds of vulnerabilities, plus 3 small hardening notes. All are mapped to CWE and OWASP Top 10:2025.
-* **It follows data** from where it comes in to where it does damage, also from one function to another in the same Python or C file, and shows that path. Code that checks or escapes its input stays clean.
+* **28 rules**: 25 main rules for 16 kinds of vulnerabilities, plus 3 small hardening notes. All are mapped to CWE and OWASP Top 10:2025.
+* **It follows data** from where it comes in to where it does damage, also from one function to another in the same file, and shows that path. Code that checks or escapes its input stays clean.
 * **Fixes are checked.** A fix counts only if the problem is gone, nothing new appeared and the file still parses. If a fix changes what your program accepts, you see a warning first.
 * **Only what is new.** In an older project, a baseline hides the known problems, so a build fails only for new ones.
 * **Live.** The web editor and VS Code mark problems while you type.
@@ -122,6 +122,7 @@ More in [vscode-extension/README.md](vscode-extension/README.md).
 | PY-PATH-001 | Path Traversal | 22 | Python | High | yes |
 | JS-XSS-001 | Cross-Site Scripting | 79 | JavaScript | High | yes |
 | JS-PATH-001 | Path Traversal | 22 | JavaScript | High | advice only |
+| JS-SSRF-001 | Server-Side Request Forgery | 918 | JavaScript | High | advice only |
 | C-FMT-001 | Format String | 134 | C | High | yes |
 | C-UAF-001 | Use After Free | 416 | C | High | advice only |
 | C-DFREE-001 | Double Free | 415 | C | High | yes |
@@ -129,14 +130,15 @@ More in [vscode-extension/README.md](vscode-extension/README.md).
 | ALL-SECRET-001 | Hardcoded Credentials | 798 | all | High | yes |
 | ALL-CRYPTO-001 | Weak Cryptography | 327, 328 | all | Medium | yes, with a warning |
 | PY-REDIR-001 | Open Redirect | 601 | Python | Medium | advice only |
+| JS-REDIR-001 | Open Redirect | 601 | JavaScript | Medium | advice only |
 | PY-VALID-001 | Improper Input Validation | 20 | Python | Medium | yes, with a warning |
 | PY-TLS-001 | TLS certificate check disabled | 295 | Python | Low | yes |
 | PY-RANDOM-001 | Predictable random value | 330 | Python | Low | yes |
 | PY-DEBUG-001 | Debug mode enabled | 489 | Python | Low | yes |
 
 **JavaScript** means `.js`, `.mjs`, `.cjs` and `.jsx` files: Node.js servers (Express, Koa, the `http` module, AWS Lambda) and code in the browser.
-TypeScript, scripts inside HTML files and minified libraries (`.min.js`) are not scanned. Values are followed inside one function and the callbacks in it,
-not from one function to another. Not covered in JavaScript: NoSQL injection, prototype pollution, server-side request forgery, open redirects and slow regular expressions.
+TypeScript, scripts inside HTML files and minified libraries (`.min.js`) are not scanned. Values are followed through callbacks and through calls to functions
+and methods of the same file, not from one file to another. Not covered in JavaScript: NoSQL injection, prototype pollution and slow regular expressions.
 
 **Confidence.** High: a known input reaches the dangerous call unprotected, or the call is always unsafe.
 Medium: the value is not constant, but its origin is not known. Low: only the pattern matches.
@@ -173,21 +175,25 @@ Codibis gives 9 reports with High and 127 with Medium confidence.
 A live scan of an 80-line file takes about 12 ms, a project with 200 files about 0.6 seconds.
 All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/results.md).
 
-**JavaScript.** Measured in another way, on 123 real npm packages with a published security problem, so the numbers cannot be compared with the table above.
+**JavaScript.** Measured in another way, on 214 real npm packages with a published security problem, so the numbers cannot be compared with the table above.
 The packages were written by their own authors. An AI assistant (Claude, which also wrote the JavaScript part) marked the dangerous lines from the published advisories before the scan ran.
-"Found" means that the right problem is named on the line of the dangerous call. All numbers are from the first contact with the package:
+"Found" means that the right problem is named on the line of the dangerous call. "First contact" is the result on packages that Codibis had never seen.
+Between two sets, general causes of the misses were fixed, so the last column shows what those fixes did for packages that are already known:
 
-| Test set | Codibis | [njsscan](https://github.com/ajinabraham/njsscan) |
-|---|---|---|
-| Set 1, 74 packages | 46 found | 19 found (23) |
-| Set 2, 49 other packages, after fixing what set 1 showed | 35 found | 16 found (17) |
-| Both, data and dangerous call in one function | 66 of 75 | 30 of 75 |
-| Both, data passes through another function first | 15 of 34 | 5 of 34 |
-| Both, no dangerous call that a rule could name | 0 of 14 | 0 of 14 |
-| Repaired version still reported | 14 of 32, all with Medium confidence | 2 of 32 |
+| Test set | A dangerous call exists | Found at first contact | [njsscan](https://github.com/ajinabraham/njsscan) | Found by this version |
+|---|---|---|---|---|
+| Set 1, 74 packages, drawn from a list of 480 names | 64 | 46 | 19 (23) | 58 |
+| Set 2, 49 packages, drawn from the same list | 45 | 35 | 16 (17) | 38 |
+| Set 3, 50 packages, drawn from all npm advisories | 25 | 12 | 5 | 18 |
+| Set 4, 41 packages, also from all npm advisories | 20 | 6 | 3 | 11 |
+| Repaired version still reported | | 18 of 60 | 4 of 60 | 21 of 60 |
 
 In brackets: every report of the right kind in the same file counts, because njsscan often names an earlier line.
+In the other 60 packages no single call is wrong, for example because a check is missing somewhere else. Codibis and njsscan find none of them.
+**Expect the numbers of sets 3 and 4 on code that is new to Codibis: about 4 of 10 dangerous calls.** In sets 1 and 2 it was 7 of 10.
+What is still missed most often: data that passes through another file, and libraries that Codibis does not know.
 Libraries take their data as function parameters. Codibis reports these with Medium confidence and njsscan does not, which explains most of the difference in both directions.
+In 6,342 other JavaScript files from npm (web servers, build tools, database drivers) Codibis gives 69 reports, 5 of them with High confidence.
 `python tests/real_packages/run.py` repeats the measurement of Codibis. It downloads the packages and only reads them.
 
 ## How it works
@@ -195,7 +201,7 @@ Libraries take their data as function parameters. Codibis reports these with Med
 ![Architecture](docs/diagrams/architecture.png)
 
 1. **Parse.** Python with the standard `ast` module, C with our own lexer, JavaScript with [tree-sitter](https://tree-sitter.github.io/). Half-finished code is repaired line by line, so live scans work while you type.
-2. **Follow data.** Each variable knows where its value came from, how it was built and which checks it passed. In Python and C, a call to a function of the same file is followed with the values of that call. In C, each pointer also knows whether its memory was freed.
+2. **Follow data.** Each variable knows where its value came from, how it was built and which checks it passed. A call to a function of the same file is followed with the values of that call. In C, each pointer also knows whether its memory was freed.
 3. **Match rules.** Rules are YAML files in [rules/](rules). They name dangerous calls and the functions that make a value safe.
 4. **Explain and fix.** The finding gets its text from the rule. The fix is built from the syntax tree, applied to a copy and scanned again.
 
