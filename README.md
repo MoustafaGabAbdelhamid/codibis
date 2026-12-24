@@ -223,7 +223,7 @@ In 6,342 other JavaScript files from npm (web servers, build tools, database dri
 | `report/` | HTML, JSON and SARIF reports |
 | `samples/` | Vulnerable, fixed and safe look-alike code for every rule. **Insecure on purpose, do not run it** |
 | `tests/` | Tests, expected results, the blind test sets and the list of npm packages |
-| `docs/` | Report, slides, demo script, checklists, evaluation |
+| `docs/` | Report, slides, demo script, checklists, evaluation, and two videos: [demo-video.mp4](docs/demo-video.mp4) (3 minutes) and [demo-reel.mp4](docs/demo-reel.mp4) (1 minute, vertical) |
 
 ### Add a rule
 
