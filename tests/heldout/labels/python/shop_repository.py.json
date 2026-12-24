@@ -1,0 +1,41 @@
+{
+  "file": "python/shop_repository.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 17,
+      "why": "the name of the caller is joined into the text",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 59,
+      "why": "the text is built here and run by the helper",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 13,
+      "why": "generic, each caller decides"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 22,
+      "why": "converted to a number"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 27,
+      "why": "every caller passes a fixed name"
+    },
+    {
+      "rule_id": "PY-SQLI-001",
+      "line": 52,
+      "why": "placeholder"
+    }
+  ]
+}

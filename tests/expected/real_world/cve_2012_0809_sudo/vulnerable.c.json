@@ -4,7 +4,7 @@
     {
       "rule_id": "C-FMT-001",
       "line": 16,
-      "confidence": "Medium"
+      "confidence": "High"
     }
   ]
 }

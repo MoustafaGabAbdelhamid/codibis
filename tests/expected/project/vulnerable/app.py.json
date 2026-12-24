@@ -3,47 +3,62 @@
   "findings": [
     {
       "rule_id": "PY-SQLI-001",
-      "line": 26,
+      "line": 28,
       "confidence": "High"
     },
     {
       "rule_id": "PY-XSS-001",
-      "line": 33,
+      "line": 35,
       "confidence": "High"
     },
     {
       "rule_id": "PY-CMDI-001",
-      "line": 39,
+      "line": 41,
       "confidence": "High"
     },
     {
       "rule_id": "PY-PATH-001",
-      "line": 46,
+      "line": 48,
       "confidence": "High"
     },
     {
       "rule_id": "PY-DESER-001",
-      "line": 52,
+      "line": 54,
       "confidence": "High"
     },
     {
       "rule_id": "PY-DESER-001",
-      "line": 57,
+      "line": 59,
       "confidence": "High"
     },
     {
       "rule_id": "PY-CODEI-001",
-      "line": 64,
+      "line": 66,
       "confidence": "High"
     },
     {
       "rule_id": "PY-VALID-001",
-      "line": 70,
+      "line": 72,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 82,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-REDIR-001",
+      "line": 92,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 97,
       "confidence": "High"
     },
     {
       "rule_id": "PY-DEBUG-001",
-      "line": 80,
+      "line": 103,
       "confidence": "High"
     }
   ]

@@ -71,7 +71,7 @@ def test_language_option(capsys):
 def test_rules(capsys):
     assert main(["rules"]) == 0
     out = capsys.readouterr().out
-    assert out.count("CWE-") == 15
+    assert out.count("CWE-") == 21
 
 
 def test_compare(tmp_path, capsys):
@@ -200,3 +200,38 @@ def test_the_engine_knows_nothing_about_its_clients():
             words = line.split()
             if words[:1] in (["from"], ["import"]):
                 assert words[1].split(".")[0] not in {"api", "cli", "report", "web", "fastapi"}, path
+
+
+def test_baseline_shows_and_counts_only_new_problems(tmp_path, capsys):
+    app, old = tmp_path / "app", tmp_path / "old.json"
+    app.mkdir()
+    code = "import os\n\n\ndef remove(name):\n    os.system('rm ' + name)\n\n\nremove(input())\nPASSWORD = 'S3cretPassw0rd!'\n"
+    (app / "tool.py").write_text(code)
+    main(["scan", str(app), "--format", "json", "-o", str(old)])
+    capsys.readouterr()
+
+    assert main(["scan", str(app), "--baseline", str(old), "--fail-on", "low"]) == 0
+    out = capsys.readouterr().out
+    assert "2 known problems left out" in out and "No new vulnerabilities" in out and "Score 100/100" in out
+
+    (app / "tool.py").write_text("# a new first line\n" + code + "eval(input())\n")
+    assert main(["scan", str(app), "--baseline", str(old), "--fail-on", "low"]) == 1
+    out = capsys.readouterr().out
+    assert "Code Injection" in out and "Command Injection" not in out and "Hardcoded" not in out
+
+    for report_format in ("json", "sarif", "html"):
+        target = tmp_path / f"new.{report_format}"
+        main(["scan", str(app), "--baseline", str(old), "--format", report_format, "-o", str(target)])
+        text = target.read_text(encoding="utf-8")
+        assert "PY-CODEI-001" in text or "Code Injection" in text
+        assert "S3cret" not in text
+    result = json.loads((tmp_path / "new.json").read_text(encoding="utf-8"))
+    assert result["known"] == 2 and [f["rule_id"] for f in result["findings"]] == ["PY-CODEI-001"]
+    assert result["files"][0]["findings"] == 1
+
+
+def test_a_baseline_that_is_no_report(tmp_path, capsys):
+    broken = tmp_path / "old.json"
+    broken.write_text("[]")
+    assert main(["scan", FIXED, "--baseline", str(broken)]) == 2
+    assert "not a Codibis JSON report" in capsys.readouterr().err

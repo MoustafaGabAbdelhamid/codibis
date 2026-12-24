@@ -1,0 +1,30 @@
+{
+  "file": "c/menu_select.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 28,
+      "why": "typed number used as index",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "C-VALID-001",
+      "line": 36,
+      "why": "typed number used as index of a write",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 22,
+      "why": "both ends are checked"
+    },
+    {
+      "rule_id": "C-VALID-001",
+      "line": 43,
+      "why": "loop counter"
+    }
+  ]
+}

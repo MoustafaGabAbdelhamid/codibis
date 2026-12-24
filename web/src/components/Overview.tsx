@@ -46,8 +46,8 @@ export function Overview({ state, totals, comparison, inFile, fixable, busy, onS
 
       {summary.total === 0 ? (
         <p>
-          {state.rulesRun} rules ran. That does not prove the code is secure: data is followed inside one function at a time, and only the
-          problems on the Rules page are checked.
+          {state.rulesRun} rules ran. That does not prove the code is secure: data is followed inside one file, and only the problems on the
+          Rules page are checked.
         </p>
       ) : (
         <section>

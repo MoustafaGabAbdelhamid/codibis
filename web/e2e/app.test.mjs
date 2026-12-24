@@ -50,7 +50,7 @@ test("uploading a zip shows the score, the files and all findings", async () => 
   await upload(VULNERABLE);
   await rows().first().waitFor();
   assert.equal(await score(), "0");
-  assert.equal(await rows().count(), 19);
+  assert.equal(await rows().count(), 25);
   assert.deepEqual(await page.locator(".file-name").allInnerTexts(), ["label_printer.c", "accounts.py", "app.py"]);
   assert.match(await page.locator(".issues").innerText(), /Not scanned: README\.md/);
 });
@@ -69,7 +69,7 @@ test("the language list limits the next scan", async () => {
   await upload(VULNERABLE);
   await page.waitForFunction(() => document.querySelectorAll(".file").length === 1);
   assert.deepEqual(await page.locator(".file-name").allInnerTexts(), ["label_printer.c"]);
-  assert.equal(await rows().count(), 5);
+  assert.equal(await rows().count(), 8);
   assert.match(await page.locator(".issues").innerText(), /Not scanned: .*app\.py/);
 });
 
@@ -77,7 +77,7 @@ test("a click on a row opens the file at that line and shows the attack path", a
   await upload(VULNERABLE);
   await rows().filter({ hasText: "Format String" }).click();
   await page.locator(".detail h2", { hasText: "Format String" }).waitFor();
-  await page.waitForFunction(() => document.querySelector(".active-line-number")?.textContent === "32");
+  await page.waitForFunction(() => document.querySelector(".active-line-number")?.textContent === "60");
   assert.match(await editorText(), /printf\(argv\[1\]\);/);
   assert.deepEqual(await page.locator(".trace-word").allInnerTexts(), ["comes in", "does damage"]);
   assert.equal(await page.locator(".rail-sink").count(), 1);
@@ -105,7 +105,7 @@ test("filters and sorting", async () => {
   assert.equal(await rows().count(), 1);
   await page.getByLabel("Filter by problem").selectOption({ label: "Weak Cryptography" });
   await page.getByRole("button", { name: "Clear filters" }).click();
-  assert.equal(await rows().count(), 19);
+  assert.equal(await rows().count(), 25);
   await page.getByRole("button", { name: /^Line/ }).click();
   const lines = (await page.locator(".rows td.number").allInnerTexts()).map(Number);
   assert.deepEqual(lines, [...lines].sort((a, b) => a - b));
@@ -120,12 +120,12 @@ test("Fix it: nothing changes until the developer accepts", async () => {
   assert.match(await dialog.innerText(), /Checked: the new file was scanned again/);
   assert.equal(await dialog.locator(".diff-new").count() > 0, true);
   await dialog.getByRole("button", { name: "Keep my code" }).click();
-  assert.equal(await rows().count(), 19);
+  assert.equal(await rows().count(), 25);
 
   await page.getByRole("button", { name: "Fix it" }).click();
   await dialog.waitFor();
   await page.keyboard.press("Enter"); // the accept button has the focus
-  await page.waitForFunction(() => document.querySelectorAll(".rows tbody tr").length === 18);
+  await page.waitForFunction(() => document.querySelectorAll(".rows tbody tr").length === 24);
   assert.equal(await rows().filter({ hasText: "Cross-Site Scripting" }).count(), 0);
 });
 
@@ -206,7 +206,7 @@ test("a second upload with the same file names keeps every text in its own file"
   assert.match(await editorText(), /Accounts of the Corner Shop/);
   await page.locator(".file", { hasText: "app.py" }).click();
   assert.match(await editorText(), /the corrected version of the demo application/);
-  assert.match(await page.locator(".progress").innerText(), /From 0 to 100 points\s+19 fixed, 0 still open, 0 new/);
+  assert.match(await page.locator(".progress").innerText(), /From 0 to 100 points\s+25 fixed, 0 still open, 0 new/);
 });
 
 test("close all goes back to the start page, and asks first when something was typed", async () => {
@@ -295,7 +295,7 @@ test("F8 walks through the findings", async () => {
 test("rules can be searched", async () => {
   await page.getByRole("link", { name: "Rules" }).click();
   await page.locator(".rule").first().waitFor();
-  assert.equal(await page.locator(".rule").count(), 15);
+  assert.equal(await page.locator(".rule").count(), 21);
   await page.getByLabel("Search the rules").fill("cwe-22");
   assert.deepEqual(await page.locator(".rule-name").allInnerTexts(), ["Path Traversal"]);
   await page.locator(".rule summary").click();

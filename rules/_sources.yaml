@@ -56,7 +56,7 @@ python:
     - "*.get_query_argument"
     - "*.get_body_argument"
   # Input typed by the person who runs the program, not by a remote user.
-  local: [sys.argv, sys.stdin, os.environ, os.getenv, input, raw_input, "*.parse_args", "*.parse_known_args"]
+  local: [sys.argv, sys.stdin, "sys.stdin.*", os.environ, os.environ.get, os.getenv, input, raw_input, "*.parse_args", "*.parse_known_args"]
   # Parts of a request object that an attacker cannot use to inject text.
   safe_attributes:
     - request.method

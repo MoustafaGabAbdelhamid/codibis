@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING
 
-from ...flow import SOURCE, Hit, Step
+from ...flow import PARAM, SOURCE, Hit, Step
 from ...models import ArgCondition, Confidence, Rule, Sink
 from ...secrets_check import judge_secret
 from ...source import SourceFile
@@ -78,10 +78,12 @@ def judge_call(flow: "FlowAnalyzer", rule: Rule, sink: Sink, call: "Call", uncer
         if node is None or value is None or value.is_const or value.kind == "own data":
             return
         taint = next((t for t in value.taints if t.kind == SOURCE), None) or next(iter(value.taints), None)
+        if sink.sources_only and (taint is None or taint.kind != SOURCE or taint.local and rule.origins.local == "never"):
+            return
         phrase = taint.phrase if taint else "a fixed file or value"
         if sink.confidence is not None:
             confidence = sink.confidence
-            reason = f"{shown} is unsafe whatever data it gets, and a safe version exists."
+            reason = sink.reason or f"{shown} is unsafe whatever data it gets, and a safe version exists."
         elif taint is not None and taint.kind == SOURCE:
             confidence = Confidence.HIGH
             reason = f"The value was followed from {taint.name} to {shown}."
@@ -109,6 +111,8 @@ def judge_call(flow: "FlowAnalyzer", rule: Rule, sink: Sink, call: "Call", uncer
         confidence, reason = Confidence.MEDIUM, "One argument of the call is not constant, so the call may be safe."
     flow._report(rule, sink, call.node, node, value, taint, confidence, reason, shown)
     flow.hits[-1].source_phrase = phrase or flow.hits[-1].source_phrase
+    if taint is not None and taint.kind == PARAM and sink.confidence is None:
+        flow.hits[-1].extra["params"] = [t.origin for t in value.taints if t.kind == PARAM]
 
 
 # --------------------------------------------------------------------------

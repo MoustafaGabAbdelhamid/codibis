@@ -34,8 +34,8 @@ def test_health(client):
     assert client.get("/api/health").json() == {
         "status": "ok",
         "tool": "Codibis",
-        "version": "1.0.0",
-        "rules": 12,
+        "version": "1.1.0",
+        "rules": 18,
         "hardening_notes": 3,
     }
 
@@ -48,10 +48,10 @@ class TestUpload:
         assert result["sources"] == {"app.py": CODE}
         assert result["scan_id"]
 
-    def test_a_zip_project_covers_all_twelve_rules(self, scans):
+    def test_a_zip_project_covers_all_eighteen_rules(self, scans):
         before, after = scans
         rules = {finding["rule_id"] for finding in before["findings"] if not finding["hardening"]}
-        assert len(rules) == 12
+        assert len(rules) == 18
         assert before["project"] == "shop"
         assert set(before["sources"]) == {"app.py", "accounts.py", "tools/label_printer.c"}
         assert (before["score"], before["grade"]) == (0, "F")
@@ -134,10 +134,11 @@ class TestFix:
     def test_fix_all(self, client):
         code = (SAMPLES / "project/vulnerable/app.py").read_text(encoding="utf-8")
         result = client.post("/api/fix/all", json={"code": code, "filename": "app.py"}).json()
-        assert [outcome["status"] for outcome in result["outcomes"]] == ["verified"] * 6
+        assert [outcome["status"] for outcome in result["outcomes"]] == ["verified"] * 7
         left = {finding["rule_id"]: finding["autofix"]["warning"] for finding in result["result"]["findings"]}
-        assert set(left) == {"PY-CODEI-001", "PY-DESER-001", "PY-VALID-001"}
-        assert left["PY-CODEI-001"] and left["PY-DESER-001"]  # these two change what the program accepts
+        assert set(left) == {"PY-CODEI-001", "PY-DESER-001", "PY-VALID-001", "PY-SSRF-001", "PY-REDIR-001"}
+        # these three change what the program accepts, so "fix all" leaves them to the developer
+        assert {rule for rule, warning in left.items() if warning} == {"PY-CODEI-001", "PY-DESER-001", "PY-VALID-001"}
         assert result["diff"].count("\n@@ ") >= 5
 
 
@@ -158,7 +159,7 @@ class TestReports:
         assert page.status_code == 200
         assert "Grade F" in page.text and "Grade A" in page.text
         summary = client.get("/api/report/compare/summary", params=ids).json()
-        assert (summary["fixed"], summary["remaining"], summary["new"]) == (19, 0, 0)
+        assert (summary["fixed"], summary["remaining"], summary["new"]) == (25, 0, 0)
 
     def test_an_unknown_scan(self, client):
         assert client.get("/api/report/abcdefgh12345678").status_code == 404
@@ -170,7 +171,7 @@ class TestReports:
 
 def test_rules(client):
     catalogue = client.get("/api/rules").json()
-    assert len(catalogue["rules"]) == 15
+    assert len(catalogue["rules"]) == 21
     first = catalogue["rules"][0]
     assert first["explanation"] and first["examples"][0]["vulnerable"] and first["cwe"][0]["url"]
-    assert len(client.get("/api/rules", params={"kind": "main"}).json()["rules"]) == 12
+    assert len(client.get("/api/rules", params={"kind": "main"}).json()["rules"]) == 18

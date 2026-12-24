@@ -1,0 +1,20 @@
+{
+  "sample": "python/py-xxe/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 14,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 22,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 30,
+      "confidence": "Medium"
+    }
+  ]
+}

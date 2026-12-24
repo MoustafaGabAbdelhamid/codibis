@@ -1,0 +1,35 @@
+{
+  "file": "python/job_runner.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 23,
+      "why": "folder comes from the command line",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 11,
+      "why": "local state file"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 15,
+      "why": "safe loader"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 19,
+      "why": "no shell, fixed program"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 27,
+      "why": "a number"
+    }
+  ]
+}

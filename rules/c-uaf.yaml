@@ -1,0 +1,34 @@
+id: C-UAF-001
+name: Use After Free
+language: c
+cwe: CWE-416
+owasp: "A06:2025 Insecure Design"
+owasp_note: >-
+  Our mapping. OWASP lists this weakness on its 2025 "Next Steps" page (X01, Memory Management
+  Failures), outside the ten categories. We use A06, as we do for buffer overflows.
+severity: High
+severity_reason: The memory may already hold other data, and an attacker who controls that data can take over the program.
+kind: pattern
+message: "The memory of {sink} is used after it was freed: {source}."
+sinks:
+  - syntax: freed_memory
+explanation: >
+  free() gives the memory back, but the pointer still holds the old address. The next
+  malloc() can hand the same memory to another part of the program, so reading through
+  the old pointer returns foreign data and writing through it destroys that data.
+exploit: >
+  An attacker logs out, which frees the session, and then sends a long message that is
+  stored in the same place. The program still reads session->is_admin through the old
+  pointer and finds bytes the attacker chose.
+impact: The program can crash, leak data of another user, or run code the attacker chose.
+fix: Use the memory first and free it last. Set the pointer to NULL right after free(), so a later use is easy to detect.
+example_vulnerable: |
+  free(user);
+  printf("%s left\n", user->name);
+example_fixed: |
+  printf("%s left\n", user->name);
+  free(user);
+  user = NULL;
+references:
+  - https://cwe.mitre.org/data/definitions/416.html
+  - https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/mem30-c

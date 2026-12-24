@@ -4,7 +4,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
-from ...flow import Taint, merge_taints
+from ...flow import SOURCE, Taint, merge_taints
+
+
+@dataclass(frozen=True, slots=True)
+class Freed:
+    """Where the memory behind a pointer was given back."""
+
+    index: int  # token of the call
+    line: int
+    maybe: bool = False  # only on some paths
+    by: str = ""  # function of this file that did it
+    split: bool = False  # another branch gave it back in another place
+    depth: int = 0  # stars in front of the name: 1 for free(*out)
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,6 +35,10 @@ class CValue:
     empty: bool = False  # declared but never filled
     measured: bool = False  # strlen() was compared with a size that is only known at run time
     assumed: bool = False  # never assigned here: all that is known comes from a condition
+    bounded: bool = False  # compared with an upper limit whose value is not known
+    block: int = 0  # which piece of memory a pointer points to
+    freed: Freed | None = None
+    null: bool = False
 
     @property
     def limit(self) -> int | None:
@@ -44,6 +60,22 @@ def _largest(a: int | None, b: int | None) -> int | None:
     return None if a is None or b is None else max(a, b)
 
 
+def _joined_free(a: CValue, b: CValue) -> Freed | None:
+    if a.freed is None and b.freed is None:
+        return None
+    if a.freed is not None and b.freed is not None:
+        chosen = a.freed if a.freed.maybe or not b.freed.maybe else b.freed
+        return chosen if a.freed.index == b.freed.index else replace(chosen, split=True)
+    freed, other = (a.freed, b) if a.freed is not None else (b.freed, a)
+    assert freed is not None
+    return freed if other.null else replace(freed, maybe=True)
+
+
+def limited(value: CValue) -> bool:
+    """No number from outside, or one that was compared with an upper limit."""
+    return value.bounded or value.limit is not None or not any(taint.kind == SOURCE for taint in value.taints)
+
+
 def join(a: CValue, b: CValue) -> CValue:
     """The value after two branches meet again."""
     if a is b or a == b:
@@ -63,15 +95,23 @@ def join(a: CValue, b: CValue) -> CValue:
         empty=a.empty and b.empty,
         measured=a.measured and b.measured,
         assumed=a.assumed and b.assumed,
+        bounded=limited(a) and limited(b),
+        block=a.block if a.block == b.block else 0,
+        freed=_joined_free(a, b),
+        null=a.null and b.null,
     )
 
 
 def merge(target: State, other: State) -> None:
     for key in [key for key, value in target.items() if value.assumed and key not in other]:
-        del target[key]  # the condition held on one of the two paths only
+        freed = target[key].freed
+        if freed is None:
+            del target[key]  # the condition held on one of the two paths only
+        else:
+            target[key] = replace(target[key], freed=replace(freed, maybe=True))
     for key, value in other.items():
         mine = target.get(key)
         if mine is not None:
             target[key] = join(mine, value)
-        elif not value.assumed:
-            target[key] = value
+        elif not value.assumed or value.freed is not None:
+            target[key] = value if value.freed is None else replace(value, freed=replace(value.freed, maybe=True))

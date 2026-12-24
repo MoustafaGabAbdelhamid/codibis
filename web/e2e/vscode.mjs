@@ -47,7 +47,7 @@ writeFileSync(
 );
 
 const cli = join(CODE, "..", "bin", process.platform === "win32" ? "code.cmd" : "code");
-const vsix = join(ROOT, "vscode-extension", "codibis-1.0.0.vsix");
+const vsix = join(ROOT, "vscode-extension", "codibis-1.1.0.vsix");
 assert.ok(existsSync(vsix), "Build the extension first: npm run package");
 execFileSync(`"${cli}"`, ["--user-data-dir", `"${profile}"`, "--extensions-dir", `"${extensions}"`, "--install-extension", `"${vsix}"`], { shell: true, stdio: "ignore" });
 

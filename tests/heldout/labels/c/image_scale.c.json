@@ -1,0 +1,31 @@
+{
+  "file": "c/image_scale.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-UAF-001",
+      "line": 36,
+      "why": "pixels was freed one line above",
+      "scope": "function"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 38,
+      "why": "second free",
+      "scope": "function"
+    },
+    {
+      "rule_id": "C-VALID-001",
+      "line": 46,
+      "why": "count is not limited",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 26,
+      "why": "both sides are limited"
+    }
+  ]
+}

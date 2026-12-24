@@ -1,0 +1,20 @@
+{
+  "sample": "python/py-ssrf/vulnerable.py",
+  "findings": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 13,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 20,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 26,
+      "confidence": "High"
+    }
+  ]
+}

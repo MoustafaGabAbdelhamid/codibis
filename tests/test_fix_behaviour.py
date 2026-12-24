@@ -18,6 +18,7 @@ import sqlite3
 import subprocess
 import sys
 import textwrap
+import time
 from pathlib import Path
 
 import pytest
@@ -175,9 +176,13 @@ def programs(workplace: Path) -> None:
     Path("fail.py").write_text(log + "sys.exit(3)\n", encoding="utf-8")
 
 
-def started() -> list[list[str]]:
-    """The arguments of every program start since the last call."""
+def started(expected: int = 0) -> list[list[str]]:
+    """The arguments of every program start since the last call. A program in the background may need a moment."""
     log = Path("log.txt")
+    for _ in range(100):
+        if not expected or log.exists() and len(log.read_text().splitlines()) >= expected:
+            break
+        time.sleep(0.05)
     lines = log.read_text().splitlines() if log.exists() else []
     log.unlink(missing_ok=True)
     return [json.loads(line) for line in lines]
@@ -194,10 +199,34 @@ def test_command_fix_starts_the_same_program_and_only_that(name: str, programs: 
         assert before[1]
     attack = "x & python show.py injected"
     visit(code, attack)
-    assert ["injected"] in started()
+    assert ["injected"] in started(2)
     visit(fixed, attack)
     calls = started()
     assert ["injected"] not in calls and len(calls) == 1
+
+
+# --------------------------------------------------------------------------
+# Numbers
+# --------------------------------------------------------------------------
+
+LIMITS = {
+    # name: (body, numbers that must work as before, attack, what the original answers to the attack)
+    "position": ('items = ["pen", "book", "lamp"]\nn = int(q)\nreturn {"item": items[n]}', ["0", "2"], "-1", 200),
+    "position in two steps": ('items = ["pen", "book"]\nn = int(q)\nname = items[n]\nreturn {"item": name}', ["0", "1"], "-2", 200),
+    "loop": ("n = int(q)\nreturn {'sum': sum(1 for _ in range(n))}", ["0", "7"], "2000", 200),
+    "repeat": ("n = int(q)\nreturn {'line': '-' * n}", ["0", "7"], "2000", 200),
+}
+
+
+@pytest.mark.parametrize("name", LIMITS)
+def test_range_fix_keeps_normal_numbers_and_stops_the_rest(name: str) -> None:
+    body, normal, attack, status = LIMITS[name]
+    code = page(body)
+    fixed = repair(code, "PY-VALID-001")
+    for value in normal:
+        assert visit(fixed, value) == visit(code, value)
+    assert visit(code, attack)[0] == status
+    assert visit(fixed, attack) != visit(code, attack)
 
 
 # --------------------------------------------------------------------------
@@ -502,6 +531,12 @@ C_PROGRAMS = {
         "",
     ),
     "printf": ("C-FMT-001", HEAD + "int main(int argc, char *argv[]) {\n    printf(argv[1]);\n    return 0;\n}\n", ["plain text"], ""),
+    "double free": (
+        "C-DFREE-001",
+        HEAD + '#include <stdlib.h>\nint main(int argc, char *argv[]) {\n    char *b = malloc(400);\n    snprintf(b, 400, "%s", argv[1]);\n    puts(b);\n    free(b);\n    if (strlen(argv[1]) > 20) {\n        free(b);\n    }\n    return 0;\n}\n',
+        ["short"],
+        "",
+    ),
     "secret": (
         "ALL-SECRET-001",
         HEAD + 'int main(void) {\n    const char *password = "S3cretPassw0rd!";\n    puts(password);\n    return 0;\n}\n',
@@ -548,6 +583,9 @@ def test_c_fix_keeps_the_output_and_bounds_long_input(name: str, workplace: Path
 
 
 C_REFUSED = {
+    "used and freed again": ("C-DFREE-001", "int main(void) { char *p = malloc(8); free(p); puts(p); free(p); return 0; }\n"),
+    "freed in two branches": ("C-DFREE-001", "int main(int c, char **v) { char *p = malloc(8); if (c > 1) { free(p); } else { free(p); } free(p); return 0; }\n"),
+    "two names for one memory": ("C-DFREE-001", "int main(void) { char *p = malloc(8); char *q = p; free(p); free(q); return 0; }\n"),
     "static secret": ("ALL-SECRET-001", 'void f(void) { static const char *password = "S3cretPassw0rd!"; use(password); }\n'),
     "secret in a table": ("ALL-SECRET-001", '#define API_KEY "sk-live-abcdef1234567890"\nstatic const char *creds[] = { API_KEY };\n'),
     "glued text": ("ALL-SECRET-001", 'void f(void) { const char *password = "S3cretPass" "w0rd!"; use(password); }\n'),

@@ -1,0 +1,35 @@
+{
+  "file": "c/line_editor.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-UAF-001",
+      "line": 44,
+      "why": "release() freed it",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 58,
+      "why": "release() freed it already",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "C-UAF-001",
+      "line": 19,
+      "why": "the free is on a path that returned"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 33,
+      "why": "the pointer was cleared"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 34,
+      "why": "NULL or still valid"
+    }
+  ]
+}

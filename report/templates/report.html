@@ -95,7 +95,7 @@
 {% if clean_files %}<p class="quiet">No problems in {{ clean_files | length }} {{ "file" if clean_files | length == 1 else "files" }}: {{ clean_files[:40] | join(", ") }}{% if clean_files | length > 40 %} and more{% endif %}.</p>{% endif %}
 
 <h2>Coverage</h2>
-<p>{{ rules_run | length }} rules ran on {{ result.files_scanned }} {{ "file" if result.files_scanned == 1 else "files" }} in {{ (result.duration_ms / 1000) | round(2) }} seconds. Data is followed inside one function at a time, so a problem that is spread over several functions can be missed.</p>
+<p>{{ rules_run | length }} rules ran on {{ result.files_scanned }} {{ "file" if result.files_scanned == 1 else "files" }} in {{ (result.duration_ms / 1000) | round(2) }} seconds. Data is followed from one function to another inside the same file, so a problem that is spread over several files can be missed.{% if result.known %} {{ result.known }} known {{ "problem is" if result.known == 1 else "problems are" }} left out, because an earlier report already lists them. Score and counts describe the new problems only.{% endif %}</p>
 {% if result.errors %}
 <table>
   <thead><tr><th>File</th><th>What happened</th></tr></thead>

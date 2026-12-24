@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from pathlib import PurePosixPath
@@ -78,6 +79,7 @@ def analyze(
     entries = list(files.items() if isinstance(files, Mapping) else files)
     result = ScanResult(project=project, language=language)
     unsupported = 0
+    shared = _SharedNames(entries, language)
     for path, content in entries:
         chosen = _choose(path, language, single=len(entries) == 1)
         if chosen is None:
@@ -90,7 +92,7 @@ def analyze(
             message = "Not scanned, because the time for the whole project was used up."
             result.errors.append(FileIssue(file=path, kind="timeout", message=message))
             continue
-        _scan_file(result, path, content, chosen, rules, min(timeout, remaining))
+        _scan_file(result, path, content, chosen, rules, min(timeout, remaining), shared.outside(path))
     if unsupported > MAX_UNSUPPORTED_LISTED:
         more = unsupported - MAX_UNSUPPORTED_LISTED
         result.errors.append(FileIssue(file="", kind="unsupported", message=f"{more} more files were skipped."))
@@ -111,6 +113,42 @@ def analyze(
     return result
 
 
+class _SharedNames:
+    """Which functions of a file may be called from the other files of the project?
+
+    A function that only its own file calls is judged by those calls. If another
+    file names it, its parameters stay unknown.
+    """
+
+    _PYTHON = re.compile(r"\.[ \t]*([A-Za-z_]\w*)|^[ \t]*from[ \t]+\S+[ \t]+import[ \t]+(\([^)]*\)|[^\n]*)", re.MULTILINE)
+    _C = re.compile(r"[A-Za-z_]\w*")
+
+    def __init__(self, entries: list[tuple[str, str | bytes]], language: LanguageChoice) -> None:
+        self._files: dict[str, tuple[Language, set[str]]] = {}
+        self._counts: dict[Language, Counter[str]] = {item: Counter() for item in Language}
+        if len(entries) < 2:
+            return
+        for path, content in entries:
+            chosen = _choose(path, language, single=False)
+            if chosen is None or len(content) > MAX_FILE_BYTES:
+                continue
+            text = content.decode("utf-8", "replace") if isinstance(content, bytes) else content
+            names: set[str] = set()
+            if chosen is Language.PYTHON:
+                for member, imported in self._PYTHON.findall(text):
+                    names.update([member] if member else self._C.findall(imported))
+            else:
+                names.update(self._C.findall(text))
+            self._files[path] = chosen, names
+            self._counts[chosen].update(names)
+
+    def outside(self, path: str) -> frozenset[str]:
+        if path not in self._files:
+            return frozenset()
+        language, own = self._files[path]
+        return frozenset(name for name, count in self._counts[language].items() if count > (name in own))
+
+
 def _choose(path: str, language: LanguageChoice, single: bool) -> Language | None:
     detected = detect_language(path)
     if language == "auto":
@@ -128,7 +166,13 @@ def _unsupported(path: str, language: LanguageChoice) -> FileIssue:
 
 
 def _scan_file(
-    result: ScanResult, path: str, content: str | bytes, language: Language, rules: RuleSet, timeout: float
+    result: ScanResult,
+    path: str,
+    content: str | bytes,
+    language: Language,
+    rules: RuleSet,
+    timeout: float,
+    used_elsewhere: frozenset[str] = frozenset(),
 ) -> None:
     started = perf_counter()
     size = len(content) if isinstance(content, bytes) else len(content.encode("utf-8", "surrogatepass"))
@@ -142,7 +186,7 @@ def _scan_file(
         text, note = decode(content, language)
         if note:
             result.errors.append(FileIssue(file=path, kind="encoding", message=note))
-        findings, issues = scan_text(path, text, language, rules, timeout)
+        findings, issues = scan_text(path, text, language, rules, timeout, used_elsewhere)
         result.errors.extend(issues)
     except ScanTimeout:
         message = f"Stopped after {timeout:g} seconds, so this file has no findings in the report."
@@ -168,10 +212,15 @@ def _scan_file(
 
 
 def scan_text(
-    path: str, text: str, language: Language, rules: RuleSet, timeout: float = FILE_TIMEOUT
+    path: str,
+    text: str,
+    language: Language,
+    rules: RuleSet,
+    timeout: float = FILE_TIMEOUT,
+    used_elsewhere: frozenset[str] = frozenset(),
 ) -> tuple[list[Finding], list[FileIssue]]:
     """Analyse one file and return its findings and problems."""
-    source = SourceFile(path, text)
+    source = SourceFile(path, text, used_elsewhere)
     analyzer = PythonAnalysis if language is Language.PYTHON else CAnalysis
     deadline = Deadline(timeout)
     analysis = analyzer(source, rules, deadline)

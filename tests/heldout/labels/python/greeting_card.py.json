@@ -1,0 +1,35 @@
+{
+  "file": "python/greeting_card.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 23,
+      "why": "the name is never escaped",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 9,
+      "why": "helper, the route that returns it is labelled"
+    },
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 14,
+      "why": "helper"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 29,
+      "why": "escaped before the helpers"
+    },
+    {
+      "rule_id": "PY-XSS-001",
+      "line": 34,
+      "why": "constant text"
+    }
+  ]
+}
