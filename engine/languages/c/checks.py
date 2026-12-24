@@ -21,7 +21,7 @@ from ...secrets_check import judge_key_bytes, judge_secret
 from ...source import SourceFile
 from .calls import CCallFollower, parameters_of
 from .lexer import CHAR, IDENT, NUMBER, PUNCT, STRING, Token
-from .parser import KEYWORDS, TYPE_SIZES, TYPE_WORDS, CParser, Declarator, Function, ParsedC, Range, Stmt, evaluate
+from .parser import CHAR_TYPES, KEYWORDS, TYPE_SIZES, TYPE_WORDS, CParser, Declarator, Function, ParsedC, Range, Stmt, evaluate
 from .memory import MemoryChecks
 from .state import CONSTANT, NOTHING, CValue, State, join, limited, merge
 from .state import NUMBER as ANY_NUMBER
@@ -29,9 +29,13 @@ from .state import NUMBER as ANY_NUMBER
 log = logging.getLogger("codibis.engine")
 
 RETURN_MACRO = re.compile(r"(^|_)RETURN(_|$)")
-STOPPERS = frozenset("exit _exit _Exit abort quick_exit longjmp err errx die fatal usage __builtin_trap".split())
+STOPPERS = frozenset(
+    """exit _exit _Exit abort quick_exit longjmp err errx die fatal usage __builtin_trap Py_FatalError
+    rb_raise rb_enc_raise rb_exc_raise rb_sys_fail rb_bug rb_fatal rb_memerror rb_notimplement rb_throw rb_jump_tag""".split()
+)
 SAME_TEXT = frozenset("strdup strndup strchr strrchr strstr strcasestr strtok strtok_r basename dirname".split())
 TRANSLATORS = frozenset("_ gettext dgettext dcgettext ngettext N_ T_".split())
+TEXT_MACROS = frozenset("RSTRING_PTR PyBytes_AS_STRING PyString_AS_STRING".split())  # the characters of a Ruby or Python text
 TO_NUMBER = frozenset(
     "atoi atol atoll atof strtol strtoul strtoll strtoull strtod ntohl ntohs htonl htons abs labs".split()
 )
@@ -51,6 +55,8 @@ _CONVERSION = re.compile(
 )
 _NUMBER_WIDTH = {"d": 11, "i": 11, "u": 10, "x": 8, "X": 8, "o": 11, "c": 1, "p": 18}
 _LONG_WIDTH = {"d": 20, "i": 20, "u": 20, "x": 16, "X": 16, "o": 22}
+_INTTYPES = re.compile(r"(?:PRI|SCN)(?P<type>[diouxX])(?:LEAST|FAST)?(?:8|16|32|(?P<wide>64|MAX|PTR))")  # <inttypes.h>
+ALLOCATOR = re.compile(r"[a-z]*alloc(?:ate|_array|_n)?$", re.IGNORECASE)  # xmalloc, PyMem_Malloc, g_malloc, ckd_calloc
 _COMPARE = {"<", ">", "<=", ">=", "==", "!="}
 _LEVELS: tuple[frozenset[str], ...] = (
     frozenset([","]),
@@ -99,6 +105,8 @@ class CFlow:
         self._continues: list[list[State]] = []
         self._gotos: dict[str, State] = {}  # what holds where a goto jumps to its label
         self._checked: list[set[str]] = []
+        self._pointers: set[str] = set()
+        self._bytes: set[str] = set()  # texts, whose elements are single bytes
         self._statement: Range = (0, 0)
         self.language = Language.C
         self.memory = MemoryChecks(self)
@@ -139,6 +147,8 @@ class CFlow:
         for parameter in function.params:
             code = self.source.code(parameter.line)
             name = parameter.name
+            (self._pointers.add if parameter.pointer else self._pointers.discard)(name)
+            self._bytes.discard(name)
             if function.name in {"main", "wmain"} and name in self.rules.sources.c.main_params:
                 step = Step(parameter.line, "source", code, "arguments typed by the person who starts the program")
                 taint = Taint(SOURCE, name, f"Input from {name}", (step,))
@@ -323,19 +333,25 @@ class CFlow:
     # ----------------------------------------------------------------------
 
     def _declare(self, item: Declarator, state: State) -> None:
+        (self._pointers.add if item.pointer else self._pointers.discard)(item.name)
+        text = item.base in CHAR_TYPES - {"wchar_t", "TCHAR"} and item.pointer != bool(item.sizes) and len(item.sizes) < 2
+        stars = sum(token.text == "*" for token in self.tokens[max(item.index - 2, 0) : item.index])
+        (self._bytes.add if text and stars < 2 else self._bytes.discard)(item.name)
         for low, high in item.sizes:
             if low < high:
                 self._check_number(low, high, self.value(low, high, state), "the size of an array")
         if item.sizes:
             value = CValue(capacity=self.parser.array_bytes(item, {}), is_array=True, empty=True)
             if value.capacity is None:
-                value = replace(value, fits=self._strlen_plus(item.sizes[-1]))
+                value = replace(value, **self._room(self.value(*item.sizes[-1], state)))
             if item.init is not None and item.init[0] < item.init[1]:  # "char b[8] =" while somebody is typing
                 text = self.parser.string_at(*item.init)
                 if text is not None:
                     value = value.content(literal=True, text=text, length=len(text))
                 elif self.tokens[item.init[0]].text == "{":
                     value = replace(value, length=0)
+                    if item.pointer:
+                        self._text_table(item, state)
             if len(item.sizes) > 1:  # char names[10][32]: names[i] is a buffer of 32 bytes
                 state[item.name] = NOTHING
                 state[f"{item.name}[]"] = value
@@ -353,14 +369,29 @@ class CFlow:
             value = replace(value, is_array=False, assumed=False, alias=(self.key(*item.init) or "") if item.init else "")
         self._store(item.name, value, state, self.tokens[item.index].line)
 
+    def _text_table(self, item: Declarator, state: State) -> None:
+        """``const char *names[] = {"red", "green"}``: every names[i] is one of these texts."""
+        low, high = item.init or (0, 0)
+        texts = [self.parser.string_at(*part) for part in self.parser.split(low + 1, min(self.match.get(low, high), high), ",")]
+        lengths = [len(text) for text in texts if text is not None]
+        if lengths and len(lengths) == len(texts):
+            state[f"{item.name}[]"] = CValue(literal=True, length=max(lengths))
+
     def _store(self, key: str, value: CValue, state: State, line: int) -> None:
         for known in [k for k in state if k.startswith((key + ".", key + "["))]:
             del state[known]
+        self._changed(key, state)
         if value.taints:
             code = self.source.code(line)
             taints = tuple(taint.step(line, "flows", code, f"stored in {key}") for taint in value.taints)
             value = replace(value, taints=taints)
         state[key] = value
+
+    @staticmethod
+    def _changed(key: str, state: State) -> None:
+        """The text ``key`` is another one from here on, so its old length says nothing."""
+        for known in [k for k, v in state.items() if key in v.counts or key in v.tight]:
+            state[known] = replace(state[known], counts=frozenset(), tight=frozenset())
 
     def _assign(self, low: int, position: int, high: int, state: State) -> CValue:
         value = self.value(position + 1, high, state)
@@ -372,6 +403,8 @@ class CFlow:
             return value
         if key.endswith("]"):
             if value.numeric:
+                for known in [k for k, v in state.items() if v.tight]:  # text[n - 1] = 0 makes it shorter
+                    state[known] = replace(state[known], tight=frozenset())
                 return value  # buf[i] = c changes one character
             if key.endswith("[]"):  # list[i] = text: any element may hold it now
                 value = join(value, state.get(key, value))
@@ -384,6 +417,8 @@ class CFlow:
         old = state.get(key)
         if old is not None and old.is_array:
             return value  # arrays cannot be assigned
+        if old is not None and old.numeric and not value.numeric and key not in self._pointers:  # len = end - start
+            value = CValue(numeric=True, taints=tuple(replace(t, numeric=True) for t in value.taints))
         through = self.tokens[self.trim(low, position)[0]].text == "*"  # *out = value
         if through and any(token.text == "NULL" for token in self.tokens[slice(*self.trim(position + 1, high))]):
             value = replace(CONSTANT, null=True)
@@ -506,12 +541,22 @@ class CFlow:
         for piece in pieces:
             if from_number:
                 break  # 64 - used: only a number can follow
-            if not piece.numeric and (piece.taints or piece.capacity is not None or piece.text is not None):
+            if not piece.numeric and (
+                piece.taints or piece.capacity is not None or piece.text is not None or piece.fits
+            ):
                 offset = [p.number for p in pieces if p is not piece]  # pointer arithmetic: buf + 4
+                if len(offset) == 1 and offset[0] is not None and self.tokens[positions[0]].text == "-":
+                    offset = [-offset[0]]
                 room = None
                 if piece.capacity is not None and len(offset) == 1 and offset[0] is not None:
                     room = piece.capacity - offset[0]
-                return replace(piece, capacity=room, is_array=False, fits=frozenset(), text=None, length=piece.length)
+                spare = piece.spare - offset[0] if len(offset) == 1 and offset[0] is not None else 0
+                fits = piece.fits if spare > 0 else frozenset[str]()
+                known = piece.exact and len(offset) == 1 and offset[0] is not None
+                tight = piece.fits if known and spare <= 0 else piece.tight if known else frozenset[str]()
+                return replace(
+                    piece, capacity=room, is_array=False, fits=fits, spare=spare, tight=tight, text=None, length=piece.length
+                )  # fmt: skip
         taints = merge_taints(*[piece.taints for piece in pieces])
         number = evaluate(self.tokens[low:high], self.macros, {})
         most: int | None = None
@@ -535,9 +580,32 @@ class CFlow:
         elif number is None and operators == {"&"}:
             most = min((limit for limit in limits if limit is not None), default=None)
         bounded = operators == {"%"} or all(limited(p) for p in pieces)
+        counts, spare = self._counted(operators, positions, pieces)
+        others = [piece.number for piece in pieces if not piece.counts]
+        exact = len(counts) == 1 and len(others) == len(pieces) - 1 and all(piece.exact for piece in pieces if piece.counts)
+        exact = exact and None not in others and (operators <= {"+", "-"} or set(others) == {1})
+        constant = not taints and (number is not None or all(piece.literal for piece in pieces))
         return CValue(
-            numeric=True, taints=taints, number=number, most=most, literal=not taints and number is not None, bounded=bounded
-        )
+            numeric=True, taints=taints, number=number, most=most, literal=constant, bounded=bounded, counts=counts, spare=spare, exact=exact
+        )  # fmt: skip
+
+    def _counted(self, operators: set[str], positions: list[int], pieces: list[CValue]) -> tuple[frozenset[str], int]:
+        """``strlen(a) + strlen(b) + 1`` is enough for a copy of ``a`` followed by ``b``."""
+        counts = frozenset[str]().union(*[piece.counts for piece in pieces])
+        if not counts or not (operators <= {"+", "-"} or operators == {"*"}):
+            return frozenset(), 0
+        spare = 0
+        for position, piece in zip([None, *positions], pieces):
+            size = piece.spare if piece.counts else piece.number
+            if operators == {"*"}:  # sizeof(char) * (strlen(a) + 1)
+                spare = max(spare, piece.spare)
+            elif position is None or self.tokens[position].text == "+":
+                spare += size if size is not None else 1 if piece.literal else 0
+            elif size is None or piece.counts:
+                return frozenset(), 0
+            else:
+                spare -= size
+        return counts, spare
 
     def _ternary(self, low: int, question: int, high: int, state: State) -> CValue:
         self.value(low, question, state)
@@ -648,8 +716,11 @@ class CFlow:
                 pieces.append(token.value)
             else:  # "%" PRIu64 "\n"
                 macro = self.macros.get(token.text)
+                known = _INTTYPES.fullmatch(token.text)
                 if macro is not None and all(t.kind == STRING for t in macro.body):
                     pieces.extend(t.value for t in macro.body)
+                elif known is not None:
+                    pieces.append(("ll" if known["wide"] else "") + known["type"])
                 else:
                     exact = False
         text = "".join(pieces)
@@ -667,6 +738,9 @@ class CFlow:
         tokens = self.tokens[low:high]
         if any(token.text == "*" for token in tokens[1:]):
             return CValue(numeric=True, number=8)
+        text = self.parser.string_at(low, high)
+        if text is not None:
+            return CValue(numeric=True, number=len(text) + 1)
         if tokens and tokens[0].kind == IDENT and tokens[0].text in TYPE_SIZES and len(tokens) <= 2:
             return CValue(numeric=True, number=TYPE_SIZES[tokens[-1].text if tokens[-1].text in TYPE_SIZES else tokens[0].text])
         key = self.key(low, high)
@@ -674,7 +748,7 @@ class CFlow:
             value = self._variable(low, high, state)
             if value.is_array:
                 return CValue(numeric=True, number=value.capacity)
-            if key in state and not value.numeric:
+            if key in self._pointers:
                 return CValue(numeric=True, number=8)  # size of a pointer, a classic mistake
         return ANY_NUMBER
 
@@ -682,6 +756,10 @@ class CFlow:
         key = self.key(low, high)
         if key is None:
             return NOTHING
+        if key.endswith("]") and key.count("[") == 1 and key.split("[")[0] in self._bytes and self.tokens[low].text != "*":
+            value = state.get(key) or state.get(key.split("[")[0], NOTHING)
+            if not any(taint.kind == SOURCE for taint in value.taints):
+                return CValue(numeric=True, most=255, taints=tuple(replace(t, numeric=True) for t in value.taints))
         value = state.get(key) or state.get(re.sub(r"\[\w*\]", "[]", key))
         if value is not None:
             return value
@@ -763,7 +841,11 @@ class CFlow:
             return CValue(taints=(self._source(name, line),))
         if name == "strlen":
             exact = len(first.text) if first.text is not None else None
-            return CValue(numeric=True, number=exact, most=first.length, taints=self._as_length(first), bounded=True)
+            key = self.key(*call.args[0]) if call.args else None
+            return CValue(
+                numeric=True, number=exact, most=first.length, taints=self._as_length(first), bounded=True,
+                counts=frozenset([key] if key else []), exact=True,
+            )  # fmt: skip
         if name in TO_NUMBER:
             return CValue(numeric=True, taints=tuple(replace(t, numeric=True) for t in first.taints))
         if name in SMALLER and len(values) == 2:
@@ -771,6 +853,8 @@ class CFlow:
             within = any(limited(v) for v in values)
             taints = merge_taints(*[v.taints for v in values])
             return CValue(numeric=True, most=min(known) if known else None, taints=taints, bounded=within)
+        if name in {"asctime", "ctime", "asctime_r", "ctime_r"}:
+            return CValue(length=25)  # "Sun Dec 27 10:00:00 2026" and the end of the line
         if name in SAME_TEXT:
             if name in {"strtok", "strtok_r"} and call.args:  # strtok(NULL, " ") goes on with the text of the last call
                 if self.tokens[call.args[0][0]].text in {"NULL", "0", "nullptr"}:
@@ -778,14 +862,17 @@ class CFlow:
                 else:
                     state["strtok()"] = first
             copied = {"block": 0, "freed": None} if name in {"strdup", "strndup"} else {}
-            return replace(first, capacity=None, is_array=False, fits=frozenset(), text=None, **copied)
+            return replace(first, capacity=None, is_array=False, fits=frozenset(), tight=frozenset(), text=None, **copied)
         if name in TRANSLATORS and values:
             return values[-1] if name in {"dgettext", "dcgettext"} else first
         if name in {"malloc", "alloca", "xmalloc", "realloc", "calloc"} and call.args:
             size = values[-1] if name != "calloc" else NOTHING
             if name == "calloc" and len(values) == 2 and None not in (values[0].number, values[1].number):
                 size = CValue(number=values[0].number * values[1].number)
-            return CValue(capacity=size.number, fits=self._strlen_plus(call.args[-1]) or self._strlen_plus(call.args[0]), empty=True)
+            room = self._room(values[-1]) or self._room(first)
+            if name in {"malloc", "alloca", "xmalloc"} and len(values) == 1 and size.exact and size.spare <= 0:
+                room = {"tight": size.counts}
+            return CValue(capacity=size.number, empty=True, **room)  # type: ignore[arg-type]
         if name in {"strcpy", "strcat", "strncpy", "strncat", "fgets", "gets", "memcpy", "memmove"} and call.args:
             key = self.key(*call.args[0])
             return replace(state.get(key, first) if key else first, is_array=False)
@@ -794,9 +881,12 @@ class CFlow:
             return CValue(numeric=True, most=values[2].limit, taints=(taint,), bounded=True)
         if name in CHAR_TESTS or READ_ONLY.match(name) or name in self._fills or name in {"sprintf", "snprintf"}:
             return ANY_NUMBER
-        if name.isupper():
+        if name.isupper() and name not in TEXT_MACROS and not ALLOCATOR.search(name):
             return NOTHING
-        return self._opaque(call, line)
+        room = next((found for found in map(self._room, values) if found), {})  # ckd_calloc(strlen(s) + 1, 1)
+        if ALLOCATOR.search(name) and values:
+            return CValue(capacity=first.number if len(values) == 1 else None, empty=True, **room)  # type: ignore[arg-type]
+        return replace(self._opaque(call, line), **room)  # type: ignore[arg-type]
 
     def _opaque(self, call: CCall, line: int) -> CValue:
         what = f"the result of {call.name}()"
@@ -822,22 +912,10 @@ class CFlow:
     def _as_length(value: CValue) -> tuple[Taint, ...]:
         return tuple(replace(taint, numeric=True) for taint in value.taints)
 
-    def _strlen_plus(self, span: Range) -> frozenset[str]:
-        """``strlen(a) + strlen(b) + 1`` bytes are enough for a copy of ``a`` followed by ``b``."""
-        texts: set[str] = set()
-        rest: list[Token] = []
-        index = span[0]
-        while index < span[1]:
-            token = self.tokens[index]
-            if token.text == "strlen" and index + 1 < span[1] and self.tokens[index + 1].text == "(":
-                closing = self.match.get(index + 1, index + 1)
-                texts.add(self.key(index + 2, closing) or "")
-                index = closing
-            else:
-                rest.append(token)
-            index += 1
-        extra = any(t.text == "+" for t in rest) and any(t.kind == NUMBER and t.text != "0" for t in rest)
-        return frozenset(texts - {""}) if extra else frozenset()
+    @staticmethod
+    def _room(size: CValue) -> dict[str, object]:
+        """What fits into storage of this size, when it was computed with ``strlen()``."""
+        return {"fits": size.counts, "spare": size.spare, "exact": size.exact} if size.counts and size.spare > 0 else {}
 
     def _effects(self, call: CCall, state: State) -> None:
         """Update what is known about buffers that this call writes to."""
@@ -910,6 +988,8 @@ class CFlow:
             return
         for span in call.args:
             key = self.key(*span)
+            for known in [k for k, v in state.items() if key in v.tight]:  # trim(text) may make it shorter
+                state[known] = replace(state[known], tight=frozenset())
             value = state.get(key) if key else None
             if key and value is not None and value.empty and (value.is_array or self.tokens[span[0]].text == "&"):
                 line = self.tokens[call.index].line
@@ -978,11 +1058,24 @@ class CFlow:
                     size = self._shorter(size, int(match["precision"]))
             else:
                 table = _LONG_WIDTH if match["size"] in {"l", "ll", "j", "z", "t"} else _NUMBER_WIDTH
-                size = table.get(kind)
+                size = self._digits(value, kind, table.get(kind))
             if size is None:
                 return None
             total += max(size, int(match["width"] or 0))
         return total + len(fmt.text) - position
+
+    @staticmethod
+    def _digits(value: CValue, kind: str, widest: int | None) -> int | None:
+        """Room for one number. A constant from another file is taken as short: its size is no evidence."""
+        if widest is None or kind not in "diuxX":
+            return widest
+        if value.most is not None and value.number is None and value.most >= 0:
+            return min(widest, len(f"{value.most:x}" if kind in "xX" else str(value.most)) + (kind in "di"))
+        if value.number is not None:
+            if value.number < 0 and kind not in "di":
+                return widest
+            return min(widest, len(f"{value.number:x}" if kind in "xX" else str(value.number)))
+        return 1 if value.literal else widest
 
     # ----------------------------------------------------------------------
     # Sinks
@@ -1046,6 +1139,8 @@ class CFlow:
         if dst.capacity is not None:
             if need is not None and need <= dst.capacity:
                 return
+            if need is None and src.literal and taint is None:
+                return  # a constant from another file
             if need is not None:
                 phrase = f"the text can need {need} bytes"
                 reason = f"The longest possible text needs {need} bytes, but only {dst.capacity} are available."
@@ -1070,6 +1165,13 @@ class CFlow:
             return
         key = self.key(*call.args[sink.src or 0])
         if key in dst.fits:
+            return
+        if key in dst.tight:
+            taint, text = next(iter(src.taints), None), self._shown(*call.args[sink.src or 0])
+            self._report(
+                rule, sink, call, Confidence.HIGH, "The storage was made with strlen() of this text, which does not count the zero at the end.",
+                f"{text} needs one more byte than strlen({text})", taint, target=target, dst=dst,
+            )  # fmt: skip
             return
         self._overflow(rule, sink, call, dst, target, src, None if src.length is None else src.length + 1)
 
@@ -1099,7 +1201,9 @@ class CFlow:
             return
         need = None if call.name.startswith("v") else self._output_length(fmt, values)
         taints, _ = self._formatted(fmt, values, call.name.startswith("v"))
-        unlimited = next((value for value in values if value.taints and value.length is None and not value.numeric), None)
+        used = [item for item in self._conversions(fmt.text) if item["type"] != "%"]
+        shown = [value for item, value in zip(used, values) if item["type"][0] == "s"] if fmt.text is not None else values
+        unlimited = next((value for value in shown if value.taints and value.length is None and not value.numeric), None)
         source = CValue(taints=unlimited.taints if unlimited else taints, literal=fmt.literal and not taints)
         self._overflow(rule, sink, call, dst, target, source, None if need is None else need + 1)
 
@@ -1248,13 +1352,18 @@ class CFlow:
         elif level >= len(_LEVELS):
             self._refine_call(low, high, truth, state)
 
+    @staticmethod
+    def _again(state: State) -> State:
+        """A copy for looking at a condition a second time: ``if (close(p) == 1)`` frees ``p`` only once."""
+        return {key: value if value.freed is None else replace(value, freed=None) for key, value in state.items()}
+
     def _refine_compare(self, low: int, position: int, high: int, truth: bool, state: State) -> None:
         operator = self.tokens[position].text
         left, right = (low, position), (position + 1, high)
         if operator in {"==", "!="}:
             equal = (operator == "==") == truth
             for side, other in ((left, right), (right, left)):
-                number = 0 if self.memory.is_null(*other) else self.value(*other, dict(state)).number
+                number = 0 if self.memory.is_null(*other) else self.value(*other, self._again(state)).number
                 if number == 0:
                     self._refine_call(*side, not equal, state)
                 elif equal and number is not None:
@@ -1266,7 +1375,7 @@ class CFlow:
             operator = {"<": ">=", "<=": ">", ">": "<=", ">=": "<"}[operator]
         if operator in {">", ">="}:
             left, right, operator = right, left, {">": "<", ">=": "<="}[operator]
-        bound = self.value(*right, dict(state))
+        bound = self.value(*right, self._again(state))
         limit = bound.limit
         if limit is None:
             if not any(taint.kind == SOURCE and taint.numeric for taint in bound.taints) or bound.bounded:
@@ -1280,7 +1389,7 @@ class CFlow:
         low, high = self.trim(*span)
         level, positions = self._operators(low, high)
         if level == 8 and len(positions) == 1:
-            offset = self.value(positions[0] + 1, high, dict(state)).number
+            offset = self.value(positions[0] + 1, high, self._again(state)).number
             if offset is not None:
                 change = -offset if self.tokens[positions[0]].text == "+" else offset
                 self._limit((low, positions[0]), most + change, state)
@@ -1293,6 +1402,10 @@ class CFlow:
             return
         key = self.key(low, high)
         value = self._known(key, (low, high), state)
+        for text in value.counts if value is not None and len(value.counts) == 1 else ():  # n = strlen(text); if (n < 32)
+            old = state.get(text)
+            if old is not None and not old.numeric and (old.length is None or old.length > most - value.spare):
+                state[text] = replace(old, length=max(most - value.spare, 0))
         if key and value is not None and (value.numeric or value.assumed) and (value.most is None or value.most > most):
             state[key] = replace(value, numeric=True, most=most)
 
@@ -1300,7 +1413,7 @@ class CFlow:
         """What is known about a variable, also if this function never assigned it (``head.length``)."""
         if key is None:
             return None
-        return state.get(key) or replace(self.value(*span, dict(state)), assumed=True)
+        return state.get(key) or replace(self.value(*span, self._again(state)), assumed=True)
 
     def _bound(self, span: Range, state: State) -> None:
         """``if (index < count)``: there is an upper limit, even if its value is not known here."""
@@ -1319,6 +1432,8 @@ class CFlow:
     def _measure(self, span: Range, state: State) -> None:
         """``if (strlen(src) >= capacity) return;`` with a capacity that is a parameter."""
         low, high = self.trim(*span)
+        for text in (state.get(self.key(low, high) or "") or NOTHING).counts:
+            state[text] = replace(state.get(text, NOTHING), measured=True)
         if high - low >= 3 and self.tokens[low].text == "strlen" and self.tokens[low + 1].text == "(":
             key = self.key(low + 2, high - 1)
             value = state.get(key) if key else None
@@ -1342,12 +1457,12 @@ class CFlow:
         name = self.tokens[low].text
         args = self.parser.split(low + 2, self.match.get(low + 1, high - 1), ",")
         if name in self.calls.functions:
-            before = dict(state)
+            before = self._again(state)
             self.calls.check(CCall(name, low, (low, high), args, [self.value(*span, before) for span in args]), truth, state)
         if name in {"strcmp", "strcasecmp", "strncmp"} and not truth and len(args) >= 2 and name != "strncmp":
             for one, two in ((args[0], args[1]), (args[1], args[0])):
                 key = self.key(*one)
-                known = self.value(*two, dict(state))
+                known = self.value(*two, self._again(state))
                 old = self._known(key, one, state)
                 if key and old is not None and known.literal:
                     state[key] = replace(old, taints=(), literal=True, text=known.text, length=known.length)
@@ -1370,7 +1485,7 @@ class CFlow:
         args = self.parser.split(low + 2, self.match.get(low + 1, high - 1), ",")
         if len(args) != 2 or not any(token.text == "strlen" for token in self.tokens[other[0] : other[1]]):
             return False
-        allowed = self.value(*args[1], dict(state)).text
+        allowed = self.value(*args[1], self._again(state)).text
         if allowed is not None:
             self._allow(self.key(*args[0]) or "", frozenset(allowed), state)
         return True

@@ -10,14 +10,16 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from ...deadline import Deadline
-from .lexer import CHAR, IDENT, NUMBER, PUNCT, STRING, LexedC, Macro, Token
+from .lexer import CHAR, IDENT, NUMBER, PUNCT, STRING, Choice, LexedC, Macro, Token
 
 NUMERIC_TYPES = frozenset(
     """int long short unsigned signed size_t ssize_t float double bool _Bool int8_t int16_t int32_t int64_t
     uint8_t uint16_t uint32_t uint64_t uint u8 u16 u32 u64 uintptr_t intptr_t ptrdiff_t off_t time_t pid_t
-    uid_t gid_t mode_t socklen_t DWORD WORD UINT INT LONG ULONG BOOL""".split()
+    uid_t gid_t mode_t socklen_t DWORD WORD UINT INT LONG ULONG BOOL SHORT USHORT LONGLONG ULONGLONG SIZE_T SSIZE_T
+    INT16 INT32 INT64 UINT16 UINT32 UINT64 FLOAT32 FLOAT64 DWORD32 DWORD64 Py_ssize_t Py_hash_t Py_UCS4
+    gint guint gsize gssize""".split()
 )
-CHAR_TYPES = frozenset(["char", "wchar_t", "uint8_t", "u_char", "BYTE", "TCHAR", "CHAR", "u8", "int8_t"])
+CHAR_TYPES = frozenset(["char", "wchar_t", "uint8_t", "u_char", "BYTE", "TCHAR", "CHAR", "u8", "int8_t", "UINT8", "INT8", "UCHAR"])
 QUALIFIERS = frozenset(
     "const static register volatile extern inline auto restrict __restrict _Atomic _Thread_local constexpr".split()
 )
@@ -29,7 +31,8 @@ TYPE_SIZES = {
     "char": 1, "int8_t": 1, "uint8_t": 1, "u_char": 1, "u8": 1, "BYTE": 1, "CHAR": 1, "bool": 1, "_Bool": 1,
     "short": 2, "int16_t": 2, "uint16_t": 2, "u16": 2, "WORD": 2,
     "int": 4, "float": 4, "int32_t": 4, "uint32_t": 4, "u32": 4, "unsigned": 4, "signed": 4, "uint": 4,
-    "DWORD": 4, "wchar_t": 4,
+    "DWORD": 4, "wchar_t": 4, "INT32": 4, "UINT32": 4, "FLOAT32": 4, "INT16": 2, "UINT16": 2, "UINT8": 1, "INT8": 1,
+    "UCHAR": 1, "INT64": 8, "UINT64": 8, "FLOAT64": 8, "Py_ssize_t": 8,
     "long": 8, "double": 8, "size_t": 8, "ssize_t": 8, "int64_t": 8, "uint64_t": 8, "u64": 8,
 }  # fmt: skip
 
@@ -52,6 +55,7 @@ class Parameter:
     name: str
     numeric: bool
     line: int
+    pointer: bool = False
 
 
 @dataclass(slots=True)
@@ -61,6 +65,7 @@ class Function:
     variadic: bool
     line: int
     body: list[Stmt]
+    static: bool = False  # only this file can call it
 
 
 @dataclass(slots=True)
@@ -117,7 +122,8 @@ class CParser:
                     except RecursionError:  # thousands of nested blocks
                         parsed.failed.append((f"{token.text}()", token.line))
                         body = []
-                    parsed.functions.append(Function(token.text, parameters, variadic, token.line, body))
+                    static = any(t.text == "static" for t in tokens[start:name_index])
+                    parsed.functions.append(Function(token.text, parameters, variadic, token.line, body, static))
                     index = start = closing + 1
                     continue
                 if any(t.text in {"struct", "union"} for t in tokens[start:index]) and "=" not in {
@@ -172,7 +178,7 @@ class CParser:
             pointer = any(token.text in {"*", "["} for token in words)
             types = {self.tokens[i].text for i in names[:-1]}
             numeric = not pointer and bool(types & (NUMERIC_TYPES | {"char"}))
-            found.append(Parameter(name.text, numeric, name.line))
+            found.append(Parameter(name.text, numeric, name.line, pointer))
         return found, variadic
 
     def _struct(self, low: int, high: int, parsed: ParsedC) -> None:
@@ -180,6 +186,8 @@ class CParser:
         for start, end in self.split(low, high, ";"):
             for item in self.declarators(start, end, require_type=False):
                 size = self.array_bytes(item, {}) if item.sizes else None
+                if size is not None and size <= TYPE_SIZES.get(item.base, 0) and end + 1 >= high:
+                    size = None  # "char data[1];" at the end: as many bytes as were reserved behind the struct
                 if item.name in parsed.struct_fields and parsed.struct_fields[item.name] != size:
                     size = None  # two structs use the name with different sizes
                 parsed.struct_fields[item.name] = size
@@ -208,6 +216,11 @@ class CParser:
 
     def _statement(self, index: int, high: int) -> tuple[Stmt | None, int]:
         self.deadline.check()
+        waiting = self.lexed.choices.get(index)
+        while waiting:
+            choice = waiting.pop()
+            if self._is_choice(choice, high):
+                return self._choice(choice), choice.branches[-1][1]
         token = self.tokens[index]
         text = token.text
         if text == "{" and token.kind == PUNCT:
@@ -249,6 +262,36 @@ class CParser:
                     return Stmt("while", (index, following), cond=(index + 2, closing), body=body), following
         end = self._end(index, high)
         return Stmt("expr", (index, end)), end + 1
+
+    def _is_choice(self, choice: Choice, high: int) -> bool:
+        """Whether every branch of an ``#if`` holds whole statements, and the split matters.
+
+        Branches are read one after the other. That is wrong when the first one leaves
+        the function, because everything behind it would count as unreachable.
+        """
+        end = choice.branches[-1][1]
+        if end > high or end < high and self.tokens[end].text in {"else", ";", ",", ")"}:
+            return False
+        for low, after in choice.branches:
+            depth = 0
+            for token in self.tokens[low:after]:
+                if token.kind == PUNCT and token.text in "{}":
+                    depth += 1 if token.text == "{" else -1
+                elif not depth and token.text in {"case", "default"}:
+                    return False
+            if self.tokens[low].text == "else" or self.tokens[after - 1].text not in {";", "}"}:
+                return False
+        return len(choice.branches) > 1 or not choice.exhaustive
+
+    def _choice(self, choice: Choice) -> Stmt:
+        """The same as ``if (a) { ... } else if (b) { ... } else { ... }`` with unknown conditions."""
+        bodies = [self._block(low, high) for low, high in choice.branches]
+        leaves = [bool(body) and body[-1].kind in {"return", "goto", "jump"} for body in bodies]
+        span = (choice.branches[0][0], choice.branches[-1][1])
+        rest: list[Stmt] = [] if not choice.exhaustive and all(leaves) else bodies.pop()
+        for (low, _), body in reversed(list(zip(choice.branches, bodies))):
+            rest = [Stmt("if", (low, span[1]), cond=(low, low), body=body, orelse=rest)]
+        return rest[0] if len(rest) == 1 else Stmt("block", span, body=rest)
 
     def _compound(self, text: str, index: int, high: int) -> tuple[Stmt, int]:
         closing = min(self.match.get(index + 1, high), high)

@@ -80,6 +80,15 @@ class LexedC:
     comments: list[tuple[int, str, bool]] = field(default_factory=list)
     issues: list[FileIssue] = field(default_factory=list)
     match: dict[int, int] = field(default_factory=dict)
+    choices: dict[int, list["Choice"]] = field(default_factory=dict)  # by first token, the outermost last
+
+
+@dataclass(slots=True)
+class Choice:
+    """An ``#if`` whose branches are all part of the tokens, although only one of them is compiled."""
+
+    branches: list[tuple[int, int]]  # half-open range of token indexes
+    exhaustive: bool  # it has an #else, so one of the branches is always there
 
 
 @dataclass
@@ -91,6 +100,7 @@ class _Conditional:
     line: int = 0
     name: str = ""  # of "#ifndef NAME"
     guard: bool = False  # "#ifndef NAME / #define NAME" around a whole header is no real condition
+    exhaustive: bool = False  # it has an #else
 
 
 def lex(source: SourceFile, deadline: Deadline) -> LexedC:
@@ -101,6 +111,7 @@ def lex(source: SourceFile, deadline: Deadline) -> LexedC:
     directive: list[Token] | None = None
     line, line_has_code = 1, False
     unterminated: tuple[int, str] | None = None
+    joined: list[_Conditional] = []
 
     for match in _TOKEN.finditer(text):
         deadline.check()
@@ -109,7 +120,7 @@ def lex(source: SourceFile, deadline: Deadline) -> LexedC:
             kind = kind[:3]
         if kind == "newline":
             if directive is not None:
-                current = _directive(directive, result, stack, current)
+                current = _directive(directive, result, stack, current, joined)
                 directive = None
             line += 1
             line_has_code = False
@@ -135,9 +146,9 @@ def lex(source: SourceFile, deadline: Deadline) -> LexedC:
             line_has_code = True
         line += breaks
     if directive is not None:
-        current = _directive(directive, result, stack, current)
+        current = _directive(directive, result, stack, current, joined)
     while stack:  # "#endif" is missing
-        current = _close(stack, result.tokens)
+        current = _close(stack, result.tokens, joined)
 
     if unterminated:
         number, reason = unterminated
@@ -145,6 +156,7 @@ def lex(source: SourceFile, deadline: Deadline) -> LexedC:
             FileIssue(file=source.path, kind="syntax", line=number, message=f"Syntax error on line {number}: {reason}.")
         )
     _pair_brackets(result, source.path, deadline)
+    _find_choices(result, joined)
     return result
 
 
@@ -153,7 +165,9 @@ def _condition(stack: list[_Conditional]) -> _Conditional | None:
     return next((entry for entry in stack if not entry.guard), None)
 
 
-def _directive(tokens: list[Token], result: LexedC, stack: list[_Conditional], current: list[Token]) -> list[Token]:
+def _directive(
+    tokens: list[Token], result: LexedC, stack: list[_Conditional], current: list[Token], joined: list[_Conditional]
+) -> list[Token]:
     """Handle one preprocessor line and return the list that receives the next tokens."""
     if not tokens:
         return current
@@ -165,9 +179,10 @@ def _directive(tokens: list[Token], result: LexedC, stack: list[_Conditional], c
         return stack[-1].branches[-1]
     if name in {"else", "elif", "elifdef", "elifndef"} and stack:
         stack[-1].branches.append([])
+        stack[-1].exhaustive = name == "else"
         return stack[-1].branches[-1]
     if name == "endif" and stack:
-        return _close(stack, result.tokens)
+        return _close(stack, result.tokens, joined)
     if name == "define" and rest and rest[0].kind == IDENT:
         macro, body, params = rest[0], rest[1:], None
         if body and body[0].text == "(" and body[0].start == macro.end:
@@ -196,7 +211,7 @@ def _balanced(tokens: list[Token]) -> bool:
     return depth == 0
 
 
-def _close(stack: list[_Conditional], top: list[Token]) -> list[Token]:
+def _close(stack: list[_Conditional], top: list[Token], joined: list[_Conditional]) -> list[Token]:
     """Join the branches of a finished ``#if`` into the surrounding code.
 
     All branches are analysed when each is complete in itself. When a branch
@@ -209,9 +224,24 @@ def _close(stack: list[_Conditional], top: list[Token]) -> list[Token]:
     if all(_balanced(branch) for branch in branches):
         for branch in branches:
             target.extend(branch)
+        if not finished.dead and any(branches):
+            joined.append(finished)
     elif branches:
         target.extend(next((branch for branch in branches if branch), []))
     return target
+
+
+def _find_choices(result: LexedC, joined: list[_Conditional]) -> None:
+    """Where the branches ended up in the list of all tokens."""
+    edges = {id(branch[at]) for entry in joined for branch in entry.branches if branch for at in (0, -1)}
+    where = {id(token): index for index, token in enumerate(result.tokens) if id(token) in edges} if edges else {}
+    for entry in joined:
+        filled = [branch for branch in entry.branches if branch]
+        if any(id(branch[at]) not in where for branch in filled for at in (0, -1)):
+            continue  # it was inside a branch that is not used
+        branches = [(where[id(branch[0])], where[id(branch[-1])] + 1) for branch in filled]
+        exhaustive = entry.exhaustive and len(filled) == len(entry.branches)
+        result.choices.setdefault(branches[0][0], []).append(Choice(branches, exhaustive))
 
 
 def _pair_brackets(result: LexedC, path: str, deadline: Deadline) -> None:

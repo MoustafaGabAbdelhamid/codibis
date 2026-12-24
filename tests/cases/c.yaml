@@ -1679,3 +1679,223 @@
         drop(c);
         return 0;
     }
+- name: ifdef return in the first branch does not hide the second
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <string.h>
+    int put(char *dst, const char *name) {
+        char box[16];
+    #ifdef SAFE_BUILD
+        return 0;
+    #else
+        strcpy(box, name);
+        return box[0];
+    #endif
+    }
+- name: ifdef free in both branches is one free
+  expect: []
+  code: |
+    #include <stdlib.h>
+    void drop(char *p) {
+    #ifdef TRACE
+        log_free();
+        free(p);
+    #else
+        free(p);
+    #endif
+    }
+- name: ifdef choice inside a switch
+  expect: []
+  code: |
+    #include <stdlib.h>
+    void drop(char *p, int kind) {
+        switch (kind) {
+    #ifdef WIDE
+        case 1: free(p); break;
+    #else
+        case 2: free(p); break;
+    #endif
+        }
+    }
+- name: inttypes hexadecimal fits
+  expect: []
+  code: |
+    #include <inttypes.h>
+    #include <stdio.h>
+    void show(uint64_t v) { char m[17]; sprintf(m, "%" PRIX64, v); puts(m); }
+- name: inttypes hexadecimal too long
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <inttypes.h>
+    #include <stdio.h>
+    void show(uint64_t v) { char m[9]; sprintf(m, "%" PRIX64, v); puts(m); }
+- name: table of constant texts fits
+  expect: []
+  code: |
+    #include <stdio.h>
+    static const char *const names[] = {"aa", "bbb"};
+    void show(int i) { char m[6]; sprintf(m, "x %s", names[i]); puts(m); }
+- name: table of constant texts too long
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    static const char *const names[] = {"aa", "bbb"};
+    void show(int i) { char m[5]; sprintf(m, "x %s", names[i]); puts(m); }
+- name: size of a type that is not known here
+  expect: []
+  code: |
+    #include <string.h>
+    void keep(pixel_t v) { char ink[4]; pixel_t t = v; memcpy(ink, &t, sizeof(t)); use(ink); }
+- name: number from a constant of another file
+  expect: []
+  code: |
+    #include <stdio.h>
+    void show(void) { char m[6]; sprintf(m, "a %d", SOME_CONST / 10); puts(m); }
+- name: size variable from strlen
+  expect: []
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *copy(const char *f) { size_t k = strlen(f); char *t = malloc(k + 1); strcpy(t, f); return t; }
+- name: size variable from strlen forgets the end
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *copy(const char *f) { size_t k = strlen(f); char *t = malloc(k); strcpy(t, f); return t; }
+- name: allocator with another name
+  expect: []
+  code: |
+    #include <string.h>
+    char *copy(const char *f) { size_t k; char *t; k = strlen(f); t = ckd_calloc(k + 5, 1); strcpy(t, f); return t; }
+- name: two lengths in one size
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    char *both(char *f, char *g) { int k = strlen(f) + strlen(g); char *t = malloc(k + 2); sprintf(t, "%s/%s", f, g); return t; }
+- name: length checked through a variable
+  expect: []
+  code: |
+    #include <string.h>
+    void keep(const char *s) { char b[25]; size_t n = strlen(s); if (n >= 25) return; strcpy(b, s); use(b); }
+- name: length checked through a variable with a wrong limit
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <string.h>
+    void keep(const char *s) { char b[25]; size_t n = strlen(s); if (n >= 30) return; strcpy(b, s); use(b); }
+- name: length checked through a variable of another text
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <string.h>
+    void keep(const char *s, const char *q) { char b[25]; size_t n = strlen(s); if (n >= 20) return; s = q; strcpy(b, s); use(b); }
+- name: copy behind the start with room
+  expect: []
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *shift(const char *s) { size_t n = strlen(s); char *t = malloc(n + 2); strcpy(t + 1, s); return t; }
+- name: copy behind the start without room
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *shift(const char *s) { size_t n = strlen(s); char *t = malloc(n + 1); strcpy(t + 1, s); return t; }
+- name: last member of one byte is as large as the program makes it
+  expect: []
+  code: |
+    #include <string.h>
+    struct note { int size; char text[1]; };
+    void fill(struct note *n, const char *from, int size) { memcpy(n->text, from, 40); }
+- name: python module format
+  expect:
+  - C-FMT-001:Medium
+  code: |
+    #include <Python.h>
+    void fail(char *why) { PyErr_Format(PyExc_ValueError, why); }
+- name: python module format with text as value
+  expect: []
+  code: |
+    #include <Python.h>
+    void fail(char *why) { PyErr_Format(PyExc_ValueError, "%s", why); }
+- name: ruby module format
+  expect:
+  - C-FMT-001:Medium
+  code: |
+    #include <ruby.h>
+    void fail(VALUE why) { rb_raise(rb_eArgError, RSTRING_PTR(why)); }
+- name: private function gets its format through macros
+  expect: []
+  code: |
+    #include <stdio.h>
+    static void report(int level, const char *format) { printf(format, level); }
+    #define WARN(text) LOG(2, text)
+    #define LOG(level, text) report(level, "%d " text)
+    int main(void) { WARN("low"); LOG(1, "ok"); return 0; }
+- name: private function gets a variable format through a macro
+  expect:
+  - C-FMT-001:Medium
+  code: |
+    #include <stdio.h>
+    static void report(int level, const char *format) { printf(format, level); }
+    #define LOG(text) report(1, text)
+    int main(int argc, char **argv) { LOG("ok"); LOG(argv[1]); return 0; }
+- name: text from asctime fits
+  expect: []
+  code: |
+    #include <string.h>
+    #include <time.h>
+    void stamp(time_t now) { char s[26]; strcpy(s, asctime(localtime(&now))); puts(s); }
+- name: text from asctime does not fit
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <string.h>
+    #include <time.h>
+    void stamp(time_t now) { char s[20]; strcpy(s, asctime(localtime(&now))); puts(s); }
+- name: strlen without the end as size
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *copy(const char *f) { char *t = malloc(strlen(f)); strcpy(t, f); return t; }
+- name: strlen as size of a text that gets shorter
+  expect: []
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *copy(char *f) { char *t = malloc(strlen(f)); f[strlen(f) - 1] = 0; strcpy(t, f); return t; }
+- name: strlen as size of a text that another function cuts
+  expect: []
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *copy(char *f) { char *t = malloc(strlen(f)); trim(f); strcpy(t, f); return t; }
+- name: strlen and an unknown extra as size
+  expect: []
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    char *copy(char *f, int extra) { char *t = malloc(strlen(f) + extra); strcpy(t, f); return t; }
+- name: free inside a condition happens once
+  expect: []
+  code: |
+    #include <stdlib.h>
+    static int drop(char *p) { free(p); return 1; }
+    int main(void) { char *p = malloc(4); if (drop(p) == 1) return 1; return 0; }
+- name: free inside a condition and after it
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdlib.h>
+    static int drop(char *p) { free(p); return 1; }
+    int main(void) { char *p = malloc(4); if (drop(p) == 1) free(p); return 0; }
