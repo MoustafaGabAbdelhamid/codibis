@@ -1,4 +1,4 @@
-/** Monaco with only the parts this app uses: two languages and the everyday editing features. */
+/** Monaco with only the parts this app uses: three languages and the everyday editing features. */
 
 import "monaco-editor/features/bracketMatching/register.js";
 import "monaco-editor/features/caretOperations/register.js";
@@ -18,6 +18,7 @@ import "monaco-editor/features/unicodeHighlighter/register.js";
 import "monaco-editor/features/wordHighlighter/register.js";
 import "monaco-editor/features/wordOperations/register.js";
 import "monaco-editor/languages/definitions/cpp/register.js";
+import "monaco-editor/languages/definitions/javascript/register.js";
 import "monaco-editor/languages/definitions/python/register.js";
 import * as monaco from "monaco-editor/editor.js";
 import EditorWorker from "monaco-editor/editor/editor.worker.js?worker";
@@ -69,4 +70,4 @@ monaco.editor.defineTheme("codibis-dark", {
 });
 
 export { monaco };
-export const EDITOR_LANGUAGE = { python: "python", c: "c" } as const;
+export const EDITOR_LANGUAGE = { python: "python", c: "c", javascript: "javascript" } as const;

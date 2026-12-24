@@ -1,6 +1,6 @@
 id: ALL-CRYPTO-001
 name: Weak Cryptography
-language: [python, c]
+language: [python, c, javascript]
 cwe: CWE-327
 also_cwe: [CWE-328]
 owasp: "A04:2025 Cryptographic Failures"
@@ -109,6 +109,32 @@ sinks:
     confidence: High
     autofix: false
     note: ECB encrypts equal blocks to equal output, so patterns stay visible. Use EVP_aes_256_gcm().
+  # Node.js
+  - call: [crypto.createHash, crypto.hash]
+    language: javascript
+    cwe: CWE-328
+    evidence: *context
+    when:
+      - {arg: 0, names: [md5, sha1, md4, MD5, SHA1, MD4, sha-1, SHA-1, ripemd160, RSA-MD5, RSA-SHA1]}
+    note: Use SHA-256 for integrity. For passwords use bcrypt, scrypt or Argon2, because any fast hash can be guessed quickly.
+  - call: [md5, sha1, CryptoJS.MD5, CryptoJS.SHA1, crypto-js.MD5, crypto-js.SHA1]
+    language: javascript
+    cwe: CWE-328
+    evidence: *context
+    autofix: false
+    note: Use SHA-256 for integrity. For passwords use bcrypt, scrypt or Argon2.
+  - call: [crypto.createCipheriv, crypto.createDecipheriv]
+    language: javascript
+    confidence: High
+    autofix: false
+    when:
+      - {arg: 0, names: ["des*", "DES*", "rc4*", "RC4*", "rc2*", "RC2*", "bf*", "BF*", "*-ecb", "*-ECB"]}
+    note: Use aes-256-gcm, which also detects tampering.
+  - call: [CryptoJS.DES.encrypt, CryptoJS.TripleDES.encrypt, CryptoJS.RC4.encrypt, crypto-js.DES.encrypt, crypto-js.TripleDES.encrypt, crypto-js.RC4.encrypt]
+    language: javascript
+    confidence: High
+    autofix: false
+    note: Use AES in GCM mode, for example with the crypto module of Node.js.
 explanation: >
   The code uses a hash or cipher that can be broken with ordinary hardware. MD5 and
   SHA-1 allow two inputs with the same hash, DES keys can be tried one by one, and ECB
@@ -129,6 +155,11 @@ example_vulnerable_c: |
 example_fixed_c: |
   unsigned char digest[SHA256_DIGEST_LENGTH];
   SHA256(password, strlen(password), digest);
+example_vulnerable_js: |
+  const digest = crypto.createHash("md5").update(password).digest("hex");
+example_fixed_js: |
+  const digest = crypto.createHash("sha256").update(password).digest("hex");
+  // better for passwords: await bcrypt.hash(password, 12)
 autofix:
   strategy: strong_hash
   note: SHA-256 is fine for integrity checks. For passwords use bcrypt or Argon2.

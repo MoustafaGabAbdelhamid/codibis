@@ -24,6 +24,7 @@ from engine import (
     unified_diff,
 )
 from engine.collect import collect, is_link
+from engine.core import LANGUAGE_NAMES
 from engine.decode import decode, is_plain_utf8
 from engine.models import Finding
 from engine.version import TOOL_NAME, VERSION
@@ -42,14 +43,14 @@ class CommandError(Exception):
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="sca", description=f"{TOOL_NAME} finds, explains and fixes security problems in Python and C code."
+        prog="sca", description=f"{TOOL_NAME} finds, explains and fixes security problems in Python, C and JavaScript code."
     )
     parser.add_argument("--version", action="version", version=f"{TOOL_NAME} {VERSION}")
     commands = parser.add_subparsers(dest="command", required=True, metavar="command")
 
     scan = commands.add_parser("scan", help="scan a file or a folder")
     scan.add_argument("path", type=Path, help="file or folder to scan")
-    scan.add_argument("--lang", choices=["auto", "python", "c"], default="auto", help="language (default: by file name)")
+    scan.add_argument("--lang", choices=["auto", "python", "c", "javascript"], default="auto", help="language (default: by file name)")
     scan.add_argument("--format", choices=["text", "html", "json", "sarif"], default="text", help="kind of report")
     scan.add_argument("-o", "--output", type=Path, metavar="FILE", help="write the report to a file")
     scan.add_argument(
@@ -240,7 +241,7 @@ def _rules(_: argparse.Namespace) -> int:
         terminal.line(terminal.paint(title, "bold"))
         for rule in rules:
             if rule.hardening is wanted:
-                languages = " and ".join({"python": "Python", "c": "C"}[item.value] for item in rule.language)
+                languages = ", ".join(LANGUAGE_NAMES[item] for item in rule.language)
                 severity = terminal.paint(f"{rule.severity.value:9}", rule.severity.value)
                 terminal.line(f"  {rule.id:16}{severity}{rule.cwe:9}{rule.name} ({languages})")
         terminal.line()
@@ -292,7 +293,7 @@ def _print_result(terminal: Terminal, result: ScanResult, brief: bool) -> None:
             terminal.line(terminal.paint(f"Note: {clean(issue.file)}: {clean(issue.message)}", "dim"))
     skipped = sum(issue.kind == "unsupported" for issue in result.errors)
     if skipped:
-        terminal.line(terminal.paint(f"Note: {_count(skipped, 'file')} skipped, because only Python and C are supported.", "dim"))
+        terminal.line(terminal.paint(f"Note: {_count(skipped, 'file')} skipped, because only Python, C and JavaScript are supported.", "dim"))
     if result.summary.suppressed:
         terminal.line(terminal.paint(f"Note: {_count(result.summary.suppressed, 'finding')} suppressed with sca-ignore.", "dim"))
     if result.known:

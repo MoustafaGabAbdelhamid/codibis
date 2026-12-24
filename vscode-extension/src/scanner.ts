@@ -40,7 +40,7 @@ export function languageOf(document: vscode.TextDocument): Language | undefined 
 
 /** The name sent to the backend. Finding ids depend on it, so every request uses this one. */
 export function filenameOf(uri: vscode.Uri, language: Language): string {
-  if (uri.scheme === "untitled") return language === "python" ? "untitled.py" : "untitled.c";
+  if (uri.scheme === "untitled") return { python: "untitled.py", c: "untitled.c", javascript: "untitled.js" }[language];
   const folders = vscode.workspace.workspaceFolders ?? [];
   if (!vscode.workspace.getWorkspaceFolder(uri)) return uri.path.slice(uri.path.lastIndexOf("/") + 1);
   return vscode.workspace.asRelativePath(uri, folders.length > 1).replace(/\\/g, "/");

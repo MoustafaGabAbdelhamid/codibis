@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { api, ApiError, type NamedFile } from "./api";
 import { ScoreBadge } from "./components/ScoreBadge";
-import { uploadProblem } from "./lib/files";
+import { ACCEPTED, uploadProblem } from "./lib/files";
 import { Report } from "./pages/Report";
 import { Rules } from "./pages/Rules";
 import { Scan, type Controls } from "./pages/Scan";
@@ -97,7 +97,7 @@ export function App() {
       try {
         const result = await api.analyze(files, language, project);
         dispatch({ type: "scanned", result, time: Date.now(), keepPlace });
-        if (result.files_scanned === 0) say("None of these files could be scanned. Only Python (.py) and C (.c, .h) are supported.");
+        if (result.files_scanned === 0) say("None of these files could be scanned. Only Python (.py), C (.c, .h) and JavaScript (.js, .mjs, .cjs, .jsx) are supported.");
       } catch (error) {
         report(error);
       } finally {
@@ -158,7 +158,7 @@ export function App() {
               type="file"
               multiple
               hidden
-              accept=".py,.c,.h,.zip"
+              accept={ACCEPTED}
               onChange={(event) => {
                 const files = [...(event.target.files ?? [])].map((file) => ({ name: file.name, content: file }));
                 event.target.value = "";
@@ -175,6 +175,7 @@ export function App() {
               <option value="auto">Auto language</option>
               <option value="python">Python</option>
               <option value="c">C</option>
+              <option value="javascript">JavaScript</option>
             </select>
             <button type="button" className="primary" disabled={scanning} aria-busy={scanning} onClick={scanAgain} title="Ctrl+Enter">
               {scanning && <span className="spinner" aria-hidden="true" />}

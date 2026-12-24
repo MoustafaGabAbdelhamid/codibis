@@ -1,0 +1,10 @@
+{
+  "sample": "robustness/syntax_error.js",
+  "findings": [
+    {
+      "rule_id": "JS-CMDI-001",
+      "line": 8,
+      "confidence": "Medium"
+    }
+  ]
+}

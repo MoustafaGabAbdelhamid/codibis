@@ -1,0 +1,320 @@
+# Each case is one small file. "expect" lists every finding as RULE:Confidence, and nothing else may be reported.
+# --- where data comes from
+- name: a handler with other parameter names
+  expect: [JS-CODEI-001:High]
+  code: |
+    app.get("/", (question, answer) => { eval(question.query.x); });
+- name: a named handler function
+  expect: [JS-CODEI-001:High]
+  code: |
+    function show(req, res) { eval(req.params.x); }
+    router.get("/:x", show);
+- name: an error handler has the request second
+  expect: [JS-CODEI-001:High]
+  code: |
+    app.use((problem, question, answer, next) => { eval(question.body.code); });
+- name: request taken apart in the parameter list
+  expect: [JS-CODEI-001:High]
+  code: |
+    app.post("/", ({ body: { code } }, res) => { eval(code); });
+- name: Koa context
+  expect: [JS-XSS-001:High]
+  code: |
+    app.use(async (ctx) => { ctx.body = `<p>${ctx.query.name}</p>`; });
+- name: Lambda event
+  expect: [JS-CMDI-001:High]
+  code: |
+    import { execSync } from "child_process";
+    export const handler = async (event) => execSync("ls " + event.queryStringParameters.dir);
+- name: request body collected in callbacks
+  expect: [JS-CODEI-001:High]
+  code: |
+    http.createServer((req, res) => {
+      let body = "";
+      req.on("data", (chunk) => { body += chunk; });
+      req.on("end", () => { eval(body); });
+    });
+- name: the whole body can be a text
+  expect: [JS-CODEI-001:High]
+  code: |
+    exports.handler = async (event) => eval(event.body);
+- name: command line
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    const [, , name] = process.argv;
+    cp.exec("echo " + name);
+- name: an input field of the page
+  expect: [JS-CODEI-001:High]
+  code: |
+    const field = document.getElementById("sum");
+    button.onclick = () => { result.textContent = eval(field.value); };
+- name: a local variable named location is not the address
+  expect: []
+  code: |
+    const location = useShopLocation();
+    box.innerHTML = location.search;
+- name: a request the program sends itself
+  expect: []
+  code: |
+    const req = https.request(options);
+    eval(req.path);
+# --- the way through the code
+- name: through URLSearchParams, decoding and text methods
+  expect: [JS-XSS-001:High]
+  code: |
+    const params = new URLSearchParams(window.location.search);
+    const name = decodeURIComponent(params.get("name")).trim().toUpperCase();
+    box.innerHTML = name;
+- name: through a list that is joined
+  expect: [JS-XSS-001:High]
+  code: |
+    app.get("/", (req, res) => {
+      const rows = [];
+      rows.push("<li>" + req.query.a + "</li>");
+      res.end("<ul>" + rows.join("") + "</ul>");
+    });
+- name: through map and a template
+  expect: [JS-XSS-001:High]
+  code: |
+    app.get("/", (req, res) => {
+      const items = req.query.tags.split(",").map((tag) => `<li>${tag}</li>`).join("");
+      res.send(`<ul>${items}</ul>`);
+    });
+- name: through an object
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => {
+      const job = { host: req.query.host };
+      job.command = "ping " + job.host;
+      exec(job.command);
+    });
+- name: a safe property next to an unsafe one
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => {
+      const job = { host: req.query.host, tool: "uptime" };
+      exec(job.tool);
+    });
+- name: promisified exec
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { promisify } = require("util");
+    const run = promisify(require("child_process").exec);
+    app.get("/", async (req, res) => { await run("ls " + req.query.dir); });
+- name: only one branch is dangerous
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      let dir = "/srv";
+      if (req.query.dir) { dir = req.query.dir; }
+      cp.execSync("ls " + dir);
+    });
+- name: overwritten before use
+  expect: []
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      let dir = req.query.dir;
+      dir = "/srv";
+      cp.execSync("ls " + dir);
+    });
+- name: an unknown function in between lowers the confidence
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => { cp.exec(buildCommand(req.query.dir)); });
+- name: a parameter with unknown callers
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const cp = require("child_process");
+    function ping(host) { cp.exec("ping " + host); }
+# --- checks
+- name: checked in a function the engine cannot see into
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      const { host } = req.query;
+      if (!isValidHost(host)) return res.sendStatus(400);
+      cp.exec("ping " + host);
+    });
+- name: a pattern without anchors protects nothing
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      if (!/[a-z]+/.test(req.query.host)) return;
+      cp.exec("ping " + req.query.host);
+    });
+- name: a choice that ties each end to one half only
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      if (!/^a|b$/.test(req.query.host)) return;
+      cp.exec("ping " + req.query.host);
+    });
+- name: the check stops nothing
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      if (!HOSTS.includes(req.query.host)) console.log("odd");
+      cp.exec("ping " + req.query.host);
+    });
+- name: the visitor controls the list
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      if (!req.query.hosts.includes(req.query.host)) return;
+      cp.exec("ping " + req.query.host);
+    });
+- name: indexOf, equality, switch and ternary
+  expect: []
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      const { a, b, c, d } = req.query;
+      if (HOSTS.indexOf(a) === -1) return;
+      cp.exec("ping " + a);
+      if (b === "x" || b === "y") cp.exec("ping " + b);
+      switch (c) { case "one": case "two": cp.exec("ping " + c); break; default: res.end(); }
+      cp.exec("ping " + (HOSTS.includes(d) ? d : "localhost"));
+    });
+- name: checked by leaving the loop round
+  expect: []
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      for (const host of req.query.hosts) {
+        if (!HOSTS.has(host)) continue;
+        cp.exec("ping " + host);
+      }
+    });
+- name: replace with the g flag cleans, without it does not
+  expect: [JS-CMDI-001:High]
+  code: |
+    const cp = require("child_process");
+    app.get("/", (req, res) => {
+      cp.exec("ping " + req.query.a.replace(/[^a-z0-9]/gi, ""));
+      cp.exec("ping " + req.query.b.replace(/[^a-z0-9]/i, ""));
+    });
+- name: path.join alone does not protect, and startsWith on the raw name neither
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      if (!req.query.file.startsWith("public/")) return;
+      fs.readFile(path.join(ROOT, req.query.file), done);
+    });
+# --- SQL
+- name: placeholders next to a joined value
+  expect: [JS-SQLI-001:High]
+  code: |
+    app.get("/", (req, res) => { db.query(`SELECT * FROM ${req.query.t} WHERE id = ?`, [1]); });
+- name: sqlite and an object with the text
+  expect: [JS-SQLI-001:High]
+  code: |
+    app.get("/", (req, res) => {
+      db.all("SELECT * FROM users WHERE id = " + req.query.id, done);
+    });
+    app.get("/b", (req, res) => {
+      pool.query({ text: "SELECT * FROM users WHERE id = " + req.query.id });
+    });
+- name: get and run that are no database calls
+  expect: []
+  code: |
+    app.get("/", (req, res) => { cache.get("user-" + req.query.id); jobs.run("where " + req.query.id); });
+- name: escaped by the driver
+  expect: []
+  code: |
+    app.get("/", (req, res) => { db.query("SELECT * FROM u WHERE id = " + db.escape(req.query.id)); });
+# --- pages
+- name: React
+  expect: [JS-XSS-001:High]
+  code: |
+    function Page() { return <p dangerouslySetInnerHTML={{ __html: window.location.hash }} />; }
+- name: React escapes everything else
+  expect: []
+  code: |
+    function Page() { return <p title={window.location.hash}>{window.location.search}</p>; }
+- name: escaped, but inside a script
+  expect: [JS-XSS-001:High]
+  code: |
+    app.get("/", (req, res) => { res.send(`<script>let name = "${escapeHtml(req.query.name)}";</script>`); });
+- name: escaped, but a whole address
+  expect: [JS-XSS-001:Medium]
+  code: |
+    app.get("/", (req, res) => { res.send(`<a href="${escapeHtml(req.query.url)}">Back</a>`); });
+- name: names.map(escapeHtml)
+  expect: []
+  code: |
+    app.get("/", (req, res) => { res.send(`<p>${req.query.names.split(",").map(escapeHtml).join("<br>")}</p>`); });
+- name: plain text answer
+  expect: []
+  code: |
+    app.get("/", (req, res) => { res.type("txt"); res.send("Hello " + req.query.name); });
+# --- secrets
+- name: compared with a fixed password
+  expect: [ALL-SECRET-001:High]
+  code: |
+    if (password === "S3cr3t!x") login();
+- name: a known key format needs no name
+  expect: [ALL-SECRET-001:High]
+  code: |
+    connect("postgres://shop:Zq8kLm2Vx9@db.shop.example/shop");
+- name: algorithm chosen at run time
+  expect: []
+  code: |
+    const crypto = require("crypto");
+    const token = crypto.createHash(algorithm).update(password);
+# --- found by the test with real npm packages (tests/real_packages)
+- name: call written by Babel
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    var _cp = require("child_process");
+    exports.pid = function (app) { return (0, _cp.execSync)(`adb shell pidof -s ${app}`); };
+- name: value put into a command with replace()
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { exec("pico -w out.wav '{text}'".replace("{text}", req.query.text)); });
+- name: constant put into a command with replace()
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    exec("pico -w {file} hello".replace("{file}", "out.wav"));
+- name: part of the address taken out with match()
+  expect: [JS-PATH-001:Medium]
+  code: |
+    const fs = require("fs");
+    app.get("/", (req, res) => { res.end(fs.readFileSync("www" + req.url.match(/^([^?]*)/)[1])); });
+- name: match() lets only letters and digits through
+  expect: []
+  code: |
+    const fs = require("fs");
+    app.get("/", (req, res) => { const found = req.query.name.match(/^[a-z0-9]+$/); if (found) res.end(fs.readFileSync("www/" + found[0])); });
+- name: address decoded with querystring.unescape()
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs"), qs = require("querystring");
+    app.get("/", (req, res) => { res.end(fs.readFileSync("www" + qs.unescape(req.url))); });
+- name: jQuery builds an element from text
+  expect: [JS-XSS-001:High]
+  code: |
+    $("<div>" + location.hash.slice(1) + "</div>").appendTo("body");
+- name: jQuery element with its text set later
+  expect: []
+  code: |
+    $("<div></div>").text(location.hash.slice(1)).appendTo("body");
+- name: exec() turned into a promise by a library
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const Promise = require("promise");
+    const exec = Promise.denodeify(require("child_process").exec);
+    exports.power = mode => exec("/usr/sbin/oled power " + mode);

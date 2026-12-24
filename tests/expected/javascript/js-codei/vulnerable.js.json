@@ -1,0 +1,20 @@
+{
+  "sample": "javascript/js-codei/vulnerable.js",
+  "findings": [
+    {
+      "rule_id": "JS-CODEI-001",
+      "line": 8,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "JS-CODEI-001",
+      "line": 13,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "JS-CODEI-001",
+      "line": 18,
+      "confidence": "High"
+    }
+  ]
+}

@@ -39,8 +39,8 @@ class FixOutcome(BaseModel):
 
 
 def _parses(text: str, language: Language) -> bool:
-    if language is Language.C:
-        return True  # the C analyzer reports unbalanced code as an issue
+    if language is not Language.PYTHON:
+        return True  # the C and JavaScript analyzers report broken code as an issue
     try:
         quiet_parse(text)
     except (SyntaxError, ValueError):

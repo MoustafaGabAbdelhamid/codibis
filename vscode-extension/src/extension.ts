@@ -61,7 +61,7 @@ function documentListeners(scanner: Scanner): vscode.Disposable[] {
 async function scanCurrentFile(scanner: Scanner, backend: Backend): Promise<void> {
   const document = vscode.window.activeTextEditor?.document;
   if (!document || !languageOf(document)) {
-    void vscode.window.showInformationMessage("Codibis: open a Python or C file to scan it.");
+    void vscode.window.showInformationMessage("Codibis: open a Python, C or JavaScript file to scan it.");
     return;
   }
   if (await backend.ensureOnline()) await scanner.scan(document);
