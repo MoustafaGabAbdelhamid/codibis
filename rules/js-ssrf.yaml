@@ -1,0 +1,64 @@
+id: JS-SSRF-001
+name: Server-Side Request Forgery
+language: javascript
+cwe: CWE-918
+owasp: "A01:2025 Broken Access Control"
+severity: High
+severity_reason: The request comes from inside the network, so it reaches services that are closed to the outside.
+kind: taint
+message: "{source} chooses the address that {sink} opens."
+sinks:
+  - call:
+      [fetch, node-fetch, node-fetch.default, cross-fetch, isomorphic-fetch, undici.fetch, undici.request,
+       axios, axios.request, axios.get, axios.post, axios.put, axios.patch, axios.delete, axios.head, axios.options,
+       got, got.get, got.post, got.put, got.patch, got.delete, got.head, got.stream,
+       superagent.get, superagent.post, superagent.put, superagent.patch, superagent.delete, superagent.head,
+       needle.get, needle.post, needle.put, needle.head, needle.delete,
+       request, request.get, request.post, request.put, request.patch, request.delete, request.head,
+       request-promise, request-promise.get, request-promise.post, request-promise-native, urllib.request]
+    arg: 0
+    kw: [url, uri]
+    address: true
+  - call: ["$fetch", "$fetch.raw", ofetch.ofetch, "ofetch.$fetch", "ofetch.$fetch.raw"]   # Nuxt
+    arg: 0
+    address: true
+  - call: [http.get, http.request, https.get, https.request]
+    arg: 0
+    kw: [hostname, host]
+    address: true
+  - call: needle
+    arg: 1
+    address: true
+  - call: "*.goto"                # a browser that runs on the server
+    arg: 0
+    receiver: '(?i)(^|[._])(page|tab|frame)$'
+    receiver_required: true
+    address: true
+sanitizers:
+  - call: [encodeURIComponent, Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - guard: allow_list
+  - guard: charset
+    danger: "./:@?#\\"
+  - guard: web_host               # HOSTS.includes(new URL(link).hostname)
+origins:
+  local: never
+  param: never
+  other: never
+  ignore: ["location.*", "document.*", window.name, a message from another window]   # in the browser it is only the visitor's own request
+explanation: >
+  The server opens a web address that a visitor chose. The visitor cannot reach the
+  internal network, but the server can, so it becomes a tool for looking around inside.
+exploit: >
+  Sending url=http://169.254.169.254/latest/meta-data/ to a page that previews links makes
+  a cloud server return its own secret access keys.
+impact: An attacker can read internal pages and cloud keys, and can reach services that have no password.
+fix: Keep a list of allowed servers and compare the host name with it before the request. Do not follow redirects blindly.
+example_vulnerable: |
+  const page = await fetch(req.query.url);
+example_fixed: |
+  const link = new URL(req.query.url);
+  if (!ALLOWED_HOSTS.has(link.hostname)) return res.sendStatus(400);
+  const page = await fetch(link, { redirect: "error" });
+references:
+  - https://cwe.mitre.org/data/definitions/918.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html

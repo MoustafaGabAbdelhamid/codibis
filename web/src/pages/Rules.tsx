@@ -3,7 +3,7 @@ import { api } from "../api";
 import { Severity } from "../components/Severity";
 import type { Language, Rule, RuleCatalogue } from "../types";
 
-const NAMES: Record<Language, string> = { python: "Python", c: "C" };
+const NAMES: Record<Language, string> = { python: "Python", c: "C", javascript: "JavaScript" };
 
 function matches(rule: Rule, words: readonly string[]): boolean {
   const text = [rule.id, rule.name, rule.severity, rule.explanation, rule.owasp.name, ...rule.cwe.map((cwe) => cwe.id)].join(" ").toLowerCase();
@@ -46,9 +46,10 @@ export function Rules({ report }: { report: (error: unknown) => void }) {
         <div className="rule-search">
           <input type="search" aria-label="Search the rules" placeholder="Search by name, CWE or word" value={query} onChange={(event) => setQuery(event.target.value)} />
           <select aria-label="Language" value={language} onChange={(event) => setLanguage(event.target.value as Language | "")}>
-            <option value="">Python and C</option>
+            <option value="">All languages</option>
             <option value="python">Python</option>
             <option value="c">C</option>
+            <option value="javascript">JavaScript</option>
           </select>
         </div>
       </header>
@@ -111,7 +112,7 @@ function RuleCard({ rule }: { rule: Rule }) {
       <summary>
         <span className="rule-name">{rule.name}</span>
         <Severity level={rule.severity} />
-        <span className="quiet">{rule.languages.map((item) => NAMES[item]).join(" and ")}</span>
+        <span className="quiet">{rule.languages.map((item) => NAMES[item]).join(", ")}</span>
         <span className="quiet">{rule.cwe.map((cwe) => cwe.id).join(", ")}</span>
         <span className="quiet code">{rule.id}</span>
       </summary>

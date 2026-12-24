@@ -235,6 +235,35 @@ def test_a_mistake_in_the_engine_costs_one_statement(name, code, monkeypatch):
     assert len(result.findings) == 1
 
 
+class TestJavaScript:
+    SAMPLES = sorted(path.relative_to(SAMPLES).as_posix() for path in SAMPLES.glob("javascript/*/vulnerable.js"))
+
+    @pytest.mark.parametrize("sample", SAMPLES)
+    def test_every_cut_off_sample_is_survived(self, sample):
+        text = (SAMPLES / sample).read_text(encoding="utf-8")
+        for end in range(0, len(text), 7):
+            assert "internal" not in kinds(analyze({"a.js": text[:end]})), text[:end]
+
+    @pytest.mark.parametrize(
+        "code",
+        ["(" * 20000, "a{" * 20000, "`${" * 5000, "[" * 20000, "x" + "+a" * 20000, "f(" * 3000 + ")" * 3000, "a" + ".b()" * 5000,
+         "if(a){" * 3000, "\ud800", "\x00", "<a>" * 3000, "for(;;)" * 500 + "x()", "(()=>" * 500],
+        ids=range(13),
+    )  # fmt: skip
+    def test_strange_code_neither_crashes_nor_hangs(self, code):
+        result = analyze({"a.js": code, "b.js": "eval(location.hash)"}, timeout=8)
+        assert result.summary.total == 1
+
+    def test_a_long_chain_of_text_is_followed(self):
+        code = "eval('a'" + " + 'b'" * 5000 + " + location.hash)"
+        assert analyze({"a.js": code}).summary.total == 1
+
+    @settings(max_examples=150, deadline=None)
+    @given(st.text(alphabet="abeval(){}[]`$'\"\\/=>.,;:+-*!?<&| \n\ré😀0", max_size=80))
+    def test_any_text(self, text):
+        assert "internal" not in kinds(analyze({"a.js": text}))
+
+
 @pytest.mark.parametrize("sample", sorted(path.relative_to(SAMPLES).as_posix() for path in SAMPLES.glob("c/*/vulnerable.c")))
 def test_a_c_file_can_end_at_any_character(sample):
     """What the live scan sees while somebody types the file from top to bottom."""

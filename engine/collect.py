@@ -9,6 +9,8 @@ import unicodedata
 from collections.abc import Iterator
 from pathlib import Path
 
+from .core import detect_language
+
 IGNORED_FOLDERS = frozenset(
     """.git .hg .svn .idea .vscode .venv venv env node_modules __pycache__ __MACOSX site-packages dist build
     .tox .nox .mypy_cache .pytest_cache .ruff_cache .eggs""".split()
@@ -63,7 +65,7 @@ def collect(path: Path, limit: int) -> Iterator[tuple[str, bytes]]:
             file = Path(folder, name)
             if name in IGNORED_FILES or is_link(file) or not file.is_file():
                 continue
-            supported = file.suffix.lower() in {".py", ".c", ".h"}
+            supported = detect_language(name) is not None
             yield file.relative_to(path).as_posix(), _read(file, limit) if supported else b""
 
 

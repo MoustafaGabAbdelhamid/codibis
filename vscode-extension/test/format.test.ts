@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MAX_FILES, scanLanguage, withinLimits } from "../src/files";
+import { languageOfName, MAX_FILES, scanLanguage, withinLimits } from "../src/files";
 import {
   cweUrl,
   diagnosticLevel,
@@ -109,6 +109,14 @@ test("headers count as C, other C++ files are not scanned", () => {
   assert.equal(scanLanguage("cpp", "/a/b.h"), "c");
   assert.equal(scanLanguage("cpp", "/a/b.cpp"), undefined);
   assert.equal(scanLanguage("python", "/a/b.py"), "python");
+});
+
+test("JavaScript and JSX are scanned, TypeScript is not", () => {
+  assert.equal(scanLanguage("javascript", "/a/b.js"), "javascript");
+  assert.equal(scanLanguage("javascriptreact", "/a/b.jsx"), "javascript");
+  assert.equal(scanLanguage("typescript", "/a/b.ts"), undefined);
+  assert.deepEqual(["a.py", "a.h", "a.mjs", "a.JS"].map(languageOfName), ["python", "c", "javascript", "javascript"]);
+  assert.equal(suppression(["eval(x);"], "javascript", at(1, "CWE-95"))?.text, "eval(x);  // sca-ignore: CWE-95");
 });
 
 test("workspace limits leave files out and count them", () => {

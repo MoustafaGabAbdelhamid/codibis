@@ -2,7 +2,7 @@
   "name": "codibis-web",
   "version": "1.1.0",
   "private": true,
-  "description": "Codibis web app: scan, understand and fix security problems in Python and C code",
+  "description": "Codibis web app: scan, understand and fix security problems in Python, C and JavaScript code",
   "license": "MIT",
   "type": "module",
   "scripts": {

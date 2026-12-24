@@ -24,6 +24,11 @@ def test_c(code, expect):
     assert reported("case.c", code) == expect
 
 
+@pytest.mark.parametrize(("code", "expect"), load_cases("javascript.yaml"))
+def test_javascript(code, expect):
+    assert reported("case.js", code) == expect
+
+
 def only(result):
     assert len(result.findings) == 1
     return result.findings[0]
@@ -98,11 +103,26 @@ class TestSuppression:
         assert finding.suppressed and finding.suppress_reason == "ok"
 
 
+    @pytest.mark.parametrize("comment", ["// sca-ignore: CWE-95 ok", "/* sca-ignore: CWE-95 ok */"])
+    def test_javascript_comments(self, comment):
+        finding = only(analyze({"a.js": f"eval(location.hash); {comment}\n"}))
+        assert finding.suppressed and finding.suppress_reason == "ok"
+
+
 class TestLanguageChoice:
     def test_auto_goes_by_extension(self):
-        result = analyze({"a.py": "", "b.c": "", "c.h": "", "d.js": ""})
-        assert result.files_scanned == 3
-        assert [issue.file for issue in result.errors] == ["d.js"]
+        result = analyze({"a.py": "", "b.c": "", "c.h": "", "d.js": "", "e.rb": ""})
+        assert result.files_scanned == 4
+        assert [issue.file for issue in result.errors] == ["e.rb"]
+
+    @pytest.mark.parametrize("name", ["a.js", "a.mjs", "a.cjs", "a.jsx", "A.JS"])
+    def test_javascript_extensions(self, name):
+        assert analyze({name: "eval(location.hash)"}).summary.total == 1
+
+    def test_minified_libraries_are_skipped_and_named(self):
+        result = analyze({"a.js": "", "jquery.min.js": "eval(location.hash)"})
+        assert result.files_scanned == 1
+        assert "minified" in result.errors[0].message
 
     def test_a_language_filters_a_project(self):
         result = analyze({"a.py": "", "b.c": ""}, "c")
@@ -111,6 +131,25 @@ class TestLanguageChoice:
 
     def test_a_single_file_is_read_as_the_chosen_language(self):
         assert analyze({"script.txt": "eval(input())"}, "python").summary.total == 1
+
+
+def test_the_attack_path_in_javascript():
+    code = (
+        "app.get('/x', (req, res) => {\n"
+        "  const { id } = req.query;\n"
+        "  const sql = `SELECT * FROM users WHERE id = ${id}`;\n"
+        "  db.query(sql);\n"
+        "});\n"
+    )
+    finding = only(analyze({"a.js": code}))
+    assert [(step.line, step.label) for step in finding.path] == [(2, "source"), (3, "flows"), (4, "sink")]
+    assert finding.snippet == "db.query(sql);"
+
+
+def test_javascript_columns_count_characters_not_bytes():
+    code = "const name = 'é😀'; eval(location.hash)\n"
+    finding = only(analyze({"a.js": code}))
+    assert code[finding.column : finding.end_column] == "eval(location.hash)"
 
 
 def test_two_findings_of_one_rule_on_one_line_are_merged():
@@ -162,3 +201,70 @@ def test_the_path_of_a_finding_leads_through_both_functions():
     assert finding.line == 7 and finding.confidence.value == "High"
     assert [step.line for step in finding.path] == [12, 6, 7]
     assert "arrives in ping() as host" in [step.note for step in finding.path]
+
+
+# --- JavaScript: how calls and addresses are reported
+
+
+def lines_of(code: str, name: str = "case.js") -> list[tuple[int, str]]:
+    result = analyze({name: code})
+    assert result.errors == []
+    return [(finding.line, finding.rule_id) for finding in result.findings]
+
+
+def test_every_way_to_give_the_address_of_a_request_is_known():
+    code = """const axios = require("axios"), got = require("got"), http = require("http"), request = require("request");
+app.post("/", async (req, res) => {
+  axios({ url: req.body.a });
+  got.post(req.body.b, { json: true });
+  http.get({ hostname: req.body.c, path: "/" });
+  request({ uri: "http://" + req.body.d + "/x" });
+  fetch(new URL(req.body.e));
+  await page.goto(req.body.f);
+});
+"""
+    assert lines_of(code) == [(line, "JS-SSRF-001") for line in range(3, 9)]
+
+
+def test_every_way_to_redirect_is_known():
+    code = """app.get("/", (req, res) => {
+  res.redirect(301, req.query.a);
+  res.setHeader("Location", req.query.b);
+  res.writeHead(302, { "Location": req.query.c });
+  res.status(302).location(req.query.d);
+});
+const next = new URLSearchParams(location.search).get("next");
+if (a) window.location = next;
+if (b) window.location.href = next;
+if (c) location.replace(next);
+"""
+    assert lines_of(code) == [(line, "JS-REDIR-001") for line in (2, 3, 4, 5, 8, 9, 10)]
+
+
+def test_a_text_built_by_the_caller_is_reported_at_the_call():
+    code = """const { exec } = require("child_process");
+function run(command) {
+  return exec(command);
+}
+app.get("/", (req, res) => {
+  run("ls " + req.query.dir);
+  run("uptime");
+});
+"""
+    finding = only(analyze({"case.js": code}))
+    assert (finding.line, finding.path[-1].line) == (6, 3)
+    assert [step.note for step in finding.path] == [
+        "input enters through req.query",
+        "passed to run()",
+        "reaches exec()",
+    ]
+
+
+def test_a_script_of_the_same_page_can_call_a_function_too():
+    """Browser scripts share their functions, and modules do not."""
+    show = 'function show(text) { box.innerHTML = "<b>" + text + "</b>"; }\nshow("hello");\n'
+    assert analyze({"a.js": show, "b.js": "start();"}).findings == []
+    shared = analyze({"a.js": show, "b.js": "show(name);"})
+    assert [(f.file, f.line, f.confidence.value) for f in shared.findings] == [("a.js", 1, "Medium")]
+    module = 'const fs = require("fs");\n' + show
+    assert analyze({"a.js": module, "b.js": "show(name);"}).findings == []

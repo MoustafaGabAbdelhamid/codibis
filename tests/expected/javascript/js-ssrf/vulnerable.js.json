@@ -1,0 +1,25 @@
+{
+  "sample": "javascript/js-ssrf/vulnerable.js",
+  "findings": [
+    {
+      "rule_id": "JS-SSRF-001",
+      "line": 9,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "JS-SSRF-001",
+      "line": 14,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "JS-SSRF-001",
+      "line": 18,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "JS-SSRF-001",
+      "line": 28,
+      "confidence": "High"
+    }
+  ]
+}

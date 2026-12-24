@@ -2,6 +2,8 @@
 
 import type { NamedFile } from "../api";
 
+export const ACCEPTED = ".py,.c,.h,.js,.mjs,.cjs,.jsx,.zip";
+export const UNTITLED = { python: "untitled.py", c: "untitled.c", javascript: "untitled.js" } as const;
 export const MAX_UPLOAD = 10_000_000;
 export const MAX_FILES = 500;
 const IGNORED = new Set(["node_modules", ".git", "venv", ".venv", "__pycache__", "dist", "build"]);

@@ -57,9 +57,10 @@ _CONFIDENCE_ORDER = [Confidence.HIGH, Confidence.MEDIUM, Confidence.LOW]
 class Language(str, Enum):
     PYTHON = "python"
     C = "c"
+    JAVASCRIPT = "javascript"
 
 
-LanguageChoice = Literal["auto", "python", "c"]
+LanguageChoice = Literal["auto", "python", "c", "javascript"]
 
 # --------------------------------------------------------------------------
 # Finding and ScanResult: what every client reads
@@ -209,7 +210,7 @@ STRATEGIES = {
 NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 CweId = Annotated[str, StringConstraints(pattern=r"^CWE-\d+$")]
 Policy = Literal["any", "built", "never"]
-Guard = Literal["allow_list", "charset", "contained_path", "range_check", "web_host"]
+Guard = Literal["allow_list", "charset", "contained_path", "range_check", "web_host", "shell_quotes", "json_text"]
 
 
 class _Strict(BaseModel):
@@ -259,7 +260,8 @@ class Sink(_Strict):
     ``syntax`` matches a language construct instead of a call: HTML returned
     from a web handler, a list index, or a sequence repeated with ``*``. In C it is
     a use of freed memory, or a number that decides about memory.
-    ``address`` means that only the start of the value matters: in
+    ``assign`` names JavaScript properties that are dangerous to write, such as
+    ``*.innerHTML``. ``address`` means that only the start of the value matters: in
     ``"https://api.example/" + name`` the visitor cannot choose the server.
     ``evidence`` is looked for in the surrounding code or text; ``not_evidence``
     shows that the call has a harmless purpose.
@@ -267,6 +269,7 @@ class Sink(_Strict):
 
     call: list[str] = Field(default_factory=list)
     except_call: list[str] = Field(default_factory=list)
+    assign: list[str] = Field(default_factory=list)
     syntax: Literal["return_html", "index", "repeat", "freed_memory", "memory_number"] | None = None
     language: Language | None = None
     arg: int | None = None
@@ -306,8 +309,8 @@ class Sink(_Strict):
 
     @model_validator(mode="after")
     def _complete(self) -> "Sink":
-        if bool(self.call) == bool(self.syntax):
-            raise ValueError("a sink needs exactly one of 'call' or 'syntax'")
+        if sum([bool(self.call), bool(self.syntax), bool(self.assign)]) != 1:
+            raise ValueError("a sink needs exactly one of 'call', 'assign' or 'syntax'")
         if self.strategy is not None and self.strategy not in STRATEGIES:
             raise ValueError(f"unknown autofix strategy {self.strategy!r}")
         return self
@@ -350,11 +353,17 @@ class Origins(_Strict):
     ``built`` only a value joined into other text, and ``never`` stays silent.
     ``skip_first`` ignores a value that is itself the start of the text: for a
     path that is the base folder, not the part that can climb out of it.
+    ``ignore`` names sources that do not count: a link cannot set the headers of
+    the visitor who opens it, so they cannot cause an open redirect. ``asked``
+    is for the address that was just asked for: ``built`` reports it once it was
+    changed, because ``//evil.example/`` without its last ``/`` is another server.
     """
 
     local: Policy = "any"  # command line, environment, keyboard
     param: Policy = "never"  # parameter of a normal function, caller unknown
     other: Policy = "never"  # result of a call the engine cannot see into
+    asked: Policy = "any"  # req.url
+    ignore: list[NonEmpty] = Field(default_factory=list)  # input that cannot carry this attack
     skip_first: bool = False
 
 
@@ -380,7 +389,7 @@ class AutofixSpec(_Strict):
 
 
 class Rule(_Strict):
-    id: Annotated[str, StringConstraints(pattern=r"^(PY|C|ALL)-[A-Z]+-\d{3}$")]
+    id: Annotated[str, StringConstraints(pattern=r"^(PY|C|JS|ALL)-[A-Z]+-\d{3}$")]
     name: NonEmpty
     language: list[Language]
     cwe: CweId
@@ -404,6 +413,8 @@ class Rule(_Strict):
     example_fixed: NonEmpty
     example_vulnerable_c: str = ""
     example_fixed_c: str = ""
+    example_vulnerable_js: str = ""
+    example_fixed_js: str = ""
     autofix: AutofixSpec = Field(default_factory=AutofixSpec)
     references: list[Annotated[str, StringConstraints(pattern=r"^https://")]] = Field(min_length=2)
 
@@ -425,7 +436,15 @@ class Rule(_Strict):
         if not any(f"/{number}.html" in ref for ref in self.references):
             raise ValueError(f"references must include the {self.cwe} page")
         prefix = self.id.split("-")[0]
-        expected = {"PY": [Language.PYTHON], "C": [Language.C]}.get(prefix)
+        expected = {"PY": [Language.PYTHON], "C": [Language.C], "JS": [Language.JAVASCRIPT]}.get(prefix)
         if expected is not None and self.language != expected:
             raise ValueError(f"rule id prefix {prefix!r} does not match language {self.language}")
         return self
+
+    def examples(self, language: Language) -> tuple[str, str]:
+        """The vulnerable and the fixed example, in this language when the rule has one."""
+        special = {
+            Language.C: (self.example_vulnerable_c, self.example_fixed_c),
+            Language.JAVASCRIPT: (self.example_vulnerable_js, self.example_fixed_js),
+        }.get(language, ("", ""))
+        return special if special[0] else (self.example_vulnerable, self.example_fixed)

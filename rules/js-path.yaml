@@ -1,0 +1,71 @@
+id: JS-PATH-001
+name: Path Traversal
+language: javascript
+cwe: CWE-22
+owasp: "A01:2025 Broken Access Control"
+severity: High
+severity_reason: Reads or overwrites files outside the intended folder, limited by the rights of the process.
+kind: taint
+message: "{source} is used in a file path by {sink} and can point outside the intended folder."
+sinks:
+  - call: 
+      - fs.readFile
+      - fs.readFileSync
+      - fs.promises.readFile
+      - fs.createReadStream
+      - fs.writeFile
+      - fs.writeFileSync
+      - fs.promises.writeFile
+      - fs.appendFile
+      - fs.appendFileSync
+      - fs.promises.appendFile
+      - fs.createWriteStream
+      - fs.open
+      - fs.openSync
+      - fs.promises.open
+      - fs.readdir
+      - fs.readdirSync
+      - fs.promises.readdir
+      - fs.unlink
+      - fs.unlinkSync
+      - fs.promises.unlink
+      - fs.rm
+      - fs.rmSync
+      - fs.promises.rm
+      - fs.rename
+      - fs.renameSync
+      - fs.promises.rename
+      - fs.copyFile
+      - fs.copyFileSync
+      - fs.promises.copyFile
+    arg: 0
+  - call: [fs.rename, fs.renameSync, fs.copyFile, fs.copyFileSync, fs.promises.rename, fs.promises.copyFile]
+    arg: 1
+  - call: [res.sendFile, res.download]
+    arg: 0
+    unless:
+      - {kw: root, names: ["*"]}   # Express refuses paths that leave the root folder
+sanitizers:
+  - call: [path.basename, path.posix.basename, path.win32.basename, sanitize-filename]
+  - call: [safeJoin, Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - guard: contained_path
+  - guard: allow_list
+  - guard: charset
+    danger: "/\\"
+origins: {local: built, param: built, other: never, skip_first: true}
+explanation: >
+  A file path is built from a value without checking where the result points. The
+  sequence ../ climbs out of the intended folder. path.join() does not stop it: it
+  only works the ../ into the result.
+exploit: >
+  Requesting ../../etc/passwd as the file name turns uploads/../../etc/passwd into
+  a path outside the uploads folder, and the server returns that file.
+impact: An attacker can read configuration files, keys and source code, or overwrite files the program can write.
+fix: Strip folders with path.basename() when only a name is expected. Otherwise resolve the full path and check that it still starts with the base folder.
+example_vulnerable: |
+  fs.readFile("uploads/" + req.query.name, done);
+example_fixed: |
+  fs.readFile("uploads/" + path.basename(req.query.name), done);
+references:
+  - https://cwe.mitre.org/data/definitions/22.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html

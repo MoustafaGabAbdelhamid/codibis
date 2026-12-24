@@ -34,6 +34,11 @@ const score = async () => (await page.locator(".score-number").innerText()).repl
 const scoreIs = (wanted) => page.waitForFunction((text) => document.querySelector(".score-number")?.textContent === text, `${wanted}/100`);
 const rows = () => page.locator(".rows tbody tr");
 const editorText = () => page.locator(".view-lines").innerText().then((text) => text.replaceAll("\u00a0", " "));
+/** The editor draws a file a moment after its tab was chosen, so wait for the text. */
+const editorShows = async (pattern) => {
+  for (let i = 0; i < 100 && !pattern.test(await editorText()); i++) await page.waitForTimeout(50);
+  assert.match(await editorText(), pattern);
+};
 const upload = async (...files) => {
   const done = page.waitForResponse((response) => response.url().endsWith("/api/analyze"));
   await page.locator("input[type=file]").first().setInputFiles(files);
@@ -62,6 +67,19 @@ test("uploading a single file", async () => {
   assert.equal(await score(), "75");
 });
 
+test("JavaScript is scanned, explained and fixed", async () => {
+  await page.getByRole("button", { name: "Write JavaScript" }).click();
+  await page.locator(".monaco-editor").waitFor();
+  await page.keyboard.insertText("box.innerHTML = location.hash;\n");
+  await rows().first().waitFor();
+  assert.match(await rows().first().innerText(), /Cross-Site Scripting/);
+  await rows().first().click();
+  await page.getByRole("button", { name: "Fix it" }).click();
+  await page.getByRole("button", { name: /^Apply/ }).click();
+  await scoreIs(100);
+  await editorShows(/box\.textContent = location\.hash;/);
+});
+
 test("the language list limits the next scan", async () => {
   await upload(VULNERABLE);
   await rows().first().waitFor();
@@ -78,7 +96,7 @@ test("a click on a row opens the file at that line and shows the attack path", a
   await rows().filter({ hasText: "Format String" }).click();
   await page.locator(".detail h2", { hasText: "Format String" }).waitFor();
   await page.waitForFunction(() => document.querySelector(".active-line-number")?.textContent === "60");
-  assert.match(await editorText(), /printf\(argv\[1\]\);/);
+  await editorShows(/printf\(argv\[1\]\);/);
   assert.deepEqual(await page.locator(".trace-word").allInnerTexts(), ["comes in", "does damage"]);
   assert.equal(await page.locator(".rail-sink").count(), 1);
 });
@@ -134,7 +152,7 @@ test("fix all problems of a file, then undo with Ctrl+Z", async () => {
   await page.getByRole("button", { name: "Fix 2 of 2 in a.py" }).click();
   await page.getByRole("button", { name: "Apply all fixes" }).click();
   await scoreIs(100);
-  assert.match(await editorText(), /subprocess\.run/);
+  await editorShows(/subprocess\.run/);
   await page.locator(".view-lines").click();
   await page.keyboard.press("Control+z");
   await scoreIs(50);
@@ -203,9 +221,9 @@ test("a second upload with the same file names keeps every text in its own file"
   await page.waitForTimeout(900); // longer than the live delay: no scan may change the result
   assert.equal(await score(), "100");
   await page.locator(".file", { hasText: "accounts.py" }).click();
-  assert.match(await editorText(), /Accounts of the Corner Shop/);
+  await editorShows(/Accounts of the Corner Shop/);
   await page.locator(".file", { hasText: "app.py" }).click();
-  assert.match(await editorText(), /the corrected version of the demo application/);
+  await editorShows(/the corrected version of the demo application/);
   assert.match(await page.locator(".progress").innerText(), /From 0 to 100 points\s+25 fixed, 0 still open, 0 new/);
 });
 
@@ -217,7 +235,7 @@ test("close all goes back to the start page, and asks first when something was t
   await rows().first().waitFor();
   page.once("dialog", (dialog) => dialog.dismiss());
   await page.getByRole("button", { name: "Close all" }).click();
-  assert.match(await editorText(), /eval/);
+  await editorShows(/eval/);
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Close all" }).click();
   await page.getByRole("button", { name: "Choose files" }).waitFor();
@@ -276,7 +294,7 @@ test("a missing backend is announced, and the page recovers", async () => {
   await page.getByText("The backend is not running.").waitFor();
   await page.unroute("**/api/**");
   await page.getByText("The backend is not running.").waitFor({ state: "detached", timeout: 10_000 });
-  assert.match(await editorText(), /eval/);
+  await editorShows(/eval/);
   problems = problems.filter((text) => !text.includes("ERR_FAILED"));
 });
 
@@ -295,9 +313,10 @@ test("F8 walks through the findings", async () => {
 test("rules can be searched", async () => {
   await page.getByRole("link", { name: "Rules" }).click();
   await page.locator(".rule").first().waitFor();
-  assert.equal(await page.locator(".rule").count(), 21);
+  assert.equal(await page.locator(".rule").count(), 28);
   await page.getByLabel("Search the rules").fill("cwe-22");
-  assert.deepEqual(await page.locator(".rule-name").allInnerTexts(), ["Path Traversal"]);
+  assert.deepEqual(await page.locator(".rule-name").allInnerTexts(), ["Path Traversal", "Path Traversal"]);
+  await page.getByLabel("Language").selectOption("Python");
   await page.locator(".rule summary").click();
   assert.match(await page.locator(".rule-body").innerText(), /safe_join/);
 });

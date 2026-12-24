@@ -1,0 +1,4600 @@
+[
+ {
+  "set": 1,
+  "name": "11xiaoli",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-x2jj-x3q2-7hph",
+  "problem": "Directory Traversal in 11xiaoli",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "dome.js": [
+    5
+   ]
+  },
+  "url": "https://registry.npmjs.org/11xiaoli/-/11xiaoli-1.1.0.tgz",
+  "sha512": "GeEko9gNKzYw4craK7U9P6jv+uam9VJnPjJymoLcbqA3zEb9/P0OZ4+EHLm97JiR/aC1l8Yz35pSFgThfH57zA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "360class.jansenhm",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-25jw-gcfj-283j",
+  "problem": "Directory Traversal in 360class.jansenhm",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "weatherServer.js": [
+    35
+   ],
+   "fileServer.js": [
+    8
+   ]
+  },
+  "url": "https://registry.npmjs.org/360class.jansenhm/-/360class.jansenhm-0.1.1.tgz",
+  "sha512": "2V7TrMqtX9vrHqXKo+5HjHiB8urazpEnjc40K688+KC+KQ3M/LZjl/Yj511cY5y0NXUtCdMSBfvzScqHCjNjhg==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "algo-httpserv",
+  "version": "1.1.1",
+  "advisory": "https://github.com/advisories/GHSA-cgjv-rghq-qhgp",
+  "problem": "Path Traversal in algo-httpserv",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "httpserv.js": [
+    57,
+    94,
+    97
+   ]
+  },
+  "url": "https://registry.npmjs.org/algo-httpserv/-/algo-httpserv-1.1.1.tgz",
+  "sha512": "ck/LUNT/NITLNbuksLap3OTws+YvfjS3FhF0VBM/wPijlEoxQoiHB63ICtzJi4qhMCvbbpoWBncr/CPKCav1xA==",
+  "repaired": {
+   "version": "1.1.2",
+   "url": "https://registry.npmjs.org/algo-httpserv/-/algo-httpserv-1.1.2.tgz",
+   "sha512": "ZUPIh+l3kN3pvHwvyfa2p58sQbeqvTAj7rpqKKbFC1oiHPRBQzzgtDrylaXJQDmvL71ACXCcY6pIQbI2nuZzHg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "async-git",
+  "version": "1.13.1",
+  "advisory": "https://github.com/advisories/GHSA-6c3f-p5wp-34mh",
+  "problem": "OS Command Injection in async-git",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/tag/index.js": [
+    16,
+    17,
+    19,
+    20
+   ],
+   "lib/modified/index.js": [
+    21
+   ],
+   "lib/reset/index.js": [
+    11
+   ]
+  },
+  "url": "https://registry.npmjs.org/async-git/-/async-git-1.13.1.tgz",
+  "sha512": "tlj9kACwUkFcQFNJkv4m96+fAe7K/njbPXfyy31jIC1ELI+LQ/eXVc84CSJQGUyBd9+ByZSBZSsuJj6gVrq8PQ==",
+  "repaired": {
+   "version": "1.13.2",
+   "url": "https://registry.npmjs.org/async-git/-/async-git-1.13.2.tgz",
+   "sha512": "cRU1UsYiMXIqC0lWmEh0oItLhK8GhjFjEc5R1KAhioA/1V78NNz5ML+CwKYryiWIUKRePEGfQ4L30oLruFaWaw=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "bitty",
+  "version": "0.2.10",
+  "advisory": "https://github.com/advisories/GHSA-f5mh-hq6h-whxv",
+  "problem": "Directory Traversal in bitty",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    37
+   ]
+  },
+  "url": "https://registry.npmjs.org/bitty/-/bitty-0.2.10.tgz",
+  "sha512": "QS5xbxDKeHzuXuimTSS09WCm2EQPMUe1eAv5GiV9Vyz6JwIrlcZKhItPppV1YO0Vbb0ttpNsx3fAqsCiIdjlxA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "command-exists",
+  "version": "1.2.3",
+  "advisory": "https://github.com/advisories/GHSA-cff4-rrq6-h78w",
+  "problem": "Command Injection in command-exists",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/command-exists.js": [
+    49,
+    64,
+    78,
+    94
+   ]
+  },
+  "url": "https://registry.npmjs.org/command-exists/-/command-exists-1.2.3.tgz",
+  "sha512": "0IiCnmMsslNa0f/dtefEytP1RjAzj/6ts3/I+iSHGdWTCyV0Pr7nUNHvxrugWEjyN+S1egpFzRntr685ZWZZQg==",
+  "repaired": {
+   "version": "1.2.4",
+   "url": "https://registry.npmjs.org/command-exists/-/command-exists-1.2.4.tgz",
+   "sha512": "9NoZJMIzkBfe26RwXIGr0thU/bZw68pw3dHjPav+m+AIns73SDe2ggMLTGXkzed4R67D8eTUnRZ2fraxAffQqw=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "connect-pg-simple",
+  "version": "6.0.0",
+  "advisory": "https://github.com/advisories/GHSA-xqh8-5j36-4556",
+  "problem": "SQL Injection in connect-pg-simple",
+  "kind": "sql",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    97,
+    166,
+    170,
+    185,
+    209,
+    222,
+    239
+   ]
+  },
+  "url": "https://registry.npmjs.org/connect-pg-simple/-/connect-pg-simple-6.0.0.tgz",
+  "sha512": "6pQnRSGFyswyHMdKQp5C+g78fjU/1/6eY05VeixXwMixw5KYhAcoOCXyf8TdPE1IzRLNDBMQi64vojXK/HMXVw==",
+  "repaired": {
+   "version": "6.0.1",
+   "url": "https://registry.npmjs.org/connect-pg-simple/-/connect-pg-simple-6.0.1.tgz",
+   "sha512": "zW5AOtRNOLcXxphSmQ+oYj0snlLs1Je3u5K2NWyF7WhMVoPvnQXraK2wzS8f7qLwhMcmYukah2ymu0Gdxf7Qsg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "crud-file-server",
+  "version": "0.7.0",
+  "advisory": "https://github.com/advisories/GHSA-h24f-9mm4-w336",
+  "problem": "Cross-site Scripting (XSS) - Stored in crud-file-server",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "crud-file-server.js": [
+    143
+   ]
+  },
+  "url": "https://registry.npmjs.org/crud-file-server/-/crud-file-server-0.7.0.tgz",
+  "sha512": "rjY23ziPYOK0Map8TB8dmt8EzLNlc5AEyNT63i6u4u3mvfcqZOaOj7E9gyVXjWO7tEtn/CLA626p0kL2RnxLsg==",
+  "repaired": {
+   "version": "0.8.0",
+   "url": "https://registry.npmjs.org/crud-file-server/-/crud-file-server-0.8.0.tgz",
+   "sha512": "/PkoqRE9PJ5FMKujCFpe/hg39w7Q1wI0IIXbBoadB1UBFkSsOGdF00FF5eOg/8kLwLrxp/fYOCnu517CIqs5cw=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "curling",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-xmxh-g7wj-8m4m",
+  "problem": "OS Command Injection in curling",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/curl-transport.js": [
+    57
+   ]
+  },
+  "url": "https://registry.npmjs.org/curling/-/curling-1.0.0.tgz",
+  "sha512": "VRxeKahuj81Zuti3Zni3OezWlzqoE0CULqoVcby/6OK1ckkOmpBpX6yPNmGZOuZuPxcdKkewG+6+PRQkT9tFeA==",
+  "repaired": {
+   "version": "1.1.0",
+   "url": "https://registry.npmjs.org/curling/-/curling-1.1.0.tgz",
+   "sha512": "zE1O4ixZXIt2k3142E6ssGgQPbrcHbgUfNwLZsCBM0oAMK6UIcjmbm6eH6pk0Qt5ttw/GCgzl1TtPfjVdXBamQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "cypserver",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-m69q-pmxg-vqch",
+  "problem": "Directory Traversal in cypserver",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    10
+   ]
+  },
+  "url": "https://registry.npmjs.org/cypserver/-/cypserver-1.0.0.tgz",
+  "sha512": "4FBQfaQg8cVsOYaI74vFYXR4b+V+ERijbjEd2YUI54YhgykyupHQajGwFv0hMfJGESv1tfP2G4RzsznWaRVfrg==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "dot",
+  "version": "1.1.2",
+  "advisory": "https://github.com/advisories/GHSA-297x-8xj4-vcxv",
+  "problem": "Improper Control of Generation of Code in doT",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "doT.js": [
+    69,
+    83,
+    133
+   ]
+  },
+  "url": "https://registry.npmjs.org/dot/-/dot-1.1.2.tgz",
+  "sha512": "XZ5dcd5VaiE87GLupl/gSxYty+RyUT+usSARuVxpgxo436kf4FH8PYEfpa7EuIiNrjCRifIw+R9/CZzR/SrPAA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "enpeem",
+  "version": "2.2.0",
+  "advisory": "https://github.com/advisories/GHSA-hmw2-mvvh-jf5j",
+  "problem": "OS Command Injection in enpeem",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    114
+   ]
+  },
+  "url": "https://registry.npmjs.org/enpeem/-/enpeem-2.2.0.tgz",
+  "sha512": "zvlmU4pFAFfRGlEAg/qbJ+yoTyWl2ifkQuh3OTx2G6J23mpfnUQg9Z547GnyG5RQesXEKMSZEvrH4YQK2XO6yA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "fs-path",
+  "version": "0.0.24",
+  "advisory": "https://github.com/advisories/GHSA-gc94-6w89-hpqr",
+  "problem": "Command Injection in fs-path",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/index.js": [
+    62,
+    73,
+    105,
+    127,
+    152
+   ]
+  },
+  "url": "https://registry.npmjs.org/fs-path/-/fs-path-0.0.24.tgz",
+  "sha512": "kKxBYWJVCidJpBkp2pj9yn9myAoe+fwk/w8PfZQS4RfjB0oY9pkD4MQQQBq/NQib6Yq9EhGZgzUv/NORK/k+5A==",
+  "repaired": {
+   "version": "0.0.25",
+   "url": "https://registry.npmjs.org/fs-path/-/fs-path-0.0.25.tgz",
+   "sha512": "EzYXXH6tvZ8oE2iAlB7nt0q34CYG8J+SfCauuipvBaLBscaQvcyZrafsJC1+EDZwIEpPwVcBElF1/Y+1tEWAcQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "gaoxiaotingtingting",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-qhf6-vqq9-q2p7",
+  "problem": "Directory Traversal in gaoxiaotingtingting",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    5
+   ]
+  },
+  "url": "https://registry.npmjs.org/gaoxiaotingtingting/-/gaoxiaotingtingting-1.1.0.tgz",
+  "sha512": "WTQEPEvxW9keQPEmlgyDef4zPPYwoykaIMQJFfskRUdkfwaR62wT8qvaRz/HFTZAEFGlILX1glsHtc0SG7t2qQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "general-file-server",
+  "version": "1.1.8",
+  "advisory": "https://github.com/advisories/GHSA-wv2f-3rxv-jqhp",
+  "problem": "Path Traversal in general-file-server",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "server.js": [
+    87,
+    103,
+    109
+   ]
+  },
+  "url": "https://registry.npmjs.org/general-file-server/-/general-file-server-1.1.8.tgz",
+  "sha512": "GnDu15BbOf4fkp0uTMo3ZWEqcDWT6+so8PXjsepCGLb/4EYDoz0XZt4IGJmYGQTRTPKL2s7+OesSW+YVbupQvA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "git-clone",
+  "version": "0.2.0",
+  "advisory": "https://github.com/advisories/GHSA-8jmw-wjr8-2x66",
+  "problem": "Command injection in git-clone",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "private/impl.js": [
+    10,
+    25
+   ]
+  },
+  "url": "https://registry.npmjs.org/git-clone/-/git-clone-0.2.0.tgz",
+  "sha512": "1UAkEPIFbyjHaddljUKvPhhLRnrKaImT71T7rdvSvWLXw95nLdhdi6Qmlx0KOWoV1qqvHGLq5lMLJEZM0JXk8A==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "gitlog",
+  "version": "4.0.3",
+  "advisory": "https://github.com/advisories/GHSA-67mm-m3wx-j7fr",
+  "problem": "Command injection in gitlog",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "dist/gitlog.cjs.development.js": [
+    216,
+    227
+   ],
+   "dist/gitlog.esm.js": [
+    210,
+    221
+   ]
+  },
+  "url": "https://registry.npmjs.org/gitlog/-/gitlog-4.0.3.tgz",
+  "sha512": "rWejI3r/UXo2egYMJRwI3w/lTVNjP8yT9oz29hkv69qlatKj3Y0PmUYU1x+3fILx+qJJBKjEEHgYTFygOV3a+Q==",
+  "repaired": {
+   "version": "4.0.4",
+   "url": "https://registry.npmjs.org/gitlog/-/gitlog-4.0.4.tgz",
+   "sha512": "jeY2kO7CVyTa6cUM7ZD2ZxIyBkna1xvW2esV/3o8tbhiUneX1UBQCH4D9aMrHgGiohBjyXbuZogyjKXslnY5Yg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "gomeplus-h5-proxy",
+  "version": "1.0.15",
+  "advisory": "https://github.com/advisories/GHSA-94x5-94wf-m445",
+  "problem": "Directory Traversal in gomeplus-h5-proxy",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "command.js": [
+    91,
+    110
+   ]
+  },
+  "url": "https://registry.npmjs.org/gomeplus-h5-proxy/-/gomeplus-h5-proxy-1.0.15.tgz",
+  "sha512": "mCsWJRGvwY812WwruksbojfkAsfZIXaGmsBOFQf0wpLtwU/fCTf0GU3Z8vnok9D2zuFExeQXSVgT01qbqRg/EA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "gulp-scss-lint",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-g4hj-r7r3-9rwv",
+  "problem": "OS Command Injection in gulp-scss-lint",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "src/command.js": [
+    52,
+    61
+   ]
+  },
+  "url": "https://registry.npmjs.org/gulp-scss-lint/-/gulp-scss-lint-1.0.0.tgz",
+  "sha512": "oiaBUSHYySCvKSXymObuvThhfrqjxReqmFyZrABGspVnPJhzjDcSGb1s+9IURcWa5yZmgZTrsyQ1/ImRDWmg8A==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "gulp-tape",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-x67x-98x7-wv26",
+  "problem": "OS Command Injection in gulp-tape",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    38
+   ]
+  },
+  "url": "https://registry.npmjs.org/gulp-tape/-/gulp-tape-1.0.0.tgz",
+  "sha512": "4pE3xGI4uzhKkLO9m3hmkLpNP/YCjiQAcf6j31uczU1S+cHqg2pgMadXBUf/H6XDgv+ZxK0ZGmvHU8dVE7DUQA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "hcbserver",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-mwj7-r5vc-hmc9",
+  "problem": "Directory Traversal in hcbserver",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    15
+   ]
+  },
+  "url": "https://registry.npmjs.org/hcbserver/-/hcbserver-1.0.0.tgz",
+  "sha512": "UWgytRuz+p3yBhi5e1uRyii21xhYFiJ7M//3I11M2uLHGy7uvdSMF/433UTmxGZKoduX0+PN4LU6rIgDbSnIHg==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "hftp",
+  "version": "0.0.6",
+  "advisory": "https://github.com/advisories/GHSA-76p6-gpvf-6wmv",
+  "problem": "Directory Traversal in hftp",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "lib/static_server.js": [
+    60,
+    91
+   ]
+  },
+  "url": "https://registry.npmjs.org/hftp/-/hftp-0.0.6.tgz",
+  "sha512": "K07oI5kB8G2xlL8KaU2jAe1CJ7n7h21cJL2EU68xDvJ0at6y5gJy8ztN78irQY2p8rpl/tl9gNz04ytkSdIWmg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "http-file-server",
+  "version": "0.2.5",
+  "advisory": "https://github.com/advisories/GHSA-2mp5-m968-gwr2",
+  "problem": "Path Traversal in http-file-server",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "http-file-server.js": [
+    135,
+    201,
+    282
+   ]
+  },
+  "url": "https://registry.npmjs.org/http-file-server/-/http-file-server-0.2.5.tgz",
+  "sha512": "xE98YlIP3mI8+ZxAjcl632Q4V2yg6FxLSBLt5g+ebkJmU50zN/vt0ZHaagUdVTlDuzl0drN3OaOuLUjyg0clnw==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "jansenstuffpleasework",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-f8rj-4v7g-p5rj",
+  "problem": "Directory Traversal in jansenstuffpleasework",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "weatherServer.js": [
+    35
+   ],
+   "fileServer.js": [
+    8
+   ]
+  },
+  "url": "https://registry.npmjs.org/jansenstuffpleasework/-/jansenstuffpleasework-0.1.1.tgz",
+  "sha512": "8jl0PE/bPavPLTmdCT6xErMHkyPoo1Lev88lYWd9RvSogZfSF9NZQdDnW4cXurN0L/kxb1Ak44WaNlpA74iAZQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "kill-process-on-port",
+  "version": "1.0.2",
+  "advisory": "https://github.com/advisories/GHSA-5wqj-f379-6jh4",
+  "problem": "Command injection in kill-process-on-port",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "build/main/lib/index.js": [
+    9,
+    15
+   ],
+   "build/module/lib/index.js": [
+    7,
+    13
+   ]
+  },
+  "url": "https://registry.npmjs.org/kill-process-on-port/-/kill-process-on-port-1.0.2.tgz",
+  "sha512": "jCi1d9nIPryj1irTcWwHWB09kOWOADIvonogvYBM9eCWr/09P3x4XvK5GCq0Jdh3yYCqxjTVrY8pMNiONqjX8Q==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "logkitty",
+  "version": "0.7.0",
+  "advisory": "https://github.com/advisories/GHSA-v8v8-6859-qxm4",
+  "problem": "Arbitrary shell command execution in logkitty",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "build/android/adb.js": [
+    34,
+    52
+   ]
+  },
+  "url": "https://registry.npmjs.org/logkitty/-/logkitty-0.7.0.tgz",
+  "sha512": "DHwNCRNG2JQAbHm0V95Rjb/DA7bPopbAtXC3s6Z31DjuFnPWLfBk125Bv3Tj0SBdMiZXe4coTE9fNLT3V9W4eA==",
+  "repaired": {
+   "version": "0.7.1",
+   "url": "https://registry.npmjs.org/logkitty/-/logkitty-0.7.1.tgz",
+   "sha512": "/3ER20CTTbahrCrpYfPn7Xavv9diBROZpoXGVZDWMw4b/X4uuUwAC0ki85tgsdMRONURyIJbcOvS94QsUBYPbQ=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "looppake",
+  "version": "3.0.0",
+  "advisory": "https://github.com/advisories/GHSA-4vfj-c2xf-8r48",
+  "problem": "Directory Traversal in looppake",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    9
+   ]
+  },
+  "url": "https://registry.npmjs.org/looppake/-/looppake-3.0.0.tgz",
+  "sha512": "eqqb62IcuC/yjtytiqNReZIWYH/X7pGCDGx94ff7UHtyOudEGiQTOcboLco8wq2sJGeuAjSrew4zidmG1AUzKQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "lsof",
+  "version": "0.0.4",
+  "advisory": "https://github.com/advisories/GHSA-whq6-mj2r-mjqc",
+  "problem": "OS Command Injection in lsof",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/lsof.js": [
+    9,
+    37
+   ]
+  },
+  "url": "https://registry.npmjs.org/lsof/-/lsof-0.0.4.tgz",
+  "sha512": "PeerLe1g6JUUWcgAD2ry2mocY8Z9G20oVKNWWoa5fbFmHaxTzJCdhW9BPjj4cOH0ufIKEcB7MScOCswNiuKK7Q==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "ltt",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-5jg5-w395-9684",
+  "problem": "Directory Traversal in ltt",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    7
+   ]
+  },
+  "url": "https://registry.npmjs.org/ltt/-/ltt-1.1.0.tgz",
+  "sha512": "nuHu7IU4EL1EWUXWVUpOj4WN7GsApf2zXd0NKtMklEKnSIAyjaEH+tV13DosZqPC/Qvpoa9M3+SARq9MxQ2bEw==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "marked",
+  "version": "0.3.6",
+  "advisory": "https://github.com/advisories/GHSA-7px7-7xjx-hxm8",
+  "problem": "Marked vulnerable to XSS from data URIs",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/marked/-/marked-0.3.6.tgz",
+  "sha512": "gE75oL01YUIxaBqgeGBuNNd8u0L+H1N6xeW/s+O57o5EC31aPX1M1lD4W9eGyHFJGTwOgMkqzYODZ4yp5w20gQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "mfrserver",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-p2r2-h92r-w2mg",
+  "problem": "Directory Traversal in mfrserver",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    6
+   ]
+  },
+  "url": "https://registry.npmjs.org/mfrserver/-/mfrserver-1.0.0.tgz",
+  "sha512": "0cFJ4AKZHzT6vOBBYGxOrwluf6q0MrBmnYP7xysqJkuneVpL0LiDIwkLQ8EyJ5QmWtBQy04zhDKP3GyE88caMA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "morgan",
+  "version": "1.9.0",
+  "advisory": "https://github.com/advisories/GHSA-gwg9-rgvj-4h5j",
+  "problem": "Code Injection in morgan",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    391
+   ]
+  },
+  "url": "https://registry.npmjs.org/morgan/-/morgan-1.9.0.tgz",
+  "sha512": "vqY5UfyHbGQZ3KXlGtNvAqGzOkPxrFTtChQdP146QCjpUhbtgW/aQIb2gUVR0jY0rH+MNArmklXiXxDd+L8fmA==",
+  "repaired": {
+   "version": "1.9.1",
+   "url": "https://registry.npmjs.org/morgan/-/morgan-1.9.1.tgz",
+   "sha512": "HQStPIV4y3afTiCYVxirakhlCfGkI161c76kKFca7Fk1JusM//Qeo1ej2XaMniiNeaZklMVrh3vTtIzpzwbpmA=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "morgan-json",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-fwv4-6mxc-x5h3",
+  "problem": "morgan-json vulnerable to Arbitrary Code Execution",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    46,
+    88
+   ]
+  },
+  "url": "https://registry.npmjs.org/morgan-json/-/morgan-json-1.1.0.tgz",
+  "sha512": "NPrhRFabxxVYdNl+e5Nz3D1lTxW6L42rH2m8fR+ljIcNmi6iu0pE+ykJHvm5x2amYaWsOzZy+ZhdrVRStxs2qg==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "mrk.js",
+  "version": "2.0.0",
+  "advisory": "https://github.com/advisories/GHSA-hpr5-wp7c-hh5q",
+  "problem": "Cross-Site Scripting in mrk.js",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/mrk.js/-/mrk.js-2.0.0.tgz",
+  "sha512": "Kle2eIEGsJb8BxUwYLvgggDuIDmQ2wydE5HEw6MbcySJI4OWjqQz5489klI36EuMf6uWt4d0Dw6pEHDSCRdpmQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "mustache",
+  "version": "2.2.0",
+  "advisory": "https://github.com/advisories/GHSA-w3w8-37jv-2c58",
+  "problem": "Cross-Site Scripting in mustache",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/mustache/-/mustache-2.2.0.tgz",
+  "sha512": "cImOaHqbrTcHBQTIQtCHezFqn2hoPs0th1Nx3Sp9+YFnXCGI9lD6xtyjk7+1jmZ/bla3GCzVTz8Sf7FHslCIuA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "mversion",
+  "version": "1.13.0",
+  "advisory": "https://github.com/advisories/GHSA-qjg4-w4c6-f6c6",
+  "problem": "Command injection in mversion",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/git.js": [
+    49,
+    53
+   ]
+  },
+  "url": "https://registry.npmjs.org/mversion/-/mversion-1.13.0.tgz",
+  "sha512": "882S8k+ZndowFEDwAzfOXfQvVVPZwTuoYIayqUck0b9h5VNfeppJTnJ8sMOXIiq8JvIzgXWGCOeMmf7ffScjJA==",
+  "repaired": {
+   "version": "2.0.0",
+   "url": "https://registry.npmjs.org/mversion/-/mversion-2.0.0.tgz",
+   "sha512": "skHZyXkEacl1S8PGhdawE5CTDgI3WxBnRaHnYDiTGNn+VuY7GLhZxOAiwZ9JHDk8x9bVt2buvGXnJrZXLONpiA=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "node-df",
+  "version": "0.1.4",
+  "advisory": "https://github.com/advisories/GHSA-wp7m-mrvf-599c",
+  "problem": "Command Injection in node-df",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/index.js": [
+    41
+   ]
+  },
+  "url": "https://registry.npmjs.org/node-df/-/node-df-0.1.4.tgz",
+  "sha512": "9DJSSoyaimvfyGUU5UMEI/uzVBS0N+xkki9B38Usn/N1KldKAbRoAMwTf6hdyqNLwHYYpa2MrOeLt/xYJFcFWw==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "node-extend",
+  "version": "0.2.0",
+  "advisory": "https://github.com/advisories/GHSA-cg42-4wrc-gp47",
+  "problem": "Code Injection in node-extend",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "lib/extend.js": [
+    31
+   ]
+  },
+  "url": "https://registry.npmjs.org/node-extend/-/node-extend-0.2.0.tgz",
+  "sha512": "VgJXSDrvoMh1iqV1H3n/l/4AvKfBk32etOzv8Z403DDWex5kke3xAkJEzNuwPM0pZjIDfPNukCSrarKodg2eeg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "node-ps",
+  "version": "0.0.2",
+  "advisory": "https://github.com/advisories/GHSA-4rv9-5vc4-88cg",
+  "problem": "Command injection in node-ps",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/index.js": [
+    72
+   ]
+  },
+  "url": "https://registry.npmjs.org/node-ps/-/node-ps-0.0.2.tgz",
+  "sha512": "OQaK2f0N4mKzepveaDCXqiaR+I+Q0gxujg27UkBsYbl8coXQ3EOXKSw+Eot77aYF4X5+4vgH9hXE984+BqloKQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "node-wifi",
+  "version": "2.0.11",
+  "advisory": "https://github.com/advisories/GHSA-4x6x-782q-jfc4",
+  "problem": "Command Injection in node-wifi",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "src/linux-connect.js": [
+    18
+   ],
+   "src/linux-current-connections.js": [
+    12
+   ],
+   "src/linux-delete.js": [
+    9
+   ],
+   "src/linux-disconnect.js": [
+    11
+   ],
+   "src/linux-scan.js": [
+    12
+   ],
+   "src/mac-connect.js": [
+    27
+   ],
+   "src/mac-delete.js": [
+    14
+   ],
+   "src/windows-connect.js": [
+    8
+   ],
+   "src/windows-disconnect.js": [
+    9
+   ]
+  },
+  "url": "https://registry.npmjs.org/node-wifi/-/node-wifi-2.0.11.tgz",
+  "sha512": "mjZk4EZ2oY9E2YhDxCppn9ozfvr/NtNYMaIUwfGJrlU9zEbExFxJ98ORDpU6wpvNKHu+K14lCy0khMVkUkjsEw==",
+  "repaired": {
+   "version": "2.0.12",
+   "url": "https://registry.npmjs.org/node-wifi/-/node-wifi-2.0.12.tgz",
+   "sha512": "fYQkKjXhctYF5Tx/oYL2dSmbPhTZyIcmBtdN4iwRDSuDX92mY+5XRVCPVLCQLA5PrEYOYi4CL1veL3ayZjiZ6Q=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "npm-lockfile",
+  "version": "2.0.4",
+  "advisory": "https://github.com/advisories/GHSA-cr6m-62pq-hmqh",
+  "problem": "OS Command injection in npm-lockfile",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "getLockfile.js": [
+    42
+   ]
+  },
+  "url": "https://registry.npmjs.org/npm-lockfile/-/npm-lockfile-2.0.4.tgz",
+  "sha512": "ultKHknb3zUknBJRZlRR2fzIYYwS86KSfGNJ6oqvC2eqBunYaxQNB4JUjVnUQ18WM7B63oAA9DgcLzsmLl0yTw==",
+  "repaired": {
+   "version": "2.0.5",
+   "url": "https://registry.npmjs.org/npm-lockfile/-/npm-lockfile-2.0.5.tgz",
+   "sha512": "3Tfv9vjobVz/0AAjBQvzkQIiYHYWqFz8vxxtDd2OcllxYJT1NK4nJ7R+hTIYd8WD3Tf2bew9o4/j7pXRAujAzA=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "picotts",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-wq7q-5v6j-xfv6",
+  "problem": "Command Injection in picotts",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    16
+   ]
+  },
+  "url": "https://registry.npmjs.org/picotts/-/picotts-0.1.1.tgz",
+  "sha512": "viIqLSTfLETSBddd4m+WRupDopkTcAuNE1OGWQNxML7PdDUjDAPRWTSo1s/akK8YDSY9PL9sQFfBZXvFOP0ZMw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "plotter",
+  "version": "0.5.0",
+  "advisory": "https://github.com/advisories/GHSA-65xx-c85x-wg76",
+  "problem": "Command Injection in plotter",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "plotter.js": [
+    173,
+    178
+   ]
+  },
+  "url": "https://registry.npmjs.org/plotter/-/plotter-0.5.0.tgz",
+  "sha512": "UfcEuL+xRYpFnjQ4uSU+3Pkn8aFOhLJGosLMp57L7LpwEBWjdeeI4Q5uZ7oLFZkrLobHCd5ln/th5/dh8aenPw==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "pomelo-monitor",
+  "version": "0.3.7",
+  "advisory": "https://github.com/advisories/GHSA-4j54-mxf6-wxx2",
+  "problem": "OS Command Injection in pomelo-monitor",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/processMonitor.js": [
+    28,
+    77
+   ]
+  },
+  "url": "https://registry.npmjs.org/pomelo-monitor/-/pomelo-monitor-0.3.7.tgz",
+  "sha512": "4u6WSeXyw/mOGZi/t/8wd3Lw9MkS8588wdS2tupSLoUPKY+uEX1Hf6266kxOAomk3JmjlVug1LjwRFaXGj/o0g==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "portprocesses",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-vm67-7vmg-66vm",
+  "problem": "Arbitrary Command Injection in portprocesses",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "exec.js": [
+    5
+   ],
+   "index.js": [
+    4,
+    23
+   ]
+  },
+  "url": "https://registry.npmjs.org/portprocesses/-/portprocesses-1.0.4.tgz",
+  "sha512": "Jm2s5ChFbcgjwsrToDwZs0nAgomkUyCE+8m766OTZboC7aavtebOJUcOmMTg6otFrhZoRH5hetRBEFHq8+kHQw==",
+  "repaired": {
+   "version": "1.0.5",
+   "url": "https://registry.npmjs.org/portprocesses/-/portprocesses-1.0.5.tgz",
+   "sha512": "/AYx4FNPIUT7+KoE1knqKdbbq+VgHPGIFlQmyrT2XfJ6TYZFYwYXWclBAFbxzMSn1WWQSUzRZIZMfqHDQDGpNg=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "post-loader",
+  "version": "2.0.0",
+  "advisory": "https://github.com/advisories/GHSA-66ww-999q-mffq",
+  "problem": "Arbitrary code execution in post-loader",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/post-loader/-/post-loader-2.0.0.tgz",
+  "sha512": "4uf1s/sSJ9mjCLJU6ZNcn3kWI+2gTvFeElRm+qtHWdBLw4ewU6jFqnrWseaewLNO1edaPzrbyvoxLLDooeCMOw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "pug",
+  "version": "3.0.0",
+  "advisory": "https://github.com/advisories/GHSA-p493-635q-r6gr",
+  "problem": "Remote code execution via the `pretty` option.",
+  "kind": "code",
+  "scope": "several functions",
+  "lines": {
+   "lib/index.js": [
+    286
+   ]
+  },
+  "url": "https://registry.npmjs.org/pug/-/pug-3.0.0.tgz",
+  "sha512": "inmsJyFBSHZaiGLaguoFgJGViX0If6AcfcElimvwj9perqjDpUpw79UIEDZbWFmoGVidh08aoE+e8tVkjVJPCw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "pug-code-gen",
+  "version": "3.0.1",
+  "advisory": "https://github.com/advisories/GHSA-p493-635q-r6gr",
+  "problem": "Remote code execution via the `pretty` option.",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/pug-code-gen/-/pug-code-gen-3.0.1.tgz",
+  "sha512": "xJIGvmXTQlkJllq6hqxxjRWcay2F9CU69TuAuiVZgHK0afOhG5txrQOcZyaPHBvSWCU/QQOqEp5XCH94rRZpBQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "pulverizr",
+  "version": "0.7.0",
+  "advisory": "https://github.com/advisories/GHSA-fmf5-j5j9-99pp",
+  "problem": "OS Command Injection in pulverizr",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/job.js": [
+    73
+   ],
+   "lib/tasks/png.js": [
+    16,
+    50
+   ],
+   "lib/tasks/jpeg.js": [
+    17
+   ],
+   "lib/tasks/gif.js": [
+    5
+   ]
+  },
+  "url": "https://registry.npmjs.org/pulverizr/-/pulverizr-0.7.0.tgz",
+  "sha512": "mzviuxtLbRW1fDHUBccQoLvahrhVIsgaqCf7LKQAv2IfDhzw7Ip1ygNat/Ui55V9j9aTcV2p2l7HZJ/+OY7EEQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "query-mysql",
+  "version": "0.0.2",
+  "advisory": "https://github.com/advisories/GHSA-9mr8-6prp-gwjv",
+  "problem": "SQL Injection in query-mysql",
+  "kind": "sql",
+  "scope": "one function",
+  "lines": {
+   "lib/base.js": [
+    41,
+    66,
+    92,
+    115,
+    136,
+    156,
+    176,
+    197,
+    231,
+    273,
+    281
+   ]
+  },
+  "url": "https://registry.npmjs.org/query-mysql/-/query-mysql-0.0.2.tgz",
+  "sha512": "RnMez/uLCYvgnDwNWiBAGu5we6LzaFOiltFT1g9BDDYxKYj420O1hEPim7lF1hG4NB7zTkW60IXMJ39V1UpykQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "react-marked-markdown",
+  "version": "1.4.6",
+  "advisory": "https://github.com/advisories/GHSA-m7qm-r2r5-f77q",
+  "problem": "Cross-Site Scripting in react-marked-markdown",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "dist/components/MarkdownPreview.js": [
+    103
+   ]
+  },
+  "url": "https://registry.npmjs.org/react-marked-markdown/-/react-marked-markdown-1.4.6.tgz",
+  "sha512": "SMzMB2R0TIHX7Nqd9ta2EIMLghS3UQciRkQhjypQILqQMxaUMeITuInlVLyarmeKQETMkMN+Vq8fd6PdZ/WWqQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "reduce-css-calc",
+  "version": "1.2.4",
+  "advisory": "https://github.com/advisories/GHSA-4662-j96g-mv46",
+  "problem": "Arbitrary Code Injection in reduce-css-calc",
+  "kind": "code",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    75
+   ]
+  },
+  "url": "https://registry.npmjs.org/reduce-css-calc/-/reduce-css-calc-1.2.4.tgz",
+  "sha512": "NCFoNUZVlTqaa8pwoRYWFhj3k8RqG0B8BFCK1r9yO4zqeyj01Y1A0QknqqGFQwTyxwJXBU3Oms3JP4UN7qobeQ==",
+  "repaired": {
+   "version": "1.2.5",
+   "url": "https://registry.npmjs.org/reduce-css-calc/-/reduce-css-calc-1.2.5.tgz",
+   "sha512": "OSgtHeeID+Henw8bfTktnGZIOYshoaVRSVLBeyfvaT/9wcVDP+HHV1EXZd6HiAfzcEYyJN3t2AZ2yTqAjWfcTg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "rollup-plugin-server",
+  "version": "0.7.0",
+  "advisory": "https://github.com/advisories/GHSA-34gh-3cwv-wvp2",
+  "problem": "Directory traversal in rollup-plugin-server",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "dist/index.cjs.js": [
+    130
+   ],
+   "dist/index.es.js": [
+    126
+   ]
+  },
+  "url": "https://registry.npmjs.org/rollup-plugin-server/-/rollup-plugin-server-0.7.0.tgz",
+  "sha512": "JZSKOvoh9+t1VEzjos1+mkpJ6Awd15ymlVZ35r6SHpqKirgYdHmc1U/6dtdv38t6K200q6wPBe1hvzQI3kbYPA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "safer-eval",
+  "version": "1.3.3",
+  "advisory": "https://github.com/advisories/GHSA-r3x4-wr4h-pw33",
+  "problem": "Sandbox Breakout / Arbitrary Code Execution in safer-eval",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "src/index.js": [
+    46
+   ],
+   "lib/index.js": [
+    62
+   ],
+   "lib/browser.js": [
+    63
+   ]
+  },
+  "url": "https://registry.npmjs.org/safer-eval/-/safer-eval-1.3.3.tgz",
+  "sha512": "j/qb0rtnwTp5V1D7nR0Ns/14HU8OiHPaoZNJhM+Lfmv1nbXZCXG9LHaVW157agEocdSVAeeRNddK/yuWfalzGQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "section2.madisonjbrooks12",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-h372-w3xp-2jg3",
+  "problem": "Directory Traversal in section2.madisonjbrooks12",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "static.js": [
+    27
+   ]
+  },
+  "url": "https://registry.npmjs.org/section2.madisonjbrooks12/-/section2.madisonjbrooks12-0.1.1.tgz",
+  "sha512": "S08dk8Z5Gn1MReTXBTrTSaAhdYuVlKWKfmOTzSK582m9pp4ol/7Z1Hu/ZCEwun4tvbOpP/lgexnzCwyYvfRZLA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "selectize-plugin-a11y",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-8cpw-73f2-w58m",
+  "problem": "Cross-Site Scripting in selectize-plugin-a11y",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "selectize-plugin-a11y.js": [
+    28,
+    29
+   ]
+  },
+  "url": "https://registry.npmjs.org/selectize-plugin-a11y/-/selectize-plugin-a11y-1.0.4.tgz",
+  "sha512": "JuCzqJwi6WDrZrk2Vz79RdhUm2YRuVtV8VNYsAJyLywiF7QCsA0FMY21gN9I/9XyVWxYv/JM07Pa8flC1ofovw==",
+  "repaired": {
+   "version": "1.1.0",
+   "url": "https://registry.npmjs.org/selectize-plugin-a11y/-/selectize-plugin-a11y-1.1.0.tgz",
+   "sha512": "fgY8fzE5Jx6DaoMg1c6otibyftkBw5y64YL778pyq7rS92h10QCPmgMaRtsHdXBFwPt6qO8qqQ1Pj1JJ0GDPrA=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "send",
+  "version": "0.18.0",
+  "advisory": "https://github.com/advisories/GHSA-m6fv-jmcg-4jfg",
+  "problem": "send vulnerable to template injection that can lead to XSS",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/send/-/send-0.18.0.tgz",
+  "sha512": "qqWzuOjSFOuqPjFe4NOsMLafToQQwBSOEpS+FwEt3A2V3vKubTquT3vmLTQpFgMXp8AlFWFuP1qKaJZOtPpVXg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "serialize-javascript",
+  "version": "2.1.0",
+  "advisory": "https://github.com/advisories/GHSA-h9rv-jmmf-4pgx",
+  "problem": "Cross-Site Scripting in serialize-javascript",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-2.1.0.tgz",
+  "sha512": "a/mxFfU00QT88umAJQsNWOnUKckhNCqOl028N48e7wFmo2/EHpTo9Wso+iJJCMrQnmFvcjto5RJdAHEvVhcyUQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "serialize-to-js",
+  "version": "3.0.0",
+  "advisory": "https://github.com/advisories/GHSA-3fjq-93xj-3f3f",
+  "problem": "Cross-Site Scripting in serialize-to-js",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/serialize-to-js/-/serialize-to-js-3.0.0.tgz",
+  "sha512": "WdGgi0jGnWCQXph2p3vkxceDnTfvfyXfYxherQMRcZjSaJzMQdMBAW6i0nojsBKIZ3fFOztZKKVbbm05VbIdRA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "serve",
+  "version": "10.0.1",
+  "advisory": "https://github.com/advisories/GHSA-cpgr-wmr9-qxv4",
+  "problem": "Cross-Site Scripting in serve",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/serve/-/serve-10.0.1.tgz",
+  "sha512": "tqEY5r354//sfhTnFwws9BF+YLy1rg9OYC/FGl2oqq/kvMpXml0frqVPIv8UxA0C8p3dhnbnNqzfpjqQdI/7zA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "sexstatic",
+  "version": "0.6.2",
+  "advisory": "https://github.com/advisories/GHSA-qfh2-6f7q-gr86",
+  "problem": "Cross-Site Scripting in sexstatic",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "lib/sexstatic/showdir.js": [
+    163
+   ]
+  },
+  "url": "https://registry.npmjs.org/sexstatic/-/sexstatic-0.6.2.tgz",
+  "sha512": "r/E1YWB6q6/SYepc8cdn1lk/CdAXYvVqohGNYbkhPMmqdhhJlHEgcchBqSKHfph46aLW7QDTHuV7O9sXstsASQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "shit-server",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-6x8c-mvpv-5366",
+  "problem": "Directory Traversal in shit-server",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    29,
+    76
+   ]
+  },
+  "url": "https://registry.npmjs.org/shit-server/-/shit-server-1.0.0.tgz",
+  "sha512": "2IPtv54F0+umnG4wU/CR4PngIlI+xuILLf45ecE6NTwq2GmlliEwfzERp604iBlg+lFnCBgdZe7HFu+fQOttAg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "simplehttpserver",
+  "version": "0.0.6",
+  "advisory": "https://github.com/advisories/GHSA-jrhj-2j3q-xf3v",
+  "problem": "Stored Cross-Site Scripting in simplehttpserver",
+  "kind": "xss",
+  "scope": "several functions",
+  "lines": {
+   "simplehttpserver.js": [
+    89
+   ]
+  },
+  "url": "https://registry.npmjs.org/simplehttpserver/-/simplehttpserver-0.0.6.tgz",
+  "sha512": "1FHBwAXubnISTlm3p8cMe5ICgC/5TGVE3420mx71z44iHffTd0GTAi1Bz7ve0MHXP9Lmeqw8x5VUH+0nBMGevA==",
+  "repaired": {
+   "version": "0.1.0",
+   "url": "https://registry.npmjs.org/simplehttpserver/-/simplehttpserver-0.1.0.tgz",
+   "sha512": "FcO9+2IsJ51QUimGcogj9JSPKKGp059RjcYce1Y2NayV76otaL0xvDqvgoBSlUvCTJHy7lo4s5zyCMYuLufSQQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "sly07",
+  "version": "0.1.2",
+  "advisory": "https://github.com/advisories/GHSA-rw6j-rhw7-q94c",
+  "problem": "Directory Traversal in sly07",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "static.js": [
+    30
+   ]
+  },
+  "url": "https://registry.npmjs.org/sly07/-/sly07-0.1.2.tgz",
+  "sha512": "rMGj6lEWespno8oxO9kCwmCoiFs+nQaj9mkozaThDQmz8ohpeWHJGaMZh6DkDeew1ltyURzryHREiEV9yZhNeQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "st",
+  "version": "0.2.4",
+  "advisory": "https://github.com/advisories/GHSA-69rr-wvh9-6c4q",
+  "problem": "Directory Traversal in st",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "st.js": [
+    353,
+    457
+   ]
+  },
+  "url": "https://registry.npmjs.org/st/-/st-0.2.4.tgz",
+  "sha512": "3xF3j+99oVmpj3ESZKsztF7uZBHgvqGJla/BJbCea/wp1TGKJrcil/ZDN3D8JkRzIEcX1SyGF1d/D2Ce8/OKtg==",
+  "repaired": {
+   "version": "0.2.5",
+   "url": "https://registry.npmjs.org/st/-/st-0.2.5.tgz",
+   "sha512": "gDuruHdRio7Qb5XK5OKON5EnTNFoEeuR4QBrTzWaobCQYS4gtZZrWDzsccHjYeSfngRGXBBEAvPTvUpgJMQnWw=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "takeapeek",
+  "version": "0.2.2",
+  "advisory": "https://github.com/advisories/GHSA-23xp-j737-282v",
+  "problem": "Path Traversal in takeapeek",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "dist/index.js": [
+    44
+   ]
+  },
+  "url": "https://registry.npmjs.org/takeapeek/-/takeapeek-0.2.2.tgz",
+  "sha512": "j2c96liiqZfuGVz81NkSxAg1LZhdRBZbihIOMd2iWZX2yZNC/u0hFjRdCbdhmqwxKUG/MuZGusBRPRmH0S4NMA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 1,
+  "name": "tianma-static",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-jhgp-hvj6-x2p2",
+  "problem": "Stored Cross-Site Scripting in tianma-static",
+  "kind": "xss",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    74,
+    79,
+    152
+   ]
+  },
+  "url": "https://registry.npmjs.org/tianma-static/-/tianma-static-1.0.4.tgz",
+  "sha512": "jJPFIqab6y9eUWDYwITGmH3rSjtVUa5lTVmuUqgNcoTuEBOV90fCtjPMJZbJWyrmvC4fpx/22lwDysYavtj3SA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "tree-kill",
+  "version": "1.2.1",
+  "advisory": "https://github.com/advisories/GHSA-884p-74jh-xrg2",
+  "problem": "Command Injection in tree-kill",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    20
+   ]
+  },
+  "url": "https://registry.npmjs.org/tree-kill/-/tree-kill-1.2.1.tgz",
+  "sha512": "4hjqbObwlh2dLyW4tcz0Ymw0ggoaVDMveUB9w8kFSQScdRLo0gxO9J7WFcUBo+W3C1TLdFIEwNOWebgZZ0RH9Q==",
+  "repaired": {
+   "version": "1.2.2",
+   "url": "https://registry.npmjs.org/tree-kill/-/tree-kill-1.2.2.tgz",
+   "sha512": "L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "ts-process-promises",
+  "version": "1.0.2",
+  "advisory": "https://github.com/advisories/GHSA-ww4j-c2rq-47q8",
+  "problem": "Command injection in ts-process-promises",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/process-promises.js": [
+    45
+   ]
+  },
+  "url": "https://registry.npmjs.org/ts-process-promises/-/ts-process-promises-1.0.2.tgz",
+  "sha512": "6qWWz2HdFbD2uAfgS5t65Dd6HQKYjfra+YXQzKzxIG+RKTpoeDi+x+TW85SEF3cWUI2UecrOXJobvD+04MiTZg==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "typed-function",
+  "version": "0.10.5",
+  "advisory": "https://github.com/advisories/GHSA-3qh4-r86r-grvm",
+  "problem": "Arbitrary JavaScript Execution in typed-function",
+  "kind": "code",
+  "scope": "several functions",
+  "lines": {
+   "typed-function.js": [
+    1115
+   ]
+  },
+  "url": "https://registry.npmjs.org/typed-function/-/typed-function-0.10.5.tgz",
+  "sha512": "5BI8zKF/aZhsXJJKcRvcOuDCzBVY4R08Ok8ilRWHpQ5Np+LwzWeGzaIUNUw++d19Vvv8iqzvaN9/h5WDdY8cmg==",
+  "repaired": {
+   "version": "0.10.6",
+   "url": "https://registry.npmjs.org/typed-function/-/typed-function-0.10.6.tgz",
+   "sha512": "PYtsDjxyW3vq7Itn2RMz0cn6CrbybIY6XC2i9c1q1o/H94QW8B1Pf3wSsbBDOCMpN1i5jDRrlDsLXFaqXBpfHQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "umount",
+  "version": "1.1.6",
+  "advisory": "https://github.com/advisories/GHSA-6q48-vjq2-mwcj",
+  "problem": "Command Injection in umount",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "build/umount.js": [
+    52
+   ]
+  },
+  "url": "https://registry.npmjs.org/umount/-/umount-1.1.6.tgz",
+  "sha512": "wgErDd0ZUXQ4mx418f3Uqz2ubPSIhQtI1oz8Vv9SCT2nIiHsAWvq2Uznk8RSoLqqTnN+jxv1L+aABD8h6IWGgw==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "untitled-model",
+  "version": "1.0.5",
+  "advisory": "https://github.com/advisories/GHSA-hq8g-qq57-5275",
+  "problem": "SQL Injection in untitled-model",
+  "kind": "sql",
+  "scope": "one function",
+  "lines": {
+   "lib/model.js": [
+    53,
+    82,
+    111,
+    149,
+    314
+   ]
+  },
+  "url": "https://registry.npmjs.org/untitled-model/-/untitled-model-1.0.5.tgz",
+  "sha512": "SaMUaIwBO50C+3nm/unTEQKVQNjA4gsGnPj3Kv8EDD+hfXV9ctI/x9qeMBRYM94RZvRNYik6kWwEkGj3BaGO6g==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 1,
+  "name": "waterline-sequel",
+  "version": "0.5.0",
+  "advisory": "https://github.com/advisories/GHSA-cgpp-wm2h-6hqx",
+  "problem": "SQL Injection in waterline-sequel",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/waterline-sequel/-/waterline-sequel-0.5.0.tgz",
+  "sha512": "xHNj1udNejFgeVN63PuRw4KRImc7Wy7dqDsLNjoQE2z6HMDb9ZhiXIqlT/3ykdl+7uUE7761bGZOFiSl4BLF0w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 1,
+  "name": "yzt",
+  "version": "1.4.0",
+  "advisory": "https://github.com/advisories/GHSA-q48g-p5cx-c7c7",
+  "problem": "Directory Traversal in yzt",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "node.js": [
+    5
+   ]
+  },
+  "url": "https://registry.npmjs.org/yzt/-/yzt-1.4.0.tgz",
+  "sha512": "WgWi6Y6ZfKMAPpO/I/bJHwOuja+De7HYdTjDEHbo6moOo0dZ/pWWlotLo6GD64fCfZLbIK+HA/NU0unr84+AeA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "access-policy",
+  "version": "3.1.0",
+  "advisory": "https://github.com/advisories/GHSA-fw2f-7f87-5r6c",
+  "problem": "Improper Input Validation in access-policy",
+  "kind": "code",
+  "scope": "several functions",
+  "lines": {
+   "lib/encode.js": [
+    6
+   ]
+  },
+  "url": "https://registry.npmjs.org/access-policy/-/access-policy-3.1.0.tgz",
+  "sha512": "Chjo6qC0KVWEdR0sSV6+0+jVRnaVrPBNjNsPMFIwt/g36sRlaiwNGIasHtq0qn+h7k0dwzJeovtRBDHm+rjNJA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "angular-http-server",
+  "version": "1.4.3",
+  "advisory": "https://github.com/advisories/GHSA-vmhw-fhj6-m3g5",
+  "problem": "Path Traversal in angular-http-server",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "angular-http-server.js": [
+    69
+   ]
+  },
+  "url": "https://registry.npmjs.org/angular-http-server/-/angular-http-server-1.4.3.tgz",
+  "sha512": "cKeAfVvrityEd4rTbgf+aEtFBeFxZdZLZLqNKzdLIYja3s3GhlVFDl0voiCEh6L9XUUSz29jYjKvLhpzLBmD2g==",
+  "repaired": {
+   "version": "1.4.4",
+   "url": "https://registry.npmjs.org/angular-http-server/-/angular-http-server-1.4.4.tgz",
+   "sha512": "6qJ1dgKpU1D3aaNW3n063g7soS0chUDCESmH3/0Vvsad/xVrGIaMmeIrEDQBwaic9fKfAjjb30cqRb4HmCeq4A=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "aws-lambda",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-934x-72xh-5hrg",
+  "problem": "OS command injection in aws-lambda",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/main.js": [
+    187
+   ]
+  },
+  "url": "https://registry.npmjs.org/aws-lambda/-/aws-lambda-1.0.4.tgz",
+  "sha512": "fihe6tdBrOCGa30XhrazSoGC8Iq7wxPMzuzbH5X8mzNekyvBFgur5HSRSPASk5LbnnNip46WTbcU0XQ48kpknw==",
+  "repaired": {
+   "version": "1.0.5",
+   "url": "https://registry.npmjs.org/aws-lambda/-/aws-lambda-1.0.5.tgz",
+   "sha512": "rRBZT5mitbeb/qdqHrFiymFQ8k+uc8WlN2Y16OhsCEZzYHKRqFzRirO7gIozDohNuu7T27S6w88KBFpI0cS1NQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "bestzip",
+  "version": "2.1.6",
+  "advisory": "https://github.com/advisories/GHSA-6xv6-jpvw-cx6q",
+  "problem": "Command injection in bestzip",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/bestzip.js": [
+    27
+   ]
+  },
+  "url": "https://registry.npmjs.org/bestzip/-/bestzip-2.1.6.tgz",
+  "sha512": "YIeWhDhl9wIerBEqsl8usEb1z1pfabgOna3mCLJn1NK//VLVoiz+akzzLpAm3iDPE0+T4cGBsIq5TmJQpR80gw==",
+  "repaired": {
+   "version": "2.1.7",
+   "url": "https://registry.npmjs.org/bestzip/-/bestzip-2.1.7.tgz",
+   "sha512": "Eg5ZP0Viw1beJydZLbW246oCUnvtKGi7DhcB6IlKxP03NaxKCGVhKJD/jY4MLFRINhepfVEhAhnlc/uIxc9dHA=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "blamer",
+  "version": "0.1.13",
+  "advisory": "https://github.com/advisories/GHSA-7vm7-j8p7-h346",
+  "problem": "Code injection in blamer",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "src/vcs/git.js": [
+    24
+   ],
+   "src/vcs/svn.js": [
+    38
+   ]
+  },
+  "url": "https://registry.npmjs.org/blamer/-/blamer-0.1.13.tgz",
+  "sha512": "+yPM6uXRF6l0kHl0mOi6KAbojn2qsDXdti746/4tFnGxpuSjuuw+Lnf5N97c0iwKMX+Oc9zS577tMJuDUKlyNg==",
+  "repaired": {
+   "version": "1.0.1",
+   "url": "https://registry.npmjs.org/blamer/-/blamer-1.0.1.tgz",
+   "sha512": "o6d0m9rcEEQXF3+L/wnFPxngqwc1Oxkr/WJ3IdpTfTb0HxOpRLkhC7RAfEEkHIzU66YFjG7N5oEstvE72cnQNQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "buttle",
+  "version": "0.2.0",
+  "advisory": "https://github.com/advisories/GHSA-gm29-35c7-8cfw",
+  "problem": "Cross-Site Scripting in buttle",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/buttle/-/buttle-0.2.0.tgz",
+  "sha512": "XB4mEvGyC1bzmq4hEFM9lFETj8bez5RJadffasYruvKBXbXfrR4OQpAn2/ZG3CSxId1DdKR3vaYuDLITwV+EDQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "commentapp.stetsonwood",
+  "version": "0.0.1",
+  "advisory": "https://github.com/advisories/GHSA-j5mg-fpq8-vvxv",
+  "problem": "Directory Traversal in commentapp.stetsonwood",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "server.js": [
+    85
+   ]
+  },
+  "url": "https://registry.npmjs.org/commentapp.stetsonwood/-/commentapp.stetsonwood-0.0.1.tgz",
+  "sha512": "soFxQfdiY1+Hvx84XquwqM4VrRvEM/9EBEsfg8AjqL7KCVI7zCpWn2sYQFcqVuYsQbqzLOqMCKDszpYgeI1wtA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "compile-sass",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-79qm-h35f-hr77",
+  "problem": "OS Command Injection in compile-sass",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "dist/index.js": [
+    119
+   ]
+  },
+  "url": "https://registry.npmjs.org/compile-sass/-/compile-sass-1.0.4.tgz",
+  "sha512": "jRpSFc/+LKJ/jih/8+tFPqO3O9VqPog11eGRbQ5A4f8/z+HOHQG3mHfMc26MITI7PUqpyxad6v/prK0JjkqWog==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "connection-tester",
+  "version": "0.2.0",
+  "advisory": "https://github.com/advisories/GHSA-w5mp-8p8w-mhh8",
+  "problem": "Command injection in connection-tester",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    15
+   ]
+  },
+  "url": "https://registry.npmjs.org/connection-tester/-/connection-tester-0.2.0.tgz",
+  "sha512": "SdjxQ+wdNrV6Mcp60zDSlR4y9n8IPN7gs5Y7dhH/01G3qw6BvP5fR1VTJf0qvdWmoyGJ19nwfENOOv5IHBNHqQ==",
+  "repaired": {
+   "version": "0.2.1",
+   "url": "https://registry.npmjs.org/connection-tester/-/connection-tester-0.2.1.tgz",
+   "sha512": "EPARP2G3rGQQFhNozGA/bqq8WBgbZlv7tSJJTWX0EJcBzj5EgXTFBVO5of2JZlYNd3Z1i9sO2GANWWVf4GB21g=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "cuciuci",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-w3cg-6577-wx9f",
+  "problem": "Directory Traversal in cuciuci",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    7
+   ]
+  },
+  "url": "https://registry.npmjs.org/cuciuci/-/cuciuci-1.1.0.tgz",
+  "sha512": "1Wwx9GX3yx7vcIU5kiyhEEeSf1OieS4NYZJN1rnbBXvQVDN+kuP7RfzKsAjnk52Z5i4bE5oifVCTuushFPV9zw==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "diskusage-ng",
+  "version": "0.2.4",
+  "advisory": "https://github.com/advisories/GHSA-3269-x4pw-vffg",
+  "problem": "OS Command Injection in diskusage-ng",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/posix.js": [
+    11
+   ]
+  },
+  "url": "https://registry.npmjs.org/diskusage-ng/-/diskusage-ng-0.2.4.tgz",
+  "sha512": "7jL5aoTJwd1JDGJYjKYDqq4oR5HKPSTxbykhOZTLJEUvIx+isCITlg/q9vWfPcLUpt+c/9D4roshNcBYHd+rIA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "find-exec",
+  "version": "1.0.2",
+  "advisory": "https://github.com/advisories/GHSA-95rp-6gqp-6622",
+  "problem": "Command Injection Vulnerability in find-exec",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    20
+   ]
+  },
+  "url": "https://registry.npmjs.org/find-exec/-/find-exec-1.0.2.tgz",
+  "sha512": "/cs763F5i7Nm/aG+hjBv2nJB/Bl2w0tnuZd5bbfcV+WYapn8T4ez3B87H6MgvsmdheDkitj/rHi557wvE+XylQ==",
+  "repaired": {
+   "version": "1.0.3",
+   "url": "https://registry.npmjs.org/find-exec/-/find-exec-1.0.3.tgz",
+   "sha512": "gnG38zW90mS8hm5smNcrBnakPEt+cGJoiMkJwCU0IYnEb0H2NQk0NIljhNW+48oniCriFek/PH6QXbwsJo/qug=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "geojson2kml",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-w83x-fp72-p9qc",
+  "problem": "Command Injection in geojson2kml",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    6
+   ]
+  },
+  "url": "https://registry.npmjs.org/geojson2kml/-/geojson2kml-0.1.1.tgz",
+  "sha512": "uVS++lNGhKB5+mETWCnx5vjeBTGn8pgL1gtT8eh8g0iJ0sctQuBWi5nJ77mD/hr0VkmwPt4hImCDXOy1kBssfA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "git-pull-or-clone",
+  "version": "2.0.1",
+  "advisory": "https://github.com/advisories/GHSA-3x62-x456-q2vm",
+  "problem": "OS Command Injection in git-pull-or-clone",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    33,
+    52
+   ]
+  },
+  "url": "https://registry.npmjs.org/git-pull-or-clone/-/git-pull-or-clone-2.0.1.tgz",
+  "sha512": "8hqZYXSk91tlAOXxGByGb6D0V1nhuN8IMfEamEEFARcyXrI2Evj8r1T66bLU2EHVHxBilig5WM6xkWxleUgY5w==",
+  "repaired": {
+   "version": "2.0.2",
+   "url": "https://registry.npmjs.org/git-pull-or-clone/-/git-pull-or-clone-2.0.2.tgz",
+   "sha512": "wyuqu1gz8jyIGOUTkr1cijBdYEZTOH7kkYe8CHIqRni3fxCMANPfOEgyIZXCzDzZWh9qbacfWxvhdSTbWTz+bg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "gitblame",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-3486-rvxc-hrrj",
+  "problem": "gitblame susceptible to command injection",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/gitblame.js": [
+    15
+   ]
+  },
+  "url": "https://registry.npmjs.org/gitblame/-/gitblame-0.1.1.tgz",
+  "sha512": "DqH9zjVfdOgGcerRM48muxHyj0W7kyZiv1Qn72Es/xVX3FItbPuY+xazq6vTd4DzRuKGqGnT1k8XU8zUJ5IUoA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "glance",
+  "version": "3.0.3",
+  "advisory": "https://github.com/advisories/GHSA-2x4q-6jfv-8h9h",
+  "problem": "Path Traversal in glance",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    81,
+    91
+   ]
+  },
+  "url": "https://registry.npmjs.org/glance/-/glance-3.0.3.tgz",
+  "sha512": "ZxcouuL4fm78twdvvmLQQZN8NGl4tkvA0RkxYwkN/Z81OW0udzBsPnUTkx/7hva1GjiQb2RUJ6kaACsIaWvStg==",
+  "repaired": {
+   "version": "3.0.4",
+   "url": "https://registry.npmjs.org/glance/-/glance-3.0.4.tgz",
+   "sha512": "3qHXK9pYYBquzRia7+hvHkJ5E1InBGu5ueyiBLUoOKnS/e7dcjkRJzmcIQMa2BWHpDbBte4gNc2+Px9nmSS45w=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "growl",
+  "version": "1.9.2",
+  "advisory": "https://github.com/advisories/GHSA-qh2h-chj9-jffq",
+  "problem": "Growl before 1.10.0 vulnerable to Command Injection",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/growl.js": [
+    289
+   ]
+  },
+  "url": "https://registry.npmjs.org/growl/-/growl-1.9.2.tgz",
+  "sha512": "RTBwDHhNuOx4F0hqzItc/siXCasGfC4DeWcBamclWd+6jWtBaeB/SGbMkGf0eiQoW7ib8JpvOgnUsmgMHI3Mfw==",
+  "repaired": {
+   "version": "1.10.0",
+   "url": "https://registry.npmjs.org/growl/-/growl-1.10.0.tgz",
+   "sha512": "ElsQbgadAZdhC8L+hx4RJu6fDe5uPCaRjdw8CvD39VYemGQT9CSiLdRAEYFWVIlCbPNlw+G4AbqBhQJF2qyHdg=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "hbs",
+  "version": "4.4.0",
+  "advisory": "https://github.com/advisories/GHSA-7f5c-rpf4-86p8",
+  "problem": "hbs: Insertion of Sensitive Information into Externally-Accessible File or Directory and Exposure of Sensitive Information to an Unauthorized Actor",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/hbs/-/hbs-4.4.0.tgz",
+  "sha512": "e39jgToUl8kFB3h2ewHYSXzfbazNVxja2PQlfH/7aYR8GRsGugSEzDJtZA78ga/zXfCpxR8bBNvNVQcloIPUwg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "heroku-addonpool",
+  "version": "0.1.15",
+  "advisory": "https://github.com/advisories/GHSA-3q9x-w53p-jg53",
+  "problem": "OS Command Injection in heroku-addonpool",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    24,
+    38,
+    75
+   ]
+  },
+  "url": "https://registry.npmjs.org/heroku-addonpool/-/heroku-addonpool-0.1.15.tgz",
+  "sha512": "5OiQ5qvgA0sMTCT5hVBriA+WsllSlq090k8HZO3cFBXPLgntfoZIyY1sdPQ7+WYrogprTtdeVv5psddZJhq9zg==",
+  "repaired": {
+   "version": "0.1.16",
+   "url": "https://registry.npmjs.org/heroku-addonpool/-/heroku-addonpool-0.1.16.tgz",
+   "sha512": "/+Ojznd3/S9zfnT5gSa3vIP4tHK0z/VUxU/3DYZCuj9blXVuZjLk6vtmnk77u2gGjKriq6QksGdIJKJqJ+MdQQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "im-metadata",
+  "version": "3.0.1",
+  "advisory": "https://github.com/advisories/GHSA-qfxv-qqvg-24pg",
+  "problem": "OS Command Injection in im-metadata",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    15
+   ]
+  },
+  "url": "https://registry.npmjs.org/im-metadata/-/im-metadata-3.0.1.tgz",
+  "sha512": "8xWXVWxLWi8B4juGKA9DYlxImgotlw2yBRpEYL7DkDTYG2TiOYeJm9/YyrkQwaG/FrddwPKNs4w9lrJcik93YA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "infraserver",
+  "version": "0.0.1",
+  "advisory": "https://github.com/advisories/GHSA-v464-rcx7-j875",
+  "problem": "Directory Traversal in infraserver",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "Infra.data.js": [
+    71,
+    115,
+    137
+   ]
+  },
+  "url": "https://registry.npmjs.org/infraserver/-/infraserver-0.0.1.tgz",
+  "sha512": "8hKIx4q+mu9q7+B1UrdJpm1yNEY3HYRyVeDO0FkZTovws/jrgW1Ie0Oisx+X04lPa86UiQ6Rz/xqg3CEeShreQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "kill-process-by-name",
+  "version": "1.0.5",
+  "advisory": "https://github.com/advisories/GHSA-qc65-cgvr-93p6",
+  "problem": "Code injection in kill-process-by-name",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    9,
+    12
+   ]
+  },
+  "url": "https://registry.npmjs.org/kill-process-by-name/-/kill-process-by-name-1.0.5.tgz",
+  "sha512": "uxgO15GtTsK5ofd/c17saZ7GagZEJrMt5VY4AL5X+vVS3kw5uHfzyIk5+npRD8gowWvx3cB37vrCy/yr0PyD8A==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "lab6.brit95",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-7vq3-wcjw-3fxh",
+  "problem": "Directory Traversal in lab6.brit95",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "static.js": [
+    31
+   ]
+  },
+  "url": "https://registry.npmjs.org/lab6.brit95/-/lab6.brit95-0.1.1.tgz",
+  "sha512": "lFsVQx2o/020o2K0QxSWBZEhWxUBdvOjiZTtVRu6RAZlCP9vwOpM+m51zGiHG0HpwRtx+nTFI8OopV9y1DE8Cw==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "meta-git",
+  "version": "1.1.7",
+  "advisory": "https://github.com/advisories/GHSA-qcff-ffx3-m25c",
+  "problem": "Command Injection in meta-git",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/metaGitUpdate.js": [
+    47
+   ]
+  },
+  "url": "https://registry.npmjs.org/meta-git/-/meta-git-1.1.7.tgz",
+  "sha512": "4v7v1MwfmjJOR6Ev9XzOGJEnV7wmltyQ+FjukE5bCDDBD7JQgNxtRmOJ+B7VhE55nMA1cGhu6J5l3CM0cEVuLw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "metacalc",
+  "version": "0.0.1",
+  "advisory": "https://github.com/advisories/GHSA-5gc4-cx9x-9c43",
+  "problem": "Code Injection in metacalc",
+  "kind": "code",
+  "scope": "several functions",
+  "lines": {
+   "lib/sheet.js": [
+    30
+   ]
+  },
+  "url": "https://registry.npmjs.org/metacalc/-/metacalc-0.0.1.tgz",
+  "sha512": "MbTSw2jG0lY3BoTo9yJIeNY17uynCu1I2qvi79QmvhQhW9UHdrUd8tC2wrdAJMnbhG/InaaODR+U1JuHbgI5Jw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "mfrs",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-jjgw-jf33-7fg9",
+  "problem": "Directory Traversal in mfrs",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    6
+   ]
+  },
+  "url": "https://registry.npmjs.org/mfrs/-/mfrs-1.0.0.tgz",
+  "sha512": "DeQvFxJsou0p7NX8TFoih8jqo8XYNnL0criZmr/4nrmguCKntLhocv9beYAMcQSsrFte4xuICVIR81ofPNUETA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "min-http-server",
+  "version": "1.0.6",
+  "advisory": "https://github.com/advisories/GHSA-j657-59rv-qwm6",
+  "problem": "Cross-Site Scripting in min-http-server",
+  "kind": "xss",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    44
+   ]
+  },
+  "url": "https://registry.npmjs.org/min-http-server/-/min-http-server-1.0.6.tgz",
+  "sha512": "z41Hyqo6jSqoU61vJWlHdGXdVxC+UnwfcI+0XnHKQjOp2o+RPhSmPN489EHHg2jQwtl8wlYr8ie2zM2Wufvqrw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "network-manager",
+  "version": "1.0.2",
+  "advisory": "https://github.com/advisories/GHSA-ph32-23p8-9rw5",
+  "problem": "Improper Input Validation in network-manager",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "common.js": [
+    9
+   ]
+  },
+  "url": "https://registry.npmjs.org/network-manager/-/network-manager-1.0.2.tgz",
+  "sha512": "hIy3FiDfUIiCOPJfdZ9FO81jU4tJKUW6cZsglrHhfXETN3gmHc6gHI/cLuVkmb5re8/95lt3kpJ+lt8cweaOTg==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "node-key-sender",
+  "version": "1.0.11",
+  "advisory": "https://github.com/advisories/GHSA-4xrw-wvmq-8jmh",
+  "problem": "OS Command Injection in node-key-sender",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "key-sender.js": [
+    117
+   ]
+  },
+  "url": "https://registry.npmjs.org/node-key-sender/-/node-key-sender-1.0.11.tgz",
+  "sha512": "vv2IXd8QdZBFYXaIy02uy2rK6EKj+tOTEuoTxJKS9l8zw8Cz6DeLffR8ompj7N2A3h6XK7aiy+YAcTaeOqwp2Q==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "onion-oled-js",
+  "version": "0.0.2",
+  "advisory": "https://github.com/advisories/GHSA-rhwp-9vm9-547q",
+  "problem": "Command Injection in onion-oled-js",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "src/oled-exp.js": [
+    34,
+    60,
+    69,
+    82,
+    91
+   ]
+  },
+  "url": "https://registry.npmjs.org/onion-oled-js/-/onion-oled-js-0.0.2.tgz",
+  "sha512": "Npv9EtjWPlsvPmVbNM1Qt+MH/VMzgBbcxX9F4q+x4IQH76xkfACiGEnEaP3C87On5QNhtfSX8s6pB82gDBYGUQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "picard",
+  "version": "0.3.1",
+  "advisory": "https://github.com/advisories/GHSA-x5x2-mfc7-r22f",
+  "problem": "Directory Traversal in picard",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "lib/picard/template.js": [
+    106
+   ]
+  },
+  "url": "https://registry.npmjs.org/picard/-/picard-0.3.1.tgz",
+  "sha512": "pxfSAJ8/pvy+0UkCGcNrhhpR+LJfU+OX+YcLwbTj2QMtt0craY8Zrm2/67E2XxqG+KmDBWABX2QJyLkhpqRhFA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "pidusage",
+  "version": "1.1.4",
+  "advisory": "https://github.com/advisories/GHSA-h2p3-h48h-9jj7",
+  "problem": "PIDUsage Enables OS Command Injection",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/stats.js": [
+    103
+   ]
+  },
+  "url": "https://registry.npmjs.org/pidusage/-/pidusage-1.1.4.tgz",
+  "sha512": "MyB5LHIGb+WGkoEfJnF8IPvVgI7Qru12ORYqu5cdckbWZyyoYzfUPdNqpy3sHfj2XvaMC+8n3xYhl8LCK0riNw==",
+  "repaired": {
+   "version": "1.1.5",
+   "url": "https://registry.npmjs.org/pidusage/-/pidusage-1.1.5.tgz",
+   "sha512": "fbkRetQppgpwgOsiQNQWl5LOaYRDa0nWG7mqgC/5m6ddtUnScGCgx4KJqyh5D+aXgFTsTbFwTfcyVeqm3JSQeA=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "rpi",
+  "version": "0.0.3",
+  "advisory": "https://github.com/advisories/GHSA-vf26-7gjf-f92r",
+  "problem": "OS Command Injection in rpi",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "src/lib/gpio.js": [
+    49,
+    80,
+    108
+   ]
+  },
+  "url": "https://registry.npmjs.org/rpi/-/rpi-0.0.3.tgz",
+  "sha512": "MYaRB0N6kixT5HPN/cVP9zoPuaFMSLnbWiG5+Ahusny88KCcMGKjRjGUB5GFP/81HVS2hHr0QpZXjGkMgDk5RQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "safe-eval",
+  "version": "0.4.1",
+  "advisory": "https://github.com/advisories/GHSA-hrpq-r399-whgw",
+  "problem": "Sandbox Breakout / Arbitrary Code Execution in safe-eval",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    24
+   ]
+  },
+  "url": "https://registry.npmjs.org/safe-eval/-/safe-eval-0.4.1.tgz",
+  "sha512": "wmiu4RSYVZ690RP1+cv/LxfPK1dIlEN35aW7iv4SMYdqDrHbkll4+NJcHmKm7PbCuI1df1otOcPwgcc2iFR85g==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 2,
+  "name": "sanitize-html",
+  "version": "2.17.3",
+  "advisory": "https://github.com/advisories/GHSA-rpr9-rxv7-x643",
+  "problem": "Apostrophe has default XSS via `xmp` raw-text passthrough in `sanitize-html`",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/sanitize-html/-/sanitize-html-2.17.3.tgz",
+  "sha512": "Kn4srCAo2+wZyvCNKCSyB2g8RQ8IkX/gQs2uqoSRNu5t9I2qvUyAVvRDiFUVAiX3N3PNuwStY0eNr+ooBHVWEg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "serve46",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-qw9c-8p76-3q2x",
+  "problem": "Directory Traversal in serve46",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    19
+   ]
+  },
+  "url": "https://registry.npmjs.org/serve46/-/serve46-1.0.0.tgz",
+  "sha512": "bwFvMfCnLuf6u4UQY4G4okE/h74Kyrv+AEOvsjC0VZ9YJXdVljYRoIA+VQ4zBdzFS6kT9iCJ3LDxMLMZW0mNPQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "serverlyr",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-46q2-93hm-52p5",
+  "problem": "Directory Traversal in serverlyr",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    5
+   ]
+  },
+  "url": "https://registry.npmjs.org/serverlyr/-/serverlyr-1.1.0.tgz",
+  "sha512": "Yeifcj8xHqNCwwxPOzvcpfWFv1RmubsWlNbdvO3AtdG5rifPb11xcIZLzgOa7sqw8dGnobw+NuPsnl+MkiOLNQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "serverwzl",
+  "version": "1.3.1",
+  "advisory": "https://github.com/advisories/GHSA-g87g-4x3w-f8jp",
+  "problem": "Directory Traversal in serverwzl",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "demo.js": [
+    5
+   ],
+   "index.js": [
+    5
+   ]
+  },
+  "url": "https://registry.npmjs.org/serverwzl/-/serverwzl-1.3.1.tgz",
+  "sha512": "uf1oPhYOIfcm+GxYmT6Q8+4rZhrACJ5vRS+H4qWILcUVH0INwlgHr5WKAJoH68D9N15wz7VHgBNOFrePUKcvOw==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "serverxxx",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-wh33-4p32-g7vh",
+  "problem": "Directory Traversal in serverxxx",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    12
+   ]
+  },
+  "url": "https://registry.npmjs.org/serverxxx/-/serverxxx-1.0.0.tgz",
+  "sha512": "ITdb9ZFcqJUPZaMwx1D/4Dn7zQLy6LhTfakmmY1tApl8iV+GW14tH1RrEg3iLqteJ7X0Q/6LjQEcxymiQWr2JQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "static-dev-server",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-7fxm-c848-89q8",
+  "problem": "static-dev-server vulnerable to path traversal",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "server.js": [
+    503
+   ]
+  },
+  "url": "https://registry.npmjs.org/static-dev-server/-/static-dev-server-1.0.0.tgz",
+  "sha512": "DilAwaRIoIz59V1Pid0XrkM47K1Iq9+sbpMzBjGkTHdz4t/PlvuQ6DYeZ8dodOaenBQtPe246rNZLEfTk+CDxw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "static-eval",
+  "version": "2.0.1",
+  "advisory": "https://github.com/advisories/GHSA-x9hc-rw35-f44h",
+  "problem": "Sandbox Breakout / Arbitrary Code Execution in static-eval",
+  "kind": "code",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    152
+   ]
+  },
+  "url": "https://registry.npmjs.org/static-eval/-/static-eval-2.0.1.tgz",
+  "sha512": "1JJ8ADJ7UB//CRqocI6j4WxGvSqQHX14Fz0gXDNvRA6Y1JIAI/lMNdqn1lpnaA6ugQ0fMH0uBB955DkwhKActw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "statics-server",
+  "version": "0.0.9",
+  "advisory": "https://github.com/advisories/GHSA-j27j-4w6m-8fc4",
+  "problem": "Path Traversal in statics-server",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    16,
+    19,
+    37
+   ]
+  },
+  "url": "https://registry.npmjs.org/statics-server/-/statics-server-0.0.9.tgz",
+  "sha512": "Ph9FVeIrc/i9EF+/QK30fThfPLe/icUXVNOar91WRNGvxMLb4z9BJ32aVR+fQ+kR0aFj5E0a8iIDUKjRk+/bVg==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "tencent-server",
+  "version": "0.0.2",
+  "advisory": "https://github.com/advisories/GHSA-rr77-w4w8-w8wp",
+  "problem": "Directory Traversal in tencent-server",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "tencent-server.js": [
+    12,
+    18
+   ]
+  },
+  "url": "https://registry.npmjs.org/tencent-server/-/tencent-server-0.0.2.tgz",
+  "sha512": "CaD/bF4JBGAvcz8AOmFYYNyVXhbdjTDmT/esNgVRwoOeGxv/kH38FqUs6wlXugUHWU61Ud7ILAs8vgPZb3I2oA==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "uekw1511server",
+  "version": "1.0.1",
+  "advisory": "https://github.com/advisories/GHSA-pm44-7gw9-6g8p",
+  "problem": "Directory Traversal in uekw1511server",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    14
+   ]
+  },
+  "url": "https://registry.npmjs.org/uekw1511server/-/uekw1511server-1.0.1.tgz",
+  "sha512": "+bQhhCGg9QqG90OFvmywUNhx0sTQl+1t8jMj8Oot6ldEkJberTsDrfN0siHTFktlXieRdd/RmjCHJqL1TaULHg==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "versionn",
+  "version": "1.0.6",
+  "advisory": "https://github.com/advisories/GHSA-fj78-2vc5-f6cm",
+  "problem": "Versionn Command Injection Vulnerability",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/gitfn.js": [
+    30
+   ]
+  },
+  "url": "https://registry.npmjs.org/versionn/-/versionn-1.0.6.tgz",
+  "sha512": "l18429G+iSzO196HSEO/ZerbUfXiMeXSviIdd8JHWZ20v+bBMW/mIl79jHT4A+f669JzgV/ldf15fVT09zSSAA==",
+  "repaired": {
+   "version": "1.1.0",
+   "url": "https://registry.npmjs.org/versionn/-/versionn-1.1.0.tgz",
+   "sha512": "NPq8/tMpHXa9NYnxgwlPwPa0uSADRPr/EUWzqhHRggzw4BPbqZgmrdI1hY0gKVUjMdhtrZe/TrQhDLpLNjoE2A=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "wangguojing123",
+  "version": "1.3.0",
+  "advisory": "https://github.com/advisories/GHSA-xpqw-fqpw-35fc",
+  "problem": "Directory Traversal in wangguojing123",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    10
+   ]
+  },
+  "url": "https://registry.npmjs.org/wangguojing123/-/wangguojing123-1.3.0.tgz",
+  "sha512": "7IHiC3OkxXiJdZKXiUANzBsgrE5otSgbsTJ+pSnioRtvxJgOI7yx8usuLuXXALXLNMxHLEnZmoAdTlRtWucBIg==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "yttivy",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-96qc-ghj4-rq27",
+  "problem": "Directory Traversal in yttivy",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "1.js": [
+    29
+   ]
+  },
+  "url": "https://registry.npmjs.org/yttivy/-/yttivy-1.0.0.tgz",
+  "sha512": "JTwunbYxkLyJFLIUx8yeyP2Jl590FirziXtelR6/PDI+d8zgcjweWWcApTj8g0LT4PLTNi6D1PpMgo/WZMJ7MQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 2,
+  "name": "zero",
+  "version": "1.0.5",
+  "advisory": "https://github.com/advisories/GHSA-crf7-fvjx-863q",
+  "problem": "Path Traversal in zero",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/zero/-/zero-1.0.5.tgz",
+  "sha512": "HcamrKdPomAUjwLvWC8LD0cTrzHijxy7ZdIC/+QBl5qBHjssvjalUFr/DEdHYB5AxuWsMUWGSsJrPcMlOS622w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 2,
+  "name": "zwserver",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-whcm-29f4-j4mx",
+  "problem": "Directory Traversal in zwserver",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "server.js": [
+    32
+   ]
+  },
+  "url": "https://registry.npmjs.org/zwserver/-/zwserver-0.1.1.tgz",
+  "sha512": "v/CI6WjfWd16aBiI1yROFwuvEBz0KMUYNbnKL0fqEcMSMXvzUCxGLi5K7NIWSiKyMQjRWowFTzgcQPlTXHurug==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 3,
+  "name": "@astrojs/cloudflare",
+  "version": "13.1.9",
+  "advisory": "https://github.com/advisories/GHSA-88gm-j2wx-58h6",
+  "problem": "Cloudflare has SSRF via redirect following through its image-binding-transform endpoint (incomplete fix for GHSA-qpr4)",
+  "kind": "ssrf",
+  "scope": "one function",
+  "lines": {
+   "dist/utils/image-binding-transform.js": [
+    17
+   ]
+  },
+  "url": "https://registry.npmjs.org/@astrojs/cloudflare/-/cloudflare-13.1.9.tgz",
+  "sha512": "CExzMpP0GOT8Tb9mlJ1kGXv30fN/bRurf4F/sTt+wn7A2T1lROjLqgxceavzvt07kVd9XpSXyDVDCkhM1N7m5g==",
+  "repaired": {
+   "version": "13.1.10",
+   "url": "https://registry.npmjs.org/@astrojs/cloudflare/-/cloudflare-13.1.10.tgz",
+   "sha512": "Ogl8p4MifPMHbpHKJL78eqEL+I3wbHrYmo83P/FkKZQ9VzzKi2A1RjnbaiiPAwrA8xQOqIUo4zlN7+Mse0aJAQ=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "@asyncapi/java-spring-cloud-stream-template",
+  "version": "0.6.9",
+  "advisory": "https://github.com/advisories/GHSA-xj6r-2jpm-qvxp",
+  "problem": "Code injection issue for java-spring-cloud-stream-template",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@asyncapi/java-spring-cloud-stream-template/-/java-spring-cloud-stream-template-0.6.9.tgz",
+  "sha512": "KS+9G6T5YRYAoKbt96nll/2q2JP/7xuLMJXJPeZyj8dPzC8uVUL8QTO2btV1xcBAle34puGT9bAojRDpGPfs4w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@brikcss/merge",
+  "version": "1.3.1",
+  "advisory": "https://github.com/advisories/GHSA-3jc6-6r48-v6qf",
+  "problem": "Deep Merge is Vulnerable to Prototype Pollution Through Lack of Sanitization",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@brikcss/merge/-/merge-1.3.1.tgz",
+  "sha512": "gY9kQg5g/eIGey68CjYar1cTMcSZh5xcJVkPa96IIeQJMpAsEdLoOCylEODmThymxfUNa6myhpGry+8FiZDfIg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@cloudflare/workers-oauth-provider",
+  "version": "0.0.4",
+  "advisory": "https://github.com/advisories/GHSA-4pc9-x2fx-p7vj",
+  "problem": "@cloudflare/workers-oauth-provider missing validation of redirect_uri on authorize endpoint",
+  "kind": "redirect",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@cloudflare/workers-oauth-provider/-/workers-oauth-provider-0.0.4.tgz",
+  "sha512": "6VOfn+22VDHOYlE1kokZzQIxzCjwi9dha+vESSroULYAl5o/17w7S1IlRMcZlAapKGD/a3UdId0cM7tUDEaR5g==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@dcl/single-sign-on-client",
+  "version": "0.0.14",
+  "advisory": "https://github.com/advisories/GHSA-vp4f-wxgw-7x8x",
+  "problem": "Improper Neutralization of Script in Attributes in @dcl/single-sign-on-client",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "dist/SingleSignOn.js": [
+    26
+   ]
+  },
+  "url": "https://registry.npmjs.org/@dcl/single-sign-on-client/-/single-sign-on-client-0.0.14.tgz",
+  "sha512": "YcaqbCY7zRxik+SUZhiuqePfz7TzeIwuMJEhnXcNwFruicqd1cJmI6EeKL1sFGG46fWeAhBFI5xWwz5lY1M+5w==",
+  "repaired": {
+   "version": "0.1.0",
+   "url": "https://registry.npmjs.org/@dcl/single-sign-on-client/-/single-sign-on-client-0.1.0.tgz",
+   "sha512": "dbyTkC7jIQncPWbIzuymm0Mgkd7KkEk0moIMsB05z0QQM3p18vPvdmpqby0TAI+aa9AcdcyvOw8p9C0wj/YvUg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "@misskey-dev/summaly",
+  "version": "5.2.0",
+  "advisory": "https://github.com/advisories/GHSA-7899-w6c4-vqc4",
+  "problem": "@misskey-dev/summaly Redirect Filter Bypass",
+  "kind": "redirect",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@misskey-dev/summaly/-/summaly-5.2.0.tgz",
+  "sha512": "Djg6emAOdcY81a8TMTFi/qgIdTO96Z2qZfhHE+k+YRd8z9V/5MxauJr+U9z4kUVjSJJ1yzdOWqi26OsmVUaXZA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@netlify/ipx",
+  "version": "1.2.2",
+  "advisory": "https://github.com/advisories/GHSA-9jjv-524m-jm98",
+  "problem": "@netlify/ipx vulnerable to Full Response SSRF and Stored XSS via Cache Poisoning and Improper Host Validation",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@netlify/ipx/-/ipx-1.2.2.tgz",
+  "sha512": "Xr//SMx4wyTh1RpWHAaiqdSiknL+X7y2BR8H/rOjLc7dhBDFwIy+n3c8OT8UMRYQ3Uv+RkvzckXBv/Dye5lN9Q==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@nocobase/plugin-collection-sql",
+  "version": "2.0.38",
+  "advisory": "https://github.com/advisories/GHSA-wrwh-c28m-9jjh",
+  "problem": "@nocobase/plugin-collection-sql: SQL Validation Bypass Through Missing `checkSQL` Call",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@nocobase/plugin-collection-sql/-/plugin-collection-sql-2.0.38.tgz",
+  "sha512": "HPQY0v4vpfVChj+l6U79FWyuBK2oUuKgY9N5UN0T2aUFsgHEnZZMOw/sFclvYOpH+G9gdRXrkhto7jWaNkslAg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@nuxt/icon",
+  "version": "1.4.4",
+  "advisory": "https://github.com/advisories/GHSA-cxgv-px37-4mp2",
+  "problem": "Nuxt Icon affected by a Server-Side Request Forgery (SSRF)",
+  "kind": "ssrf",
+  "scope": "one function",
+  "lines": {
+   "dist/runtime/server/api.js": [
+    38
+   ]
+  },
+  "url": "https://registry.npmjs.org/@nuxt/icon/-/icon-1.4.4.tgz",
+  "sha512": "XjpW6dO98y+7sxyhhAeka96cFdbThWEr6tgazVQ2d/RRgg9/9aYctcxo4GCoSD6APXf0k9gQE7WtiIIUKrjr3Q==",
+  "repaired": {
+   "version": "1.4.5",
+   "url": "https://registry.npmjs.org/@nuxt/icon/-/icon-1.4.5.tgz",
+   "sha512": "h0Fe1VhpVB5bcQutsH37G46DyE2u+j5j7+0sFbxT2ovRm+uILqo5ONXWe4WuJ20AtngvdpqvnqT25ZQtzx4K9A=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "@nx/powerpack-gcs-cache",
+  "version": "5.0.7",
+  "advisory": "https://github.com/advisories/GHSA-vp3h-ghgh-jr7g",
+  "problem": "Nx: Zip-Slip in the self-hosted remote cache",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@nx/powerpack-gcs-cache/-/powerpack-gcs-cache-5.0.7.tgz",
+  "sha512": "iWjTuM3QTs/tQG+1VERZD2sCQ/2wMwnODQgq00Rr8noyBH8TBs4+rG5Vtv2ipskJ9hz/rnaMQwfUeCbg4raMKw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@nx/s3-cache",
+  "version": "5.0.7",
+  "advisory": "https://github.com/advisories/GHSA-vp3h-ghgh-jr7g",
+  "problem": "Nx: Zip-Slip in the self-hosted remote cache",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    328,
+    343
+   ]
+  },
+  "url": "https://registry.npmjs.org/@nx/s3-cache/-/s3-cache-5.0.7.tgz",
+  "sha512": "T81D8jkQWNI8OaJam1lCVc82MK/uqyzkYfaOR9ji+H2VkTXgj37vmJxcTaxwmhXJlOy587OXcT8YR30a2pxcJQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@payloadcms/storage-gcs",
+  "version": "3.77.0",
+  "advisory": "https://github.com/advisories/GHSA-frq9-7j6g-v74x",
+  "problem": "Payload has Insufficient Filename Validation in Client-Upload Signed-URL Endpoints",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@payloadcms/storage-gcs/-/storage-gcs-3.77.0.tgz",
+  "sha512": "lBKpsT2AsKRKo2GPuT3MAN3QUwIL5u+QyN8jBExhizZjVdciA0/5GwjvE/gyzPprHxFKYCaX+nt9jQgt7Pz2ug==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@sveltejs/adapter-node",
+  "version": "5.5.0",
+  "advisory": "https://github.com/advisories/GHSA-j62c-4x62-9r35",
+  "problem": "SvelteKit is vulnerable to denial of service and possible SSRF when using prerendering",
+  "kind": "ssrf",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@sveltejs/adapter-node/-/adapter-node-5.5.0.tgz",
+  "sha512": "xHzWyo2vRYqR/DyyFboIOVplz411RAyZvt0/UVPebRIhg3PGXty09mjiRt0nPj7zL0oPxqeCTu4RmHdsFkP/7w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "@theia/request",
+  "version": "1.72.3",
+  "advisory": "https://github.com/advisories/GHSA-2m57-xxmh-v696",
+  "problem": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
+  "kind": "ssrf",
+  "scope": "one function",
+  "lines": {
+   "lib/node-request-service.js": [
+    88
+   ]
+  },
+  "url": "https://registry.npmjs.org/@theia/request/-/request-1.72.3.tgz",
+  "sha512": "nWgWLBp3M5cSG3Xemu1+8QcPSGc9TMBrnPzeupkDJ/mrkGNMkbowF+JAzp2VQamHDxSEHC7YwKXGrhr09HzWYg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "a11y-mcp",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-prmx-7v35-7q82",
+  "problem": "a11y-mcp: Server-Side Request Forgery (SSRF) vulnerability in A11yServer function",
+  "kind": "ssrf",
+  "scope": "one function",
+  "lines": {
+   "src/index.js": [
+    117,
+    205
+   ]
+  },
+  "url": "https://registry.npmjs.org/a11y-mcp/-/a11y-mcp-1.0.4.tgz",
+  "sha512": "9ESbFZQWxGRvsW2d08XDmZbQEd72cEdR11nnaKdbgEl7atnkrYk6qfcW4lxqhWEdbuEQmu5EwAHN2vuSas3lTw==",
+  "repaired": {
+   "version": "1.0.5",
+   "url": "https://registry.npmjs.org/a11y-mcp/-/a11y-mcp-1.0.5.tgz",
+   "sha512": "IJEAvc0iGJ6htnYwzDVTauvV8izFtbOGohzP1scUgjwBFWmDX6eEfQHR8byKrITJpYhjqOlD0IQlWfpwbeEFfQ=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 3,
+  "name": "antsword",
+  "version": "0.0.2",
+  "advisory": "https://github.com/advisories/GHSA-hq75-ggc3-8h3q",
+  "problem": "AntSword RCE and XSS via code injection",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/antsword/-/antsword-0.0.2.tgz",
+  "sha512": "dPmtt3jxE7HByGggkIzbPUgBLj7mCCAz+dZ3qW3x7yddFzZZnS3HbiPLVZ/+I3s6a93o1Gc0SkEHBAJCDpLJ4w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "apiconnect-cli-plugins",
+  "version": "5.0.1",
+  "advisory": "https://github.com/advisories/GHSA-c9m9-48pw-6mpv",
+  "problem": "apiconnect-cli-plugins vulnerable to OS Command Injection",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/plugin-loader.js": [
+    181
+   ]
+  },
+  "url": "https://registry.npmjs.org/apiconnect-cli-plugins/-/apiconnect-cli-plugins-5.0.1.tgz",
+  "sha512": "a96PgN+fj+WTQhxlwSq92g3Pjn+CDzTkjvcrzVijsDmEmK1FDQdCal+Ja5p0iJJuxcvGRmZIvm8NcdpdM60m4Q==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "budibase",
+  "version": "0.0.31",
+  "advisory": "https://github.com/advisories/GHSA-qqf5-x7mj-v43p",
+  "problem": "budibase: Database Connector SQL Injections in PostgreSQL, MS SQL, and MySQL",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/budibase/-/budibase-0.0.31.tgz",
+  "sha512": "tMCGc3b9RY+rfMEfukng/B3CRmvOVy3Bmhhl5m2xOYpxvXTusS27O4ife7M0scNgdMjWA1EWHSCWG926RWIWvQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "chromedriver",
+  "version": "119.0.0",
+  "advisory": "https://github.com/advisories/GHSA-hm92-vgmw-qfmx",
+  "problem": "chromedriver Command Injection vulnerability",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/chromedriver.js": [
+    28
+   ]
+  },
+  "url": "https://registry.npmjs.org/chromedriver/-/chromedriver-119.0.0.tgz",
+  "sha512": "3TmabGT7xg57/Jbsg6B/Kqk3HaSbCP1ZHkR5zNft5vT/IWKjZCAGTH9waMI+i5KHSEiMH0zOw/WF98l+1Npkpw==",
+  "repaired": {
+   "version": "119.0.1",
+   "url": "https://registry.npmjs.org/chromedriver/-/chromedriver-119.0.1.tgz",
+   "sha512": "lpCFFLaXPpvElTaUOWKdP74pFb/sJhWtWqMjn7Ju1YriWn8dT5JBk84BGXMPvZQs70WfCYWecxdMmwfIu1Mupg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "client-certificate-auth",
+  "version": "0.3.0",
+  "advisory": "https://github.com/advisories/GHSA-m4w9-gch5-c2g4",
+  "problem": "client-certificate-auth Vulnerable to Open Redirect via Host Header Injection in HTTP-to-HTTPS redirect",
+  "kind": "redirect",
+  "scope": "one function",
+  "lines": {
+   "lib/clientCertificateAuth.js": [
+    22
+   ]
+  },
+  "url": "https://registry.npmjs.org/client-certificate-auth/-/client-certificate-auth-0.3.0.tgz",
+  "sha512": "RLWh2x2cvNbpXNBWu2GoNauPWUx83wvs7Yx1H/+3xTWTDYgLSwtUG3klW+6nGKYHxKl7yzYzsTyThulMQsFypA==",
+  "repaired": {
+   "version": "1.0.0",
+   "url": "https://registry.npmjs.org/client-certificate-auth/-/client-certificate-auth-1.0.0.tgz",
+   "sha512": "H9m5ts4qMyow3f63SguMN+wTHaUWhvLkmu2zg1XVtVm90Zef43/mtaMPcHtQk8VGtAXkUsXNQ03HtOr6Djf0Qw=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "cordova-plugin-ionic-webview",
+  "version": "2.1.4",
+  "advisory": "https://github.com/advisories/GHSA-xwjh-cp99-cj8q",
+  "problem": "Path Traversal in cordova-plugin-ionic-webview",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/cordova-plugin-ionic-webview/-/cordova-plugin-ionic-webview-2.1.4.tgz",
+  "sha512": "+nsqWEI2Ak2CuLJe5KGDlNIRDcaDLyK/UfuCnYnRk1UuUSUZoon4dd5BLEikf3YjbxqY7G0gixkkYzvlJTdkrg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "electron-pdf",
+  "version": "20.0.0",
+  "advisory": "https://github.com/advisories/GHSA-3jcv-5f9p-2f2p",
+  "problem": "Cross-site Scripting in electron-pdf",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/electron-pdf/-/electron-pdf-20.0.0.tgz",
+  "sha512": "sgcdbRVuMY6WpoBomXC2Qs86/oVau+dN8moucajrvF0GgpHZQqdQByUtCHh6avu5tjY2KqkN8TQp4jgvYASZcg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "fastify-static",
+  "version": "4.2.3",
+  "advisory": "https://github.com/advisories/GHSA-p6vg-p826-qp3v",
+  "problem": "URL Redirection to Untrusted Site ('Open Redirect') in fastify-static",
+  "kind": "redirect",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    157,
+    280
+   ]
+  },
+  "url": "https://registry.npmjs.org/fastify-static/-/fastify-static-4.2.3.tgz",
+  "sha512": "uFRgwYXZwLKyaMrByf10efO+HTjAPqyQOlUthoGljQKGCfbwUeTeE7EHadsDWeN7NMeqBE617RamVh9uqatuUw==",
+  "repaired": {
+   "version": "4.2.4",
+   "url": "https://registry.npmjs.org/fastify-static/-/fastify-static-4.2.4.tgz",
+   "sha512": "Uk24B9R/PtXG2pMd26r8/Yyfs2lKlghiqyjUsGwT0qMiSs0VZbhCvKn6rwEve63ttvFjLMwNNz1q0/5QoTy4HA=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "feathers-sequelize",
+  "version": "6.3.3",
+  "advisory": "https://github.com/advisories/GHSA-5hq7-j5wq-p227",
+  "problem": "feathers-sequelize vulnerable to SQL injection due to improper parameter filtering",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/feathers-sequelize/-/feathers-sequelize-6.3.3.tgz",
+  "sha512": "H3teELX+dRnatQjERUWpamArFEaMT+ek/PtFu9YSY6vquZlVJxwHoAbzgTJK8k3BEV7DgARJqyiVdtF5dpIIUg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "fsevents",
+  "version": "1.2.10",
+  "advisory": "https://github.com/advisories/GHSA-8r6j-v8pm-fqw3",
+  "problem": "Code injection in fsevents",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/fsevents/-/fsevents-1.2.10.tgz",
+  "sha512": "Dw5DScF/8AWhWzWRbnQrFJfeR/TOJZjRr9Du9kfmd8t234ICcVeDBlauFl/jVcE5ZewhlPoCFvIqp0SE3kAVxA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "ggit",
+  "version": "2.4.12",
+  "advisory": "https://github.com/advisories/GHSA-62cx-5xj4-wfm4",
+  "problem": "ggit is vulnerable to Command Injection via the fetchTags(branch) API",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "src/fetch-tags.js": [
+    10
+   ],
+   "src/exec.js": [
+    11
+   ]
+  },
+  "url": "https://registry.npmjs.org/ggit/-/ggit-2.4.12.tgz",
+  "sha512": "29DxkCEmqhXNk+JrV8GNQ+IY8OaJ1J2jC+B/vPvOk7CWs/2K8uX2DQeMlnFy7S+NeJrTNcLWfPJDdi6IflDt/A==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "git-commiters",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-g38c-wxjf-xrh6",
+  "problem": "`git-comiters` Command Injection vulnerability",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "lib/git-log.js": [
+    37
+   ]
+  },
+  "url": "https://registry.npmjs.org/git-commiters/-/git-commiters-0.1.1.tgz",
+  "sha512": "sQ/YUS3dXSiI2e1hLq+ItdAb3et8p+q2SRSY8Qoyxe4gOPAoCEh/PsJ4QvNAHoY2GW1Z9tXOVZu08YB72hizdA==",
+  "repaired": {
+   "version": "0.1.2",
+   "url": "https://registry.npmjs.org/git-commiters/-/git-commiters-0.1.2.tgz",
+   "sha512": "N3Fvw86axizKWQpTtRRGxem0I/syhTCA8bTYkjqvHVNZtYisjFJFw97osMzoSJA4OHKozzwt1T4g1I0VCZk7fg=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 3,
+  "name": "git-diff",
+  "version": "2.0.6",
+  "advisory": "https://github.com/advisories/GHSA-6wfj-92cw-88vg",
+  "problem": "git-diff: OS command injection vulnerability via crafted strings to the gitDiff API",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "js/gitDiffReal/generateDiff/index.js": [
+    29,
+    30,
+    64
+   ]
+  },
+  "url": "https://registry.npmjs.org/git-diff/-/git-diff-2.0.6.tgz",
+  "sha512": "/Iu4prUrydE3Pb3lCBMbcSNIf81tgGt0W1ZwknnyF62t3tHmtiJTRj0f+1ZIhp3+Rh0ktz1pJVoa7ZXUCskivA==",
+  "repaired": {
+   "version": "2.0.7",
+   "url": "https://registry.npmjs.org/git-diff/-/git-diff-2.0.7.tgz",
+   "sha512": "/+vyWaKNUJLcVT+tm5Hsly2xDcIs49EkZstxqW7ap1ZiZ0BECviLK1iv9/f4cGhlKBokeAf61QkTDnL88H+Uhg=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "google-it",
+  "version": "1.6.2",
+  "advisory": "https://github.com/advisories/GHSA-7xhv-mpjw-422f",
+  "problem": "Command injection in google-it",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "src/googleIt.js": [
+    34
+   ],
+   "lib/googleIt.js": [
+    59
+   ]
+  },
+  "url": "https://registry.npmjs.org/google-it/-/google-it-1.6.2.tgz",
+  "sha512": "RyEqC3uDfeNsy8XMyZicVkn3Ena8NsUuWziBw2zi8+HB5MtoBvlal23Oc0mdTXFf4vB4dKn9//svCItIaTrtog==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "http-server-node",
+  "version": "1.0.2",
+  "advisory": "https://github.com/advisories/GHSA-hj3m-v758-jwx5",
+  "problem": "Path Traversal in http-server-node",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "lib/utils/file-system.js": [
+    13
+   ]
+  },
+  "url": "https://registry.npmjs.org/http-server-node/-/http-server-node-1.0.2.tgz",
+  "sha512": "dtJqfaYiKrFwwQt0EEYGTnoEFNSwmfENJIL5Qe0YsGeu/6WJEg6tV9NRrnjGMtAP4WH9jagcCwrKZIyPXeaNJQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "is-http2",
+  "version": "1.2.0",
+  "advisory": "https://github.com/advisories/GHSA-2275-rpf5-xv8h",
+  "problem": "is-http2 vulnerable to Improper Input Validation",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    56
+   ]
+  },
+  "url": "https://registry.npmjs.org/is-http2/-/is-http2-1.2.0.tgz",
+  "sha512": "RNECWRTeTZcEzeYfyEVqheFbtnn6cayu/rAzIs/cEk4WmAUeNm180D7Pj7DRcXCod1FbBfOnPCl4tvO7rW+ePA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "loopback-connector-mongodb",
+  "version": "3.5.0",
+  "advisory": "https://github.com/advisories/GHSA-hxwc-5vw9-2w4w",
+  "problem": "NoSQL Injection in loopback-connector-mongodb",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/loopback-connector-mongodb/-/loopback-connector-mongodb-3.5.0.tgz",
+  "sha512": "AK7LtawNbLenUIIG+J//rRqCRT8we+ioY3FM+PBmQDu/uJUxTeWHp5RbSC/Gs/XckWzNegBWTVgWTd+fDwkHFA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "markdown-it-highlightjs",
+  "version": "3.3.0",
+  "advisory": "https://github.com/advisories/GHSA-f246-xrrj-g8j6",
+  "problem": "Cross-site Scripting in markdown-it-highlightjs",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/markdown-it-highlightjs/-/markdown-it-highlightjs-3.3.0.tgz",
+  "sha512": "DTWpDXCEib9+Ap98Zw6N5HNxctlQh3hKHOPVvt6HJHl3XDDsRIogabnrCi29wa4U7PfKerO5wtva8H6eSI2tzw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "matrix-appservice-irc",
+  "version": "0.36.1",
+  "advisory": "https://github.com/advisories/GHSA-5mvm-89c9-9gm5",
+  "problem": "Matrix IRC Bridge allows IRC command injection to own puppeted user",
+  "kind": "command",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/matrix-appservice-irc/-/matrix-appservice-irc-0.36.1.tgz",
+  "sha512": "rfi3UX5bKMIjDq8oHrz1LQZJrbzIjyphe6ncOXry17nJW0guRuS136puqZULQKNZqzPX93zGfMBfUnCqYcQGxg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "n8n-nodes-sqlite3",
+  "version": "0.4.1",
+  "advisory": "https://github.com/advisories/GHSA-q7m3-rhxg-7vxr",
+  "problem": "n8n-nodes-sqlite3 vulnerable to path traversal via user-controlled database file path (db_path parameter)",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "dist/nodes/SqliteNode/SqliteNode.node.js": [
+    219
+   ]
+  },
+  "url": "https://registry.npmjs.org/n8n-nodes-sqlite3/-/n8n-nodes-sqlite3-0.4.1.tgz",
+  "sha512": "UzCfKAZw0CTbVbDDggZ7Yn9Xg+kBXBSjDaGsaLvj7gjZ93FYkBnV7tBAkTMQ5ZvRsk7P+aLj0WeSiN6wWaxb3A==",
+  "repaired": {
+   "version": "1.0.0",
+   "url": "https://registry.npmjs.org/n8n-nodes-sqlite3/-/n8n-nodes-sqlite3-1.0.0.tgz",
+   "sha512": "FYXKY7FYFSLuV1/bt2kxh0xZ4ayKnaboF+gHpD70uhVOetvqfhTcMumpji4KyWUAsXfaXB1KLRTIZo0M8+/YgQ=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "nobelprizeparser",
+  "version": "1.0.1",
+  "advisory": "https://github.com/advisories/GHSA-4wv4-mgfq-598v",
+  "problem": "Code injection in nobelprizeparser",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "lib/index.js": [
+    13
+   ]
+  },
+  "url": "https://registry.npmjs.org/nobelprizeparser/-/nobelprizeparser-1.0.1.tgz",
+  "sha512": "FF1hzWLe+LiBtYYbBdETy/E7DkSNjBYRXIf7ApPaZtjjfmmq3DOUsY3dJB/pCdxYGMqX4lz/Y0w0gch74xyYlA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "npm-dependency-versions",
+  "version": "0.3.0",
+  "advisory": "https://github.com/advisories/GHSA-m7xq-8jp8-rj2c",
+  "problem": "Command injection in npm-dependency-versions",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "blameGraph.js": [
+    14
+   ],
+   "getVersionAtDate.js": [
+    21
+   ]
+  },
+  "url": "https://registry.npmjs.org/npm-dependency-versions/-/npm-dependency-versions-0.3.0.tgz",
+  "sha512": "pErOTld7KSqQpULO5+W0HBtRii9dR0C7R+/y13lVWcNMW21Eb89x1+b3x+hASL0yeWXeo+pnpK1pO8a4WOQMpA==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 3,
+  "name": "nuxt-api-party",
+  "version": "0.21.3",
+  "advisory": "https://github.com/advisories/GHSA-3wfp-253j-5jxv",
+  "problem": "SSRF & Credentials Leak ",
+  "kind": "ssrf",
+  "scope": "one function",
+  "lines": {
+   "dist/runtime/server/handler.mjs": [
+    37
+   ]
+  },
+  "url": "https://registry.npmjs.org/nuxt-api-party/-/nuxt-api-party-0.21.3.tgz",
+  "sha512": "3zzAPrOZLMz9Gjg5AzvZ5UMrqUUQAUfUQ3bHVdgFxID1bu0NTpHyfF95a47LgkhvE34Dwpqjxl91cwTvzhBqYA==",
+  "repaired": {
+   "version": "0.22.1",
+   "url": "https://registry.npmjs.org/nuxt-api-party/-/nuxt-api-party-0.22.1.tgz",
+   "sha512": "jL8B/KVuqwULv5ulaVHz9AFZySDLwKfVAaGy01kPXId52NGQ3yrYh52YpORt2YACNnUYxGsqYeDWQQkqB1RI3Q=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "obsidian-dataview",
+  "version": "0.4.12",
+  "advisory": "https://github.com/advisories/GHSA-xfg5-vrmc-24wc",
+  "problem": "Obsidian Dataview vulnerable to code injection due to unsafe eval",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/obsidian-dataview/-/obsidian-dataview-0.4.12.tgz",
+  "sha512": "WYl/Z+o+0L44OjkK8vvCRGTsoJjRVbS3Cz6PVhPQigxAJlKTjQUodvBmwUrXofVPxZ46kApFiYthjylGAaWfyQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "private-ip",
+  "version": "1.0.5",
+  "advisory": "https://github.com/advisories/GHSA-43ch-2h55-2vj7",
+  "problem": "Server-Side Request Forgery in private-ip",
+  "kind": "ssrf",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/private-ip/-/private-ip-1.0.5.tgz",
+  "sha512": "4JuY1XMwoh7iF06RZ1+9DFSzb3woHfTUndygtR9ovFkPmFoZTklYsp0KiMyn8uLdAlN6GUSDK72smCmfThavKw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "pytservce",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-jwjq-vp53-ph6m",
+  "problem": "Directory Traversal in pytservce",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    13
+   ]
+  },
+  "url": "https://registry.npmjs.org/pytservce/-/pytservce-1.0.0.tgz",
+  "sha512": "XP+gvvn4v/uuHIwK9IJ28ZRGuCJzwdJI6OPXEp9xjI2oJZNuoaadQBOtmsjN8uf+HfVeLybKV6F8a9cMxME0YQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 3,
+  "name": "relaxedjs",
+  "version": "0.2.5",
+  "advisory": "https://github.com/advisories/GHSA-gj3p-j74v-3x57",
+  "problem": "ReLaXed Cross-site Scripting vulnerability",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/relaxedjs/-/relaxedjs-0.2.5.tgz",
+  "sha512": "CoVcG0ZdWYcXtbjn3mB6lepfanE0xsUO+4h0I9vXhiJJf9mJtTLSqLpCgIMx9x8WTO/a37LGiJ8wlSU8INpR8g==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "remark-html",
+  "version": "13.0.1",
+  "advisory": "https://github.com/advisories/GHSA-9q5w-79cv-947m",
+  "problem": "Unsafe defaults in `remark-html`",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/remark-html/-/remark-html-13.0.1.tgz",
+  "sha512": "K5KQCXWVz+harnyC+UVM/J9eJWCgjYRqFeZoZf2NgP0iFbuuw/RgMZv3MA34b/OEpGnstl3oiOUtZzD3tJ+CBw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "resquel",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-crpm-fm48-chj7",
+  "problem": "SQL Injection in resquel",
+  "kind": "sql",
+  "scope": "several functions",
+  "lines": {
+   "src/mysql.js": [
+    64
+   ]
+  },
+  "url": "https://registry.npmjs.org/resquel/-/resquel-1.0.0.tgz",
+  "sha512": "KNCFJkd0mlNTLGROlwVkSY5oXvEp++dRNg/FwDNMbaSZ83FsW3Acfe/Jnun6oAR88KL5Dza8nzCiZahQ4Ldvyw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "script-manager",
+  "version": "0.8.6",
+  "advisory": "https://github.com/advisories/GHSA-rhwf-hqpr-q8g2",
+  "problem": "Code Injection in script-manager",
+  "kind": "code",
+  "scope": "one function",
+  "lines": {
+   "lib/in-process.js": [
+    25
+   ],
+   "lib/worker-processes.js": [
+    66
+   ],
+   "lib/worker-servers.js": [
+    268
+   ]
+  },
+  "url": "https://registry.npmjs.org/script-manager/-/script-manager-0.8.6.tgz",
+  "sha512": "GC8AUScpFWF1PacgiKCYPe8d84HOWYAFO2vjMFSewEpS1bzzzReHtl74kF4ZhrK/yaXkNrcIovAGXUddG9BgIA==",
+  "repaired": {
+   "version": "0.9.0",
+   "url": "https://registry.npmjs.org/script-manager/-/script-manager-0.9.0.tgz",
+   "sha512": "5PwJ+LP8RKanG27joSJhaMZ6m3cQUJAtOjKStZDW3NygZUpgEiz4t9D7SuJaaZO2ifPfH7pQvSzQcyEQHMjRFg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 3,
+  "name": "serve-lite",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-j8x7-qcw4-xx85",
+  "problem": "Cross-site Scripting (XSS) in serve-lite",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "server.js": [
+    131
+   ]
+  },
+  "url": "https://registry.npmjs.org/serve-lite/-/serve-lite-1.1.0.tgz",
+  "sha512": "hNG/u09FS+WgBUo4ROtt6DeBvAVB+IpwBZUF2FtQFgcsEXCbI7djNiCrl1ivgfmSSHbYgmgnmNn2D7yvTFoN/w==",
+  "first_run": {
+   "found": true,
+   "confidence": "High"
+  }
+ },
+ {
+  "set": 3,
+  "name": "slashify",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-f4hq-453j-p95f",
+  "problem": "Open redirect in Slashify",
+  "kind": "redirect",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    38
+   ]
+  },
+  "url": "https://registry.npmjs.org/slashify/-/slashify-1.0.0.tgz",
+  "sha512": "zxrBEIECYmJqiSUvAQ0/Nrpj+/RS7E35NnGcz8pdy0UEuI8no20d4yetiTklGs8/9DlsT9eUP+u9z6VMxKh+Lw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "thinkjs",
+  "version": "3.2.14",
+  "advisory": "https://github.com/advisories/GHSA-q5mq-6fjg-4mw8",
+  "problem": "SQL Injection in thinkjs",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/thinkjs/-/thinkjs-3.2.14.tgz",
+  "sha512": "erOcuSHUPeHE5VkWGGF/Cj7uBGb8C6SCJE3bAgPpv/W3yqBsOn7jpn8ij8165+wUw3IQozaied0le57zAv+cGQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "url-parse",
+  "version": "1.4.7",
+  "advisory": "https://github.com/advisories/GHSA-9m6j-fcg5-2442",
+  "problem": "Path traversal in url-parse",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/url-parse/-/url-parse-1.4.7.tgz",
+  "sha512": "d3uaVyzDB9tQoSXFvuSUNFibTd9zxd2bkVrDRvF5TmvWWQwqE4lgYJ5m+x1DbecWkw+LK4RNl2CU1hHuOKPVlg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 3,
+  "name": "xdlocalstorage",
+  "version": "2.0.5",
+  "advisory": "https://github.com/advisories/GHSA-c6c4-jmqx-3r33",
+  "problem": "Open Redirect in xdLocalStorage",
+  "kind": "redirect",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/xdlocalstorage/-/xdlocalstorage-2.0.5.tgz",
+  "sha512": "jlWBf+FOHdvt8ef/1S1r6LLRB63ekEquFmtfN2b+YHcvnRlRWlxmDk+NbcPnJo27PPDdw8uD1pxRb+gTPmcSPg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@akoskm/create-mcp-server-stdio",
+  "version": "0.0.12",
+  "advisory": "https://github.com/advisories/GHSA-3ch2-jxxc-v4xf",
+  "problem": "@akoskm/create-mcp-server-stdio is vulnerable to MCP Server Command Injection through `exec` API",
+  "kind": "command",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@akoskm/create-mcp-server-stdio/-/create-mcp-server-stdio-0.0.12.tgz",
+  "sha512": "uctfBu1kwJGaF3dGsU26OoBqlN8YfU3iUiWCOKKmwKbrqKpViwOf86UxKHbC3X1Z5/Z3ioDH7ulJC2PxuHU2jw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@backstage/plugin-techdocs-backend",
+  "version": "1.10.12",
+  "advisory": "https://github.com/advisories/GHSA-39v3-f278-vj3g",
+  "problem": "@backstage/plugin-techdocs-backend storage bucket Directory Traversal vulnerability",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@backstage/plugin-techdocs-backend/-/plugin-techdocs-backend-1.10.12.tgz",
+  "sha512": "HTZwvfRh3Xa83rl/9BIJt6lWL1GHg5OP6dkflFDY6CBAtOgwOtJR7da6/nvwXnID+XRznuA5c1jfaKsBb840tw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@cardano402/mcp-server",
+  "version": "0.1.1",
+  "advisory": "https://github.com/advisories/GHSA-rp72-5v5q-2446",
+  "problem": "@cardano402/mcp-server missing spending limits, LAN-exposed HTTP transport, and SSRF via catalog.server.url",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@cardano402/mcp-server/-/mcp-server-0.1.1.tgz",
+  "sha512": "8uBFiG6CMPq34rxf7suy4f0aZDRPJujdNPo4ogCP8cCHCi103ltRGKkGOEyPoyFWewUcDybATfaIwIxUyoJQPg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@claviska/jquery-minicolors",
+  "version": "2.3.5",
+  "advisory": "https://github.com/advisories/GHSA-crh5-vv2v-c82q",
+  "problem": "@claviska/jquery-minicolors vulnerable to Cross-site Scripting",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "jquery.minicolors.js": [
+    229
+   ]
+  },
+  "url": "https://registry.npmjs.org/@claviska/jquery-minicolors/-/jquery-minicolors-2.3.5.tgz",
+  "sha512": "LpiN8hyqRPYB2tEzFD4lI54GxKHQXhzrJMnKnsumElYxjkjbdAPmiIm+1k/Mkfn92HepL7t9uaK5iQSFP/19aw==",
+  "repaired": {
+   "version": "2.3.6",
+   "url": "https://registry.npmjs.org/@claviska/jquery-minicolors/-/jquery-minicolors-2.3.6.tgz",
+   "sha512": "8Ro6D4GCrmOl41+6w4NFhEOpx8vjxwVRI69bulXsFDt49uVRKhLU5TnzEV7AmOJrylkVq+ugnYNMiGHBieeKUQ=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@fallow-cli/fallow-node",
+  "version": "3.33.1",
+  "advisory": "https://github.com/advisories/GHSA-h4fr-cmh5-qr62",
+  "problem": "Fallow: A `.*` glob segment let an analyzed repository make Fallow test paths in the parent of the project root",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@fallow-cli/fallow-node/-/fallow-node-3.33.1.tgz",
+  "sha512": "d8aJ/xdxiFwf+98FqgMBgMHfau3Rr2PyQ4K8EdzL3lbOz0N3LsssEC/QZH0xHXrIocts0lJSOcrmXJFK9zCfPA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@jupyter-notebook/help-extension",
+  "version": "7.5.5",
+  "advisory": "https://github.com/advisories/GHSA-rch3-82jr-f9w9",
+  "problem": "Jupyter Notebook Vulnerable to Authentication Token Theft via CommandLinker XSS",
+  "kind": "redirect",
+  "scope": "one function",
+  "lines": {
+   "lib/index.js": [
+    46
+   ]
+  },
+  "url": "https://registry.npmjs.org/@jupyter-notebook/help-extension/-/help-extension-7.5.5.tgz",
+  "sha512": "oNVQqz/G5Xm64jVqkTvpF2UaSCtdREwwQyk5z1R2e9XWPZ1mN79OyxubyKUUkjLkVLQe/3+Ygm7yjf0Yq6EGCw==",
+  "repaired": {
+   "version": "7.5.6",
+   "url": "https://registry.npmjs.org/@jupyter-notebook/help-extension/-/help-extension-7.5.6.tgz",
+   "sha512": "h7w3qGD81OjaQjN5XF8VBtpD6RmT9mqyk49rpTHzES4kw5WcqxDsyh1ID9jXE0gCycNNUf4srcDGK2cxYoyG5Q=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@jupyterlab/help-extension",
+  "version": "4.5.6",
+  "advisory": "https://github.com/advisories/GHSA-rch3-82jr-f9w9",
+  "problem": "Jupyter Notebook Vulnerable to Authentication Token Theft via CommandLinker XSS",
+  "kind": "redirect",
+  "scope": "one function",
+  "lines": {
+   "lib/index.js": [
+    253
+   ]
+  },
+  "url": "https://registry.npmjs.org/@jupyterlab/help-extension/-/help-extension-4.5.6.tgz",
+  "sha512": "b/h5CxrFGDUVT74I5Lrv7SPoKeTrXeyY7Sq7ZfuIIsb5iUxxoxF9kN+J9cSRk5Xe6YQPXrnZiIBT58lKfqebSQ==",
+  "repaired": {
+   "version": "4.5.7",
+   "url": "https://registry.npmjs.org/@jupyterlab/help-extension/-/help-extension-4.5.7.tgz",
+   "sha512": "S3/FffPqdCW6nQNb9SO3sgaASsDM7zj24xwfu2kHT1Wes0tW9CG2kHuRupTyRmqu615vX9YYETj/Jzeb9lgOBA=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@nocobase/plugin-workflow-request",
+  "version": "2.0.36",
+  "advisory": "https://github.com/advisories/GHSA-mvvv-v22x-xqwp",
+  "problem": "NocoBase has SSRF in Workflow HTTP Request and Custom Request Plugins",
+  "kind": "ssrf",
+  "scope": "one function",
+  "lines": {
+   "dist/server/RequestInstruction.js": [
+    105
+   ]
+  },
+  "url": "https://registry.npmjs.org/@nocobase/plugin-workflow-request/-/plugin-workflow-request-2.0.36.tgz",
+  "sha512": "sHu4NcWB3RygzGTBWbmWuQ3U7isepeNEDNX3skGIzJlQ1hXVf/qDhtoGup/4rDxCDel/+Q4xS+q2TpUbYi2LXA==",
+  "repaired": {
+   "version": "2.0.37",
+   "url": "https://registry.npmjs.org/@nocobase/plugin-workflow-request/-/plugin-workflow-request-2.0.37.tgz",
+   "sha512": "fIvasGFiFRnD8fJLAocHIYJ9o44yERDPxCXgBWs4qy4pYWWe12AcpgM/KHfkyeLxyf5+C6Fc8Udi/9gZCi/F2A=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@nocobase/plugin-workflow-sql",
+  "version": "2.0.29",
+  "advisory": "https://github.com/advisories/GHSA-vx58-fwwq-5g8j",
+  "problem": "NocoBase Has SQL Injection via template variable substitution in workflow SQL node",
+  "kind": "sql",
+  "scope": "one function",
+  "lines": {
+   "dist/server/SQLInstruction.js": [
+    47,
+    70
+   ]
+  },
+  "url": "https://registry.npmjs.org/@nocobase/plugin-workflow-sql/-/plugin-workflow-sql-2.0.29.tgz",
+  "sha512": "TD0dJ4GmAzd3BW9Rm1oItatQD/J85DqOGIOIaKN408vc01c/hSSLrx/LKS92yNeYsVt6OHdkYN3qgkh1jTAmXw==",
+  "repaired": {
+   "version": "2.0.30",
+   "url": "https://registry.npmjs.org/@nocobase/plugin-workflow-sql/-/plugin-workflow-sql-2.0.30.tgz",
+   "sha512": "Kw2r3tbekFc1rF2e4ECEuLReKCL+MAuSNxz0S9SlqhAfyZWcI8bG91sghTLiSk8LiHB0hpJwaXNFJRA+bQ2alg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@orval/mcp",
+  "version": "7.17.2",
+  "advisory": "https://github.com/advisories/GHSA-mwr6-3gp8-9jmj",
+  "problem": "orval MCP client is vulnerable to a code injection attack.",
+  "kind": "command",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@orval/mcp/-/mcp-7.17.2.tgz",
+  "sha512": "7aJcZMSh2ZPHdcgz0JdilVTLcaMbPeEHJgpJTvSUZembgQvBwJYfalaaROfBmRH9nSfHP11DYmsuG5kTIfd3JA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@payloadcms/db-postgres",
+  "version": "3.72.0",
+  "advisory": "https://github.com/advisories/GHSA-pj7x-6wpf-pgvp",
+  "problem": "Payload: SQL injection in SQLite/Postgres",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@payloadcms/db-postgres/-/db-postgres-3.72.0.tgz",
+  "sha512": "RzehHdDupPUeA8eSaGDQVqJMvcgRukEaIAKF2KMI32FTlwjeeCprhs1IOVDYD9dGgyADpXMfqyTVqyB8Fdea2A==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@payloadcms/db-sqlite",
+  "version": "3.89.0",
+  "advisory": "https://github.com/advisories/GHSA-pj7x-6wpf-pgvp",
+  "problem": "Payload: SQL injection in SQLite/Postgres",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@payloadcms/db-sqlite/-/db-sqlite-3.89.0.tgz",
+  "sha512": "0qY1k3fGxAXoe3r44mm3Iku1BIUeRgjDYq0kIvRdcls+PVOT/7nXsIZgTkjrNn5Cu4mujLIpTVwDGsTcN0fI2w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@peertube/embed-api",
+  "version": "0.2.0",
+  "advisory": "https://github.com/advisories/GHSA-mv26-cx23-vrfg",
+  "problem": "Server-Side Request Forgery in @peertube/embed-api",
+  "kind": "ssrf",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@peertube/embed-api/-/embed-api-0.2.0.tgz",
+  "sha512": "jUXGiLgjeplQpGMZpIEnH28GbxXcySro1XbxeIQml8Fd/9nCt/RhmHoZivzCuiPg/2fOlRrvQzR8vxec2zqp4A==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "@signalk/set-system-time",
+  "version": "1.4.0",
+  "advisory": "https://github.com/advisories/GHSA-p8gp-2w28-mhwg",
+  "problem": "Signal K set-system-time plugin vulnerable to RCE - Command Injection",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    65
+   ]
+  },
+  "url": "https://registry.npmjs.org/@signalk/set-system-time/-/set-system-time-1.4.0.tgz",
+  "sha512": "s47cOEZyRZpPqohkR8s2udyEsEYqqm6tp0DXq+fWhYolS7puSwsEkvGylMNi6snqp+3J+STio+scpdT36R5YPQ==",
+  "repaired": {
+   "version": "1.5.0",
+   "url": "https://registry.npmjs.org/@signalk/set-system-time/-/set-system-time-1.5.0.tgz",
+   "sha512": "aNmBvp5HDUI1XOoSdJu/OMV7k9YIB5dboi7ZbQw7pnDi2E8QIv9U/lqzsXzKOhLocn6wHBRt+WWSbGGRQirlVg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@simonsmith/cypress-image-snapshot",
+  "version": "8.0.1",
+  "advisory": "https://github.com/advisories/GHSA-vxjg-hchx-cc4g",
+  "problem": "@simonsmith/cypress-image-snapshothas fix for insecure snapshot file names",
+  "kind": "path",
+  "scope": "one function",
+  "lines": {
+   "plugin.js": [
+    82,
+    101,
+    117,
+    118
+   ]
+  },
+  "url": "https://registry.npmjs.org/@simonsmith/cypress-image-snapshot/-/cypress-image-snapshot-8.0.1.tgz",
+  "sha512": "JS+jyFTlCF/cnu+mdlpMUjEee+l+3bQ0QrqotCgGfmeONv7MccoUs6yBECYNLp0niWxZh7RF7vqhiY0or9FlXQ==",
+  "repaired": {
+   "version": "8.0.2",
+   "url": "https://registry.npmjs.org/@simonsmith/cypress-image-snapshot/-/cypress-image-snapshot-8.0.2.tgz",
+   "sha512": "HWcOwgEk9epYcNuW8msdY7kpHydT7WUWajJiEtAqPT7nFgMaytmdLfM6tjHWqAsyj3+VSWQ4g0rEVr8wQ+M50A=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "@tanstack/react-start",
+  "version": "1.168.59",
+  "advisory": "https://github.com/advisories/GHSA-qx66-fv34-fjm8",
+  "problem": "TanStack Router: Unauthenticated reflected XSS in TanStack Start server-function responses",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/@tanstack/react-start/-/react-start-1.168.59.tgz",
+  "sha512": "PbV0B5SB+K8xnfmpXRfcTOT+LWCx4vnUQTLI/2Ucmkb95VhJfcmD4+xwcbfy1nyqKMlyC/Zcd2mMOzPGhwL2Rw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "actual",
+  "version": "0.4.0",
+  "advisory": "https://github.com/advisories/GHSA-7rvm-xjpp-63r9",
+  "problem": "actual Allows Electron to Run As Node",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/actual/-/actual-0.4.0.tgz",
+  "sha512": "QGbt5LSttkO1olATzHd5Ti32/Z01ySEbuH3DtlJyLfaykeG+nJupRnIrc7c3CobQP2YZj5ixx370FjeoQLX6qw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "bootstrap-tagsinput",
+  "version": "0.7.1",
+  "advisory": "https://github.com/advisories/GHSA-v2jq-9475-r5g8",
+  "problem": "Cross-Site Scripting in bootstrap-tagsinput",
+  "kind": "xss",
+  "scope": "one function",
+  "lines": {
+   "dist/bootstrap-tagsinput.js": [
+    136
+   ],
+   "src/bootstrap-tagsinput.js": [
+    136
+   ]
+  },
+  "url": "https://registry.npmjs.org/bootstrap-tagsinput/-/bootstrap-tagsinput-0.7.1.tgz",
+  "sha512": "xSks67GWgXLnmO5gqp788vhh7WoXd9mHj5uKE5zg8rvw3sNYYSCjrSlrPRlPdpYKwmuxeuf2jsNjBSWEucyB1w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "broccoli-compass",
+  "version": "0.2.4",
+  "advisory": "https://github.com/advisories/GHSA-wq8f-xmq3-5vq9",
+  "problem": "Remote code execution in broccoli-compass",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    32
+   ]
+  },
+  "url": "https://registry.npmjs.org/broccoli-compass/-/broccoli-compass-0.2.4.tgz",
+  "sha512": "d/+CJn0GEFHJnbeTOkWdDXK19V0LUrXLaZ77Hl5c5pWRRs5ACoJlLA0+HwLdxpYmJa5GWgh2JiHXr6ZnSo42Hw==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 4,
+  "name": "codewhale",
+  "version": "0.8.63",
+  "advisory": "https://github.com/advisories/GHSA-6v2g-fpxh-pmmh",
+  "problem": "CodeWhale: SSRF‌ bypass - TOCTOU on DNS failure for DNS pinning",
+  "kind": "ssrf",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/codewhale/-/codewhale-0.8.63.tgz",
+  "sha512": "XOsTX5p6ZHioRYxMhWvWNe0PhIDL0+ENLb+uOJEhzmCMzT4gWKsKzFLODQriMH94M4+wWrfebzjhGwxqqYboMw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "crud-query-parser",
+  "version": "0.0.3",
+  "advisory": "https://github.com/advisories/GHSA-9r25-rp3p-h2w4",
+  "problem": "crud-query-parser SQL Injection vulnerability",
+  "kind": "sql",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/crud-query-parser/-/crud-query-parser-0.0.3.tgz",
+  "sha512": "n2oNIUAKJakeK7ys7lIDDboCTddU0j+Y/gnJmmanC2e/1tVp7iWeam2pqsryMaGepcDRW4tPkJgz737mkZ3b2Q==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "deepseek-tui",
+  "version": "0.8.39",
+  "advisory": "https://github.com/advisories/GHSA-gx45-xrj5-g6c4",
+  "problem": "CodeWhale: Project config `allow_shell` override enables arbitrary shell command execution via cloned repository",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/deepseek-tui/-/deepseek-tui-0.8.39.tgz",
+  "sha512": "9eptxRYCjU243af/VXYmK02UkE8mg6Wrygkf3ijIL2xtXobORg8FYjFe9Y9vjarvA5IbKcn5JcGSaxKXJaJP8w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "electerm",
+  "version": "3.8.15",
+  "advisory": "https://github.com/advisories/GHSA-7p5m-v798-f8vv",
+  "problem": "Electerm Local code through electerm's single-instance socket",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/electerm/-/electerm-3.8.15.tgz",
+  "sha512": "hN8MPxioOibo7gcc9i4K4oCx2fJPvUwzTRPOgCThxl69ErBuaJ8MzBqwipe6GmSMvQtS1MRKLBB2KKhug/S3nA==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "express-handlebars",
+  "version": "5.3.0",
+  "advisory": "https://github.com/advisories/GHSA-fr76-2wp8-fp92",
+  "problem": "Insecure template handling in Express-handlebars",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/express-handlebars/-/express-handlebars-5.3.0.tgz",
+  "sha512": "rC9uWbaC3m1jjgVrVk/bHhjO9irKoQbWGUtYBY03amn6Y/SGZ+yxINyJMZ/fHbNaP0APi+QvwEuHVx5ca/2XjQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "express-openid-connect",
+  "version": "2.7.1",
+  "advisory": "https://github.com/advisories/GHSA-7p99-3798-f85c",
+  "problem": "URL Redirection to Untrusted Site ('Open Redirect') in express-openid-connect",
+  "kind": "redirect",
+  "scope": "several functions",
+  "lines": {
+   "middleware/auth.js": [
+    168
+   ]
+  },
+  "url": "https://registry.npmjs.org/express-openid-connect/-/express-openid-connect-2.7.1.tgz",
+  "sha512": "1KXJYX1a9iVxMzJy6G9g+ZIjYyNvifokzq8Uh3rMgjsgE6JeSnw9m1SreUIsSDtv2JhBIvLSP0UMm6IG9iLVmA==",
+  "repaired": {
+   "version": "2.7.2",
+   "url": "https://registry.npmjs.org/express-openid-connect/-/express-openid-connect-2.7.2.tgz",
+   "sha512": "NK/p0P9se8qUcH7ciTVST0rEGBZcefpjGWBEDIgHPjTPNKa7eaTqWAsGAs0d2+dHgZQmSQ7zP1jXH2CwKicyyw=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "fs-git",
+  "version": "1.0.1",
+  "advisory": "https://github.com/advisories/GHSA-wp3j-gv53-4pg8",
+  "problem": "fs-git command injection vulnerability",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/index.js": [
+    34,
+    56,
+    77,
+    96
+   ]
+  },
+  "url": "https://registry.npmjs.org/fs-git/-/fs-git-1.0.1.tgz",
+  "sha512": "j7Rnuxe5hT+bEh0+jPTr6BN3fdIMT/ilk/f43NgBYzQzzTFlQkly7MKHrvFOP8h5jd11DZKPdopHi3+QH0h/sw==",
+  "repaired": {
+   "version": "1.0.2",
+   "url": "https://registry.npmjs.org/fs-git/-/fs-git-1.0.2.tgz",
+   "sha512": "S+HpVZDYgWGoShXM34Hwsx0hDxvD8LmJWiyy3z5L6ChxzF7DUjqAAFL7Fr6kFik+6QE/CVyenf9NWlfLPNqNwA=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "git-archive",
+  "version": "0.1.4",
+  "advisory": "https://github.com/advisories/GHSA-vqgr-mfxm-47f3",
+  "problem": "git-archive vulnerable to Command Injection via exports function",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "index.js": [
+    19
+   ]
+  },
+  "url": "https://registry.npmjs.org/git-archive/-/git-archive-0.1.4.tgz",
+  "sha512": "Di6zABsNtfMUZ1s3UpsyyUARjRd42nOssiAjov3c0uSlshqn+1kLvV9zdiqr4q0iMN7irWsigQB41vVUHdlWHg==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 4,
+  "name": "i18next-http-backend",
+  "version": "4.0.1",
+  "advisory": "https://github.com/advisories/GHSA-xvq9-wjp8-hwqf",
+  "problem": "i18next-http-backend incomplete URL validation permits SSRF",
+  "kind": "ssrf",
+  "scope": "several functions",
+  "lines": {
+   "i18nextHttpBackend.js": [
+    135,
+    171
+   ],
+   "esm/index.js": [
+    134,
+    170
+   ],
+   "cjs/index.js": [
+    134,
+    170
+   ],
+   "lib/request.js": [
+    63,
+    126
+   ]
+  },
+  "url": "https://registry.npmjs.org/i18next-http-backend/-/i18next-http-backend-4.0.1.tgz",
+  "sha512": "O+7MwPCJIKCu68vho8JtD1HF8QHyMPzoChIDFfYCrpaDqX6oq3RqASujnpKEdnNCEOb+kLMOHTNTcGKpj7B1BA==",
+  "repaired": {
+   "version": "4.0.2",
+   "url": "https://registry.npmjs.org/i18next-http-backend/-/i18next-http-backend-4.0.2.tgz",
+   "sha512": "oay62dIB2kL7+WHzoUXBjWfL3+mwijD3pQkQkIEaRLhy6kjXxUhrRenV0gInwlCASAaJaDy94+XvYizK+cAGdA=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "jquery.json-viewer",
+  "version": "1.4.0",
+  "advisory": "https://github.com/advisories/GHSA-qp2q-6h9j-jg2r",
+  "problem": "Cross-site Scripting in jquery.json-viewer",
+  "kind": "xss",
+  "scope": "several functions",
+  "lines": {
+   "json-viewer/jquery.json-viewer.js": [
+    128
+   ]
+  },
+  "url": "https://registry.npmjs.org/jquery.json-viewer/-/jquery.json-viewer-1.4.0.tgz",
+  "sha512": "6H1U/w+/8vMwDH5Im0OveuKPZ1fZWy7hgvR3Cn+HeamQIoWrVqBuRaE2TF/xEc6Hmi3vhQVRqZBmYGKTdOo2tw==",
+  "repaired": {
+   "version": "1.5.0",
+   "url": "https://registry.npmjs.org/jquery.json-viewer/-/jquery.json-viewer-1.5.0.tgz",
+   "sha512": "M/mRFXg14V/UUAlz7TBNBIDmQdWt05BunsqC/UjEx5BoFdQpNpfkfDdVn+VtjX951n/an/T9GWB3apBp02x8Mg=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 4,
+  "name": "jsreport",
+  "version": "2.5.0",
+  "advisory": "https://github.com/advisories/GHSA-5fjj-cfh2-ghc5",
+  "problem": "Server-Side Request Forgery and Inclusion of Functionality from Untrusted Control Sphere in jsreport",
+  "kind": "ssrf",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/jsreport/-/jsreport-2.5.0.tgz",
+  "sha512": "NljkE4zmgQcEX3EttIaZmIeN3869J+AZSVD2TXIWNCXFZeOCw8MFTiEJgB3wymQMUpFV02i0enGqpXoyRIRO0w==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "nanotar",
+  "version": "0.2.0",
+  "advisory": "https://github.com/advisories/GHSA-92fh-27vv-894w",
+  "problem": "nanotar is vulnerable to path traversal in parseTar() and parseTarGzip()",
+  "kind": "path",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/nanotar/-/nanotar-0.2.0.tgz",
+  "sha512": "9ca1h0Xjvo9bEkE4UOxgAzLV0jHKe6LMaxo37ND2DAhhAtd0j8pR1Wxz+/goMrZO8AEZTWCmyaOsFI/W5AdpCQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "node-static",
+  "version": "0.7.11",
+  "advisory": "https://github.com/advisories/GHSA-5g97-whc9-8g7j",
+  "problem": "node-static and @nubosoftware/node-static vulnerable to Directory Traversal",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "lib/node-static.js": [
+    89,
+    142,
+    363
+   ]
+  },
+  "url": "https://registry.npmjs.org/node-static/-/node-static-0.7.11.tgz",
+  "sha512": "zfWC/gICcqb74D9ndyvxZWaI1jzcoHmf4UTHWQchBNuNMxdBLJMDiUgZ1tjGLEIe/BMhj2DxKD8HOuc2062pDQ==",
+  "first_run": {
+   "found": true,
+   "confidence": "Medium"
+  }
+ },
+ {
+  "set": 4,
+  "name": "pac-resolver",
+  "version": "4.2.0",
+  "advisory": "https://github.com/advisories/GHSA-9j49-mfvp-vmhm",
+  "problem": "Code Injection in pac-resolver",
+  "kind": "code",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/pac-resolver/-/pac-resolver-4.2.0.tgz",
+  "sha512": "rPACZdUyuxT5Io/gFKUeeZFfE5T7ve7cAkE5TUZRRfuKP0u5Hocwe48X7ZEm6mYB+bTB0Qf+xlVlA/RM/i6RCQ==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "pagefind",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-gprj-6m2f-j9hx",
+  "problem": "DOM clobbering could escalate to Cross-site Scripting (XSS)",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/pagefind/-/pagefind-1.1.0.tgz",
+  "sha512": "1nmj0/vfYcMxNEQj0YDRp6bTVv9hI7HLdPhK/vBBYlrnwjATndQvHyicj5Y7pUHrpCFZpFnLVQXIF829tpFmaw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "readthedocs",
+  "version": "1.0.3",
+  "advisory": "https://github.com/advisories/GHSA-98pf-gfh3-x3mp",
+  "problem": "Read the Docs vulnerable to Cross-Site Scripting (XSS)",
+  "kind": "xss",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/readthedocs/-/readthedocs-1.0.3.tgz",
+  "sha512": "SzqomPT61czk5hKbatxih9Ocs1MijJyCrW6/TPzo++Rh0CGZpVz7NMUeJu/j8Ais0M3gFyotPSVfnzYWGwiKiw==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "restafary",
+  "version": "1.6.0",
+  "advisory": "https://github.com/advisories/GHSA-xg5r-8j97-2wrj",
+  "problem": "Directory Traversal in restafary",
+  "kind": "path",
+  "scope": "several functions",
+  "lines": {
+   "lib/fs/get.js": [
+    21,
+    41
+   ],
+   "lib/fs/put.js": [
+    19,
+    23
+   ],
+   "lib/fs/delete.js": [
+    21,
+    25
+   ]
+  },
+  "url": "https://registry.npmjs.org/restafary/-/restafary-1.6.0.tgz",
+  "sha512": "ItH4baK8aXzedG6ngHEETPHPeGXSv1/n2lIHBLXrf2n2DDKuS9rkOISnkV5B+Zj/tQxtvreiUXc3d1S8E+YCPg==",
+  "repaired": {
+   "version": "1.6.1",
+   "url": "https://registry.npmjs.org/restafary/-/restafary-1.6.1.tgz",
+   "sha512": "aW1vzX7T/O+/SH2vtYF0SUuxGJdVQfrlxQoaS7ExppXTHGOCWFU+de3ohCG4KzSxuBALqV2Zo2isVwMtgGyDfg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "smartbanner.js",
+  "version": "1.14.0",
+  "advisory": "https://github.com/advisories/GHSA-9mrq-cjgh-32g2",
+  "problem": "smartbanner.js rel noopener vulnerability",
+  "kind": "redirect",
+  "scope": "no dangerous call",
+  "lines": {},
+  "url": "https://registry.npmjs.org/smartbanner.js/-/smartbanner.js-1.14.0.tgz",
+  "sha512": "tQKlujSPPTDlutdq5s8Dxt5ptQIyJKaXg/xJs5Ax1OiGppbJqmgDyacyvdC/QmUwWaklM3wE88rvhaMvnTN8zg==",
+  "first_run": {
+   "found": false,
+   "confidence": null
+  }
+ },
+ {
+  "set": 4,
+  "name": "snyk-mvn-plugin",
+  "version": "2.31.2",
+  "advisory": "https://github.com/advisories/GHSA-4x6g-3cmx-w76r",
+  "problem": "Snyk plugins vulnerable to Command Injection",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "dist/sub-process.js": [
+    14
+   ]
+  },
+  "url": "https://registry.npmjs.org/snyk-mvn-plugin/-/snyk-mvn-plugin-2.31.2.tgz",
+  "sha512": "/yqn40AYWxI4UKTEpDTa1xRi3NcSSjfEMzoD0Jlc0qI/z+mRMjRsJjxske38LLOcDeUsoPfSQNv97DUpMedDgA==",
+  "repaired": {
+   "version": "2.31.3",
+   "url": "https://registry.npmjs.org/snyk-mvn-plugin/-/snyk-mvn-plugin-2.31.3.tgz",
+   "sha512": "VX/KnqXLRycRQDowOtGuJru4b52wCMpfNIoZDneOqJBSLlZZ0Rb/KNueUtJbT2vm6fZln5bdEXEoME3GX/6bPw=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  }
+ },
+ {
+  "set": 4,
+  "name": "trailing-slash",
+  "version": "2.0.0",
+  "advisory": "https://github.com/advisories/GHSA-rfhr-62xp-2fp2",
+  "problem": "Open Redirect in trailing-slash",
+  "kind": "redirect",
+  "scope": "one function",
+  "lines": {
+   "index.js": [
+    36
+   ]
+  },
+  "url": "https://registry.npmjs.org/trailing-slash/-/trailing-slash-2.0.0.tgz",
+  "sha512": "NMbB+UjMN+KpN5uiRnjaSyW8lXeLYTEfrSgcgAgYqT98e5P4rGPF7djSH4/L1/aQpuAIatYY8pSWhneZmp1goQ==",
+  "repaired": {
+   "version": "2.0.1",
+   "url": "https://registry.npmjs.org/trailing-slash/-/trailing-slash-2.0.1.tgz",
+   "sha512": "6trvTtV9EPj/iJZFo0v2JSsDUx2lUO6CzrCzA+zvYhNSedv9sfLOk6UxSm5OxDm115cU5wAMZMW7XVMJzfF0jg=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "wiki-plugin-datalog",
+  "version": "0.1.5",
+  "advisory": "https://github.com/advisories/GHSA-pm52-wwrw-c282",
+  "problem": "Command Injection in wiki-plugin-datalog",
+  "kind": "command",
+  "scope": "one function",
+  "lines": {
+   "server/server.js": [
+    247
+   ]
+  },
+  "url": "https://registry.npmjs.org/wiki-plugin-datalog/-/wiki-plugin-datalog-0.1.5.tgz",
+  "sha512": "H3fUnmfdTjAefKFnrQ5rKdFb9zAz8DqyKbSqiNogCq9xyai70tAcqtmpqX+ZPK/A/qbAQFw1LwYujMw22OPxdA==",
+  "repaired": {
+   "version": "0.1.6",
+   "url": "https://registry.npmjs.org/wiki-plugin-datalog/-/wiki-plugin-datalog-0.1.6.tgz",
+   "sha512": "jBlpVCoYWzTv65L3MGfxIrFx+1yQI6zIsC2wUtVZRiJ2VOe5R57B+VB4++pfPJcOnPcOLZPjU/wnwU6S9qjtRA=="
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  }
+ },
+ {
+  "set": 4,
+  "name": "workspace-tools",
+  "version": "0.18.3",
+  "advisory": "https://github.com/advisories/GHSA-5875-m6jq-vf78",
+  "problem": "Command injection in workspace-tools",
+  "kind": "command",
+  "scope": "several functions",
+  "lines": {
+   "lib/git.js": [
+    38
+   ]
+  },
+  "url": "https://registry.npmjs.org/workspace-tools/-/workspace-tools-0.18.3.tgz",
+  "sha512": "AsUScmMM+HrDzBjbxlpc041VNLRnP9EzAOk0YxZHxAT0wnVtZmoe+FgKPOGX4s7oRUobwKqBRhaJDAuaAP78ZQ==",
+  "repaired": {
+   "version": "0.18.4",
+   "url": "https://registry.npmjs.org/workspace-tools/-/workspace-tools-0.18.4.tgz",
+   "sha512": "ZdhlB4NEC3uJ4eW7snyHKOfzMC00HXWO2QbIU3aY8XBdtE+VrU2ajv+oxDUIZfCLD4Wlk3ltWaPt4Jk6IC9bMA=="
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  }
+ }
+]

@@ -1,6 +1,6 @@
 """Decides whether a named text value looks like a real credential.
 
-Shared by both languages. A finding needs a telling name, a value that is not
+Shared by all languages. A finding needs a telling name, a value that is not
 an obvious placeholder, and enough randomness. Known key formats count on
 their own, whatever the variable is called.
 """
@@ -161,7 +161,7 @@ def cover(text: str, spans: list[tuple[int, int]]) -> str:
         inside = False
         for index in range(start, min(end, len(characters))):
             char = characters[index]
-            if char in "\"'" and (index == start or not inside or index == end - 1):
+            if char in "\"'`" and (index == start or not inside or index == end - 1):
                 inside = True
                 continue
             if not inside or char in "\r\n":

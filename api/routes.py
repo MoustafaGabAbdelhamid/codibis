@@ -21,6 +21,7 @@ from engine import (
     unified_diff,
 )
 from engine.collect import display_name
+from engine.core import SUPPORTED
 from engine.decode import decode
 from engine.links import cwe_url, owasp_url
 from engine.models import LanguageChoice
@@ -88,13 +89,13 @@ async def _run(request: Request, function, *args, **kwargs):
 
 def _file_name(filename: str, language: LanguageChoice) -> str:
     name = display_name(filename) if filename else ""
-    return name or {"c": "snippet.c"}.get(language, "snippet.py")
+    return name or {"c": "snippet.c", "javascript": "snippet.js"}.get(language, "snippet.py")
 
 
 def _language(filename: str, language: LanguageChoice) -> Language:
     chosen = Language(language) if language != "auto" else detect_language(filename)
     if chosen is None:
-        raise HTTPException(415, "Only Python (.py) and C (.c, .h) files are supported.")
+        raise HTTPException(415, f"Only {SUPPORTED} files are supported.")
     return chosen
 
 
@@ -271,10 +272,7 @@ def rules(kind: Literal["all", "main", "hardening"] = "all") -> dict[str, object
 
 
 def _examples(rule) -> list[dict[str, str]]:
-    main = Language.PYTHON if Language.PYTHON in rule.language else Language.C
-    pairs = [(main, rule.example_vulnerable, rule.example_fixed)]
-    if rule.example_vulnerable_c:
-        pairs.append((Language.C, rule.example_vulnerable_c, rule.example_fixed_c))
+    pairs = [(language, *rule.examples(language)) for language in rule.language]
     return [
         {"language": language.value, "vulnerable": bad.rstrip(), "fixed": good.rstrip()} for language, bad, good in pairs
     ]

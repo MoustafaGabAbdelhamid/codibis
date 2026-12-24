@@ -1,0 +1,25 @@
+{
+  "sample": "javascript/all-secret/vulnerable.js",
+  "findings": [
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 5,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 6,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 11,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-SECRET-001",
+      "line": 15,
+      "confidence": "High"
+    }
+  ]
+}

@@ -125,3 +125,55 @@ c:
     - {call: recvfrom, arg: 1}
     - {call: fread, arg: 0}
   main_params: [argv, envp, av, args]
+
+javascript:
+  # "req" stands for the request object, whatever the parameter is called (see "parameters").
+  attributes:
+    # Express, Fastify and Node's http module
+    - req.query
+    - req.body
+    - req.params
+    - req.headers
+    - req.cookies
+    - req.signedCookies
+    - req.files
+    - req.file
+    - req.url
+    - req.originalUrl
+    - req.path
+    # Koa
+    - ctx.query
+    - ctx.params
+    - ctx.headers
+    - ctx.url
+    - ctx.path
+    - ctx.request.body
+    - ctx.request.query
+    - ctx.request.headers
+    # AWS Lambda
+    - event.queryStringParameters
+    - event.pathParameters
+    - event.body
+    # Browser: the parts of the address an attacker can put into a link
+    - location.search
+    - location.hash
+    - location.href
+    - document.URL
+    - document.documentURI
+    - document.referrer
+    - window.name
+    # Command line
+    - process.argv
+  calls: [req.param, req.get, req.header, ctx.get, prompt]
+  # Input typed by the person who runs the program, not by a remote user.
+  local: [process.argv, process.stdin, prompt, readline, an input field]
+  # A parameter with this name is the request, the response or the context of a handler.
+  parameters: {req: req, request: req, res: res, response: res, ctx: ctx, event: event}
+  # Functions that hand outside data to their callback.
+  callbacks:
+    - {call: req.on, event: data, shown: the request body}
+    - {call: process.stdin.on, event: data, shown: process.stdin}
+    - {call: "*.question", shown: readline}
+    - {call: "*.on", event: entry, shown: an entry of an archive}
+    - {call: "*.addEventListener", event: message, attribute: data, shown: a message from another window}
+    - {call: addEventListener, event: message, attribute: data, shown: a message from another window}

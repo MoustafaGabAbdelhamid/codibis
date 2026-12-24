@@ -1,0 +1,25 @@
+{
+  "sample": "javascript/all-crypto/vulnerable.js",
+  "findings": [
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 6,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 10,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 14,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "ALL-CRYPTO-001",
+      "line": 18,
+      "confidence": "High"
+    }
+  ]
+}
