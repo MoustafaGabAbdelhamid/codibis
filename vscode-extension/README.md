@@ -8,7 +8,7 @@ The extension needs the Codibis backend. **Your code is sent to the address in `
 
 ## Install
 
-    code --install-extension codibis-1.0.0.vsix
+    code --install-extension codibis-1.1.0.vsix
 
 Or in VS Code: Extensions view, "..." menu, "Install from VSIX...".
 

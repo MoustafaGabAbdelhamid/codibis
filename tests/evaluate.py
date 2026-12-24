@@ -3,7 +3,7 @@
     python tests/evaluate.py             print all tables
     python tests/evaluate.py --write     also write docs/evaluation/results.json and results.md
 
-Two kinds of test data are used:
+Three kinds of test data are used:
 
 * our own samples, written together with the rules. They show that every rule works,
   but a good result there proves little, because the tool was built with them.
@@ -11,11 +11,14 @@ Two kinds of test data are used:
   tool or its samples. These numbers are the honest ones. After the first run of a
   set, its mistakes were studied and general causes were fixed, so the first run is
   kept in first_run.json and reported on its own.
+* a held-out set in tests/heldout for what version 1.1 added. It was written before
+  the new code, but by the same assistant that built it, so it counts less than the
+  blind sets and is never mixed with them.
 
 How reports are counted: Codibis must name the right rule on the right line.
 The other tools often report a different line of the same problem, so for them any
 matching report inside the same function counts. Only checks that correspond to one
-of our 12 rules are counted, and Bandit's low-severity shell notes are left out,
+of our 18 main rules are counted, and Bandit's low-severity shell notes are left out,
 because Bandit itself calls those lines probably safe.
 """
 
@@ -33,13 +36,14 @@ import sys
 import sysconfig
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from engine import Language, analyze, default_rules, detect_language  # noqa: E402
+from engine import Language, ScanResult, analyze, default_rules, detect_language  # noqa: E402
 from engine.deadline import Deadline  # noqa: E402
 from engine.languages.c.lexer import lex  # noqa: E402
 from engine.languages.c.parser import CParser  # noqa: E402
@@ -55,9 +59,12 @@ BANDIT_TESTS = {
     "PY-DESER-001": {"B301", "B302", "B506"},
     "PY-CODEI-001": {"B102", "B307"},
     "PY-XSS-001": {"B308", "B703", "B704"},
+    "PY-SSRF-001": {"B310"},
+    "PY-XXE-001": {"B313", "B314", "B315", "B316", "B317", "B318", "B319", "B320"},
     "ALL-SECRET-001": {"B105", "B106", "B107"},
     "ALL-CRYPTO-001": {"B303", "B304", "B305", "B324", "B413"},
 }
+NEW_IN_1_1 = {"PY-SSRF-001", "PY-REDIR-001", "PY-XXE-001", "C-UAF-001", "C-DFREE-001", "C-VALID-001"}
 FLAWFINDER_NAMES = {
     "C-BOF-001": set("gets strcpy strcat sprintf vsprintf scanf fscanf sscanf memcpy strncpy strncat read recv snprintf fgets fread".split()),
     "C-FMT-001": set("printf fprintf sprintf snprintf vprintf vfprintf vsprintf vsnprintf syslog".split()),
@@ -308,17 +315,22 @@ def measure_speed() -> dict[str, float]:
     }
 
 
+def _scan_one(path: Path, name: str) -> ScanResult:
+    return analyze({name: path.read_bytes()})
+
+
 def scan_library() -> dict[str, object]:
     """Python's own standard library: mature code, so nearly every High report would be a false alarm."""
     folder = Path(sysconfig.get_paths()["stdlib"])
-    skipped = {"test", "tests", "idlelib", "site-packages", "lib2to3", "__pycache__"}
+    skipped = {"test", "tests", "idlelib", "site-packages", "dist-packages", "lib2to3", "__pycache__"}
     files = [path for path in sorted(folder.rglob("*.py")) if not skipped & set(path.relative_to(folder).parts)]
     counts: Counter[str] = Counter()
     high, lines, slowest = [], 0, 0.0
     started = time.perf_counter()
-    for path in files:
-        name = path.relative_to(folder).as_posix()
-        result = analyze({name: path.read_bytes()})
+    names = [path.relative_to(folder).as_posix() for path in files]
+    with ProcessPoolExecutor() as pool:
+        results = list(pool.map(_scan_one, files, names, chunksize=8))
+    for name, result in zip(names, results):
         lines += sum(stat.lines for stat in result.files)
         slowest = max(slowest, result.duration_ms)
         for finding in result.findings:
@@ -414,7 +426,7 @@ def main() -> int:
     data: dict = {"python": platform.python_version(), "system": platform.system(), "corpora": {}}
     text: list[str] = ["# Evaluation results", "", "Made by `python tests/evaluate.py --write`.", ""]
 
-    for corpus in [own_samples(), *blind_sets()]:
+    for corpus in [own_samples(), *blind_sets(), held_out()]:
         reports = run_codibis(corpus)
         overall = judge(corpus, reports, "", by_function=False)
         vulnerable = [label for label in corpus.labels if label.kind == "vulnerable"]
@@ -446,11 +458,13 @@ def main() -> int:
             lost = sum(label.cross for label in overall.missed)
             inside = Score(overall.total.found - (len(crossing) - lost), overall.total.missed - lost, overall.total.false_alarms)
             entry["inside_one_function"] = inside.as_dict()
-            text += [f"{len(crossing)} of the vulnerable places need data to be followed through another function, which Codibis does not do. "
+            text += [f"{len(crossing)} of the vulnerable places need data to be followed through another function. Codibis found {len(crossing) - lost} of them. "
                      f"Without them the recall is {percent(inside.recall)}.", ""]  # fmt: skip
         tools = (("Bandit", ".py", run_bandit(corpus), set(BANDIT_TESTS)), ("Flawfinder", ".c", run_flawfinder(corpus), set(FLAWFINDER_NAMES)))
         for name, suffix, reported, rules in tools:
             ours = judge(corpus, reports, suffix, by_function=False)
+            if reported is not None and corpus.name.startswith("blind"):  # nobody labelled these kinds of problems there
+                reported = [report for report in reported if report.rule not in NEW_IN_1_1]
             other = judge(corpus, reported, suffix, by_function=True) if reported is not None else None
             language = "Python" if suffix == ".py" else "C"
             text += [f"### {language} files: Codibis and {name}", "", comparison_table(ours, other, name, rules), ""]
@@ -466,13 +480,13 @@ def main() -> int:
             entry["flawfinder_level3"] = judge(corpus, strict, ".c", by_function=True).total.as_dict()
         data["corpora"][corpus.name] = entry
 
-    blind = {name: entry for name, entry in data["corpora"].items() if "first_run" in entry}
+    blind = {name: entry for name, entry in data["corpora"].items() if "first_run" in entry and name.startswith("blind")}
     if blind:
         totals = [sum(entry["first_run"]["total"][key] for entry in blind.values()) for key in ("tp", "fn", "fp")]
         together = data["first_runs_together"] = Score(*totals).as_dict()
         text[4:4] = [
             "## The honest comparison: first contact with unseen code", "",
-            "Codibis was improved after each blind set, and the other tools were not. So this table uses the saved first run of Codibis. "
+            "These are the first runs of version 1.0. Codibis was improved after each blind set, and the other tools were not. So this table uses the saved first run of Codibis. "
             "The tables further down show the current version.", "", fair_table(blind), "",
             f"All first runs together: precision {percent(together['precision'])}, recall {percent(together['recall'])}.", "",
         ]  # fmt: skip

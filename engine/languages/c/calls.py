@@ -101,6 +101,7 @@ class CCallFollower:
         if len(call.args) < len(function.params) or len(call.args) > len(function.params) and not function.variadic:
             return None
         entered, keys = self._enter(function, call, state)
+        given = dict(entered)
         inside = any(frame for frame in self.frames)
         memo = (function.name, tuple(sorted(entered.items(), key=lambda item: item[0])), inside)
         outcome = self._known.get(memo)
@@ -114,7 +115,8 @@ class CCallFollower:
             self.stopped.add(call.index)
             return outcome.value
         self.flow.memory.after_call(call, function, keys, outcome.state, state)
-        self._leave(function, call, keys, outcome.state, state)
+        changed = {key: value for key, value in outcome.state.items() if given.get(key) != value}
+        self._leave(function, call, keys, changed, state)
         return self.flow.memory.renewed(outcome.value, call, state)
 
     def _enter(self, function: Function, call: "CCall", state: State) -> tuple[State, dict[str, str]]:

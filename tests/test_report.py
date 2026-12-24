@@ -37,7 +37,7 @@ class TestHtml:
     def test_has_every_part_of_the_layout(self, before):
         text = visible(render(before, "html"))
         for part in ("Security report for shop", "Fix these first", "Attack path", "Problems by file", "Coverage",
-                     "Suppressed problems", "Rules", "Scales", "Codibis 1.0.0", "Python, C"):  # fmt: skip
+                     "Suppressed problems", "Rules", "Scales", "Codibis 1.1.0", "Python, C"):  # fmt: skip
             assert part in text, part
 
     def test_shows_every_finding_with_its_facts(self, before):

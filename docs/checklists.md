@@ -6,7 +6,7 @@ These points are also tested automatically with a real browser: `cd web`, then `
 
 | Check | Expected |
 |---|---|
-| Upload `samples/demo/corner-shop.zip` | Score 0/100, grade F, 3 files, 19 problems, a note about README.md |
+| Upload `samples/demo/corner-shop.zip` | Score 0/100, grade F, 3 files, 25 problems, a note about README.md |
 | Upload a single `.py` or `.c` file | The problems of this file |
 | Choose another language | Only files of that language are scanned |
 | Click a row | The file opens at this line, the attack path appears in the margin and on the right |

@@ -34,7 +34,7 @@ def test_health(client):
     assert client.get("/api/health").json() == {
         "status": "ok",
         "tool": "Codibis",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "rules": 18,
         "hardening_notes": 3,
     }
@@ -48,7 +48,7 @@ class TestUpload:
         assert result["sources"] == {"app.py": CODE}
         assert result["scan_id"]
 
-    def test_a_zip_project_covers_all_twelve_rules(self, scans):
+    def test_a_zip_project_covers_all_eighteen_rules(self, scans):
         before, after = scans
         rules = {finding["rule_id"] for finding in before["findings"] if not finding["hardening"]}
         assert len(rules) == 18
