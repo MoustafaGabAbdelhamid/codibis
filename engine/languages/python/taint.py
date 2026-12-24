@@ -26,7 +26,7 @@ from ...names import matches_any
 from ...source import SourceFile
 from . import knowledge as known
 from .calls import CallFollower, ClassInfo, FunctionInfo, Instance, read_fields
-from .checks import condition, judge_call
+from .checks import condition, judge_call, judge_unpacking
 from .guards import contained, harmless_for, kept_characters, refine
 from .html_context import ADDRESS, WHY, places
 from .parser import Imports, collect_imports
@@ -42,6 +42,7 @@ _NUMERIC_FORMAT = re.compile(r"[bcdeEfFgGnoxX%]$")
 _ROUTE_CONVERTER = re.compile(r"<(?:(?P<flask>\w+)(?:\([^)]*\))?:)?(?P<name>\w+)>|\{(?P<name2>\w+)(?::(?P<star>\w+))?\}")
 _SAFE_CONVERTERS = {"int", "float", "uuid", "any"}
 _HTTP_VERBS = {"get", "post", "put", "patch", "delete", "head", "options"}
+_CLOSING = {"contextlib.closing", "closing"}
 _JSON_KINDS = {"dict", "list", "json", "response", "num", "bool", "file", "rows"}
 _QUERY_METHODS = {"execute", "executemany", "raw", "fetchall", "fetchone", "fetchmany", "fetchrow", "fetch_all", "fetch_one"}
 
@@ -242,7 +243,7 @@ class FlowAnalyzer:
     # ----------------------------------------------------------------------
 
     def _handler_kind(self, function: ast.FunctionDef | ast.AsyncFunctionDef, owner: ClassInfo | None) -> str:
-        """Is this function called by a web framework, and does it answer with HTML?"""
+        """Who calls this function: a web framework that shows HTML ("html") or not ("json"), or an AI model ("tool")?"""
         for decorator in function.decorator_list:
             if self._is_route(decorator):
                 if not self._json_framework:
@@ -254,7 +255,16 @@ class FlowAnalyzer:
         if owner is None and arguments and self.imports.uses("django"):
             if arguments[0].arg in self.rules.sources.python.request_objects:
                 return "html"
+        if owner is not None and owner.is_tool and function.name in {"_run", "_arun"}:
+            return "tool"
+        if any(self._decorator_name(decorator) in self.rules.sources.python.tool_decorators for decorator in function.decorator_list):
+            return "tool"
         return ""
+
+    def _decorator_name(self, decorator: ast.expr) -> str:
+        """``tool`` for ``@tool``, ``@mcp.tool`` and ``@mcp.tool("name")``."""
+        name = self.name_of(decorator.func if isinstance(decorator, ast.Call) else decorator, Env())
+        return name.rsplit(".", 1)[-1]
 
     def _is_route(self, decorator: ast.expr) -> bool:
         call = decorator if isinstance(decorator, ast.Call) else None
@@ -323,7 +333,13 @@ class FlowAnalyzer:
             ):
                 env.set(name, SAFE)
                 continue
-            taint = self._parameter(function, argument, bool(self.scope.handler))
+            annotated_name = self.name_of(annotated, Env()) if isinstance(annotated, (ast.Name, ast.Attribute)) else ""
+            if annotated_name in known.OBJECTS or annotated_name == "tarfile.TarFile":
+                env.set(name, Value(refs=(f"{known.SAME_OBJECT.get(annotated_name, annotated_name)}()",)))
+                continue
+            taint = self._parameter(function, argument, self.scope.handler)
+            if annotation in config.upload_types and taint.kind == PARAM:
+                taint = self._parameter(function, argument, "upload")
             converter = converters.get(name, "")
             if annotation in known.NUMERIC_TYPES or converter in _SAFE_CONVERTERS:
                 taint = replace(taint, numeric=annotation in {"int", "float", ""} and converter in {"", "int", "float"})
@@ -358,11 +374,17 @@ class FlowAnalyzer:
                 text = text[len(wrapper) : -1]
         return text.removesuffix(" | None").rsplit(".", 1)[-1] if "[" not in text else text
 
-    def _parameter(self, function, argument: ast.arg, from_url: bool) -> Taint:
+    def _parameter(self, function, argument: ast.arg, caller: str) -> Taint:
         line = argument.lineno
         code = self.source.code(line)
         name = argument.arg
-        if from_url:
+        if caller == "tool":
+            step = Step(line, "source", code, f"{name} is chosen by the AI model that calls this tool")
+            return Taint(SOURCE, name, f"The tool argument '{name}'", (step,), is_text=True)
+        if caller == "upload":
+            step = Step(line, "source", code, f"{name} is a file that a visitor uploads, and its name is part of it")
+            return Taint(SOURCE, name, f"The uploaded file '{name}'", (step,))
+        if caller:
             step = Step(line, "source", code, f"{name} comes from the request")
             return Taint(SOURCE, name, f"The URL parameter '{name}'", (step,), is_text=True)
         step = Step(line, "source", code, f"{name} is a parameter; what callers pass is not known")
@@ -543,7 +565,7 @@ class FlowAnalyzer:
         return range(2 if len(self._loops) <= MAX_LOOP_DEPTH else 1)
 
     def _for(self, stmt: ast.For | ast.AsyncFor, env: Env) -> None:
-        element = self._element(self.ev(stmt.iter, env))
+        element = self._element(self.ev(stmt.iter, env), stmt.lineno)
         loop = _Loop()
         self._loops.append(loop)
         for _ in self._passes():
@@ -686,7 +708,7 @@ class FlowAnalyzer:
             self.ev(node, env)
         config = self.rules.sources.python
         tails = {base.rsplit(".", 1)[-1] for base in bases}
-        info = ClassInfo(stmt.name, bool(tails & {*config.view_classes}), bool(tails & {*config.server_classes}))
+        info = ClassInfo(stmt.name, bool(tails & {*config.view_classes}), bool(tails & {*config.server_classes}), bool(tails & {*config.tool_classes}))
         info.fields = read_fields(stmt)
         parents = [self.ev(base, env).link for base in stmt.bases]
         info.parents = [parent for parent in parents if isinstance(parent, ClassInfo)]
@@ -784,6 +806,11 @@ class FlowAnalyzer:
         taint = Taint(SOURCE, shown, f"Input from {shown}", (step,), local=local, is_text=is_text)
         return Value(taints=(taint,), parts=(Part(None, node, (taint,)),), kind=kind)
 
+    def _inside_archive(self, line: int) -> Value:
+        """The entries of an archive, or their names. Whoever made the archive chose them."""
+        step = Step(line, "source", self.source.code(line), "the names inside an archive can be anything, such as ../../file")
+        return Value(taints=(Taint(SOURCE, "the archive", "A name inside the archive", (step,), local=True, is_text=True),))
+
     def _attribute(self, node: ast.Attribute, env: Env) -> Value:
         key = key_of(node)
         if key is not None:
@@ -819,6 +846,8 @@ class FlowAnalyzer:
                 taints = tuple(replace(taint, part="host") for taint in taints)
             kind = "path" if base.kind == "path" and node.attr == "parent" else ""
             return Value(taints=taints, parts=(Part(None, node, taints),), kind=kind)
+        if base.kind == "self" and node.attr == "REQUEST":  # Zope
+            return Value(kind="request", refs=("request",))
         if base.kind in {"self", "request"} and node.attr.lstrip("_")[:1].islower():
             what = f"the attribute {ast.unparse(node)}"
             value = self._outside(what, node.lineno)
@@ -874,12 +903,14 @@ class FlowAnalyzer:
         text = "" if taints else "\n".join(value.text for value in values)[:MAX_TEXT]
         return Value(taints=taints, parts=(Part(None, node, taints),) if taints else (), text=text)
 
-    def _element(self, iterable: Value) -> Value:
+    def _element(self, iterable: Value, line: int) -> Value:
         """What a loop variable holds."""
         if iterable.kind == "enumerate" and iterable.items:
             return Value(items=(SAFE, iterable.items[0]), kind="tuple", taints=iterable.items[0].taints)
         if iterable.kind == "paths":
             return replace(iterable, kind="path")
+        if iterable.refs and iterable.refs[0] in self.rules.sources.python.archives:
+            return self._inside_archive(line)
         if iterable.items is not None and iterable.items:
             result = iterable.items[0]
             for item in iterable.items[1:]:
@@ -1178,7 +1209,7 @@ class FlowAnalyzer:
     def _loop_scope(self, generators: list[ast.comprehension], env: Env) -> Env:
         inner = env.copy()
         for loop in generators:
-            self.bind(loop.target, self._element(self.ev(loop.iter, inner)), loop.iter, inner)
+            self.bind(loop.target, self._element(self.ev(loop.iter, inner), loop.iter.lineno), loop.iter, inner)
             for test in loop.ifs:
                 self.ev(test, inner)
                 refine(self, test, True, inner)
@@ -1187,7 +1218,7 @@ class FlowAnalyzer:
     def _lambda(self, node: ast.Lambda, env: Env) -> Value:
         inner = Env(env)
         for argument in node.args.posonlyargs + node.args.args + node.args.kwonlyargs:
-            inner.set(argument.arg, Value(taints=(self._parameter(None, argument, False),)))
+            inner.set(argument.arg, Value(taints=(self._parameter(None, argument, ""),)))
         self.ev(node.body, inner)
         return Value(kind="function")
 
@@ -1197,7 +1228,7 @@ class FlowAnalyzer:
     def _yield(self, node: ast.Yield | ast.YieldFrom, env: Env) -> Value:
         value = self.ev(node.value, env) if node.value is not None else SAFE
         if self.calls.frames:
-            self.calls.frames[-1].yields.append(self._element(value) if isinstance(node, ast.YieldFrom) else value)
+            self.calls.frames[-1].yields.append(self._element(value, node.lineno) if isinstance(node, ast.YieldFrom) else value)
         return SAFE
 
     def _walrus(self, node: ast.NamedExpr, env: Env) -> Value:
@@ -1283,6 +1314,11 @@ class FlowAnalyzer:
                 kind = "json" if name.endswith((".get_json", ".json")) else ""
                 return self._input(node, source + "()", kind, is_text=kind == "")
 
+        if name in self.rules.sources.python.archive_names:
+            return self._inside_archive(node.lineno)
+        if name in _CLOSING and call.args:
+            return call.args[0]
+
         arguments = merge_taints(*[value.taints for value in call.args], *[v.taints for v in call.kwargs.values()])
         carried = merge_taints(receiver.taints if receiver else (), arguments)
 
@@ -1317,7 +1353,7 @@ class FlowAnalyzer:
         if name == "re.sub" and len(call.args) >= 3:
             return self._substitute(call)
         if name == "enumerate" and call.args:
-            return Value(taints=call.args[0].taints, items=(self._element(call.args[0]),), kind="enumerate")
+            return Value(taints=call.args[0].taints, items=(self._element(call.args[0], node.lineno),), kind="enumerate")
         if name in {"open", "io.open", "codecs.open"} and not call.local:
             path = call.args[0] if call.args else SAFE
             return Value(kind="file", text="const" if path.is_const or path.is_safe else "", refs=("open file",))
@@ -1343,10 +1379,20 @@ class FlowAnalyzer:
             built = any(value.built for value in call.args)
             text = "".join(value.text for value in call.args)[:MAX_TEXT]
             taints = tuple(replace(t, is_text=name in {"str", "repr"} or t.is_text) for t in carried)
-            passed = call.args[0].passed if len(call.args) == 1 else ""
-            return Value(taints=taints, parts=(Part(None, node, taints),), text=text, built=built, kind=kind, passed=passed)
+            single = call.args[0] if len(call.args) == 1 else SAFE
+            return Value(
+                taints=taints,
+                lead=single.lead if name in {"str", "os.fspath"} else (),
+                parts=(Part(None, node, taints),),
+                text=text,
+                built=built,
+                kind=kind,
+                passed=single.passed,
+            )
         result = self._unknown_call(call, name, carried)
-        return replace(result, refs=(f"{name}()",)) if name in known.OBJECTS else result
+        if name.startswith("lxml.etree.") and name.endswith("XMLParser") and not {"resolve_entities", "load_dtd", None} & {*call.kwargs}:
+            return replace(result, refs=(known.DEFAULT_PARSER,))
+        return replace(result, refs=(f"{known.SAME_OBJECT.get(name, name)}()",)) if name in known.OBJECTS else result
 
     def _unknown_call(self, call: Call, name: str, carried: tuple[Taint, ...]) -> Value:
         """The engine does not look into other functions, so it says so instead of guessing."""
@@ -1392,12 +1438,13 @@ class FlowAnalyzer:
                 return self._format_method(call, receiver.const, node)
             taints = merge_taints(receiver.taints, arguments)
             return Value(taints=taints, text=receiver.text, built=True, lead=receiver.lead, origin=node)
-        if method == "join" and (isinstance(receiver.const, str) or receiver.refs) and len(call.args) == 1:
+        separator = isinstance(receiver.const, str) or bool(receiver.refs) or bool(receiver.taints)
+        if method == "join" and separator and len(call.args) == 1:
             pieces = call.args[0]
-            if not pieces.taints:
+            if not pieces.taints and not receiver.taints:
                 return Value(text=pieces.text)
             text = (receiver.text + pieces.text)[:MAX_TEXT]
-            return Value(taints=pieces.taints, text=text, built=True, origin=node)
+            return Value(taints=merge_taints(pieces.taints, receiver.taints), text=text, built=True, origin=node)
         if method in known.MUTATORS and node.args and isinstance(node.func, ast.Attribute):
             for value in call.args:
                 if value.taints or value.text:
@@ -1466,6 +1513,9 @@ class FlowAnalyzer:
         verdict = condition(self, sink, call, env)
         if verdict is False:
             return
+        if sink.check == "unpack":
+            judge_unpacking(self, rule, sink, call)
+            return
         if rule.kind == "call":
             judge_call(self, rule, sink, call, verdict is None)
             return
@@ -1493,7 +1543,9 @@ class FlowAnalyzer:
         if shell is not None and shell.const is not False:
             return None
         items = value.items
-        if sink.form == "shell_argv":
+        if sink.form == "shell_args":  # create_subprocess_exec("sh", "-c", text)
+            items = None if call.starred else tuple(call.args)
+        if sink.form in {"shell_argv", "shell_args"}:
             start = known.shell_text_index([item.const if item.is_const else None for item in items or ()])
             return self._any_of(list((items or ())[start:]), node) if start is not None else None
         if items is not None:
@@ -1550,6 +1602,8 @@ class FlowAnalyzer:
 
         remote = [taint for taint in live if taint.kind == SOURCE and not taint.local]
         local = [taint for taint in live if taint.kind == SOURCE and taint.local and allowed(taint, rule.origins.local)]
+        if sink.remote_only:
+            local = []
         if remote or local:
             if strict and not proof:
                 return
@@ -1566,7 +1620,16 @@ class FlowAnalyzer:
                 reason = f"The value was followed from {taint.name} to {shown} and passes no sanitizer on the way."
             self._report(rule, sink, node, arg, value, taint, confidence, reason, shown)
             return
-        if sink.sources_only or proof is False:
+        if proof is False:
+            return
+        if sink.from_param is not None:
+            unknown = [taint for taint in live if taint.kind == PARAM]
+            if unknown:
+                reason = f"It depends on who calls this function: '{unknown[0].name}' is only dangerous when it comes from outside."
+                self._report(rule, sink, node, arg, value, unknown[0], sink.from_param, reason, shown)
+                self.hits[-1].extra["params"] = [taint.origin for taint in unknown]
+            return
+        if sink.sources_only:
             return
         for kind, policy in ((PARAM, rule.origins.param), (OTHER, rule.origins.other)):
             for taint in live:
@@ -1648,7 +1711,7 @@ class FlowAnalyzer:
             if re.search(r"(?i)text/plain|application/|text/csv", headers):
                 return
             body_node, body = body_node.elts[0], value.items[0]
-        if body.kind in _JSON_KINDS or not body.taints or self.scope.handler == "json":
+        if body.kind in _JSON_KINDS or not body.taints or self.scope.handler in {"json", "tool"}:
             return
         function = self.scope.function
         if function is None or function.name in {"__repr__", "__str__", "__format__"}:

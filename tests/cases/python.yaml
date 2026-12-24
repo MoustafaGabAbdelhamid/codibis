@@ -1902,3 +1902,254 @@
     @app.route("/")
     def view():
         return {"rows": rows(sqlite3.connect("a.db"), column(request.args["o"]))}
+# The cases below come from the misses in real packages, see tests/real_packages_python
+- name: a tar archive is unpacked without a filter
+  expect:
+  - PY-PATH-001:Medium
+  code: |
+    import tarfile
+    def unpack(path, folder):
+        with tarfile.open(path) as archive:
+            archive.extractall(folder)
+- name: a tar archive handed over as an open object
+  expect:
+  - PY-PATH-001:Medium
+  code: |
+    import tarfile
+    def unpack(archive: tarfile.TarFile, folder):
+        archive.extractall(folder)
+- name: a tar archive inside closing()
+  expect:
+  - PY-PATH-001:Medium
+  code: |
+    import tarfile
+    from contextlib import closing
+    def unpack(path, folder):
+        with closing(tarfile.TarFile(path)) as archive:
+            archive.extractall(folder, filter="fully_trusted")
+- name: an own filter that does not look at the names
+  expect:
+  - PY-PATH-001:Medium
+  code: |
+    import tarfile
+    def without_first_folder(member, _path):
+        member.name = member.name.split("/", 1)[-1]
+        return member
+    def unpack(path, folder):
+        with tarfile.open(path) as archive:
+            archive.extractall(folder, filter=without_first_folder)
+- name: safe ways to unpack an archive
+  expect: []
+  code: |
+    import os
+    import shutil
+    import tarfile
+    import zipfile
+    def with_filter(path, folder):
+        with tarfile.open(path) as archive:
+            archive.extractall(folder, filter="data")
+    def with_filter_function(path, folder):
+        with tarfile.open(path) as archive:
+            archive.extractall(folder, filter=tarfile.data_filter)
+    def own_filter(member, path):
+        return tarfile.data_filter(member, path)
+    def with_own_filter(path, folder):
+        with tarfile.open(path) as archive:
+            archive.extractall(folder, filter=own_filter)
+    def with_check(path, folder):
+        with tarfile.open(path) as archive:
+            for member in archive.getmembers():
+                if not os.path.realpath(os.path.join(folder, member.name)).startswith(folder + os.sep):
+                    raise ValueError(member.name)
+            archive.extractall(folder)
+    def zip_file(path, folder):
+        with zipfile.ZipFile(path) as archive:
+            archive.extractall(folder)
+        shutil.unpack_archive(path, folder, "zip")
+- name: a file is written under the name it has in a zip archive
+  expect:
+  - PY-PATH-001:High
+  code: |
+    import os
+    import zipfile
+    def unpack(path, folder):
+        with zipfile.ZipFile(path) as archive:
+            for name in archive.namelist():
+                with open(os.path.join(folder, name), "wb") as out:
+                    out.write(archive.read(name))
+- name: a file is written under the name it has in a tar archive
+  expect:
+  - PY-PATH-001:High
+  code: |
+    import os
+    import tarfile
+    def unpack(path, folder):
+        with tarfile.open(path) as archive:
+            for member in archive:
+                with open(os.path.join(folder, member.name), "wb") as out:
+                    out.write(archive.extractfile(member).read())
+- name: only the last part of a name in an archive is used
+  expect: []
+  code: |
+    import os
+    import zipfile
+    def unpack(path, folder):
+        with zipfile.ZipFile(path) as archive:
+            for entry in archive.infolist():
+                with open(os.path.join(folder, os.path.basename(entry.filename)), "wb") as out:
+                    out.write(archive.read(entry))
+- name: a tool of an AI model opens any address
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    import httpx
+    from mcp.server.fastmcp import FastMCP
+    mcp = FastMCP("web")
+    @mcp.tool()
+    async def fetch(url: str) -> str:
+        async with httpx.AsyncClient() as client:
+            answer = await client.get(url)
+        return answer.text
+- name: a tool class of an AI model opens any file
+  expect:
+  - PY-PATH-001:High
+  code: |
+    from crewai.tools import BaseTool
+    class Notes(BaseTool):
+        def _run(self, name: str) -> str:
+            with open("notes/" + name) as file:
+                return file.read()
+- name: a tool of an AI model that returns text is no web page
+  expect: []
+  code: |
+    from mcp.server.fastmcp import FastMCP
+    mcp = FastMCP("text")
+    @mcp.tool()
+    def bold(text: str) -> str:
+        return "<b>" + text + "</b>"
+- name: a visitor chooses the module that is imported
+  expect:
+  - PY-CODEI-001:High
+  code: |
+    import importlib
+    from flask import Flask, request
+    app = Flask(__name__)
+    @app.route("/x")
+    def x():
+        importlib.import_module(request.args["module"])
+        return "ok"
+- name: a plugin named in the settings of the program
+  expect: []
+  code: |
+    import importlib
+    import os
+    def load(name):
+        importlib.import_module(name)
+        importlib.import_module(os.environ["PLUGIN"])
+- name: the name of an uploaded file in a function of its own
+  expect:
+  - PY-PATH-001:High
+  code: |
+    import os
+    from werkzeug.datastructures import FileStorage
+    def keep(upload: FileStorage):
+        upload.save(os.path.join("/srv/files", upload.filename))
+- name: redirect to the page the browser says it came from
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from flask import Flask, redirect, request
+    app = Flask(__name__)
+    @app.route("/x")
+    def x():
+        return redirect(request.referrer)
+- name: redirect through a response object
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    class Login:
+        def login(self):
+            request = self.REQUEST
+            response = request["RESPONSE"]
+            return response.redirect(request.form["came_from"])
+- name: marked as safe HTML after joining with a separator that is a parameter
+  expect:
+  - PY-XSS-001:Medium
+  code: |
+    from django.utils.safestring import mark_safe
+    def links(items, separator):
+        return mark_safe(separator.join(f"<a>{item}</a>" for item in items))
+- name: format_html with the value already inside the text
+  expect:
+  - PY-XSS-001:Medium
+  code: |
+    from django.utils.html import format_html
+    def right(name):
+        return format_html("<b>{}</b>", name)
+    def wrong(name):
+        return format_html(f"<b>{name}</b>")
+- name: a template that comes from the caller
+  expect:
+  - PY-XSS-001:Low
+  code: |
+    import jinja2
+    def render(text, values):
+        return jinja2.Template(text).render(**values)
+- name: lxml with default settings reads a document of the caller
+  expect:
+  - PY-XXE-001:Low
+  code: |
+    from lxml import etree
+    def read(data):
+        return etree.fromstring(data)
+- name: lxml with a parser that has default settings
+  expect:
+  - PY-XXE-001:Low
+  code: |
+    from lxml import etree
+    def read(path):
+        return etree.parse(path, etree.XMLParser(recover=True))
+- name: lxml with entities switched off
+  expect: []
+  code: |
+    from lxml import etree
+    def read(path):
+        return etree.parse(path, etree.XMLParser(resolve_entities=False))
+- name: pickle through its class, and a model loaded with all its objects
+  expect:
+  - PY-DESER-001:High
+  - PY-DESER-001:Medium
+  code: |
+    import pickle
+    import torch
+    def one(file):
+        return pickle.Unpickler(file).load()
+    def two(file):
+        return torch.load(file, weights_only=False)
+    def three(file):
+        return torch.load(file)
+- name: a shell started with separate arguments
+  expect:
+  - PY-CMDI-001:Medium
+  code: |
+    import asyncio
+    async def listing(folder):
+        await asyncio.create_subprocess_exec("bash", "-c", "ls " + folder)
+        await asyncio.create_subprocess_exec("ls", folder)
+- name: a browser is sent to the address of a visitor
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, request
+    app = Flask(__name__)
+    @app.route("/shot")
+    def shot():
+        page.goto(request.args["url"])
+        return "ok"
+- name: a cloud file is stored under its own key
+  expect:
+  - PY-PATH-001:Medium
+  code: |
+    import os
+    def fetch(client, bucket, folder, key):
+        client.download_file(bucket, key, os.path.join(folder, key))

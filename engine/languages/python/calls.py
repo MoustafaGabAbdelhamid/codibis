@@ -54,6 +54,7 @@ class ClassInfo:
     name: str
     is_view: bool = False
     is_server: bool = False
+    is_tool: bool = False  # its _run() is called by an AI model
     attributes: dict[str, Value] = field(default_factory=dict)
     methods: dict[str, FunctionInfo] = field(default_factory=dict)
     parents: list["ClassInfo"] = field(default_factory=list)

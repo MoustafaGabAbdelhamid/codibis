@@ -67,7 +67,12 @@ OBJECTS = frozenset(
     [f"requests.{name}" for name in ("Session", "session", "sessions.Session")]
     + ["httpx.Client", "httpx.AsyncClient", "aiohttp.ClientSession"]
     + [f"lxml.etree.{name}" for name in ("XMLParser", "ETCompatXMLParser", "HTMLParser")]
+    + ["tarfile.open", "tarfile.TarFile.open", "tarfile.TarFile", "zipfile.ZipFile", "libarchive.file_reader"]
 )
+# An lxml parser made without saying what to do with entities. Whether it is safe depends on the version.
+DEFAULT_PARSER = "an lxml parser with default settings"
+# Different ways to get the same kind of object.
+SAME_OBJECT = {"tarfile.TarFile": "tarfile.open", "tarfile.TarFile.open": "tarfile.open"}
 HARMLESS_MODULES = frozenset(
     "time datetime math uuid secrets random hashlib hmac tempfile logging platform statistics string "
     "calendar decimal fractions threading operator enum dataclasses typing abc".split()

@@ -43,6 +43,10 @@ sinks:
     kw: [content]
   - call: [markupsafe.Markup, flask.Markup, Markup, django.utils.safestring.mark_safe, mark_safe]
     arg: 0
+  - call: [django.utils.html.format_html, format_html]
+    arg: 0
+    autofix: false
+    note: "format_html() escapes only the values given after the text: format_html('<b>{}</b>', name)."
   - call: [flask.render_template_string, render_template_string]
     arg: 0
     kw: [source]
@@ -51,10 +55,22 @@ sinks:
     note: >-
       The user controls the template itself, so escaping is not enough: {{ 7*7 }} would still
       be evaluated on the server. Keep the template constant and pass the value as a variable.
-  - call: [jinja2.Template, "*.from_string"]
+  - call: jinja2.Template
     arg: 0
     kw: [source]
     sources_only: true
+    from_param: Low
+    ignore_sanitizers: *template
+    cwe: CWE-1336
+    autofix: false
+    note: Load templates from files and pass user data as variables.
+  - call: "*.from_string"
+    arg: 0
+    kw: [source]
+    receiver: '(?i)(env|environment|jinja\w*|engine)(\(\))?$'
+    receiver_required: true
+    sources_only: true
+    from_param: Low
     ignore_sanitizers: *template
     cwe: CWE-1336
     autofix: false

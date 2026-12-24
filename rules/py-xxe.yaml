@@ -33,6 +33,7 @@ sinks:
     arg: 0
     kw: [text, source]
     sources_only: true
+    from_param: Low
     confidence: Medium
     reason: "It depends on the installed version: lxml before 5.0 opens external entities when no parser is given."
     unless:
@@ -44,6 +45,7 @@ sinks:
     arg: 0
     kw: [source]
     sources_only: true
+    from_param: Low
     confidence: Medium
     reason: "It depends on the installed version: iterparse() of lxml before 6.1 opens external entities by default."
     unless:

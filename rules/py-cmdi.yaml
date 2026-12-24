@@ -36,6 +36,13 @@ sinks:
     kw: [cmd]
     autofix: false
     note: Use asyncio.create_subprocess_exec() with separate arguments.
+  - call: asyncio.create_subprocess_exec
+    arg: 0
+    form: shell_args
+    autofix: false
+    note: >-
+      The program is a shell that reads the text, so separate arguments do not help.
+      Quote the value with shlex.quote().
   - call: "*.exec_command"
     arg: 0
     kw: [command]

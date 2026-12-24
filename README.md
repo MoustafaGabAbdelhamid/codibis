@@ -130,7 +130,7 @@ More in [vscode-extension/README.md](vscode-extension/README.md).
 | PY-DEBUG-001 | Debug mode enabled | 489 | Python | Low | yes |
 
 **Confidence.** High: a known input reaches the dangerous call unprotected, or the call is always unsafe.
-Medium: the value is not constant, but its origin is not known. Low: only the pattern matches.
+Medium: the value is not constant, but its origin is not known. Low: only the pattern matches, or it depends on who calls the function.
 One-click fixes are offered only for High.
 
 **Score.** You start with 100 points. A Critical problem costs 25, High 15, Medium 8 and Low 3. A is 90 or more, B 75, C 60, D 40, below that F.
@@ -157,7 +157,11 @@ All three sets together: precision 94.0%, recall 89.2%.
 found 41 of them with 3 false alarms, and version 1.0 finds 12 with 3. The same assistant wrote these files and the new code, so this test counts less than the blind sets.
 On the blind sets, 7 of the 8 problems that version 1.0 missed in set 3 are now found.
 
-**Real code.** In 336,545 lines of C from 20 Python packages, the three new C rules gave 4 reports, and by our reading all 4 are real mistakes:
+**Real Python packages.** 114 packages from PyPI with a published security problem were scanned, each in the version with the problem and in the repaired one.
+In the second half, which was scanned only after the fixes for the first half, Codibis found 33 of 57 problems on the first run and Bandit 17.
+Now it finds 67 of all 114, Bandit 35. It misses most problems where the dangerous value is only a parameter of a function: [details](docs/evaluation/real-python-code.md).
+
+**Real code without known problems.** In 336,545 lines of C from 20 Python packages, the three new C rules gave 4 reports, and by our reading all 4 are real mistakes:
 [details](docs/evaluation/real-c-code.md). In Python's standard library (540 files, 278,201 lines, without its tests and IDLE)
 Codibis gives 9 reports with High and 127 with Medium confidence.
 
@@ -238,6 +242,7 @@ Codibis scans its own code without a finding.
 * Data is followed inside one file, through at most 5 calls. A problem spread over several files can be missed, or is reported with Medium confidence.
 * Use after free is followed through local variables, fields and functions of the same file, not through lists of pointers or other files.
 * C-VALID-001 looks for an upper limit. A missing check for negative numbers alone is not reported.
+* A function that only hands its parameter on, such as `def load(url): return requests.get(url)`, is not reported when nothing in the file calls it with input.
 * Code that builds names while it runs (`getattr`, reflection) cannot be followed.
 * In C, the size of a buffer behind a pointer is not known.
 * A check that Codibis does not know can cause a false alarm. Use `sca-ignore` for it.

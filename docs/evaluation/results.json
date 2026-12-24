@@ -2875,18 +2875,18 @@
     "f1": 0.915309
   },
   "speed": {
-    "live_snippet_ms": 11.9,
-    "single_file_ms": 5.5,
-    "project_200_files_ms": 550.7,
-    "file_5000_lines_ms": 691.1
+    "live_snippet_ms": 14.4,
+    "single_file_ms": 6.1,
+    "project_200_files_ms": 880.1,
+    "file_5000_lines_ms": 685.8
   },
   "library": {
     "files": 540,
     "lines": 278201,
-    "seconds": 14.2,
-    "slowest_file_ms": 1947,
+    "seconds": 16.0,
+    "slowest_file_ms": 2605,
     "by_confidence": {
-      "Medium": 127,
+      "Medium": 136,
       "High": 9,
       "Low": 5
     },

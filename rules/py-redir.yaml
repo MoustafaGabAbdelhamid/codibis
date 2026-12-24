@@ -28,6 +28,11 @@ sinks:
     arg: 0
     kw: [url]
     address: true
+  - call: "*.redirect"           # Zope, Pyramid, Twisted and others
+    arg: 0
+    receiver: '(?i)(^|[._])(response|resp|request)(\(\)|\[\])?$'
+    receiver_required: true
+    address: true
 sanitizers:
   - call: [int, float, bool, len, uuid.UUID, UUID, "*.url_for", url_for, django.urls.reverse]
   - guard: allow_list

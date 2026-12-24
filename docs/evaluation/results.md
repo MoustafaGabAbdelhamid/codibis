@@ -325,14 +325,14 @@ Flawfinder: precision 37.5%, recall 17.6%. Codibis on the same files: precision 
 
 | What                                         | Measured | Target       |
 |----------------------------------------------|----------|--------------|
-| Live scan of an 80-line file                 | 11.9 ms  | under 150 ms |
-| Single C file                                | 5.5 ms   | under 300 ms |
-| Project with 200 files                       | 0.55 s   | under 10 s   |
+| Live scan of an 80-line file                 | 14.4 ms  | under 150 ms |
+| Single C file                                | 6.1 ms   | under 300 ms |
+| Project with 200 files                       | 0.88 s   | under 10 s   |
 | One file with 5,000 lines and 1,000 findings | 0.69 s   | no target    |
 
 ## Real code: the Python standard library
 
-540 files with 278,201 lines were scanned in 14.2 seconds (slowest file: 1947 ms). This code is old and well reviewed, so a High report is most likely a false alarm. Codibis gave 9 of them:
+540 files with 278,201 lines were scanned in 16.0 seconds (slowest file: 2605 ms). This code is old and well reviewed, so a High report is most likely a false alarm. Codibis gave 9 of them:
 
 * _pyrepl/pager.py, line 142: PY-CMDI-001
 * _pyrepl/pager.py, line 175: PY-CMDI-001

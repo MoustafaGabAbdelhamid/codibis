@@ -19,6 +19,16 @@ sinks:
     kw: [name, file, filename]
   - call: [pandas.read_csv, pandas.read_json, pandas.read_excel]
     arg: 0
+  # The names inside an archive decide where these write
+  - call: ["tarfile.open().extractall", "tarfile.open().extract", shutil.unpack_archive]
+    check: unpack
+    confidence: Medium
+    reason: 'Python 3.14 refuses names such as "../file" by itself. Older versions follow them.'
+    autofix: false
+    note: 'Add filter="data", which refuses every name that leads outside the folder.'
+  - call: "*.download_file"      # boto3: download_file(bucket, key, file name)
+    arg: 2
+    kw: [Filename]
   - call: [os.remove, os.unlink, os.rmdir, os.listdir, os.scandir, shutil.rmtree]
     arg: 0
     kw: [path]
@@ -30,6 +40,9 @@ sinks:
     kw: [dst]
   - call: ["*.read_text", "*.read_bytes", "*.write_text", "*.write_bytes", "*.open", "*.unlink", "*.rmdir"]
     on_receiver: true
+  - call: [os.rename, os.replace]
+    arg: 1
+    kw: [dst]
   - call: "*.save"
     arg: 0
     kw: [dst]

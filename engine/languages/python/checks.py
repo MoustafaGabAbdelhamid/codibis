@@ -12,6 +12,8 @@ from ...flow import PARAM, SOURCE, Hit, Step
 from ...models import ArgCondition, Confidence, Rule, Sink
 from ...secrets_check import judge_secret
 from ...source import SourceFile
+from . import knowledge as known
+from .calls import FunctionInfo, Instance
 from .values import Env, Value
 
 if TYPE_CHECKING:
@@ -44,7 +46,11 @@ def _holds(test: ArgCondition, call: "Call") -> bool | None:
         if not value.is_const:
             return None
         return bool(value.const) == test.equals if isinstance(test.equals, bool) else value.const == test.equals
+    if value.refs == (known.DEFAULT_PARSER,):
+        return False
     candidates = [*value.refs]
+    if isinstance(value.link, Instance):
+        candidates.append(value.link.info.name)
     if isinstance(value.const, str):
         candidates.append(value.const)
     if any(fnmatchcase(name, wanted) for name in candidates for wanted in test.names):
@@ -78,10 +84,15 @@ def judge_call(flow: "FlowAnalyzer", rule: Rule, sink: Sink, call: "Call", uncer
         if node is None or value is None or value.is_const or value.kind == "own data":
             return
         taint = next((t for t in value.taints if t.kind == SOURCE), None) or next(iter(value.taints), None)
-        if sink.sources_only and (taint is None or taint.kind != SOURCE or taint.local and rule.origins.local == "never"):
+        outside = taint is not None and taint.kind == SOURCE and not (taint.local and rule.origins.local == "never")
+        guess = sink.from_param is not None and taint is not None and taint.kind == PARAM
+        if sink.sources_only and not outside and (uncertain or not guess):
             return
         phrase = taint.phrase if taint else "a fixed file or value"
-        if sink.confidence is not None:
+        if sink.sources_only and guess and sink.from_param is not None:
+            confidence = sink.from_param
+            reason = sink.reason or "It depends on who calls this function."
+        elif sink.confidence is not None:
             confidence = sink.confidence
             reason = sink.reason or f"{shown} is unsafe whatever data it gets, and a safe version exists."
         elif taint is not None and taint.kind == SOURCE:
@@ -111,8 +122,38 @@ def judge_call(flow: "FlowAnalyzer", rule: Rule, sink: Sink, call: "Call", uncer
         confidence, reason = Confidence.MEDIUM, "One argument of the call is not constant, so the call may be safe."
     flow._report(rule, sink, call.node, node, value, taint, confidence, reason, shown)
     flow.hits[-1].source_phrase = phrase or flow.hits[-1].source_phrase
-    if taint is not None and taint.kind == PARAM and sink.confidence is None:
+    if taint is not None and taint.kind == PARAM and (sink.confidence is None or sink.sources_only):
         flow.hits[-1].extra["params"] = [t.origin for t in value.taints if t.kind == PARAM]
+
+
+# --------------------------------------------------------------------------
+# Unpacking an archive
+# --------------------------------------------------------------------------
+
+
+_NAME_CHECK = re.compile(r"commonpath|commonprefix|startswith|relative_to|isabs|realpath|data_filter|tar_filter|\.\.[/'\"]", re.IGNORECASE)
+
+
+def judge_unpacking(flow: "FlowAnalyzer", rule: Rule, sink: Sink, call: "Call") -> None:
+    """``tar.extractall(folder)`` writes wherever the names inside the archive say."""
+    options = call.kwargs
+    if None in options or "members" in options or len(call.args) > 1 and call.name.endswith("extractall"):
+        return  # only a selection is unpacked, or the options are not known
+    if call.name == "shutil.unpack_archive" and (kind := call.argument(2, ["format"])[1]) is not None:
+        if kind.const == "zip":
+            return  # names in zip files are cleaned by Python itself
+    chosen = options.get("filter")
+    if chosen is not None and chosen.const != "fully_trusted":
+        own = chosen.link.node if isinstance(chosen.link, FunctionInfo) else None
+        if own is None or _NAME_CHECK.search(flow.source.segment(own)):
+            return  # "data", "tar", or a filter that looks at the names
+    function = flow.scope.function
+    if function is not None and _NAME_CHECK.search(flow.source.segment(function)):
+        return  # the program looks at the names itself
+    shown = flow._shown(call)
+    confidence = sink.confidence or Confidence.MEDIUM
+    flow._report(rule, sink, call.node, None, Value(), None, confidence, sink.reason, shown)
+    flow.hits[-1].extra["message"] = f"The call {shown} writes files where the names inside the archive say, which can be outside the intended folder."
 
 
 # --------------------------------------------------------------------------
