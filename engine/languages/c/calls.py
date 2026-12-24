@@ -141,7 +141,8 @@ class CCallFollower:
             keys[parameter.name] = key
             for known, inner in state.items():
                 if known.startswith((key + ".", key + "[")):
-                    entered[parameter.name + known[len(key) :]] = carry(inner)
+                    field = carry(inner)  # what a freed block contained counts as freed with it, and is reported once
+                    entered[parameter.name + known[len(key) :]] = field if value.freed is None else replace(field, freed=None)
         return entered, keys
 
     def _walk(self, function: Function, state: State, frame: Frame | None = None) -> Outcome | None:

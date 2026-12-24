@@ -104,10 +104,14 @@ def join(a: CValue, b: CValue) -> CValue:
 
 def merge(target: State, other: State) -> None:
     for key in [key for key, value in target.items() if value.assumed and key not in other]:
-        del target[key]  # the condition held on one of the two paths only
+        freed = target[key].freed
+        if freed is None:
+            del target[key]  # the condition held on one of the two paths only
+        else:
+            target[key] = replace(target[key], freed=replace(freed, maybe=True))
     for key, value in other.items():
         mine = target.get(key)
         if mine is not None:
             target[key] = join(mine, value)
-        elif not value.assumed:
+        elif not value.assumed or value.freed is not None:
             target[key] = value if value.freed is None else replace(value, freed=replace(value.freed, maybe=True))

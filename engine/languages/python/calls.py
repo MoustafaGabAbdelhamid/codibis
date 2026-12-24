@@ -322,7 +322,7 @@ class CallFollower:
                 return moved.step(place, "flows", there, f"arrives in {info.node.name}() as {name}")
 
             received = self._received[(name, place)]
-            received.update(taint.origin if taint.kind == PARAM else "outside" for taint in value.taints)
+            received.update(taint.origin if taint.kind == PARAM else ("cleared", taint.cleared) for taint in value.taints)
             if not value.taints and not _is_fixed(value):
                 received.add("outside")
             value = _with_step(_bare(value, passed=name), move)
@@ -511,8 +511,8 @@ class CallFollower:
 
     # -- after the whole file ----------------------------------------------
 
-    def _only_safe(self, functions: list[FunctionInfo], used_elsewhere: frozenset[str]) -> set[tuple[str, int]]:
-        """Parameters for which every call in the project passes something harmless."""
+    def _only_safe(self, functions: list[FunctionInfo], used_elsewhere: frozenset[str], rule: str) -> set[tuple[str, int]]:
+        """Parameters for which every call in the project passes something harmless for this rule."""
         closed: dict[tuple[str, int], str] = {}
         for info in functions:
             node, name = info.node, info.node.name
@@ -526,15 +526,23 @@ class CallFollower:
             for argument in arguments.posonlyargs + arguments.args + arguments.kwonlyargs:
                 closed[(argument.arg, argument.lineno)] = name
         safe = set(closed)
+
+        def harmful(origin: object) -> bool:
+            if not isinstance(origin, tuple):
+                return True  # "outside"
+            if origin[0] == "cleared":
+                return all(name != rule for name, _ in origin[1])
+            return origin[1:] not in safe
+
         while True:
-            wrong = {key for key in safe if any(o == "outside" or o[1:] not in safe for o in self._received.get(key, ()))}  # type: ignore[index]
+            wrong = {key for key in safe if any(harmful(origin) for origin in self._received.get(key, ()))}
             if not wrong:
                 return safe
             safe -= wrong
 
     def settle(self, hits: list[Hit], functions: list[FunctionInfo], used_elsewhere: frozenset[str]) -> list[Hit]:
         """Drop guesses about parameters when all calls are known, and double reports of one problem."""
-        safe = self._only_safe(functions, used_elsewhere) if any(hit.extra.get("params") for hit in hits) else set()
+        safe: dict[str, set[tuple[str, int]]] = {}
         passed = {
             (hit.rule.id, step.line)
             for hit in hits
@@ -546,7 +554,9 @@ class CallFollower:
         for hit in hits:
             if hit.confidence is not Confidence.HIGH and hit.extra.get("kind") != SOURCE:
                 params = hit.extra.get("params")
-                if params and all(origin[1:] in safe for origin in params):  # type: ignore[attr-defined]
+                if params and hit.rule.id not in safe:
+                    safe[hit.rule.id] = self._only_safe(functions, used_elsewhere, hit.rule.id)
+                if params and all(origin[1:] in safe[hit.rule.id] for origin in params):  # type: ignore[attr-defined]
                     continue
                 if (hit.rule.id, hit.steps[-1].line) in passed | self._relocated:
                     continue

@@ -1650,3 +1650,32 @@
         }
         free(list);
     }
+- name: uaf parameter field one path
+  expect:
+  - C-UAF-001:Medium
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    struct packet { char *data; size_t length; };
+    void retry(struct packet *p, int error) {
+        if (error) {
+            free(p->data);
+        }
+        memset(p->data, 0, p->length);
+    }
+- name: dfree whole object is one report
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdlib.h>
+    struct config { char *path; };
+    static void drop(struct config *c) {
+        free(c->path);
+        free(c);
+    }
+    int main(void) {
+        struct config *c = calloc(1, sizeof *c);
+        drop(c);
+        drop(c);
+        return 0;
+    }

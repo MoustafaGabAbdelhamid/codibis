@@ -14,6 +14,15 @@ sinks:
       - {kw: resolve_entities, equals: true}
     unless:
       - {kw: resolve_entities, names: [internal]}
+  - call: [lxml.etree.XMLParser, lxml.etree.ETCompatXMLParser]
+    confidence: Medium
+    reason: "load_dtd=True makes lxml open the file that the document names as its DTD. What it does with it depends on the version."
+    when:
+      - {kw: load_dtd, equals: true}
+    unless:
+      - {kw: resolve_entities, equals: true}
+    autofix: false
+    note: Leave load_dtd out, unless all documents come from your own program.
   # The parsers of the standard library stay safe until this feature is switched on
   - call: ["*.setFeature"]
     confidence: High

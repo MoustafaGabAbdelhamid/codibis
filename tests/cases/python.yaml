@@ -1881,3 +1881,24 @@
     def view():
         walk(request.args['p'], 3)
         return {}
+- name: xxe load dtd
+  expect:
+  - PY-XXE-001:Medium
+  code: |
+    from lxml import etree
+    parser = etree.XMLParser(load_dtd=True)
+- name: cross function column list ok
+  expect: []
+  code: |
+    import sqlite3
+    from flask import Flask, request
+    app = Flask(__name__)
+    def column(name):
+        if name in ("name", "city"):
+            return name
+        return "name"
+    def rows(db, order):
+        return db.execute(f"SELECT id FROM t ORDER BY {order}").fetchone()
+    @app.route("/")
+    def view():
+        return {"rows": rows(sqlite3.connect("a.db"), column(request.args["o"]))}
