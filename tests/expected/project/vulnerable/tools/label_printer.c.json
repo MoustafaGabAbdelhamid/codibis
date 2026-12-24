@@ -3,27 +3,42 @@
   "findings": [
     {
       "rule_id": "ALL-SECRET-001",
-      "line": 9,
+      "line": 14,
       "confidence": "High"
     },
     {
       "rule_id": "C-BOF-001",
-      "line": 13,
+      "line": 18,
       "confidence": "High"
     },
     {
       "rule_id": "C-BOF-001",
-      "line": 20,
+      "line": 25,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-VALID-001",
+      "line": 36,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 39,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 43,
       "confidence": "High"
     },
     {
       "rule_id": "C-FMT-001",
-      "line": 32,
+      "line": 60,
       "confidence": "High"
     },
     {
       "rule_id": "C-CMDI-001",
-      "line": 34,
+      "line": 63,
       "confidence": "High"
     }
   ]

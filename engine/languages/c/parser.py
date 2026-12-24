@@ -234,7 +234,9 @@ class CParser:
                     index += 1
                 return Stmt("label"), index + 1
             if index + 1 < high and self.tokens[index + 1].text == ":" and text not in KEYWORDS:
-                return None, index + 2
+                return Stmt("target", (index, index + 1)), index + 2
+            if text == "goto" and index + 1 < high:
+                return Stmt("goto", (index + 1, index + 2)), self._end(index, high) + 1
             if text in {"break", "continue", "goto"}:
                 return Stmt("jump", (index, index + 1)), self._end(index, high) + 1
             if text == "return":

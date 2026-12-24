@@ -5,8 +5,10 @@ import os
 import pickle
 import sqlite3
 
+import requests
 import yaml
-from flask import Flask, request, send_file
+from flask import Flask, redirect, request, send_file
+from lxml import etree
 
 from accounts import find_account
 
@@ -74,6 +76,27 @@ def product():
 def login():
     account = find_account(database(), request.form["email"], request.form["password"])
     return {"welcome": account is not None}
+
+
+def ask_carrier(address):
+    return requests.get(address, timeout=5).json()
+
+
+@app.route("/delivery")
+def delivery():
+    return {"delivery": ask_carrier(request.args["carrier"])}
+
+
+@app.route("/logout")
+def logout():
+    return redirect(request.args.get("next", "/"))
+
+
+@app.route("/orders", methods=["POST"])
+def orders():
+    parser = etree.XMLParser(resolve_entities=True)
+    document = etree.fromstring(request.data, parser)
+    return {"orders": len(document)}
 
 
 if __name__ == "__main__":

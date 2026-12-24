@@ -1,0 +1,20 @@
+{
+  "sample": "c/c-uaf/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "C-UAF-001",
+      "line": 34,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 37,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 42,
+      "confidence": "High"
+    }
+  ]
+}

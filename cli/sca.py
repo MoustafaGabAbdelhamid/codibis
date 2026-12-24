@@ -27,7 +27,7 @@ from engine.collect import collect, is_link
 from engine.decode import decode, is_plain_utf8
 from engine.models import Finding
 from engine.version import TOOL_NAME, VERSION
-from report import compare, render, render_comparison
+from report import compare, only_new, render, render_comparison
 
 from .terminal import Terminal, clean, clean_text
 
@@ -57,6 +57,12 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=[severity.value.lower() for severity in Severity],
         metavar="SEVERITY",
         help="exit with code 1 if a finding is at least this severe: critical, high, medium or low",
+    )
+    scan.add_argument(
+        "--baseline",
+        type=Path,
+        metavar="FILE",
+        help="JSON report of an earlier scan: show and count only the problems that are new since then",
     )
     scan.add_argument("--brief", action="store_true", help="one line per finding")
     scan.add_argument(
@@ -99,8 +105,11 @@ def _scan(options: argparse.Namespace) -> int:
     path: Path = options.path
     if not path.exists():
         raise CommandError(f"{path} does not exist.")
+    baseline = _load(options.baseline) if options.baseline else None
     files = list(collect(path, MAX_FILE_BYTES))
     result = analyze(files, options.lang, project=path.resolve().name)
+    if baseline is not None:
+        result = only_new(baseline, result)
     if options.format == "text":
         terminal = Terminal(colour=False if options.no_color or options.output else None)
         if options.output:
@@ -286,8 +295,11 @@ def _print_result(terminal: Terminal, result: ScanResult, brief: bool) -> None:
         terminal.line(terminal.paint(f"Note: {_count(skipped, 'file')} skipped, because only Python and C are supported.", "dim"))
     if result.summary.suppressed:
         terminal.line(terminal.paint(f"Note: {_count(result.summary.suppressed, 'finding')} suppressed with sca-ignore.", "dim"))
+    if result.known:
+        known = _count(result.known, "known problem")
+        terminal.line(terminal.paint(f"Note: {known} left out, because the baseline report already lists them.", "dim"))
     if not findings:
-        terminal.line(terminal.paint("No vulnerabilities found.", "good"))
+        terminal.line(terminal.paint("No new vulnerabilities." if result.known else "No vulnerabilities found.", "good"))
     summary = result.summary
     counts = "  ".join(
         terminal.paint(f"{getattr(summary, severity.value)} {severity.value}", severity.value)

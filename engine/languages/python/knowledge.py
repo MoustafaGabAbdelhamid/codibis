@@ -62,6 +62,12 @@ HARMLESS = frozenset(
     re.compile Exception ValueError TypeError KeyError RuntimeError PermissionError
     """.split()
 )
+# Objects that keep the name of their class, so that client.get(url) is known to be a web request.
+OBJECTS = frozenset(
+    [f"requests.{name}" for name in ("Session", "session", "sessions.Session")]
+    + ["httpx.Client", "httpx.AsyncClient", "aiohttp.ClientSession"]
+    + [f"lxml.etree.{name}" for name in ("XMLParser", "ETCompatXMLParser", "HTMLParser")]
+)
 HARMLESS_MODULES = frozenset(
     "time datetime math uuid secrets random hashlib hmac tempfile logging platform statistics string "
     "calendar decimal fractions threading operator enum dataclasses typing abc".split()

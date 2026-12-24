@@ -7,14 +7,18 @@ import json
 import os
 import sqlite3
 import subprocess
+from urllib.parse import urlparse
 
+import requests
 import yaml
-from flask import Flask, abort, request, send_file
+from flask import Flask, abort, redirect, request, send_file
+from lxml import etree
 
 from accounts import find_account
 
 app = Flask(__name__)
 INVOICES = "/srv/shop/invoices"
+CARRIERS = {"post.example.com", "bike.example.com"}
 PRODUCTS = ["pen", "book", "lamp", "chair"]
 
 
@@ -88,6 +92,32 @@ def product():
 def login():
     account = find_account(database(), request.form["email"], request.form["password"])
     return {"welcome": account is not None}
+
+
+def ask_carrier(address):
+    if urlparse(address).hostname not in CARRIERS:
+        raise ValueError("this carrier is not known")
+    return requests.get(address, timeout=5, allow_redirects=False).json()
+
+
+@app.route("/delivery")
+def delivery():
+    return {"delivery": ask_carrier(request.args["carrier"])}
+
+
+@app.route("/logout")
+def logout():
+    target = request.args.get("next", "/")
+    if not target.startswith("/") or target.startswith("//"):
+        target = "/"
+    return redirect(target)
+
+
+@app.route("/orders", methods=["POST"])
+def orders():
+    parser = etree.XMLParser(resolve_entities=False)
+    document = etree.fromstring(request.data, parser)
+    return {"orders": len(document)}
 
 
 if __name__ == "__main__":

@@ -49,6 +49,8 @@ class Value:
     items: tuple["Value", ...] | None = None
     mapping: tuple[tuple[object, "Value"], ...] | None = None
     origin: ast.expr | None = None
+    link: object = None  # the function, class or object of this file that the value stands for
+    passed: str = ""  # parameter through which a finished text came in from the caller
 
     @property
     def is_const(self) -> bool:
@@ -86,6 +88,8 @@ def join_values(first: Value, second: Value) -> Value:
         kind=first.kind if first.kind == second.kind else "",
         refs=first.refs if first.refs == second.refs else (),
         origin=first.origin if first.origin is second.origin else None,
+        link=first.link if first.link is second.link else None,
+        passed=first.passed if first.passed == second.passed else "",
     )
 
 

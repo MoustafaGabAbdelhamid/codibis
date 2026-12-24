@@ -4,7 +4,7 @@
     {
       "rule_id": "C-CMDI-001",
       "line": 9,
-      "confidence": "Medium"
+      "confidence": "High"
     },
     {
       "rule_id": "C-CMDI-001",

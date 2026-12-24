@@ -174,6 +174,7 @@ class ScanResult(BaseModel):
     summary: Summary = Field(default_factory=Summary)
     score: int = 100
     grade: Literal["A", "B", "C", "D", "F"] = "A"
+    known: int = Field(default=0, description="Findings left out, because an earlier report already lists them")
     errors: list[FileIssue] = Field(default_factory=list)
     rules_run: list[str] = Field(default_factory=list)
     duration_ms: float = 0.0
@@ -201,12 +202,14 @@ STRATEGIES = {
     "strong_hash",
     "set_argument",
     "secure_random",
+    "check_range",
+    "null_after_free",
 }
 
 NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 CweId = Annotated[str, StringConstraints(pattern=r"^CWE-\d+$")]
 Policy = Literal["any", "built", "never"]
-Guard = Literal["allow_list", "charset", "contained_path", "range_check"]
+Guard = Literal["allow_list", "charset", "contained_path", "range_check", "web_host"]
 
 
 class _Strict(BaseModel):
@@ -254,14 +257,17 @@ class Sink(_Strict):
     ``call`` holds dotted names; ``*.execute`` matches any receiver.
     ``except_call`` names functions that match but are something else.
     ``syntax`` matches a language construct instead of a call: HTML returned
-    from a web handler, a list index, or a sequence repeated with ``*``.
+    from a web handler, a list index, or a sequence repeated with ``*``. In C it is
+    a use of freed memory, or a number that decides about memory.
+    ``address`` means that only the start of the value matters: in
+    ``"https://api.example/" + name`` the visitor cannot choose the server.
     ``evidence`` is looked for in the surrounding code or text; ``not_evidence``
     shows that the call has a harmless purpose.
     """
 
     call: list[str] = Field(default_factory=list)
     except_call: list[str] = Field(default_factory=list)
-    syntax: Literal["return_html", "index", "repeat"] | None = None
+    syntax: Literal["return_html", "index", "repeat", "freed_memory", "memory_number"] | None = None
     language: Language | None = None
     arg: int | None = None
     kw: list[str] = Field(default_factory=list)
@@ -276,14 +282,16 @@ class Sink(_Strict):
     receiver_required: bool = False
     sources_only: bool = False
     numeric: bool = False
+    address: bool = False
     ignore_sanitizers: list[str] = Field(default_factory=list)
     cwe: CweId | None = None
     confidence: Confidence | None = None
+    reason: str = ""  # why the confidence is not higher
     strategy: str | None = None
     autofix: bool = True
     note: str = ""
     # C checks
-    check: Literal["always", "copy", "append", "format_copy", "scanf_width", "size", "literal"] | None = None
+    check: Literal["always", "copy", "append", "format_copy", "scanf_width", "size", "literal", "free", "amount"] | None = None
     dst: int | None = None
     src: int | None = None
     size: int | None = None

@@ -115,10 +115,10 @@ class TestSarif:
 class TestComparison:
     def test_everything_fixed(self, before, after):
         result = compare(before, after)
-        assert (len(result.fixed), len(result.remaining), len(result.new)) == (19, 0, 0)
+        assert (len(result.fixed), len(result.remaining), len(result.new)) == (25, 0, 0)
         assert result.score_change == 100
         text = visible(render_comparison(result))
-        assert "19 fixed" in text and "+100 points" in text
+        assert "25 fixed" in text and "+100 points" in text
 
     def test_moved_lines_are_still_the_same_finding(self):
         code = "import os\ndef f(x):\n    os.system('ls ' + x)\n"

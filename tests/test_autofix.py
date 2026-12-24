@@ -27,6 +27,8 @@ STRATEGY_CASES = {
     "env_secret": (Language.PYTHON, 'PASSWORD = "S3cr3t!"\n', 'PASSWORD = os.environ["PASSWORD"]'),
     "set_argument": (Language.PYTHON, "import requests\nrequests.get('https://a', verify=False)\n", "verify=True"),
     "secure_random": (Language.PYTHON, "import random\ntoken = random.choice('abc')\n", "secrets.choice('abc')"),
+    "check_range": (Language.PYTHON, FLASK + "    n = int(request.args['n'])\n    return {'n': [0 for _ in range(n)]}\n", "range(min(n, 1000))"),
+    "null_after_free": (Language.C, "#include <stdlib.h>\nint main(void) {\n    char *p = malloc(8);\n    free(p);\n    free(p);\n}\n", "free(p); p = NULL;"),
     "bounded_copy": (Language.C, "#include <stdio.h>\nint main(int argc, char **argv) {\n    char b[8];\n    strcpy(b, argv[1]);\n}\n", 'snprintf(b, sizeof b, "%s", argv[1]);'),
     "replace_gets": (Language.C, "#include <stdio.h>\nint main(void) {\n    char b[8];\n    gets(b);\n}\n", "if (fgets(b, sizeof b, stdin) != NULL)\n        b[strcspn(b, \"\\n\")] = '\\0';"),
     "literal_format": (Language.C, "#include <stdio.h>\nint main(int argc, char **argv) {\n    printf(argv[1]);\n}\n", 'printf("%s", argv[1]);'),

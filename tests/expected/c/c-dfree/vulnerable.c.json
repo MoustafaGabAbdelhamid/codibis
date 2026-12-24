@@ -1,0 +1,20 @@
+{
+  "sample": "c/c-dfree/vulnerable.c",
+  "findings": [
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 24,
+      "confidence": "Medium"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 36,
+      "confidence": "High"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 38,
+      "confidence": "High"
+    }
+  ]
+}
