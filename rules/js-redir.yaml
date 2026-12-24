@@ -1,0 +1,57 @@
+id: JS-REDIR-001
+name: Open Redirect
+language: javascript
+cwe: CWE-601
+owasp: "A01:2025 Broken Access Control"
+severity: Medium
+severity_reason: The victim has to click a link, and the attack continues on another site.
+kind: taint
+message: "{source} chooses the address that {sink} sends the visitor to."
+sinks:
+  - call: [res.redirect, res.location, ctx.redirect, reply.redirect]
+    arg: -1                       # res.redirect(302, address)
+    address: true
+  - call: [res.setHeader, res.header, res.set]
+    arg: 1
+    when:
+      - {arg: 0, names: [Location, location]}
+    address: true
+  - call: res.writeHead
+    arg: -1
+    kw: [Location, location]
+    address: true
+  - call: [location.assign, location.replace]
+    arg: 0
+    address: true
+  - assign: [location, location.href]
+    address: true
+sanitizers:
+  - call: [encodeURIComponent, Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
+  - guard: allow_list
+  - guard: charset
+    danger: "/:\\"
+  - guard: web_host               # startsWith("/") and not startsWith("//"), or a check of the host
+origins:
+  local: never
+  param: never
+  other: never
+  asked: built                    # req.url.slice(0, -1)
+  # A link cannot set these, and the address of the page itself is where the visitor already is.
+  ignore: [req.headers, "req.get()", "req.header()", ctx.headers, "ctx.get()", ctx.request.headers, req.cookies, req.signedCookies,
+           "getHeader()", "getRequestHeader()", location.href, document.URL, document.documentURI, document.referrer]
+explanation: >
+  The page sends the visitor to an address that is part of the link. The link starts with
+  the name of a site the visitor trusts, and ends on a site the attacker owns.
+exploit: >
+  A link such as https://shop.example/login?next=https://shop-example.net/login asks for the
+  password on the real site, and then shows a copy of the page that asks for it again.
+impact: An attacker can use the good name of the site to steal passwords or spread malware.
+fix: Send visitors only to pages of your own site. Refuse an address that names a host, including one that starts with //.
+example_vulnerable: |
+  res.redirect(req.query.next);
+example_fixed: |
+  const PAGES = ["/", "/orders", "/profile"];
+  res.redirect(PAGES.includes(req.query.next) ? req.query.next : "/");
+references:
+  - https://cwe.mitre.org/data/definitions/601.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html

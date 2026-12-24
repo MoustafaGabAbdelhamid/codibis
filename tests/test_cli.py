@@ -71,7 +71,7 @@ def test_language_option(capsys):
 def test_rules(capsys):
     assert main(["rules"]) == 0
     out = capsys.readouterr().out
-    assert out.count("CWE-") == 26
+    assert out.count("CWE-") == 28
 
 
 def test_compare(tmp_path, capsys):

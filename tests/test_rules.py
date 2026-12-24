@@ -33,9 +33,9 @@ def test_every_sample_has_a_golden_file():
     assert samples == {item["sample"] for item in GOLDEN}
 
 
-def test_there_are_twenty_three_rules_of_sixteen_types_and_three_notes():
+def test_there_are_twenty_five_rules_of_sixteen_types_and_three_notes():
     main = [rule for rule in RULES if not rule.hardening]
-    assert len(main) == 23
+    assert len(main) == 25
     assert len({rule.name for rule in main}) == 16
     assert len(RULES) - len(main) == 3
 
@@ -140,7 +140,7 @@ def test_javascript_functions_mean_nothing_in_the_other_languages():
     for name in ("db.escape", "encodeURIComponent", "parseInt"):
         assert rules.sanitized_by_call(name, javascript=True)
         assert not any(rule.startswith("JS-") for rule in rules.sanitized_by_call(name))
-    for guard in ("allow_list", "charset", "contained_path"):
+    for guard in ("allow_list", "charset", "contained_path", "web_host"):
         assert {rule.split("-")[0] for rule in rules.guarded(guard, javascript=True)} == {"JS"}
         assert "JS" not in {rule.split("-")[0] for rule in rules.guarded(guard)}
 

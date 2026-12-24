@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import re
+import string
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ..python.guards import DIGITS, LETTERS, pattern_characters
+from ...flow import PARAM, SOURCE
+from ..python.guards import DIGITS, LETTERS, _character_class, kept_characters, pattern_characters
 from ..python.html_context import ADDRESS
 from ..python.values import Env, Value
-from .names import CHECKER, LOCAL, SAME_TEXT
+from ..python.web_address import is_fixed_start
+from .names import CHECKER, LOCAL, NO_DOUBLE_SLASH, SAME_TEXT
 from .parser import Node, literal, unwrap
 
 if TYPE_CHECKING:
+    from ...flow import Taint
+    from ...models import Guard
     from .taint import JavaScriptFlow
 
 _HEX_AND_DASH = frozenset("0123456789abcdefABCDEF-")
@@ -27,7 +32,15 @@ _LIBRARY_CHECKS = {
     "validator.isAlphanumeric": LETTERS | DIGITS,
     "validator.isUUID": _HEX_AND_DASH,
     "uuid.validate": _HEX_AND_DASH,
+    "validator.isIP": LETTERS | DIGITS | frozenset(".:%-"),
+    "net.isIP": LETTERS | DIGITS | frozenset(".:%-"),
+    "net.isIPv4": DIGITS | frozenset("."),
+    "net.isIPv6": LETTERS | DIGITS | frozenset(".:%-"),
+    "semver.valid": LETTERS | DIGITS | frozenset(".+-="),
 }
+# /^\/[^\/]/, /^\/(?!\/)/ and /^https:\/\/shop\.example\// leave no choice of the server.
+_OWN_SITE = re.compile(r"\^\(?(\\?/(\(\?!\(?(\\?/|\[)|\[\^[^\]]*/|\w)|https?\??:\\?/\\?/[\w-]+(\\?\.[\w-]+)*(:\d+)?\\?/)")
+_CHARACTERS = frozenset(string.printable)
 _NOT_A_NUMBER = {"isNaN", "Number.isNaN"}
 _EQUAL, _DIFFERENT = {"===", "=="}, {"!==", "!="}
 
@@ -109,6 +122,8 @@ def refine(flow: "JavaScriptFlow", test: Node | None, truth: bool, env: Env) -> 
             _compare(flow, test.op, left, right, truth, env)
     elif test.kind == "call_expression":
         _call(flow, test, truth, env)
+    elif not truth and flow.key_of(test) is not None:  # an empty text attacks nobody
+        clear(flow, test, env, (*flow.rules.javascript_rules, ADDRESS), "check for an empty value")
     elif test.kind == "subscript_expression" and truth:
         table, key = test.get("object"), test.get("index")
         if table is not None and key is not None:
@@ -144,10 +159,21 @@ def _change(flow: "JavaScriptFlow", node: Node, env: Env, change) -> None:
     if value is None or not value.taints:
         return
     changed = value.with_taints(change(taint) for taint in value.taints)
+    for name, other in list(env.vars.items()):  # zipped = file + ".gz" was made from it
+        if len(other.parts) > 1 and name != key and _made_from(flow, other, key, value):
+            env.vars[name] = other.with_taints(change(taint) for taint in other.taints)
     if "." in key or "[" in key:
         env.set(key, changed)
     else:
         env.update(key, changed)
+
+
+def _made_from(flow: "JavaScriptFlow", value: Value, key: str, checked: Value) -> bool:
+    """True when ``value`` is the checked variable, as it is now, with fixed text around it."""
+    changing = [part for part in value.parts if part.text is None]
+    if len(changing) != 1 or changing[0].node is None or flow.key_of(changing[0].node) != key:  # type: ignore[arg-type]
+        return False
+    return all(any(t.steps[: len(c.steps)] == c.steps for c in checked.taints) for t in value.taints)
 
 
 def clear(flow: "JavaScriptFlow", node: Node, env: Env, rules: Iterable[str], by: str) -> None:
@@ -156,9 +182,32 @@ def clear(flow: "JavaScriptFlow", node: Node, env: Env, rules: Iterable[str], by
         _change(flow, node, env, lambda taint: taint.clear(ids, by))
 
 
+def _part_checked(flow: "JavaScriptFlow", node: Node, part: str, guard: Guard, env: Env) -> bool:
+    """``if (!HOSTS.includes(new URL(link).hostname)) return;`` is a check of ``link`` itself."""
+    origins = {taint.origin for taint in flow.ev(node, env).taints if taint.part == part}
+    rules = flow.rules.guarded(guard, javascript=True)
+    scope: Env | None = env
+    seen: set[str] = set()
+    while scope is not None and origins:
+        for key, value in list(scope.vars.items()):
+            if key not in seen and any(taint.origin in origins for taint in value.taints):
+                env.vars[key] = value.with_taints(t.clear(rules, "check") if t.origin in origins else t for t in value.taints)
+            seen.add(key)
+        scope = scope.outer
+    return bool(origins)
+
+
+def _settled(value: Value) -> bool:
+    """False for something the visitor chooses. A folder or list given as a parameter was chosen by the program."""
+    return all(taint.kind == PARAM or taint.kind == SOURCE and taint.local for taint in value.taints)
+
+
 def _member_of(flow: "JavaScriptFlow", node: Node, table: Node, env: Env) -> None:
     """``ALLOWED.includes(name)``: a list that the visitor controls proves nothing."""
-    if not flow.ev(table, env).taints:
+    asked, listed = flow.ev(node, env), flow.ev(table, env)
+    if not _settled(listed) or {taint.origin for taint in listed.taints} & {taint.origin for taint in asked.taints}:
+        return
+    if not _part_checked(flow, node, "host", "web_host", env):
         clear(flow, node, env, flow.rules.guarded("allow_list", javascript=True), "allow list")
 
 
@@ -170,6 +219,12 @@ def _compare(flow: "JavaScriptFlow", op: str, left: Node, right: Node, truth: bo
         return
     number = flow.text(right).replace(" ", "")
     index_call = left.kind == "call_expression" and flow.method_name(left) == "indexOf"
+    if index_call and number == "0" and op in _EQUAL | _DIFFERENT:  # file.indexOf(folder) === 0
+        function, arguments = left.get("function"), left.get("arguments")
+        base = unwrap(function).get("object") if function is not None else None
+        if base is not None and arguments is not None and arguments.children and (op in _EQUAL) == truth:
+            _starts_with(flow, base, arguments.children[0], True, env)
+        return
     if index_call:
         found = (op in _DIFFERENT or op == ">") and number == "-1" or op == ">=" and number == "0"
         missing = op in _EQUAL and number == "-1" or op == "<" and number == "0"
@@ -178,12 +233,22 @@ def _compare(flow: "JavaScriptFlow", op: str, left: Node, right: Node, truth: bo
         return
     if not (op in _EQUAL and truth or op in _DIFFERENT and not truth):
         return
+    if left.kind == "call_expression" and flow.method_name(left) in {"slice", "substr", "substring"}:
+        function, arguments = left.get("function"), left.get("arguments")
+        base = unwrap(function).get("object") if function is not None else None
+        if base is not None and arguments is not None and len(arguments.children) == 2 and flow.text(arguments.children[0]) == "0":
+            _starts_with(flow, base, right, True, env)  # file.slice(0, folder.length) === folder
+            return
     for checked, other in ((left, right), (right, left)):
         if checked.kind == "unary_expression" and checked.op == "typeof" and checked.children:
             if literal(other, flow.source) in {"number", "boolean", "bigint"}:
                 clear(flow, checked.children[0], env, harmless_for(flow, DIGITS), "type check")
             return
-        if flow.ev(other, env).is_const:
+        known, asked = flow.ev(other, env), flow.ev(checked, env)
+        if {t.origin for t in asked.taints if t.part == "host"} - {t.origin for t in known.taints}:
+            _part_checked(flow, checked, "host", "web_host", env)  # also a comparison with the own server name
+            return
+        if known.is_const:
             clear(flow, checked, env, flow.rules.guarded("allow_list", javascript=True), "comparison with a fixed value")
             return
 
@@ -197,6 +262,8 @@ def _call(flow: "JavaScriptFlow", node: Node, truth: bool, env: Env, as_test: st
     method = as_test or flow.method_name(node)
     receiver = function.get("object")
     first = arguments.children[0]
+    if not as_test and flow.calls.check(node, function, truth, env):
+        return
     if name in _NOT_A_NUMBER:
         if not truth:
             clear(flow, first, env, harmless_for(flow, DIGITS), "number check")
@@ -213,6 +280,9 @@ def _call(flow: "JavaScriptFlow", node: Node, truth: bool, env: Env, as_test: st
     if receiver is not None and method == "match":
         _pattern(flow, flow.ev(first, env), receiver, truth, env)
         return
+    if receiver is not None and method == "startsWith":
+        _starts_with(flow, receiver, first, truth, env)
+        return
     if not truth:
         return
     if name in _LIBRARY_CHECKS:
@@ -221,24 +291,49 @@ def _call(flow: "JavaScriptFlow", node: Node, truth: bool, env: Env, as_test: st
         _member_of(flow, first, receiver, env)
     elif name in {"Object.hasOwn", "Object.prototype.hasOwnProperty.call"} and len(arguments.children) == 2:
         _member_of(flow, arguments.children[1], first, env)
-    elif receiver is not None and method == "startsWith":
-        _starts_with(flow, receiver, first, env)
+    elif receiver is not None and method == "endsWith" and str(flow.ev(first, env).const).startswith("."):
+        _part_checked(flow, receiver, "host", "web_host", env)
     elif CHECKER.search(name.rsplit(".", 1)[-1]):
         shown = f"{name.removeprefix(LOCAL)}()"
         for argument in arguments.children:
             _change(flow, argument, env, lambda taint: replace(taint, checked_by=shown))
 
 
-def _starts_with(flow: "JavaScriptFlow", subject: Node, prefix: Node, env: Env) -> None:
+def _starts_with(flow: "JavaScriptFlow", subject: Node, prefix: Node, truth: bool, env: Env) -> None:
     start = flow.ev(prefix, env)
-    if start.taints:
+    if not _settled(start):
         return
     text = start.const if isinstance(start.const, str) else None
+    hosts = flow.rules.guarded("web_host", javascript=True)
+    seen = "^/" if truth and text == "/" else "^//" if not truth and text in {"//", "/\\"} else ""
+    if seen:  # url.startsWith("/") && !url.startsWith("//") allows only pages of the same site
+
+        def note(taint: Taint) -> Taint:
+            taint = replace(taint, without=taint.without | {seen})
+            return taint.clear(hosts, "startsWith()") if {"^/", "^//"} <= taint.without else taint
+
+        _change(flow, subject, env, note)
+    if not truth:
+        if text in {"..", "../"}:
+            _part_checked(flow, subject, "relative", "contained_path", env)
+        return
+    if text is not None and "/" in text[1:] and is_fixed_start(text):
+        clear(flow, subject, env, hosts, "startsWith()")
     if text is not None and text.lower().startswith(("http://", "https://", "/", "#", "?")):
         clear(flow, subject, env, [ADDRESS], "check of the address")
     if text is None or len(text) > 1:
         contained = flow.rules.guarded("contained_path", javascript=True)
         _change(flow, subject, env, lambda taint: taint.clear(contained, "folder check") if taint.normalized else taint)
+
+
+def _left_over(regex: Regex) -> frozenset[str] | None:
+    """The characters of a text in which ``/[^a-z]/`` or ``/[;|&]/`` finds nothing."""
+    kept = kept_characters(regex.pattern, "")
+    if kept is not None:
+        return kept | {char.swapcase() for char in kept} if "i" in regex.flags else kept
+    body = regex.pattern.rstrip("+")
+    found = _character_class(body, 0) if body.startswith("[") and not body.startswith("[^") else None
+    return _CHARACTERS - found[0] if found is not None and found[1] == len(body) else None
 
 
 def _pattern(flow: "JavaScriptFlow", pattern: Value, subject: Node, truth: bool, env: Env) -> None:
@@ -249,5 +344,13 @@ def _pattern(flow: "JavaScriptFlow", pattern: Value, subject: Node, truth: bool,
         allowed = regex.whole_text()
         if allowed is not None:
             clear(flow, subject, env, harmless_for(flow, allowed), "pattern check")
-    elif re.fullmatch(r"\(?(\\\.){2}\)?([\\/|\[\]]*)", regex.pattern):
+        if _OWN_SITE.match(regex.pattern) and not _top_level_choice(regex.pattern):
+            clear(flow, subject, env, flow.rules.guarded("web_host", javascript=True), "pattern check")
+        return
+    if regex.pattern.startswith("^") and NO_DOUBLE_SLASH.fullmatch(regex.pattern):  # /^\/\//.test(url)
+        _change(flow, subject, env, lambda taint: replace(taint, without=taint.without | {"^//"}))
+    left = _left_over(regex)
+    if left is not None:
+        clear(flow, subject, env, harmless_for(flow, left), "pattern check")
+    if re.fullmatch(r"\(?(\\\.){2}\)?([\\/|\[\]]*)", regex.pattern):
         clear(flow, subject, env, flow.rules.guarded("contained_path", javascript=True), "check for ..")

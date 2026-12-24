@@ -12,13 +12,20 @@ OBJECTS = frozenset(
 )
 ELEMENT_LOOKUPS = frozenset(["getElementById", "querySelector"])
 
+# Babel and TypeScript write these functions into the file for { ...options }.
+IMPORT_HELPERS = frozenset(
+    "__importDefault __importStar __toESM _interopRequireDefault _interopRequireWildcard _interopDefault _interopNamespace".split()
+)
+MERGE_HELPERS = frozenset("_extends __assign _objectSpread _objectSpread2".split())
 # The result is the same text, or still contains it.
 THROUGH = frozenset(
     """String decodeURIComponent decodeURI unescape atob btoa JSON.parse JSON.stringify Object.assign Object.keys
     Object.values Object.entries Object.fromEntries Array.from Array.of structuredClone Promise.resolve Promise.all
-    Buffer.from URL URLSearchParams url.parse querystring.parse querystring.unescape qs.parse util.format path.extname path.dirname
+    Buffer.from URL URLSearchParams url.parse querystring.parse querystring.unescape qs.parse util.format url.format path.extname path.dirname
     path.parse Array Object""".split()
 )
+WINDOWS_COMMAND = re.compile(r"\s*(where|cmd|tasklist|taskkill|wmic|powershell|netstat -\w*o\w*)(\.exe)?\s", re.IGNORECASE)
+DECODERS = frozenset("decodeURIComponent decodeURI unescape querystring.unescape".split())
 OBJECT_RESULTS = frozenset(
     "JSON.parse Object.assign Object.fromEntries URL URLSearchParams url.parse querystring.parse qs.parse path.parse".split()
 )
@@ -48,10 +55,34 @@ ROUTE_METHODS = frozenset("get post put patch delete del all use options head".s
 ROUTER = re.compile(r"(?i)(app|router|routes?|server|api|express)(\(\))?$|\.route\(\)")
 SERVERS = frozenset(["http.createServer", "https.createServer"])
 STOPPERS = frozenset(["process.exit", "process.abort"])
+ERROR_NAME = re.compile(r"(?i)^(_|e|ex|err|error|exception)$")
 CALLBACK_NAME = re.compile(r"(?i)^(cb|callback|done|next|handler|on[A-Z]\w*)$")
-CHECKER = re.compile(r"(?i)(valid|allowed|safe|permitted|whitelist|allowlist|verif|check|sanit|legal|trusted)")
+CHECKER = re.compile(r"(?i)(valid|allowed|safe|permitted|whitelist|allowlist|verif|check|sanit|legal|trusted|islocal|isrelative|isinternal)")
+CLEANER = re.compile(r"(?i)(escap|encod|sanit|clean|safe|purif|quote|strip|valid)")
+HOST_PARTS = frozenset(["hostname", "host", "origin"])  # of a web address
+QUERY_PARTS = frozenset(["query", "search", "searchParams", "hash"])
+ASKED_ADDRESS = frozenset("req.url req.originalUrl req.path ctx.url ctx.originalUrl ctx.path event.path".split())
+# Nuxt and Nitro make these functions of h3 available without an import.
+H3_INPUT = frozenset("getQuery readBody readRawBody readFormData getRouterParam getRouterParams getHeader getRequestHeader".split())
+HANDED_OVER = re.compile(r"(^|\.)(args|arguments|params)\[\d\]$|\.(req|request|res|response)$")  # var req = args[0]
+BODY_READER = re.compile(r"(?i)(body|json|form|multipart|payload|querystring)")  # await readBody(req)
+REQUEST_ADDRESS = frozenset(["parseurl", "parseurl.original"])  # url.parse(req.url)
+NO_DOUBLE_SLASH = re.compile(r"\^?\(?(\\?/|\[[/\\]+\]){1,2}(\+|\{2,?\})?\)?")
+ADDRESSES = frozenset(["URL", "url.parse"])  # what they give back is an address again
+# "'" + name.replace(/'/g, "'\\''") + "'" is one word for a shell.
+CLOSED_QUOTES = frozenset(["", "''", "'\\''", "'\"'\"'"])
 
-_SAME_MODULE = {"fs-extra": "fs", "graceful-fs": "fs", "mz/fs": "fs.promises"}
+_SAME_MODULE = {
+    "fs-extra": "fs",
+    "graceful-fs": "fs",
+    "mz/fs": "fs.promises",
+    "pathe": "path",
+    "upath": "path",
+    "fast-url-parser": "url",
+}
+# Fastify, Koa, h3 and Nuxt keep the request of Node.js inside their own object.
+_NODE_REQUEST = re.compile(r"^(req\.raw|ctx\.req|(event|ctx)\.node\.req)\b")
+_DEFAULT_EXPORT = re.compile(r"\.default(?=\.|$)")  # TypeScript writes fs_1.default.readFile
 _PREFIXED_LOCATION = re.compile(r"^(document|top|parent)\.location\b")
 
 
@@ -61,7 +92,8 @@ def canonical(name: str) -> str:
         if name.startswith(prefix):
             name = name[len(prefix) :]
             break
-    return _PREFIXED_LOCATION.sub("location", name)
+    name = _DEFAULT_EXPORT.sub("", name)
+    return _NODE_REQUEST.sub("req", _PREFIXED_LOCATION.sub("location", name))
 
 
 def module_name(text: str) -> str:

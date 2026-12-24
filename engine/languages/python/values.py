@@ -129,6 +129,10 @@ class Env:
         if "." in key or "[" in key:
             self._derived.add(key)
 
+    def dotted(self, key: str) -> list[str]:
+        """What this scope knows about the attributes of ``key``."""
+        return [known for known in self._derived if known.startswith(f"{key}.") and known in self.vars]
+
     def update(self, key: str, value: Value) -> None:
         """Refine what is known about a variable without treating it as a new value."""
         self.vars[key] = value

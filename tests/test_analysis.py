@@ -201,3 +201,70 @@ def test_the_path_of_a_finding_leads_through_both_functions():
     assert finding.line == 7 and finding.confidence.value == "High"
     assert [step.line for step in finding.path] == [12, 6, 7]
     assert "arrives in ping() as host" in [step.note for step in finding.path]
+
+
+# --- JavaScript: how calls and addresses are reported
+
+
+def lines_of(code: str, name: str = "case.js") -> list[tuple[int, str]]:
+    result = analyze({name: code})
+    assert result.errors == []
+    return [(finding.line, finding.rule_id) for finding in result.findings]
+
+
+def test_every_way_to_give_the_address_of_a_request_is_known():
+    code = """const axios = require("axios"), got = require("got"), http = require("http"), request = require("request");
+app.post("/", async (req, res) => {
+  axios({ url: req.body.a });
+  got.post(req.body.b, { json: true });
+  http.get({ hostname: req.body.c, path: "/" });
+  request({ uri: "http://" + req.body.d + "/x" });
+  fetch(new URL(req.body.e));
+  await page.goto(req.body.f);
+});
+"""
+    assert lines_of(code) == [(line, "JS-SSRF-001") for line in range(3, 9)]
+
+
+def test_every_way_to_redirect_is_known():
+    code = """app.get("/", (req, res) => {
+  res.redirect(301, req.query.a);
+  res.setHeader("Location", req.query.b);
+  res.writeHead(302, { "Location": req.query.c });
+  res.status(302).location(req.query.d);
+});
+const next = new URLSearchParams(location.search).get("next");
+if (a) window.location = next;
+if (b) window.location.href = next;
+if (c) location.replace(next);
+"""
+    assert lines_of(code) == [(line, "JS-REDIR-001") for line in (2, 3, 4, 5, 8, 9, 10)]
+
+
+def test_a_text_built_by_the_caller_is_reported_at_the_call():
+    code = """const { exec } = require("child_process");
+function run(command) {
+  return exec(command);
+}
+app.get("/", (req, res) => {
+  run("ls " + req.query.dir);
+  run("uptime");
+});
+"""
+    finding = only(analyze({"case.js": code}))
+    assert (finding.line, finding.path[-1].line) == (6, 3)
+    assert [step.note for step in finding.path] == [
+        "input enters through req.query",
+        "passed to run()",
+        "reaches exec()",
+    ]
+
+
+def test_a_script_of_the_same_page_can_call_a_function_too():
+    """Browser scripts share their functions, and modules do not."""
+    show = 'function show(text) { box.innerHTML = "<b>" + text + "</b>"; }\nshow("hello");\n'
+    assert analyze({"a.js": show, "b.js": "start();"}).findings == []
+    shared = analyze({"a.js": show, "b.js": "show(name);"})
+    assert [(f.file, f.line, f.confidence.value) for f in shared.findings] == [("a.js", 1, "Medium")]
+    module = 'const fs = require("fs");\n' + show
+    assert analyze({"a.js": module, "b.js": "show(name);"}).findings == []

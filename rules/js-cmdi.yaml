@@ -28,8 +28,9 @@ sinks:
     note: The user chooses which program runs. Look the program up in a fixed list instead.
 sanitizers:
   - call: [Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
-  - call: [shell-quote.quote, shell-escape, shellescape]
+  - call: [shell-quote.quote, shell-escape, shellescape, "shescape.quote", "shescape.quoteAll"]
   - guard: allow_list
+  - guard: shell_quotes         # "'" + name.replace(/'/g, "'\\''") + "'"
   - guard: charset
     danger: ";|&$<>`()'\"\\*?~!{}[]# \t\n"
 origins: {param: any, other: any}

@@ -26,9 +26,17 @@ sinks:
     sources_only: true
     autofix: false
     note: Given a text instead of a function, the timer runs that text as code.
+  - call: [require, import]
+    arg: 0
+    sources_only: true
+    remote_only: true
+    cwe: CWE-94
+    autofix: false
+    note: Loading a module runs its code. Look the module up in a fixed list instead.
 sanitizers:
   - call: [Number, parseInt, parseFloat, Number.parseInt, Number.parseFloat, BigInt, Boolean]
   - guard: allow_list
+  - guard: json_text              # "return " + JSON.stringify(name) + ";"
   - guard: charset
     danger: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_'\""
 origins: {param: any, other: any}

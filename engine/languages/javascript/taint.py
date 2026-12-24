@@ -3,8 +3,9 @@
 The analyzer walks each function in order and keeps, for every variable, where
 its value came from and which checks it passed. Callbacks run at the place where
 they are written, because that is where they see the variables around them.
-Other functions are not followed: the result of ``clean(name)`` is reported with
-less confidence, and values from callers with "Medium" at most.
+Calls to functions of the same file are followed, see ``calls.py``. The result
+of any other function is reported with less confidence, and a parameter whose
+callers are not known with "Medium" at most.
 """
 
 from __future__ import annotations
@@ -22,13 +23,23 @@ from ..python.guards import kept_characters
 from ..python.html_context import ADDRESS, WHY, places
 from ..python.knowledge import shell_text_index
 from ..python.values import MAX_TEXT, SAFE, UNKNOWN, Env, Part, Value, join_values
+from ..python.web_address import chosen_start
 from . import names as known
+from .calls import LOCAL_CLASS, CallFollower, Capture, FunctionInfo, leaves, parameters
 from .checks import condition, judge_call
 from .guards import Regex, clear, harmless_for, prepare, refine
 from .parser import CLASSES, FUNCTIONS, Node, literal, pieces, unwrap
 
 MAX_LOOP_DEPTH = 3
+_QUOTES = "quotes"  # the name under which a missing ' is remembered
 _GAP = "?"  # stands for a value in the text that the evidence patterns look at
+
+
+def join_all(values: list[Value]) -> Value:
+    result = values[0]
+    for value in values[1:]:
+        result = join_values(result, value)
+    return result
 
 
 @dataclass(slots=True)
@@ -40,6 +51,7 @@ class Call:
     receiver: Value | None = None
     receiver_text: str = ""
     options: dict[str, Value] = field(default_factory=dict)
+    captured: Capture | None = None  # what a new Promise is resolved with
 
     def argument(self, index: int | None) -> tuple[Node | None, Value | None]:
         """The argument at ``index``; -1 is the last one."""
@@ -69,9 +81,13 @@ class JavaScriptFlow:
         self._plain = False  # the response was declared as JSON or plain text
         self._loops: list[_Loop] = []
         self._returned: list[Value] = []
+        self._exits: list[Env] = []  # the variables at every way out of the function
+        self._truth: bool | None = None  # set when only the ways that return True (or False) matter
         self._queue: list[tuple[Node, Env, list[Value] | None]] = []
+        self._named: list[tuple[FunctionInfo, list[Value]]] = []  # callbacks given by their name
         self._seen: set[int] = set()
         self._reported: dict[tuple[str, int, int], int] = {}
+        self.calls = CallFollower(self)
 
     # ----------------------------------------------------------------------
     # Entry point
@@ -85,7 +101,7 @@ class JavaScriptFlow:
             if node.kind in FUNCTIONS and node.start not in self._seen:
                 self._later(node, module)
                 self._drain()
-        return self.hits
+        return self.calls.settle(self.hits)
 
     def _guarded(self, work, name: str, line: int) -> None:
         try:
@@ -94,7 +110,7 @@ class JavaScriptFlow:
             self.failed.append((name, line))
 
     def _later(self, node: Node, env: Env, known_values: list[Value] | None = None) -> None:
-        if node.start not in self._seen:
+        if node.start not in self._seen and not self.calls.frames:  # a followed call must not replace the general look
             self._seen.add(node.start)
             self._queue.append((node, env, known_values))
 
@@ -103,26 +119,61 @@ class JavaScriptFlow:
             node, outer, values = self._queue.pop(0)
             self._plain = False
             self._guarded(lambda: self._run(node, outer, values), f"{self.function_name(node)}()", node.line)
+            while self._named and not self._queue:
+                info, given = self._named.pop(0)
+                self._plain = False
+                self._guarded(lambda: self.calls.callback(info, given), f"{info.name}()", info.node.line)
 
     def _run(self, node: Node, outer: Env, values: list[Value] | None) -> Value:
         """Walk through one function and give back what it returns."""
-        self._seen.add(node.start)
-        before = self.function, self._loops, self._returned, self._plain
-        self.function, self._loops, self._returned = node, [], []
+        if not self.calls.frames:
+            self._seen.add(node.start)
+        return self.walk(node, outer, values)[0]
+
+    def walk(
+        self,
+        node: Node,
+        outer: Env,
+        values: list[Value] | None,
+        truth: bool | None = None,
+        exact: bool = False,
+        fields: list[tuple[str, str, Value]] = [],  # noqa: B006 - never changed
+    ) -> tuple[Value, Env, list[Env]]:
+        """The result of a function, its variables at the start, and those at every way out.
+
+        ``exact`` means that ``values`` are the arguments of a real call, so a missing one is undefined.
+        """
+        before = self.function, self._loops, self._returned, self._plain, self._exits, self._truth
+        self.function, self._loops, self._returned, self._exits, self._truth = node, [], [], [], truth
         try:
             env = Env(outer)
-            self._bind_parameters(node, values, env)
+            self._bind_parameters(node, values, env, exact)
+            for name, rest, value in fields:
+                env.set(name + rest, value)
+            if exact and truth is None:
+                self.calls.received(node, env)
+            start = env.copy()
             body = node.get("body")
             if body is not None and body.kind == "statement_block":
-                self.block(body.children, env)
+                if not self.block(body.children, env) and truth is not True:
+                    self._exits.append(env)
             elif body is not None:
-                self._returned.append(self.ev(body, env))
-            result = self._returned[0] if self._returned else SAFE
-            for other in self._returned[1:]:
-                result = join_values(result, other)
-            return result
+                self._leave(body, env)
+            real = [value for value in self._returned if not (value.is_const and value.const is None)] or self._returned
+            return join_all(real) if real else SAFE, start, self._exits
         finally:
-            self.function, self._loops, self._returned, self._plain = before
+            self.function, self._loops, self._returned, self._plain, self._exits, self._truth = before
+
+    def _leave(self, node: Node | None, env: Env) -> None:
+        """A way out of a function, with what it returns there."""
+        value = self.ev(node, env) if node is not None else Value(const=None)
+        state = env.copy()
+        if self._truth is not None:
+            if value.is_const and bool(value.const) is not self._truth:
+                return
+            refine(self, node, self._truth, state)
+        self._exits.append(state)
+        self._returned.append(self.calls.leave(value, node.line) if node is not None else SAFE)
 
     # ----------------------------------------------------------------------
     # Names and text
@@ -184,7 +235,7 @@ class JavaScriptFlow:
             if name.startswith("res.") and name[4:] in known.RESPONSE_CHAIN:
                 return "res"  # res.status(404).send(text)
             return f"{name}()"
-        if node.kind in {"identifier", "this"}:
+        if node.kind in {"identifier", "this", "import"}:
             return known.canonical(self.text(node))
         return ""
 
@@ -212,37 +263,53 @@ class JavaScriptFlow:
         taint = Taint(SOURCE, shown, f"Input from {shown}", (step,), local=local)
         return Value(taints=(taint,), parts=(Part(None, node, (taint,)),), kind=kind)  # type: ignore[arg-type]
 
-    def _bind_parameters(self, function: Node, values: list[Value] | None, env: Env) -> None:
-        single = function.get("parameter")
-        listed = function.get("parameters")
-        parameters = [single] if single is not None else listed.children if listed is not None else []
-        names = [self.text(item) for item in parameters]
-        for index, item in enumerate(parameters):
+    def _bind_parameters(self, function: Node, values: list[Value] | None, env: Env, exact: bool = False) -> None:
+        listed = parameters(function)
+        if exact and values is not None and function.kind != "arrow_function":
+            env.set("arguments", Value(taints=merge_taints(*(value.taints for value in values)), items=tuple(values), kind="list"))
+        names = [self.text(item) for item in listed]
+        for index, item in enumerate(listed):
             value = values[index] if values is not None and index < len(values) else None
             target = item
             if target.kind == "assignment_pattern":
                 target = item.get("left") or item
+                default = item.get("right")
+                if value is None and exact and default is not None:
+                    value = self.ev(default, env)
+            elif value is None and exact:
+                value = Value(const=None)
             if target.kind == "rest_pattern" and target.children:
                 target = target.children[-1]
+                if exact and values is not None:
+                    rest = tuple(values[index:])
+                    value = Value(taints=merge_taints(*(each.taints for each in rest)), items=rest, kind="list")
             meaning = self.known.parameters.get(self.text(target)) if target.kind == "identifier" else None
             if meaning is None and index == 0 and target.kind == "object_pattern" and len(names) > 1:
                 if self.known.parameters.get(names[1]) == "res":  # ({ query }, res) => ...
                     meaning = "req"
-            if value is not None and (value.taints or value.refs or value.mapping):
+            known_value = value is not None and (value.taints or value.refs or value.mapping or value.link is not None)
+            if value is not None and (known_value or exact and value != SAFE):
                 self._store(target, value, item, env, declare=True)
             elif meaning is not None:
                 self._store(target, Value(refs=(meaning,)), item, env, declare=True)
-            elif values is not None:
+            elif values is not None and (exact or value is not None):
                 self._store(target, SAFE, item, env, declare=True)
             else:
-                self._store_unknown(target, env)
+                self._store_unknown(target, env, handed=values is not None)
 
-    def _store_unknown(self, target: Node, env: Env) -> None:
-        """The parameters of a function whose callers are not known."""
-        for node in target.walk():
-            if node.kind not in {"identifier", "shorthand_property_identifier_pattern"} or node.field == "right":
-                continue
+    def _store_unknown(self, target: Node, env: Env, handed: bool = False) -> None:
+        """The parameters of a function whose callers are not known, or of a callback (``handed``)."""
+        for node in leaves(target):
             name = self.text(node)
+            if handed:  # stream.onValue((date) => ...)
+                if known.ERROR_NAME.match(name) or known.CALLBACK_NAME.match(name):
+                    env.set(name, SAFE)
+                    continue
+                shown = f"the callback parameter '{name}'"
+                step = Step(node.line, "source", self.source.code(node.line), f"{name} is given to this callback")
+                taint = Taint(OTHER, shown, shown[0].upper() + shown[1:], (step,))
+                env.set(name, Value(taints=(taint,), parts=(Part(None, node, (taint,)),)))  # type: ignore[arg-type]
+                continue
             step = Step(node.line, "source", self.source.code(node.line), f"{name} is a parameter; what callers pass is not known")
             taint = Taint(PARAM, name, f"The parameter '{name}'", (step,))
             env.set(name, Value(taints=(taint,), parts=(Part(None, node, (taint,)),)))  # type: ignore[arg-type]
@@ -255,14 +322,16 @@ class JavaScriptFlow:
         for statement in body:  # a function can be called above the line where it is written
             inner = statement.get("declaration") if statement.kind == "export_statement" else statement
             name = inner.get("name") if inner is not None and inner.kind in FUNCTIONS else None
-            if name is not None:
-                env.set(self.text(name), Value(refs=(known.LOCAL + self.text(name),), kind="function"))
+            if name is not None and inner is not None:
+                env.set(self.text(name), replace(self.calls.value(inner, env), refs=(known.LOCAL + self.text(name),)))
         return any(self._statement(statement, env) for statement in body)
 
     def _statement(self, node: Node | None, env: Env) -> bool:
         if node is None:
             return False
         self.deadline.check()
+        if self.calls.frames:
+            self.calls.statements += 1
         handler = getattr(self, f"_s_{node.kind}", None)
         if handler is not None:
             return bool(handler(node, env))
@@ -278,16 +347,20 @@ class JavaScriptFlow:
         return self.block(node.children, env)
 
     def _s_expression_statement(self, node: Node, env: Env) -> bool:
-        for child in node.children:
-            self.ev(child, env)
+        ends = [self.ev(child, env).kind == "never" for child in node.children]
         inner = unwrap(node.children[0]) if node.children else node
-        return inner.kind == "call_expression" and self.name_of(inner.get("function"), env) in known.STOPPERS
+        return any(ends) or inner.kind == "call_expression" and self.name_of(inner.get("function"), env) in known.STOPPERS
 
     def _s_lexical_declaration(self, node: Node, env: Env) -> None:
         for item in node.children:
             target, value = item.get("name"), item.get("value")
             if item.kind == "variable_declarator" and target is not None:
-                self._store(target, self.ev(value, env) if value is not None else SAFE, item, env, declare=True)
+                held = self.ev(value, env) if value is not None else SAFE
+                meaning = self.known.parameters.get(self.text(target)) if value is not None else None
+                blank = not held.mapping and all(taint.kind == PARAM for taint in held.taints)
+                if meaning is not None and blank and known.HANDED_OVER.search(self.text(value)):  # type: ignore[arg-type]
+                    held = Value(refs=(meaning,))
+                self._store(target, held, item, env, declare=True)
 
     _s_variable_declaration = _s_lexical_declaration
 
@@ -306,10 +379,12 @@ class JavaScriptFlow:
             self._statement(child, env)
 
     def _s_class_declaration(self, node: Node, env: Env) -> None:
-        self.ev(node, env)
+        value, name = self.ev(node, env), node.get("name")
+        if name is not None:
+            env.set(self.text(name), replace(value, refs=(known.LOCAL + self.text(name),)))
 
     def _s_return_statement(self, node: Node, env: Env) -> bool:
-        self._returned.append(self.ev(node.children[0], env) if node.children else SAFE)
+        self._leave(node.children[0] if node.children else None, env)
         return True
 
     def _s_throw_statement(self, node: Node, env: Env) -> bool:
@@ -379,6 +454,8 @@ class JavaScriptFlow:
     def _s_for_in_statement(self, node: Node, env: Env) -> None:
         left, right, body = node.get("left"), node.get("right"), node.get("body")
         items = self.ev(right, env) if right is not None else SAFE
+        if items.refs == ("req",):  # for await (const chunk of req)
+            items = self._input(node, "the request body")
 
         def bind(inside: Env) -> None:
             if left is not None:
@@ -488,14 +565,26 @@ class JavaScriptFlow:
         note = f"stored in {self.text(target)}"
         return value.with_taints(t.step(where.line, "flows", self.source.code(where.line), note) for t in value.taints)
 
-    def _put_inside(self, target: Node, value: Value, where: Node, env: Env) -> None:
+    def _assigned(self, target: Node, value: Value, where: Node, env: Env) -> None:
+        """``box.innerHTML = text`` and ``location.href = address``"""
         name = self.name_of(target, env)
         for entry in self.rules.assign_sinks(name):
             if where.kind in {"assignment_expression", "augmented_assignment_expression"} and value.kind != "object":
                 arg = where.get("right")
                 self._judge(entry.rule, entry.sink, where, arg, value, self._shown(target, ""), name.rsplit(".", 1)[0])
+
+    def _put_inside(self, target: Node, value: Value, where: Node, env: Env) -> None:
+        self._assigned(target, value, where, env)
         key = self.key_of(target)
         if key is not None:
+            if isinstance(value.link, FunctionInfo) and (".prototype." in key or key.startswith("this.")):
+                self.calls.add_method(key.rsplit(".", 1)[-1], value.link)
+            for method, held in value.mapping or () if key.endswith(".prototype") else ():
+                if isinstance(held.link, FunctionInfo):
+                    self.calls.add_method(str(method), held.link)
+            found = self.rules.js_source_attribute(self.name_of(target, env)) if any(t.kind == OTHER for t in value.taints) else None
+            if found is not None and not known.CLEANER.search(self.text(where)):  # req.body = parse(text) is still the input
+                value = self._input(target, found, "object")
             env.set(key, self._moved(value, target, where))
             return
         base = self.key_of(target.get("object"))  # table[x] = value
@@ -514,7 +603,7 @@ class JavaScriptFlow:
             return handler(node, env)
         if node.kind in FUNCTIONS:
             self._later(node, env)
-            return Value(kind="function")
+            return self.calls.value(node, env)
         if node.kind in CLASSES:
             return self._class(node, env)
         for child in node.children:
@@ -524,12 +613,16 @@ class JavaScriptFlow:
     def _class(self, node: Node, env: Env) -> Value:
         body = node.get("body")
         for item in body.children if body is not None else ():
-            value = item.get("value")
+            value, name = item.get("value"), item.get("name") or item.get("property")
+            held = SAFE
             if item.kind in FUNCTIONS:
                 self._later(item, env)
+                held = self.calls.value(item, env)
             elif value is not None:
-                self.ev(value, env)
-        return SAFE
+                held = self.ev(value, env)
+            if name is not None and isinstance(held.link, FunctionInfo):
+                self.calls.add_method(self.text(name), held.link)
+        return Value(link=LOCAL_CLASS)
 
     def _e_parenthesized_expression(self, node: Node, env: Env) -> Value:
         return self.ev(node.children[0], env) if node.children else SAFE
@@ -615,19 +708,45 @@ class JavaScriptFlow:
             return held
         if base.items is not None and name.isdigit():
             return base.items[int(name)] if int(name) < len(base.items) else SAFE
-        return self._element(base, "object" if name in known.OBJECTS else "", node)
+        return self._element(base, "object" if name in known.OBJECTS else "", node, name)
 
-    @staticmethod
-    def _element(value: Value, kind: str = "", node: Node | None = None) -> Value:
+    def _element(self, value: Value, kind: str = "", node: Node | None = None, name: str = "") -> Value:
         """Something out of a list or an object: it comes from the same place."""
         if not value.taints:
             return SAFE
-        parts = (Part(None, node, value.taints),) if node is not None else ()  # type: ignore[arg-type]
-        return Value(taints=value.taints, parts=parts, kind=kind)
+        taints = value.taints
+        if value.kind == "address" and name in known.HOST_PARTS | known.QUERY_PARTS:
+            taints = tuple(replace(taint, part="host" if name in known.HOST_PARTS else "query") for taint in taints)
+        parts = (Part(None, node, taints),) if node is not None else ()  # type: ignore[arg-type]
+        return Value(taints=taints, parts=parts, kind=kind)
 
     # -- text ---------------------------------------------------------------
 
+    def _in_place(self, values: list[Value]) -> list[Value]:
+        """What the texts around a value protect it from: a name without ``'`` between two of them is one word."""
+        found = list(values)
+        on_windows = known.WINDOWS_COMMAND.match(str(values[0].const)) is not None  # where ' means nothing
+        for index in range(1, len(values)):
+            before, value = str(values[index - 1].const), values[index]
+            after = str(values[index + 1].const) if index + 1 < len(values) else ""
+            if value.kind == "rooted" and not any(item.taints for item in values[:index]):
+                contained = self.rules.guarded("contained_path", javascript=True)
+                found[index] = value.with_taints(taint.clear(contained, "normalize()") for taint in value.taints)
+            if value.kind == "json" and before[-1:] not in {"'", '"', "`"}:
+                rules = self.rules.guarded("json_text", javascript=True)
+                found[index] = value.with_taints(taint.clear(rules, "JSON.stringify()") for taint in value.taints)
+            if on_windows:
+                found[index] = value.with_taints(
+                    replace(taint, cleared=frozenset(pair for pair in taint.cleared if pair[1] != "quotes")) for taint in value.taints
+                )
+                continue
+            if before.endswith("'") and after.startswith("'") and any(not taint.live(_QUOTES) for taint in value.taints):
+                rules = self.rules.guarded("shell_quotes", javascript=True)
+                found[index] = value.with_taints(t if t.live(_QUOTES) else t.clear(rules, "quotes") for t in value.taints)
+        return found
+
     def _concat(self, values: list[Value], nodes: list[Node | None]) -> Value:
+        values = self._in_place(values)
         if values and all(isinstance(value.const, (str, int)) for value in values):
             joined = "".join(str(value.const) for value in values)[:MAX_TEXT]
             return Value(const=joined, text=joined)
@@ -706,6 +825,8 @@ class JavaScriptFlow:
         left, right = node.get("left"), node.get("right")
         value = self.ev(right, env) if right is not None else SAFE
         if left is not None:
+            if left.kind == "identifier" and env.get(self.text(left)) is None:  # location = address
+                self._assigned(left, value, node, env)
             self._store(left, value, node, env)
         return value
 
@@ -740,6 +861,12 @@ class JavaScriptFlow:
                 spread = merge_taints(spread, self.ev(item, env).taints)
             elif item.kind in FUNCTIONS:
                 self._later(item, env)
+                name_node = item.get("name")
+                if name_node is not None:
+                    mapping.append((literal(name_node, self.source) or self.text(name_node), self.calls.value(item, env)))
+        for key, value in mapping:
+            if isinstance(value.link, FunctionInfo):
+                self.calls.add_method(str(key), value.link)
         taints = merge_taints(spread, *(value.taints for _, value in mapping))
         return Value(taints=taints, mapping=tuple(mapping), kind="object")
 
@@ -780,7 +907,7 @@ class JavaScriptFlow:
             text = self._e_template_string(arguments, env)
             return text if self.name_of(function, env) == "String.raw" else SAFE  # sql`...${id}` keeps values apart
         given = arguments.children if arguments is not None else []
-        args = [(item, Value(kind="function") if unwrap(item).kind in FUNCTIONS else self.ev(item, env)) for item in given]
+        args = [(item, self.calls.value(unwrap(item), env) if unwrap(item).kind in FUNCTIONS else self.ev(item, env)) for item in given]
         if function.kind in FUNCTIONS:  # (function () { ... })()
             return self._run(function, env, [value for _, value in args])
         receiver, receiver_node = None, function.get("object")
@@ -800,6 +927,15 @@ class JavaScriptFlow:
         for entry in found:
             self._check_call(entry, call)
         returned = self._callbacks(call, env)
+        if call.captured is not None and call.captured.values:
+            return join_all(call.captured.values)
+        name = call.name.removeprefix(known.LOCAL)
+        if name in known.IMPORT_HELPERS and args and args[0][1].refs:
+            return args[0][1]
+        if name not in known.MERGE_HELPERS and not self.rules.sanitized_by_call(name, javascript=True):
+            followed = self.calls.call(call, function, env)
+            if followed is not None:
+                return followed
         return self._result(call, env, returned, bool(found))
 
     _e_new_expression = _e_call_expression
@@ -818,12 +954,20 @@ class JavaScriptFlow:
     def _callbacks(self, call: Call, env: Env) -> Value | None:
         """Walk through the functions given to a call, with what is known about their parameters."""
         returned: Value | None = None
-        for index, (item, _) in enumerate(call.args):
-            function = unwrap(item)
-            if function.kind not in FUNCTIONS:
+        for index, (item, given) in enumerate(call.args):
+            function, info = unwrap(item), given.link
+            if not isinstance(info, FunctionInfo):
                 continue
-            values = self._callback_values(call, function, index)
-            if call.method not in known.ITERATORS | {"reduce"} and env.outer is None and self.function is None:
+            values = self._callback_values(call, info.node, index)
+            later = call.method not in known.ITERATORS | {"reduce"} and env.outer is None and self.function is None
+            if function.kind not in FUNCTIONS:  # given by its name
+                if given.refs and self.rules.sanitized_by_call(given.refs[0].removeprefix(known.LOCAL), javascript=True):
+                    continue
+                if not later:
+                    returned = self.calls.callback(info, values)
+                elif values:
+                    self._named.append((info, values))
+            elif later:
                 self._later(function, env, values)
             else:
                 returned = self._run(function, env, values)
@@ -834,6 +978,9 @@ class JavaScriptFlow:
             return [self._element(call.receiver)]
         if call.method == "reduce" and call.receiver is not None:
             return [call.args[1][1] if len(call.args) > 1 else SAFE, self._element(call.receiver)]
+        if call.name == "Promise" and call.node.kind == "new_expression":
+            call.captured = Capture()
+            return [Value(kind="function", link=call.captured)]
         event = call.args[0][1].const if index > 0 else None
         for entry in self.known.callbacks:
             if matches_any(call.name, [entry.call]) and (entry.event is None or entry.event == event):
@@ -844,8 +991,7 @@ class JavaScriptFlow:
     def _handler_values(self, call: Call, function: Node) -> list[Value]:
         """``app.get("/x", (a, b) => ...)``: a is the request, whatever its name is."""
         routed = call.method in known.ROUTE_METHODS and known.ROUTER.search(call.receiver_text)
-        listed = function.get("parameters")
-        names = [self.text(item) for item in listed.children] if listed is not None else []
+        names = [self.text(item) for item in parameters(function)]
         if not (routed or call.name in known.SERVERS) or len(names) < 2 or names[0] in self.known.parameters:
             return []
         response = Value(refs=("res",)) if names[1] not in {"reply", "h"} else SAFE
@@ -868,20 +1014,39 @@ class JavaScriptFlow:
             found = self.rules.js_source_call(name)
             if found is not None:
                 return self._input(node, found.removeprefix("*.") + "()")
+        if name.removeprefix("h3.") in known.H3_INPUT and values and values[0].refs[:1] in {("event",), ("ctx",)}:
+            return self._input(node, f"{method}()", "object")
+        if name in known.REQUEST_ADDRESS and values and values[0].refs[:1] == ("req",):
+            return self._input(node, "req.url", "address")
         if method in known.ELEMENT_LOOKUPS:
             return Value(kind="element")
+        if known.BODY_READER.search(method) and values and values[0].refs == ("req",) and not known.CLEANER.search(name):
+            carried = merge_taints(carried, self._input(node, "the request").taints)
         cleaned = self.rules.sanitized_by_call(name, javascript=True)
         if cleaned:
             taints = tuple(taint.clear(cleaned, name) for taint in carried)
             return Value(taints=taints, parts=(Part(None, node, taints),), text=_GAP)  # type: ignore[arg-type]
         if name in known.PATH_CALLS:
             return self._path(call, method)
-        if name in known.THROUGH:
-            kind = "object" if name in known.OBJECT_RESULTS else ""
+        if name in known.THROUGH | known.MERGE_HELPERS:
+            kind = "address" if name in known.ADDRESSES else "object" if name in known.OBJECT_RESULTS | known.MERGE_HELPERS else ""
             first = values[0] if values else SAFE
+            if name in known.DECODERS:  # %2e%2e%2f was no ../ when it was checked
+                first = first.with_taints(
+                    replace(t, cleared=frozenset(), normalized=False, without=frozenset(), checked_by=f"a check before {name}()")
+                    if t.cleared or t.normalized
+                    else t
+                    for t in first.taints
+                )
+            if name == "JSON.stringify" and first.taints:
+                return Value(taints=first.taints, parts=(Part(None, node, first.taints),), kind="json")  # type: ignore[arg-type]
+            if kind == "address" and first.built and not any(value.taints for value in values[1:]):
+                return replace(first, kind=kind)  # new URL("/items?id=" + id, base)
             if len(values) == 1 and not kind:
                 return replace(first, parts=(Part(None, node, first.taints),), const=UNKNOWN)  # type: ignore[arg-type]
             return Value(taints=carried, parts=(Part(None, node, carried),), kind=kind)  # type: ignore[arg-type]
+        if name == "path.relative" and len(values) > 1:  # it starts with .. when the file is outside
+            return Value(taints=tuple(replace(taint, part="relative") for taint in values[1].taints))
         if name == "RegExp" and values and isinstance(values[0].const, str):
             return Value(const=Regex(values[0].const), kind="regex")
         if name in {"Set", "Map"}:
@@ -899,14 +1064,18 @@ class JavaScriptFlow:
         joined = self._concat([value for _, value in call.args], [item for item, _ in call.args])
         if not joined.taints:
             return replace(joined, parts=(), built=False, const=UNKNOWN)
-        taints = tuple(replace(taint, normalized=True) for taint in joined.taints)
+        contained = self.rules.guarded("contained_path", javascript=True)
+        # path.join(folder, path.normalize("/" + name)): nothing climbs above "/", so this stays in the folder.
+        inside = method == "join" and joined.taints and not call.args[0][1].taints
+        inside = inside and all(value.kind == "rooted" for _, value in call.args if value.taints)
+        taints = tuple(replace(t.clear(contained, "path.join()") if inside else t, normalized=True) for t in joined.taints)
         lead = {taint.origin for taint in joined.lead}
         return Value(
             taints=taints,
             lead=tuple(taint for taint in taints if taint.origin in lead),
             text=joined.text,
             built=len(call.args) > 1,
-            kind="path",
+            kind="rooted" if joined.text[:2] == f"/{_GAP}" else "path",
         )
 
     def _method(
@@ -986,10 +1155,16 @@ class JavaScriptFlow:
 
     def _replaced(self, call: Call, method: str, receiver: Value, values: list[Value]) -> Value:
         """``text.replace(/[^a-z]/g, "")`` keeps only harmless characters; without ``g`` it changes just the first."""
-        result = replace(receiver, parts=(Part(None, call.node, receiver.taints),))  # type: ignore[arg-type]
+        kind = "" if receiver.kind == "json" else receiver.kind
+        result = replace(receiver, kind=kind, parts=(Part(None, call.node, receiver.taints),))  # type: ignore[arg-type]
         if len(values) < 2:
             return result
         wanted, new = values[0].const, values[1].const
+        if any(taint.normalized for taint in receiver.taints) and isinstance(wanted, Regex) and wanted.pattern.startswith("^(\\.\\."):
+            contained = self.rules.guarded("contained_path", javascript=True)  # normalize(name).replace(/^(\.\.\/)+/, "")
+            return result.with_taints(taint.clear(contained, f"{method}()") for taint in result.taints)
+        if isinstance(wanted, Regex) and known.NO_DOUBLE_SLASH.fullmatch(wanted.pattern) and new in {"", "/"}:
+            result = result.with_taints(replace(taint, without=taint.without | {"^//"}) for taint in result.taints)
         everywhere = method == "replaceAll" or isinstance(wanted, Regex) and "g" in wanted.flags
         if not everywhere:
             return result
@@ -1001,6 +1176,8 @@ class JavaScriptFlow:
             if kept is not None:
                 cleared = harmless_for(self, kept)
         pattern = wanted.pattern if isinstance(wanted, Regex) else wanted
+        if pattern == "'" and new in known.CLOSED_QUOTES:
+            cleared |= {_QUOTES}
         if isinstance(pattern, str) and re.fullmatch(r"<|\[[^\]^][^\]]*\]", pattern) and "<" in pattern and new != "<":
             cleared |= frozenset(self.rules.escapers)
         return result.with_taints(taint.clear(cleared, f"{method}()") for taint in result.taints) if cleared else result
@@ -1043,6 +1220,10 @@ class JavaScriptFlow:
             return
         if sink.form == "shell_argv":
             value = self._shell_text(call)
+        elif sink.kw and value.mapping is not None:  # request({ url: ... })
+            value = next((held for key in sink.kw if (held := value.lookup(key)) is not None), None)
+        elif sink.kw and not sink.address:
+            value = None
         elif value.kind == "object" and (value.mapping is not None or rule.id in self.rules.escapers):
             value = value.lookup("sql") or value.lookup("text")  # query({ sql: ..., values: [...] })
         if value is None:
@@ -1073,6 +1254,28 @@ class JavaScriptFlow:
             return True
         return bool(sink.evidence and re.search(sink.evidence, value.text))
 
+    def _can_leave(self, rule: Rule, node: Node, value: Value, taint: Taint) -> bool:
+        """Can the address that was just asked for lead to another server? It starts with ``/``."""
+        first = value.parts[0] if value.parts else None
+        if first is not None and first.text is not None and re.search(r"//[^/?#\\\\]+$", first.text):
+            return False  # "http://backend:8080" + req.url
+        if rule.origins.asked != "built":
+            return True
+        if taint.normalized or "^//" in taint.without:
+            return False
+        if len(value.parts) == 1 and first is not None and first.node is not None:
+            if self.text(first.node).endswith(taint.name.rsplit(".", 1)[-1]):  # type: ignore[arg-type]
+                return False  # res.redirect(req.originalUrl) shows the same page again
+        inner: Node | None = node
+        while inner is not None:  # app.post("/upload", ...) is never called for //evil.example
+            call = inner.parent.parent if inner.kind in FUNCTIONS and inner.parent is not None and inner.parent.kind == "arguments" else None
+            if call is not None and self.method_name(call) in known.ROUTE_METHODS:
+                route = literal(call.get("arguments").children[0], self.source)  # type: ignore[union-attr]
+                if route is not None and re.match(r"/[\w-]", route):
+                    return False
+            inner = inner.parent
+        return True
+
     def _judge(
         self, rule: Rule, sink: Sink, node: Node, arg: Node | None, value: Value, shown: str, receiver: str = "", uncertain: bool = False
     ) -> None:
@@ -1080,7 +1283,13 @@ class JavaScriptFlow:
             return
         if sink.receiver_required and not re.search(sink.receiver, receiver):
             return
-        live = [taint for taint in value.taints if taint.live(rule.id, sink.ignore_sanitizers)]
+        reaching = chosen_start(value) if sink.address else value.taints
+        live = [taint for taint in reaching if taint.live(rule.id, sink.ignore_sanitizers)]
+        if rule.origins.ignore:  # the part behind the ? comes from the link in any case
+            live = [taint for taint in live if taint.part == "query" or not matches_any(taint.name, rule.origins.ignore)]
+        asked = [taint for taint in live if taint.name in known.ASKED_ADDRESS and taint.part != "query"] if sink.address else []
+        if asked and not self._can_leave(rule, node, value, asked[0]):
+            live = [taint for taint in live if taint not in asked]
         if not live:
             self._judge_place(rule, sink, node, arg, value, shown)
             return
@@ -1092,7 +1301,10 @@ class JavaScriptFlow:
                 return False
             return not (rule.origins.skip_first and policy == "built" and taint.origin in lead)
 
-        inputs = [t for t in live if t.kind == SOURCE and (not t.local or allowed(t, rule.origins.local))]
+        def counts(taint: Taint) -> bool:
+            return not taint.local or not sink.remote_only and allowed(taint, rule.origins.local)
+
+        inputs = [t for t in live if t.kind == SOURCE and counts(t)]
         if inputs:
             taint = min(inputs, key=lambda item: item.local)
             if uncertain:
@@ -1100,6 +1312,9 @@ class JavaScriptFlow:
             elif taint.checked_by:
                 confidence = Confidence.MEDIUM
                 reason = f"The value is checked by {taint.checked_by}, but the engine cannot see what that check does."
+            elif taint in asked and rule.origins.asked == "built":
+                confidence = Confidence.MEDIUM
+                reason = "The address that was just asked for can start with //, and a browser then opens another server."
             elif sink.receiver and proof is False:
                 confidence, reason = Confidence.MEDIUM, "The input reaches this call, but it may not be a database call."
             else:
@@ -1116,7 +1331,9 @@ class JavaScriptFlow:
                         reason = f"The value comes from the parameter '{taint.name}'. What callers pass is not known."
                     else:
                         reason = f"The value comes from {taint.name}, which the engine cannot see into."
-                    self.report(rule, sink, node, arg, value, taint, Confidence.MEDIUM, reason, shown)
+                    guessed = [t for t in live if t.kind != SOURCE and allowed(t, getattr(rule.origins, t.kind))]
+                    params = tuple(t.origin for t in guessed) if all(t.kind == PARAM for t in guessed) else ()
+                    self.report(rule, sink, node, arg, value, taint, Confidence.MEDIUM, reason, shown, params=params)
                     return
 
     def _judge_place(self, rule: Rule, sink: Sink, node: Node, arg: Node | None, value: Value, shown: str) -> None:
@@ -1152,6 +1369,7 @@ class JavaScriptFlow:
         reason: str,
         shown: str,
         message: str = "",
+        params: tuple = (),
     ) -> None:
         steps = taint.steps if taint else ()
         # The end of a chain such as $("#a").html(x) can stand many lines below its start.
@@ -1170,10 +1388,24 @@ class JavaScriptFlow:
             function=self.function,
             extra={"message": message} if message else {},
         )
-        key = rule.id, node.start, node.end
+        if taint is not None:
+            hit.extra |= {"kind": taint.kind, "origin": taint.origin, "params": params}
+        self.keep(hit)
+
+    def keep(self, hit: Hit) -> None:
+        """Remember a report. Loops and followed calls find the same one again, so the surest of them counts."""
+        assert isinstance(hit.node, Node)
+        key = hit.rule.id, hit.node.start, hit.node.end
+        if self.calls.frames:
+            held = self.calls.frames[-1].hits
+            if key not in held or hit.confidence.rank < held[key].confidence.rank:
+                held[key] = hit
+            return
         known_at = self._reported.get(key)
-        if known_at is None:  # loops are walked through twice
+        if known_at is None:
             self._reported[key] = len(self.hits)
             self.hits.append(hit)
-        elif confidence.rank < self.hits[known_at].confidence.rank:
+        elif hit.confidence.rank < self.hits[known_at].confidence.rank:
             self.hits[known_at] = hit
+        elif hit.extra.get("params") != self.hits[known_at].extra.get("params"):
+            self.calls.others[key].append(hit)

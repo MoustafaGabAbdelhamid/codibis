@@ -318,3 +318,469 @@
     const Promise = require("promise");
     const exec = Promise.denodeify(require("child_process").exec);
     exports.power = mode => exec("/usr/sbin/oled power " + mode);
+# --- calls to functions of the same file
+- name: the dangerous call is in a function below
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { show(req.query.dir); });
+    function show(dir) { exec("ls " + dir); }
+- name: the callers of a private function are known, so nothing is guessed
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    const show = (dir) => { exec("ls " + dir); };
+    show("/tmp");
+    show("/home");
+- name: an exported function can also be called from outside
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const { exec } = require("child_process");
+    function show(dir) { exec("ls " + dir); }
+    show("/tmp");
+    module.exports = { show };
+- name: a function that is handed on can be called with anything
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const { exec } = require("child_process");
+    function show(dir) { exec("ls " + dir); }
+    show("/tmp");
+    register(show);
+- name: through three functions
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs");
+    const one = (name) => two(name);
+    function two(name) { return three({ file: name }); }
+    function three(options) { return fs.readFileSync("data/" + options.file); }
+    app.get("/", (req, res) => { res.end(one(req.query.name)); });
+- name: a function that calls itself
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    function again(text, count) { if (count > 3) return exec("echo " + text); again(text + "!", count + 1); }
+    app.get("/", (req, res) => { again(req.query.q, 0); });
+- name: the result of a function
+  expect: [JS-SQLI-001:High]
+  code: |
+    const find = (name) => `SELECT * FROM users WHERE name = '${name}'`;
+    app.get("/", (req, res) => { db.query(find(req.query.name), done); });
+- name: the result of a function that ignores the input
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    function pick(name) { return name === "a" ? "first" : "second"; }
+    app.get("/", (req, res) => { exec("ls " + pick(req.query.name)); });
+- name: a function that cleans
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    const plain = (text) => text.replace(/[^a-z0-9]/g, "");
+    app.get("/", (req, res) => { exec("ls " + plain(req.query.dir)); });
+- name: a function whose name promises to clean, but the engine does not see how
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const { exec } = require("child_process");
+    const sanitize = (text) => text.replace(/[;|]/g, "");
+    app.get("/", (req, res) => { exec("ls " + sanitize(req.query.dir)); });
+- name: a method of a class
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    class Shell { list(dir) { exec("ls " + dir); } }
+    const shell = new Shell();
+    app.get("/", (req, res) => { shell.list(req.query.dir); });
+- name: a method on the prototype that uses another one
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs");
+    function Store(folder) { this.folder = folder; }
+    Store.prototype.file = function (name) { return this.folder + "/" + name; };
+    Store.prototype.read = function (name) { return fs.readFileSync(this.file(name)); };
+    const store = new Store("data");
+    app.get("/", (req, res) => { res.end(store.read(req.query.name)); });
+- name: a function in an object
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    const tools = { list(dir) { exec("ls " + dir); } };
+    app.get("/", (req, res) => { tools.list(req.query.dir); });
+- name: a callback given by its name
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    const show = (dir) => exec("ls " + dir);
+    app.get("/", (req, res) => { req.query.dirs.forEach(show); });
+- name: a callback that the function calls
+  expect: [JS-CODEI-001:High]
+  code: |
+    function load(name, done) { done(null, name); }
+    app.get("/", (req, res) => { load(req.query.name, (error, text) => { eval(text); }); });
+- name: a promise
+  expect: [JS-CODEI-001:High]
+  code: |
+    const load = (name) => new Promise((resolve) => { resolve(name); });
+    app.get("/", async (req, res) => { eval(await load(req.query.name)); });
+- name: default values and the rest of the arguments
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    function run(program = "ls", ...rest) { exec(program + " " + rest.join(" ")); }
+    app.get("/", (req, res) => { run("ls", "-l", req.query.dir); });
+- name: only one of two calls is dangerous
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    function show(dir) { exec("ls " + dir); }
+    show("/tmp");
+    app.get("/", (req, res) => { show(req.query.dir); });
+- name: a variable of the function around it
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { const dir = req.query.dir; const show = () => exec("ls " + dir); show(); });
+# --- checks in functions of the same file
+- name: a check that throws
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    function check(name) { if (!/^[a-z]+$/.test(name)) throw new Error("no"); }
+    app.get("/", (req, res) => { check(req.query.name); exec("ls " + req.query.name); });
+- name: a check that throws only sometimes
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    function check(name, strict) { if (strict && !/^[a-z]+$/.test(name)) throw new Error("no"); }
+    app.get("/", (req, res) => { check(req.query.name, req.query.strict); exec("ls " + req.query.name); });
+- name: a check that answers with true or false
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    const isName = (name) => typeof name === "string" && /^[a-z]+$/.test(name);
+    app.get("/", (req, res) => { if (!isName(req.query.name)) return res.sendStatus(400); exec("ls " + req.query.name); });
+- name: a check that is used the wrong way round
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    const isName = (name) => /^[a-z]+$/.test(name);
+    app.get("/", (req, res) => { if (isName(req.query.name)) return res.sendStatus(400); exec("ls " + req.query.name); });
+- name: a check that is always true
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    function isName(name) { return true; }
+    app.get("/", (req, res) => { if (!isName(req.query.name)) return; exec("ls " + req.query.name); });
+- name: a check of another value
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    const isName = (name) => /^[a-z]+$/.test(name);
+    app.get("/", (req, res) => { if (!isName(req.query.user)) return; exec("ls " + req.query.name); });
+# --- checks of characters
+- name: a pattern that looks for anything else
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { if (/[^a-z0-9]/i.test(req.query.name)) return; exec("ls " + req.query.name); });
+- name: a list of bad characters that forgets most of them
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { if (/[;|]/.test(req.query.name)) return; exec("ls " + req.query.name); });
+- name: checks of a library
+  expect: []
+  code: |
+    const { exec } = require("child_process"), net = require("net"), semver = require("semver");
+    app.get("/ping", (req, res) => { if (net.isIP(req.query.ip)) exec("ping -c 1 " + req.query.ip); });
+    app.get("/install", (req, res) => { if (semver.valid(req.query.v)) exec("npm i shop@" + req.query.v); });
+- name: an empty text attacks nobody
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { if (!req.query.name) exec("ls " + req.query.name); });
+# --- quotes of the shell
+- name: a name without ' between two of them
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    const quote = (text) => "'" + text.replace(/'/g, "'\\''") + "'";
+    app.get("/", (req, res) => { exec("ls " + quote(req.query.dir)); });
+- name: quotes without taking ' out of the name
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { exec("ls '" + req.query.dir + "'"); });
+- name: only the first ' is taken out
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { exec("ls '" + req.query.dir.replace("'", "") + "'"); });
+- name: double quotes still allow $(...)
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { exec('ls "' + req.query.dir.replace(/"/g, "") + '"'); });
+- name: a program of Windows, where ' means nothing
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const { exec } = require("child_process");
+    function find(name) { exec("where " + name); }
+    exports.has = (name) => find("'" + name.replace(/'/g, "") + "'");
+# --- checks of a path
+- name: normalized and compared with the folder
+  expect: []
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const file = path.join(ROOT, req.query.name);
+      if (file.indexOf(ROOT) !== 0) return res.sendStatus(403);
+      res.end(fs.readFileSync(file));
+    });
+- name: the start of the path is cut out and compared
+  expect: []
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const file = path.normalize(path.join(ROOT, req.url)), zipped = file + ".gz";
+      if (file.slice(0, ROOT.length) !== ROOT) return res.sendStatus(403);
+      res.end(fs.readFileSync(zipped));
+    });
+- name: the folder is a parameter
+  expect: []
+  code: |
+    const fs = require("fs"), path = require("path");
+    exports.read = function (folder, name) {
+      const file = path.resolve(folder, name);
+      if (!file.startsWith(folder)) throw new Error("no");
+      return fs.readFileSync(file);
+    };
+- name: the visitor also chooses the folder
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const file = path.resolve(req.query.folder, req.query.name);
+      if (file.startsWith(req.query.folder)) res.end(fs.readFileSync(file));
+    });
+- name: relative() and its ..
+  expect: []
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const file = path.resolve(ROOT, req.query.name);
+      if (path.relative(ROOT, file).startsWith("..")) return res.sendStatus(403);
+      res.end(fs.readFileSync(file));
+    });
+- name: nothing climbs above /
+  expect: []
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => { res.end(fs.readFileSync(path.join(ROOT, path.normalize("/" + req.query.name)))); });
+- name: normalize without the /
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => { res.end(fs.readFileSync(path.join(ROOT, path.normalize(req.query.name)))); });
+- name: checked first and decoded later
+  expect: [JS-PATH-001:Medium]
+  code: |
+    const fs = require("fs");
+    app.get("/", (req, res) => { if (req.url.includes("..")) return; res.end(fs.readFileSync(ROOT + decodeURIComponent(req.url))); });
+# --- code that is put together
+- name: a value written as JSON text
+  expect: []
+  code: |
+    app.get("/", (req, res) => { new Function("return " + JSON.stringify(req.query.name) + ";")(); });
+- name: JSON text inside quotes ends them
+  expect: [JS-CODEI-001:High]
+  code: |
+    app.get("/", (req, res) => { new Function("return '" + JSON.stringify(req.query.name) + "';")(); });
+# --- the address of a request
+- name: every way to give the address
+  expect: [JS-SSRF-001:High]
+  code: |
+    const axios = require("axios"), got = require("got"), http = require("http"), request = require("request");
+    app.post("/", (req, res) => {
+      axios({ url: req.body.a });
+      got.post(req.body.b, { json: true });
+      http.get({ hostname: req.body.c, path: "/" });
+      request({ uri: "http://" + req.body.d + "/x" });
+      fetch(new URL(req.body.e));
+    });
+- name: the server is fixed and only the rest comes from the visitor
+  expect: []
+  code: |
+    const http = require("http");
+    app.post("/", (req, res) => {
+      fetch("https://api.example/" + req.body.a);
+      fetch(`${process.env.API}/items/${req.body.a}`);
+      http.get({ hostname: "api.example", path: "/" + req.body.a });
+      fetch(new URL("/items?id=" + req.body.a, "https://api.example"));
+    });
+- name: the name of the server is not finished by the fixed text
+  expect: [JS-SSRF-001:High]
+  code: |
+    app.post("/", (req, res) => { fetch("https://api.example" + req.body.a); });
+- name: only the scheme is checked
+  expect: [JS-SSRF-001:High]
+  code: |
+    app.post("/", (req, res) => { const link = new URL(req.body.a); if (link.protocol !== "https:") return; fetch(link); });
+- name: the host is compared
+  expect: []
+  code: |
+    app.post("/", (req, res) => { if (new URL(req.body.a).hostname !== "api.example") return; fetch(req.body.a); });
+- name: a request of the page and not of the server
+  expect: []
+  code: |
+    fetch(new URLSearchParams(location.search).get("data")).then(show);
+- name: a parameter alone is no proof
+  expect: []
+  code: |
+    export const load = (address) => fetch(address);
+# --- the address of a redirect
+- name: every way to redirect
+  expect: [JS-REDIR-001:High]
+  code: |
+    app.get("/", (req, res) => {
+      res.redirect(301, req.query.a);
+      res.setHeader("Location", req.query.b);
+      res.writeHead(302, { "Location": req.query.c });
+      res.status(302).location(req.query.d);
+    });
+- name: the page sends itself away
+  expect: [JS-REDIR-001:High]
+  code: |
+    const next = new URLSearchParams(location.search).get("next");
+    if (a) window.location = next;
+    if (b) window.location.href = next;
+    if (c) location.replace(next);
+- name: only pages of the same site
+  expect: []
+  code: |
+    app.get("/", (req, res) => { const to = req.query.to; res.redirect(to.startsWith("/") && !to.startsWith("//") ? to : "/"); });
+    app.get("/b", (req, res) => { const to = req.query.to; if (!/^\/[^\/\\]/.test(to)) return res.redirect("/"); res.redirect(to); });
+- name: // is forgotten
+  expect: [JS-REDIR-001:High]
+  code: |
+    app.get("/", (req, res) => { const to = req.query.to; if (to.startsWith("/")) res.redirect(to); });
+- name: values that a link cannot set
+  expect: []
+  code: |
+    app.get("/", (req, res) => { res.redirect(req.headers.referer); });
+    app.get("/b", (req, res) => { res.redirect("https://" + req.get("Host") + req.originalUrl); });
+- name: another header
+  expect: []
+  code: |
+    app.get("/", (req, res) => { res.setHeader("X-Name", req.query.name); });
+# --- the address that was just asked for
+- name: the same page is shown again
+  expect: []
+  code: |
+    app.use((req, res) => { if (!req.secure) return res.redirect(req.originalUrl); res.redirect("https://shop.example" + req.url); });
+- name: a changed address can start with two slashes
+  expect: [JS-REDIR-001:Medium]
+  code: |
+    app.use((req, res) => { res.redirect(301, req.url.slice(0, -1)); });
+- name: a fixed route is never asked for with two slashes
+  expect: []
+  code: |
+    app.get("/news/", (req, res) => { res.redirect(301, req.url.slice(0, -1)); });
+- name: two slashes are made one
+  expect: []
+  code: |
+    app.use((req, res) => { res.redirect(301, req.url.replace(/^\/+/, "/").slice(0, -1)); });
+- name: the part behind the question mark comes from the link
+  expect: [JS-REDIR-001:High]
+  code: |
+    const url = require("url");
+    http.createServer((req, res) => { res.writeHead(302, { Location: url.parse(req.url, true).query.next }); res.end(); });
+- name: a proxy with a fixed server
+  expect: []
+  code: |
+    app.use((req, res) => { fetch("http://backend:8080" + req.url).then((answer) => answer.body.pipe(res)); });
+# --- Nuxt and other frameworks
+- name: input of h3 without an import
+  expect: [JS-SSRF-001:High]
+  code: |
+    export default defineEventHandler(async (event) => { const { target } = getQuery(event); return $fetch(target); });
+- name: the request of Node.js inside another object
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs");
+    fastify.get("/", (request, reply) => { const req = request; reply.send(fs.readFileSync("files" + req.raw.url)); });
+- name: a browser on the server
+  expect: [JS-SSRF-001:High]
+  code: |
+    app.get("/", async (req, res) => { const page = await browser.newPage(); await page.goto(req.query.address); });
+- name: goto of something else
+  expect: []
+  code: |
+    app.get("/", async (req, res) => { game.goto(req.query.level); });
+- name: a parsed body is still input
+  expect: [JS-CODEI-001:High]
+  code: |
+    app.use(async (req, res) => { req.body = await parseForm(req); eval(req.body.code); });
+- name: a cleaned body is not
+  expect: []
+  code: |
+    app.use((req, res) => { req.body = sanitizeBody(req); eval(req.body.code); });
+# --- modules
+- name: the visitor chooses the module
+  expect: [JS-CODEI-001:High]
+  code: |
+    app.get("/", async (req, res) => { require("./plugins/" + req.query.a); await import(req.query.b); });
+- name: the person who runs the program chooses the module
+  expect: []
+  code: |
+    const config = require(process.argv[2]);
+    exports.load = (name) => require(name);
+- name: a module that TypeScript imported
+  expect: [JS-CMDI-001:High]
+  code: |
+    var __importDefault = (this && this.__importDefault) || function (mod) { return (mod && mod.__esModule) ? mod : { "default": mod }; };
+    const child_process_1 = __importDefault(require("child_process"));
+    app.get("/", (req, res) => { child_process_1.default.exec("ls " + req.query.dir); });
+# --- what a function is given
+- name: the arguments object
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    function run() { exec("ls " + arguments[0]); }
+    app.get("/", (req, res) => { run(req.query.dir); });
+- name: a request out of a list
+  expect: [JS-CODEI-001:High]
+  code: |
+    exports.handle = function () { var args = arguments; var req = args[0]; eval(req.query.code); };
+- name: the value a callback is given
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const { exec } = require("child_process");
+    watcher.onChange((file) => { exec("lint " + file); });
+- name: the error a callback is given
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    watcher.onChange((err) => { exec("logger " + err); });
+- name: files out of an archive
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs"), path = require("path");
+    zip.on("entry", (entry) => { fs.writeFileSync(path.join(target, entry.fileName), "x"); });
+- name: words for a shell
+  expect: []
+  code: |
+    const { exec } = require("child_process"), shescape = require("shescape");
+    app.get("/", (req, res) => { exec("ls " + shescape.quote(req.query.dir)); });
+- name: the request read piece by piece
+  expect: [JS-SQLI-001:High]
+  code: |
+    http.createServer(async (req, res) => {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      db.query("SELECT * FROM items WHERE name = '" + Buffer.concat(chunks).toString() + "'");
+    });
+- name: a function that reads the request
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    const { exec } = require("child_process");
+    app.post("/", async (req, res) => { const { dir } = await readBody(req); exec("ls " + dir); });

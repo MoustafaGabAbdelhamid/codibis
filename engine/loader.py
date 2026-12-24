@@ -197,6 +197,10 @@ class RuleSet:
     def syntax_sinks(self, syntax: str) -> list[IndexedSink]:
         return self._syntax.get(syntax, [])
 
+    @property
+    def javascript_rules(self) -> frozenset[str]:
+        return self._javascript_only
+
     def _spoken_in(self, ids: Iterable[str], javascript: bool) -> frozenset[str]:
         """JavaScript has its own functions of the same name, so its rules and the others never mix."""
         return frozenset(rule for rule in ids if (rule in self._javascript_only) is javascript)
