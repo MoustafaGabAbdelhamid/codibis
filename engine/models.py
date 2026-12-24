@@ -210,7 +210,7 @@ STRATEGIES = {
 NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 CweId = Annotated[str, StringConstraints(pattern=r"^CWE-\d+$")]
 Policy = Literal["any", "built", "never"]
-Guard = Literal["allow_list", "charset", "contained_path", "range_check", "web_host"]
+Guard = Literal["allow_list", "charset", "contained_path", "range_check", "web_host", "shell_quotes", "json_text"]
 
 
 class _Strict(BaseModel):
@@ -284,6 +284,7 @@ class Sink(_Strict):
     evidence_required: bool = False
     receiver_required: bool = False
     sources_only: bool = False
+    remote_only: bool = False  # not for input of the person who runs the program
     numeric: bool = False
     address: bool = False
     ignore_sanitizers: list[str] = Field(default_factory=list)
@@ -351,11 +352,17 @@ class Origins(_Strict):
     ``built`` only a value joined into other text, and ``never`` stays silent.
     ``skip_first`` ignores a value that is itself the start of the text: for a
     path that is the base folder, not the part that can climb out of it.
+    ``ignore`` names sources that do not count: a link cannot set the headers of
+    the visitor who opens it, so they cannot cause an open redirect. ``asked``
+    is for the address that was just asked for: ``built`` reports it once it was
+    changed, because ``//evil.example/`` without its last ``/`` is another server.
     """
 
     local: Policy = "any"  # command line, environment, keyboard
     param: Policy = "never"  # parameter of a normal function, caller unknown
     other: Policy = "never"  # result of a call the engine cannot see into
+    asked: Policy = "any"  # req.url
+    ignore: list[NonEmpty] = Field(default_factory=list)  # input that cannot carry this attack
     skip_first: bool = False
 
 

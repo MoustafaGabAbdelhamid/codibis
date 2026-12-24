@@ -9,6 +9,11 @@ draw picked 74 of them (set 1). After set 1 was scanned, general causes of its m
 fixed. Then 49 other packages were drawn (set 2), so that the fixes are not judged on the
 packages that led to them.
 
+Sets 3 and 4 were drawn later from all npm packages with such an advisory, open redirects and
+SSRF included. They are harder: in about half of the packages no single call can be named, for
+example because a check is missing somewhere else. Set 3 was scanned after Codibis learned to
+follow calls to functions of the same file, and set 4 after fixing what set 3 showed.
+
 packages.json holds the place of the dangerous call for every package. These places come from
 the advisory, the code and the version that repaired it, and were written down before Codibis
 scanned the package. "first_run" is what Codibis said the first time.
@@ -43,6 +48,8 @@ RULES = {
     "path": "JS-PATH-001",
     "sql": "JS-SQLI-001",
     "xss": "JS-XSS-001",
+    "ssrf": "JS-SSRF-001",
+    "redirect": "JS-REDIR-001",
 }
 SCOPES = {
     "one function": "data and dangerous call in one function",
@@ -72,6 +79,17 @@ def download(url: str, checksum: str) -> dict[str, bytes]:
     return files
 
 
+def names(finding, places: dict[str, list[int]]) -> bool:
+    """Does the finding point at one of the places, or does its path end there?
+
+    When a text is put together in one function and used in another, Codibis reports
+    the place where it is put together, and the path ends at the dangerous call.
+    """
+    lines = places.get(finding.file, [])
+    ends = finding.path[-1].line if finding.path else finding.line
+    return any(finding.line <= line <= max(finding.line, finding.end_line) or line == ends for line in lines)
+
+
 def reports(files: dict[str, bytes], rule: str) -> list:
     return [finding for finding in analyze(files).findings if finding.rule_id == rule]
 
@@ -79,11 +97,7 @@ def reports(files: dict[str, bytes], rule: str) -> list:
 def measure(package: dict) -> dict:
     """Was the known problem found, and is it still reported in the repaired version?"""
     rule = RULES[package["kind"]]
-    found = [
-        finding
-        for finding in reports(download(package["url"], package["sha512"]), rule)
-        if any(finding.line <= line <= max(finding.line, finding.end_line) for line in package["lines"].get(finding.file, []))
-    ]
+    found = [f for f in reports(download(package["url"], package["sha512"]), rule) if names(f, package["lines"])]
     result = {"found": bool(found), "confidence": max((f.confidence.value for f in found), default=None, key="Low Medium High".split().index)}
     if package.get("repaired"):
         repaired = package["repaired"]
@@ -111,7 +125,7 @@ def main() -> None:
     packages = json.loads((HERE / "packages.json").read_text(encoding="utf-8"))
     with ThreadPoolExecutor(8) as pool:
         now = list(pool.map(measure, packages))
-    for number in (1, 2):
+    for number in sorted({package["set"] for package in packages}):
         chosen = [index for index, package in enumerate(packages) if package["set"] == number]
         mine = [packages[index] for index in chosen]
         table(f"Set {number}, first run", mine, [package["first_run"] for package in mine])

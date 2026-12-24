@@ -153,5 +153,6 @@ javascript:
     - {call: req.on, event: data, shown: the request body}
     - {call: process.stdin.on, event: data, shown: process.stdin}
     - {call: "*.question", shown: readline}
+    - {call: "*.on", event: entry, shown: an entry of an archive}
     - {call: "*.addEventListener", event: message, attribute: data, shown: a message from another window}
     - {call: addEventListener, event: message, attribute: data, shown: a message from another window}

@@ -313,7 +313,7 @@ test("F8 walks through the findings", async () => {
 test("rules can be searched", async () => {
   await page.getByRole("link", { name: "Rules" }).click();
   await page.locator(".rule").first().waitFor();
-  assert.equal(await page.locator(".rule").count(), 26);
+  assert.equal(await page.locator(".rule").count(), 28);
   await page.getByLabel("Search the rules").fill("cwe-22");
   assert.deepEqual(await page.locator(".rule-name").allInnerTexts(), ["Path Traversal", "Path Traversal"]);
   await page.getByLabel("Language").selectOption("Python");

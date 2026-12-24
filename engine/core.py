@@ -138,6 +138,7 @@ class _SharedNames:
 
     _PYTHON = re.compile(r"\.[ \t]*([A-Za-z_]\w*)|^[ \t]*from[ \t]+\S+[ \t]+import[ \t]+(\([^)]*\)|[^\n]*)", re.MULTILINE)
     _C = re.compile(r"[A-Za-z_]\w*")
+    _JAVASCRIPT = re.compile(r"[A-Za-z_$][\w$]*")  # scripts of one page share their functions
 
     def __init__(self, entries: list[tuple[str, str | bytes]], language: LanguageChoice) -> None:
         self._files: dict[str, tuple[Language, set[str]]] = {}
@@ -146,15 +147,15 @@ class _SharedNames:
             return
         for path, content in entries:
             chosen = _choose(path, language, single=False)
-            if chosen is None or chosen is Language.JAVASCRIPT or len(content) > MAX_FILE_BYTES:
-                continue  # calls between JavaScript functions are not followed
+            if chosen is None or len(content) > MAX_FILE_BYTES:
+                continue
             text = content.decode("utf-8", "replace") if isinstance(content, bytes) else content
             names: set[str] = set()
             if chosen is Language.PYTHON:
                 for member, imported in self._PYTHON.findall(text):
                     names.update([member] if member else self._C.findall(imported))
             else:
-                names.update(self._C.findall(text))
+                names.update((self._C if chosen is Language.C else self._JAVASCRIPT).findall(text))
             self._files[path] = chosen, names
             self._counts[chosen].update(names)
 
