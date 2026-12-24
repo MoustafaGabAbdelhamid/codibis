@@ -1,0 +1,41 @@
+{
+  "file": "c/name_badge.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-BOF-001",
+      "line": 9,
+      "why": "an argument of any length goes into 24 bytes",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "C-FMT-001",
+      "line": 21,
+      "why": "argument used as format",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 33,
+      "why": "file name from the arguments",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "C-BOF-001",
+      "line": 16,
+      "why": "the length is checked"
+    },
+    {
+      "rule_id": "C-FMT-001",
+      "line": 26,
+      "why": "every caller passes constant text"
+    },
+    {
+      "rule_id": "C-CMDI-001",
+      "line": 40,
+      "why": "a number"
+    }
+  ]
+}

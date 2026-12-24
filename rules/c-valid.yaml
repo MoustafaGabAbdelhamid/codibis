@@ -1,0 +1,39 @@
+id: C-VALID-001
+name: Improper Input Validation
+language: c
+cwe: CWE-20
+also_cwe: [CWE-129, CWE-789]
+owasp: "A05:2025 Injection"
+severity: High
+severity_reason: C does not check positions and sizes itself, so a wrong number reads or writes memory of other data.
+kind: pattern
+message: "{source} is used as {sink} without an upper limit."
+sinks:
+  - {syntax: memory_number, cwe: CWE-129}
+  - {call: [malloc, alloca, _alloca], check: amount, arg: 0, size: 0, cwe: CWE-789}
+  - {call: calloc, check: amount, arg: 0, size: 1, cwe: CWE-789}
+  - {call: realloc, check: amount, arg: 1, size: 1, cwe: CWE-789}
+sanitizers:
+  - guard: range_check
+  - guard: allow_list
+explanation: >
+  A number from outside decides which element of an array is used, or how much memory is
+  reserved, and nothing compares it with a limit first. atoi() only turns text into a
+  number. It does not check that the number makes sense.
+exploit: >
+  Starting the program with 5000 as the position reads far behind the end of an array
+  with ten elements. A negative number reads what is stored in front of it.
+impact: An attacker can read or change other data, crash the program, or use up the memory of the machine.
+fix: Compare the number with both limits before using it, and stop when it is outside.
+example_vulnerable: |
+  int slot = atoi(argv[1]);
+  printf("%d\n", prices[slot]);
+example_fixed: |
+  int slot = atoi(argv[1]);
+  if (slot < 0 || slot >= PRICE_COUNT) return 1;
+  printf("%d\n", prices[slot]);
+references:
+  - https://cwe.mitre.org/data/definitions/20.html
+  - https://cwe.mitre.org/data/definitions/129.html
+  - https://cwe.mitre.org/data/definitions/789.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html

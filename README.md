@@ -6,9 +6,10 @@ The name joins *code* and *ibis*, the bird of Thoth, the Egyptian god of writing
 
 ![The web app shows how a value from the visitor reaches an SQL query](docs/images/web-finding.png)
 
-* **20 rules**: 17 main rules for 11 kinds of vulnerabilities, plus 3 small hardening notes. All are mapped to CWE and OWASP Top 10:2025.
-* **It follows data** from where it comes in to where it does damage, and shows that path. Code that checks or escapes its input stays clean.
+* **26 rules**: 23 main rules for 16 kinds of vulnerabilities, plus 3 small hardening notes. All are mapped to CWE and OWASP Top 10:2025.
+* **It follows data** from where it comes in to where it does damage, also from one function to another in the same Python or C file, and shows that path. Code that checks or escapes its input stays clean.
 * **Fixes are checked.** A fix counts only if the problem is gone, nothing new appeared and the file still parses. If a fix changes what your program accepts, you see a warning first.
+* **Only what is new.** In an older project, a baseline hides the known problems, so a build fails only for new ones.
 * **Live.** The web editor and VS Code mark problems while you type.
 * **Your code stays on your computer.** It is read, never run, and never saved to disk.
 
@@ -43,7 +44,7 @@ Then open <http://127.0.0.1:8000> and choose **Open the demo project**. Stop the
 | Scan files | Choose files, or drop files, a folder or a .zip on the page (up to 10 MB) |
 | Understand a problem | Click it in the table. The right side shows the attack path, the reason and the fix |
 | Fix one problem | **Fix it**, look at the change, **Apply the fix** |
-| Fix a whole file | **Fix 6 of 9 in app.py**. Fixes with a warning are left for you to decide |
+| Fix a whole file | **Fix 7 of 12 in app.py**. Fixes with a warning are left for you to decide |
 | Next or previous problem | F8 and Shift+F8 |
 | Scan again | Ctrl+Enter |
 | Save the result | **Report**: HTML (print it to get a PDF), JSON or SARIF |
@@ -67,11 +68,15 @@ sca scan ./project                                  coloured list of problems
 sca scan app.py --brief                             one line per problem
 sca scan ./project --format html -o report.html     also: json, sarif
 sca scan ./project --fail-on high                   exit code 1 if something is High or Critical
+sca scan ./project --baseline before.json           only problems that are not in this older JSON report
 sca fix ./project                                   show verified fixes, change nothing
 sca fix ./project --write                           apply them
 sca compare before.json after.json -o progress.html before and after
 sca rules                                           list all rules
 ```
+
+**Only new problems.** Save a report once with `--format json -o before.json`. With `--baseline before.json`, later scans list and count
+only what was added since then. Moved lines still count as known. The note at the end says how many known problems were left out.
 
 Exit codes: 0 is fine, 1 means `--fail-on` found something, 2 is a wrong command or path.
 
@@ -88,7 +93,7 @@ Exit codes: 0 is fine, 1 means `--fail-on` found something, 2 is a wrong command
 ## VS Code extension
 
 ```powershell
-code --install-extension vscode-extension\codibis-1.0.0.vsix
+code --install-extension vscode-extension\codibis-1.1.0.vsix
 ```
 
 Start the backend with `.venv\Scripts\sca serve` and open a Python, C or JavaScript file. If you want to start it from inside VS Code, put the full path
@@ -112,20 +117,26 @@ More in [vscode-extension/README.md](vscode-extension/README.md).
 | JS-CMDI-001 | OS Command Injection | 78 | JavaScript | Critical | advice only |
 | JS-CODEI-001 | Code Injection | 94, 95 | JavaScript | Critical | yes, with a warning |
 | PY-XSS-001 | Cross-Site Scripting | 79 | Python | High | yes |
+| PY-SSRF-001 | Server-Side Request Forgery | 918 | Python | High | advice only |
+| PY-XXE-001 | XML External Entities | 611 | Python | High | yes |
 | PY-PATH-001 | Path Traversal | 22 | Python | High | yes |
 | JS-XSS-001 | Cross-Site Scripting | 79 | JavaScript | High | yes |
 | JS-PATH-001 | Path Traversal | 22 | JavaScript | High | advice only |
 | C-FMT-001 | Format String | 134 | C | High | yes |
+| C-UAF-001 | Use After Free | 416 | C | High | advice only |
+| C-DFREE-001 | Double Free | 415 | C | High | yes |
+| C-VALID-001 | Improper Input Validation | 20, 129, 789 | C | High | advice only |
 | ALL-SECRET-001 | Hardcoded Credentials | 798 | all | High | yes |
 | ALL-CRYPTO-001 | Weak Cryptography | 327, 328 | all | Medium | yes, with a warning |
-| PY-VALID-001 | Improper Input Validation | 20 | Python | Medium | advice only |
+| PY-REDIR-001 | Open Redirect | 601 | Python | Medium | advice only |
+| PY-VALID-001 | Improper Input Validation | 20 | Python | Medium | yes, with a warning |
 | PY-TLS-001 | TLS certificate check disabled | 295 | Python | Low | yes |
 | PY-RANDOM-001 | Predictable random value | 330 | Python | Low | yes |
 | PY-DEBUG-001 | Debug mode enabled | 489 | Python | Low | yes |
 
 **JavaScript** means `.js`, `.mjs`, `.cjs` and `.jsx` files: Node.js servers (Express, Koa, the `http` module, AWS Lambda) and code in the browser.
 TypeScript, scripts inside HTML files and minified libraries (`.min.js`) are not scanned. Values are followed inside one function and the callbacks in it,
-not from one function to another. Not covered: NoSQL injection, prototype pollution, open redirects and slow regular expressions.
+not from one function to another. Not covered in JavaScript: NoSQL injection, prototype pollution, server-side request forgery, open redirects and slow regular expressions.
 
 **Confidence.** High: a known input reaches the dangerous call unprotected, or the call is always unsafe.
 Medium: the value is not constant, but its origin is not known. Low: only the pattern matches.
@@ -141,7 +152,7 @@ os.system(command)  # sca-ignore: CWE-78 command comes from our own config file
 
 ## How well it works
 
-**Python and C.** Measured on 114 files. A separate AI assistant wrote and labelled them without having seen the tool. All numbers are from the first contact with the code:
+**Python and C, version 1.0, on code it had never seen.** 114 files, which a separate AI assistant wrote and labelled without having seen the tool. All numbers are from the first contact with the code:
 
 | Test set | Codibis | Bandit (Python files) | Flawfinder (C files) |
 |---|---|---|---|
@@ -149,9 +160,17 @@ os.system(command)  # sca-ignore: CWE-78 command comes from our own config file
 | Blind set 2, harder frameworks | 87.7%, 81.6% | 73.2%, 53.6% | 62.2%, 74.2% |
 | Blind set 3, after the improvements | 97.4%, 88.1% | 71.4%, 51.7% | 67.9%, 73.1% |
 
-All three sets together: precision 94.0%, recall 89.2%. In Python's standard library (557 files, 283,639 lines, without its tests, IDLE and lib2to3)
-it gives 3 reports with High and 135 with Medium confidence.
-A live scan of an 80-line file takes about 10 ms, a project with 200 files about half a second.
+All three sets together: precision 94.0%, recall 89.2%.
+
+**What version 1.1 added.** Before the new code was written, 22 new files with 43 problems were prepared and locked. On the first run version 1.1
+found 41 of them with 3 false alarms, and version 1.0 finds 12 with 3. The same assistant wrote these files and the new code, so this test counts less than the blind sets.
+On the blind sets, 7 of the 8 problems that version 1.0 missed in set 3 are now found.
+
+**Real code.** In 336,545 lines of C from 20 Python packages, the three new C rules gave 4 reports, and by our reading all 4 are real mistakes:
+[details](docs/evaluation/real-c-code.md). In Python's standard library (540 files, 278,201 lines, without its tests and IDLE)
+Codibis gives 9 reports with High and 127 with Medium confidence.
+
+A live scan of an 80-line file takes about 12 ms, a project with 200 files about 0.6 seconds.
 All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/results.md).
 
 **JavaScript.** Measured in another way, on 123 real npm packages with a published security problem, so the numbers cannot be compared with the table above.
@@ -176,7 +195,7 @@ Libraries take their data as function parameters. Codibis reports these with Med
 ![Architecture](docs/diagrams/architecture.png)
 
 1. **Parse.** Python with the standard `ast` module, C with our own lexer, JavaScript with [tree-sitter](https://tree-sitter.github.io/). Half-finished code is repaired line by line, so live scans work while you type.
-2. **Follow data.** Each variable knows where its value came from, how it was built and which checks it passed.
+2. **Follow data.** Each variable knows where its value came from, how it was built and which checks it passed. In Python and C, a call to a function of the same file is followed with the values of that call. In C, each pointer also knows whether its memory was freed.
 3. **Match rules.** Rules are YAML files in [rules/](rules). They name dangerous calls and the functions that make a value safe.
 4. **Explain and fix.** The finding gets its text from the rule. The fix is built from the syntax tree, applied to a copy and scanned again.
 
@@ -211,7 +230,8 @@ No Python code is needed unless the rule needs a new kind of check or an automat
 ```
 
 The evaluation takes about a minute. `tests/test_fix_behaviour.py` runs small programs before and after their automatic fix:
-normal input must give the same result, and the attack must work before and fail after. For C this needs `gcc`; without it 8 tests are skipped. The same check for JavaScript, `tests/test_javascript_behaviour.py`, needs Node.js.
+normal input must give the same result, and the attack must work before and fail after. For C this needs `gcc`; without it these tests are skipped. The same check for JavaScript, `tests/test_javascript_behaviour.py`, needs Node.js.
+`tests/test_samples_behaviour.py` attacks the samples of the new rules and runs the C samples with AddressSanitizer, so their labels are not only our opinion.
 `python tests/fuzz.py cuts` and `python tests/fuzz.py random` try to make the engine stumble with broken and random files.
 
 The web app and the extension need [Node.js 22](https://nodejs.org/):
@@ -241,11 +261,13 @@ Codibis scans its own code without a finding.
 
 ## Limits
 
-* Data is followed inside one function at a time. A problem spread over several functions can be missed, or is reported with Medium confidence.
+* Data is followed inside one file, through at most 5 calls. A problem spread over several files can be missed, or is reported with Medium confidence.
+* Use after free is followed through local variables, fields and functions of the same file, not through lists of pointers or other files.
+* C-VALID-001 looks for an upper limit. A missing check for negative numbers alone is not reported.
 * Code that builds names while it runs (`getattr`, reflection) cannot be followed.
 * In C, the size of a buffer behind a pointer is not known.
 * A check that Codibis does not know can cause a false alarm. Use `sca-ignore` for it.
-* Not covered: other languages, use after free, race conditions, missing login checks and mistakes in the design of a program.
+* Not covered: other languages, race conditions, missing login checks and mistakes in the design of a program.
 * No findings does not mean that the code is secure.
 
 ## If something does not work

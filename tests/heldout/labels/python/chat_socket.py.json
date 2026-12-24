@@ -1,0 +1,25 @@
+{
+  "file": "python/chat_socket.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-DESER-001",
+      "line": 16,
+      "why": "bytes from the network",
+      "scope": "function"
+    },
+    {
+      "rule_id": "PY-CODEI-001",
+      "line": 24,
+      "why": "expression typed by the user",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-CODEI-001",
+      "line": 28,
+      "why": "repr() of the text"
+    }
+  ],
+  "safe": []
+}

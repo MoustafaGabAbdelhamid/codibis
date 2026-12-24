@@ -38,6 +38,7 @@ class Taint:
     is_text: bool = False
     without: frozenset[str] = frozenset()  # characters a check has ruled out
     checked_by: str = ""  # a function such as is_valid_host() that the engine cannot see into
+    part: str = ""  # "host" for the server name inside a web address
 
     def live(self, rule_id: str, ignore: Iterable[str] = ()) -> bool:
         """True when no sanitizer accepted by this rule was passed."""

@@ -1,0 +1,40 @@
+{
+  "file": "c/config_store.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-UAF-001",
+      "line": 55,
+      "why": "the caller gets freed memory",
+      "scope": "function"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 67,
+      "why": "the whole structure is freed twice",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 13,
+      "why": "length of a text that exists"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 24,
+      "why": "a different member"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 35,
+      "why": "points to the new text"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 42,
+      "why": "realloc failed, so the old block is still valid"
+    }
+  ]
+}

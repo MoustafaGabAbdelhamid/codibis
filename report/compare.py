@@ -7,6 +7,7 @@ import re
 from pydantic import BaseModel, Field
 
 from engine.models import Finding, ScanResult
+from engine.scoring import grade, score, summarise
 
 NEARBY = 5
 
@@ -52,4 +53,28 @@ def compare(before: ScanResult, after: ScanResult) -> Comparison:
         else:
             result.fixed.append(old)
     result.new = left
+    return result
+
+
+def only_new(before: ScanResult, after: ScanResult) -> ScanResult:
+    """The second scan without the findings that the first one already had.
+
+    Score, grade and counts then describe the new findings only.
+    """
+    comparison = compare(before, after)
+    shown = {id(finding) for finding in comparison.new}
+    result = after.model_copy()
+    result.findings = [finding for finding in after.findings if finding.suppressed or id(finding) in shown]
+    result.known = len(comparison.remaining)
+    result.summary = summarise(result.findings)
+    result.score = score(result.findings)
+    result.grade = grade(result.score)  # type: ignore[assignment]
+    result.files = []
+    for stat in after.files:
+        own = [finding for finding in result.open_findings if finding.file == stat.file]
+        points = score(own)
+        worst = min((finding.severity for finding in own), key=lambda severity: severity.rank, default=None)
+        result.files.append(
+            stat.model_copy(update={"findings": len(own), "worst": worst, "score": points, "grade": grade(points)})
+        )
     return result

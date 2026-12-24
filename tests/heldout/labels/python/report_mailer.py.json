@@ -1,0 +1,18 @@
+{
+  "file": "python/report_mailer.py",
+  "vulnerable": [],
+  "unclear": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 26,
+      "why": "callers are not known"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-SSRF-001",
+      "line": 22,
+      "why": "fixed host"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "file": "python/host_tools.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 33,
+      "why": "host goes through two helpers into the shell",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 50,
+      "why": "the helper returns the query value",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 10,
+      "why": "generic helper"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 39,
+      "why": "the helper refuses shell characters"
+    },
+    {
+      "rule_id": "PY-CMDI-001",
+      "line": 44,
+      "why": "fixed command"
+    }
+  ]
+}

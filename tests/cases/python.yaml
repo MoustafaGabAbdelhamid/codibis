@@ -1270,3 +1270,635 @@
     @app.route("/stock")
     def show():
         return "<p>" + os.environ["NAME"] + "</p>"
+- name: ssrf direct
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get(request.args['url']).text
+- name: ssrf host in text
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        host = request.args['h']
+        return requests.get(f'https://{host}/status').text
+- name: ssrf scheme joined
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get('http://' + request.args['h'])
+- name: ssrf fixed server ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get('https://api.example/users/' + request.args['u']).json()
+- name: ssrf fixed server format ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get(f'https://api.example/users/{request.args["u"]}').json()
+- name: ssrf fixed port ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get('http://localhost:8000/{}'.format(request.args['u'])).json()
+- name: ssrf no slash after server
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get('https://api.example' + request.args['u']).json()
+- name: ssrf setting first ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get(app.config['BASE'] + '/users/' + request.args['u']).json()
+- name: ssrf params ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.get('https://api.example/s', params={'q': request.args['u']}).json()
+- name: ssrf session
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        client = requests.Session()
+        return client.get(request.args['url']).text
+- name: ssrf request method
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return requests.request('GET', request.args['url']).text
+- name: ssrf flask session ok
+  expect: []
+  code: |
+    from flask import Flask, session, request
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        return {'v': session.get(request.args['key'])}
+- name: ssrf urlopen
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    import urllib.request
+    from flask import Flask, request
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        return urllib.request.urlopen(request.args['url']).read()
+- name: ssrf host list ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        url = request.args['url']
+        if urlparse(url).hostname not in HOSTS:
+            abort(400)
+        return requests.get(url).text
+- name: ssrf host list in variable ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        url = request.args['url']
+        parts = urlparse(url)
+        if parts.scheme != 'https' or parts.hostname not in HOSTS:
+            abort(400)
+        return requests.get(url).text
+- name: ssrf scheme check only
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        url = request.args['url']
+        if urlparse(url).scheme != 'https':
+            abort(400)
+        return requests.get(url).text
+- name: ssrf startswith whole server ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        url = request.args['url']
+        if not url.startswith('https://api.example/'):
+            abort(400)
+        return requests.get(url).text
+- name: ssrf startswith without slash
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        url = request.args['url']
+        if not url.startswith('https://api.example'):
+            abort(400)
+        return requests.get(url).text
+- name: ssrf choice from table ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        urls = {'a': 'https://a.example', 'b': 'https://b.example'}
+        url = urls.get(request.args['n'])
+        if url is None:
+            abort(404)
+        return requests.get(url).text
+- name: ssrf command line ok
+  expect: []
+  code: |
+    import sys, requests
+    print(requests.get(sys.argv[1]).text)
+- name: ssrf parameter ok
+  expect: []
+  code: |
+    import requests
+    def fetch(url):
+        return requests.get(url).text
+- name: ssrf through helper
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+    def fetch(url):
+        return requests.get(url).content
+    @app.route('/')
+    def view():
+        return {'n': len(fetch(request.args['url']))}
+- name: ssrf checker function ok
+  expect: []
+  code: |
+    import requests
+    from urllib.parse import urlparse
+    from flask import Flask, abort, request
+    app = Flask(__name__)
+    def allowed(url):
+        return urlparse(url).hostname in {'a.example', 'b.example'}
+    @app.route('/')
+    def view():
+        url = request.args['url']
+        if not allowed(url):
+            abort(400)
+        return requests.get(url).json()
+- name: ssrf async client
+  expect:
+  - PY-SSRF-001:High
+  code: |
+    import httpx
+    from fastapi import FastAPI
+    app = FastAPI()
+    @app.get('/p')
+    async def preview(url: str):
+        async with httpx.AsyncClient() as client:
+            answer = await client.get(url)
+        return {'size': len(answer.content)}
+- name: redirect direct
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return redirect(request.args.get('next'))
+- name: redirect default
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return redirect(request.args.get('next') or '/')
+- name: redirect own page ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return redirect('/orders/' + request.args['id'])
+- name: redirect slash only
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return redirect('/' + request.args['page'])
+- name: redirect url_for ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return redirect(url_for('order', number=request.args['id']))
+- name: redirect request url ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        return redirect(request.url)
+- name: redirect local path ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        target = request.args.get('next', '/')
+        if not target.startswith('/') or target.startswith('//'):
+            target = '/'
+        return redirect(target)
+- name: redirect one slash check
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        target = request.args.get('next', '/')
+        if not target.startswith('/'):
+            target = '/'
+        return redirect(target)
+- name: redirect netloc ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        target = request.args.get('next', '/')
+        if urlparse(target).netloc:
+            abort(400)
+        return redirect(target)
+- name: redirect netloc compare ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        target = request.args.get('next', '/')
+        if urlparse(target).netloc != '':
+            abort(400)
+        return redirect(target)
+- name: redirect list ok
+  expect: []
+  code: |
+    from flask import Flask, abort, redirect, request, url_for
+    from urllib.parse import urlparse
+    import requests
+    app = Flask(__name__)
+    HOSTS = {'api.example', 'img.example'}
+    @app.route('/x')
+    def view():
+        target = request.args['next']
+        if target not in {'/', '/orders'}:
+            target = '/'
+        return redirect(target)
+- name: redirect django
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from django.shortcuts import redirect
+    def back(request):
+        return redirect(request.GET['next'])
+- name: redirect django checked ok
+  expect: []
+  code: |
+    from django.shortcuts import redirect
+    from django.utils.http import url_has_allowed_host_and_scheme
+    def back(request):
+        target = request.GET.get('next', '/')
+        if not url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()}):
+            target = '/'
+        return redirect(target)
+- name: redirect fastapi
+  expect:
+  - PY-REDIR-001:High
+  code: |
+    from fastapi import FastAPI
+    from fastapi.responses import RedirectResponse
+    app = FastAPI()
+    @app.get('/go')
+    def go(target: str):
+        return RedirectResponse(target)
+- name: xxe parser
+  expect:
+  - PY-XXE-001:High
+  code: |
+    from lxml import etree
+    parser = etree.XMLParser(resolve_entities=True)
+    tree = etree.parse('orders.xml', parser)
+- name: xxe parser off ok
+  expect: []
+  code: |
+    from flask import Flask, request
+    from lxml import etree
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        parser = etree.XMLParser(resolve_entities=False)
+        return {'t': etree.fromstring(request.data, parser).tag}
+- name: xxe parser internal ok
+  expect: []
+  code: |
+    from lxml import etree
+    parser = etree.XMLParser(resolve_entities='internal')
+- name: xxe default parser
+  expect:
+  - PY-XXE-001:Medium
+  code: |
+    from flask import Flask, request
+    from lxml import etree
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        return {'t': etree.fromstring(request.data).tag}
+- name: xxe own file ok
+  expect: []
+  code: |
+    from lxml import etree
+    tree = etree.parse('orders.xml')
+- name: xxe sax feature
+  expect:
+  - PY-XXE-001:High
+  code: |
+    import xml.sax
+    from xml.sax.handler import feature_external_ges
+    parser = xml.sax.make_parser()
+    parser.setFeature(feature_external_ges, True)
+- name: xxe sax feature off ok
+  expect: []
+  code: |
+    import xml.sax
+    from xml.sax.handler import feature_external_ges
+    parser = xml.sax.make_parser()
+    parser.setFeature(feature_external_ges, False)
+- name: xxe standard library ok
+  expect: []
+  code: |
+    import xml.etree.ElementTree as ET
+    from flask import Flask, request
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        return {'t': ET.fromstring(request.data).tag}
+- name: xxe defusedxml ok
+  expect: []
+  code: |
+    from defusedxml.lxml import fromstring
+    from flask import Flask, request
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        return {'t': fromstring(request.data).tag}
+- name: xxe iterparse
+  expect:
+  - PY-XXE-001:Medium
+  code: |
+    from flask import Flask, request
+    from lxml import etree
+    app = Flask(__name__)
+    @app.route('/')
+    def view():
+        return {'n': sum(1 for _ in etree.iterparse(request.files['f']))}
+- name: cross function query
+  expect:
+  - PY-SQLI-001:High
+  code: |
+    import sqlite3
+    from flask import Flask, request
+    app = Flask(__name__)
+    def find(db, name):
+        return db.execute("SELECT * FROM t WHERE name = '" + name + "'").fetchall()
+    @app.route('/')
+    def view():
+        db = sqlite3.connect('a.db')
+        return {'n': len(find(db, request.args['n']))}
+- name: cross function cleaned ok
+  expect: []
+  code: |
+    import os
+    from flask import Flask, request
+    app = Flask(__name__)
+    def number(text):
+        return int(text)
+    @app.route('/')
+    def view():
+        os.system('kill ' + str(number(request.args['pid'])))
+        return {}
+- name: cross function constant callers ok
+  expect: []
+  code: |
+    import os
+    def _run(command):
+        os.system('echo ' + command)
+    _run('one')
+    _run('two')
+- name: cross function validator raises ok
+  expect: []
+  code: |
+    import os, re
+    from flask import Flask, request
+    app = Flask(__name__)
+    def need_name(text):
+        if not re.fullmatch('[a-z]+', text):
+            raise ValueError(text)
+    @app.route('/')
+    def view():
+        name = request.args['n']
+        need_name(name)
+        os.system('id ' + name)
+        return {}
+- name: cross function class
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import os
+    from flask import Flask, request
+    app = Flask(__name__)
+    class Job:
+        def __init__(self, host):
+            self.host = host
+        def run(self):
+            os.system('ping ' + self.host)
+    @app.route('/')
+    def view():
+        Job(request.args['h']).run()
+        return {}
+- name: cross function recursion
+  expect:
+  - PY-CMDI-001:High
+  code: |
+    import os
+    from flask import Flask, request
+    app = Flask(__name__)
+    def walk(text, depth):
+        if depth:
+            return walk(text, depth - 1)
+        os.system('ls ' + text)
+    @app.route('/')
+    def view():
+        walk(request.args['p'], 3)
+        return {}
+- name: xxe load dtd
+  expect:
+  - PY-XXE-001:Medium
+  code: |
+    from lxml import etree
+    parser = etree.XMLParser(load_dtd=True)
+- name: cross function column list ok
+  expect: []
+  code: |
+    import sqlite3
+    from flask import Flask, request
+    app = Flask(__name__)
+    def column(name):
+        if name in ("name", "city"):
+            return name
+        return "name"
+    def rows(db, order):
+        return db.execute(f"SELECT id FROM t ORDER BY {order}").fetchone()
+    @app.route("/")
+    def view():
+        return {"rows": rows(sqlite3.connect("a.db"), column(request.args["o"]))}

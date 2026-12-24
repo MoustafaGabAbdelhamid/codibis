@@ -3,8 +3,8 @@
 The analyzer walks the syntax tree in program order and keeps a ``Value`` for
 every variable. Branches are followed separately and joined again, loops are
 walked twice, and a check such as ``if name not in ALLOWED: return`` makes the
-value safe afterwards. Tracking stays inside one function: what a caller
-passes in, or what an unknown function returns, is reported with lower
+value safe afterwards. Calls to functions of the same file are followed, see
+``calls.py``. What comes from code outside the file is reported with lower
 confidence instead of being guessed.
 """
 
@@ -25,10 +25,12 @@ from ...models import Confidence, Language, Rule, Sink
 from ...names import matches_any
 from ...source import SourceFile
 from . import knowledge as known
+from .calls import CallFollower, ClassInfo, FunctionInfo, Instance, read_fields
 from .checks import condition, judge_call
 from .guards import contained, harmless_for, kept_characters, refine
 from .html_context import ADDRESS, WHY, places
 from .parser import Imports, collect_imports
+from .web_address import chosen_start
 from .values import MAX_TEXT, SAFE, UNKNOWN, Env, Part, Value, join_values, key_of
 
 log = logging.getLogger("codibis.engine")
@@ -67,14 +69,6 @@ class Call:
 
 
 @dataclass
-class ClassInfo:
-    name: str
-    is_view: bool = False
-    is_server: bool = False
-    attributes: dict[str, Value] = field(default_factory=dict)
-
-
-@dataclass
 class Scope:
     function: ast.FunctionDef | ast.AsyncFunctionDef | None = None
     handler: str = ""  # "html" or "json" inside a web handler
@@ -101,8 +95,10 @@ class FlowAnalyzer:
         self.stmt: ast.stmt | None = None
         self._queue: list[tuple[ast.FunctionDef | ast.AsyncFunctionDef, Env, ClassInfo | None]] = []
         self._seen_functions: set[int] = set()
+        self._functions: list[FunctionInfo] = []
         self._loops: list[_Loop] = []
         self._handled: list[set[str]] = []
+        self.calls = CallFollower(self)
         config = rules.sources.python
         self._safe_options = self._read_options()
         self._json_framework = self.imports.uses(*config.json_frameworks) and not self.imports.uses("flask", "bottle")
@@ -126,8 +122,8 @@ class FlowAnalyzer:
             ast.Delete: self._delete,
             ast.Break: self._break,
             ast.Continue: self._continue,
-            ast.FunctionDef: self._function,
-            ast.AsyncFunctionDef: self._function,
+            ast.FunctionDef: self._define,
+            ast.AsyncFunctionDef: self._define,
             ast.ClassDef: self._class,
         }
         self._expressions: dict[type, Callable[..., Value]] = {
@@ -175,6 +171,7 @@ class FlowAnalyzer:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and id(node) not in self._seen_functions:
                 self._queue.append((node, module, None))
                 self._drain()
+        self.hits = self.calls.settle(self.hits, self._functions, self.source.used_elsewhere)
         return self._without_steps()
 
     def _without_steps(self) -> list[Hit]:
@@ -198,13 +195,17 @@ class FlowAnalyzer:
                 continue
             self._seen_functions.add(id(function))
             env = Env(outer)
-            self.scope = Scope(function, self._handler_kind(function, owner), owner is not None and owner.is_server)
+            self.scope = replace(self.new_scope(FunctionInfo(function, outer, owner)), handler=self._handler_kind(function, owner))
             self._loops, self._handled = [], []
             self._bind_parameters(function, owner, env)
             if owner is not None:
                 for key, value in owner.attributes.items():
                     env.set(key, value)
             self._guarded_block(function.body, env, f"{function.name}()", function.lineno)
+
+    @staticmethod
+    def new_scope(info: FunctionInfo) -> Scope:
+        return Scope(info.node, "", info.owner is not None and info.owner.is_server)
 
     def _guarded_block(self, body: list[ast.stmt], env: Env, name: str, line: int) -> None:
         try:
@@ -305,12 +306,12 @@ class FlowAnalyzer:
         for index, argument in enumerate(everything):
             name = argument.arg
             if index == 0 and owner is not None and name in {"self", "cls", "mcs"}:
-                env.set(name, Value(kind="self"))
+                env.set(name, Value(kind="self", link=Instance(owner)))
                 continue
             annotated, limits = self._annotated(argument.annotation)
             annotation = self._annotation(annotated)
             if name in config.request_objects and not annotation or annotation == "Request":
-                env.set(name, Value(kind="request"))
+                env.set(name, Value(kind="request", refs=("request",)))
                 continue
             if annotation in config.injected_types:
                 env.set(name, SAFE)
@@ -380,6 +381,7 @@ class FlowAnalyzer:
     def block(self, body: list[ast.stmt], env: Env) -> bool:
         for stmt in body:
             self.deadline.check()
+            self.calls.statements += bool(self.calls.frames)
             self.stmt = stmt
             handler = self._statements.get(type(stmt))
             try:
@@ -476,8 +478,10 @@ class FlowAnalyzer:
         env.vars.update(derived)
 
     def _expression(self, stmt: ast.Expr, env: Env) -> bool:
-        self.ev(stmt.value, env)
+        result = self.ev(stmt.value, env)
         call = stmt.value.value if isinstance(stmt.value, ast.Await) else stmt.value
+        if result.kind == "never":
+            return True
         if not isinstance(call, ast.Call):
             return False
         name = self.name_of(call.func, env)
@@ -492,8 +496,11 @@ class FlowAnalyzer:
         return False
 
     def _return(self, stmt: ast.Return, env: Env) -> bool:
-        if stmt.value is not None:
-            self._check_return(stmt, self.ev(stmt.value, env))
+        value = self.ev(stmt.value, env) if stmt.value is not None else Value(const=None, kind="bool")
+        if self.calls.frames:
+            self.calls.leave(stmt, value, env)
+        elif stmt.value is not None:
+            self._check_return(stmt, value)
         return True
 
     def _raise(self, stmt: ast.Raise, env: Env) -> bool:
@@ -659,11 +666,18 @@ class FlowAnalyzer:
             return pattern.pattern is not None and self._constant_pattern(pattern.pattern)
         return isinstance(pattern, (ast.MatchValue, ast.MatchSingleton))
 
-    def _function(self, stmt: ast.FunctionDef | ast.AsyncFunctionDef, env: Env, owner: ClassInfo | None = None) -> None:
+    def _define(self, stmt: ast.FunctionDef | ast.AsyncFunctionDef, env: Env) -> None:
+        self._function(stmt, env)
+
+    def _function(self, stmt: ast.FunctionDef | ast.AsyncFunctionDef, env: Env, owner: ClassInfo | None = None) -> FunctionInfo:
         for node in [*stmt.decorator_list, *stmt.args.defaults, *[d for d in stmt.args.kw_defaults if d]]:
             self.ev(node, env)
-        env.set(stmt.name, Value(kind="function", refs=(f"local:{stmt.name}",)))
-        self._queue.append((stmt, env, owner))
+        info = FunctionInfo(stmt, env, owner, owner is not None)
+        env.set(stmt.name, Value(kind="function", refs=(f"local:{stmt.name}",), link=info))
+        if not self.calls.frames:  # otherwise the function around it is walked again on its own
+            self._functions.append(info)
+            self._queue.append((stmt, env, owner))
+        return info
 
     def _class(self, stmt: ast.ClassDef, env: Env) -> None:
         bases = [self.name_of(base, env) for base in stmt.bases]
@@ -673,13 +687,20 @@ class FlowAnalyzer:
         config = self.rules.sources.python
         tails = {base.rsplit(".", 1)[-1] for base in bases}
         info = ClassInfo(stmt.name, bool(tails & {*config.view_classes}), bool(tails & {*config.server_classes}))
+        info.fields = read_fields(stmt)
+        parents = [self.ev(base, env).link for base in stmt.bases]
+        info.parents = [parent for parent in parents if isinstance(parent, ClassInfo)]
+        info.foreign = any(not isinstance(parent, ClassInfo) for parent in parents)
         inner = Env(env)
         for child in stmt.body:
             self.stmt = child
             if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 static = any(self.name_of(d, env) == "staticmethod" for d in child.decorator_list)
-                self._function(child, inner, None if static else info)
-                self._queue[-1] = (child, env, self._queue[-1][2])
+                method = self._function(child, inner, None if static else info)
+                method.env = env
+                info.methods[child.name] = method
+                if not self.calls.frames:
+                    self._queue[-1] = (child, env, method.owner)
             else:
                 self.block([child], inner)
         for name, value in inner.vars.items():
@@ -687,7 +708,7 @@ class FlowAnalyzer:
                 info.attributes[f"self.{name}"] = info.attributes[f"cls.{name}"] = value
                 env.set(f"{stmt.name}.{name}", value)
         self._constant_attributes(stmt, info)
-        env.vars[stmt.name] = Value(kind="class", refs=(stmt.name, *bases, *inherited))
+        env.vars[stmt.name] = Value(kind="class", refs=(stmt.name, *bases, *inherited), link=info)
 
     def _constant_attributes(self, stmt: ast.ClassDef, info: ClassInfo) -> None:
         """``self.base = "/srv/files"`` set once in the class is a constant everywhere."""
@@ -785,6 +806,8 @@ class FlowAnalyzer:
         if variable is None and isinstance(root, ast.Name):
             return self._global(node, full, root.id in self.imports.names)
         base = self.ev(node.value, env)
+        if isinstance(base.link, Instance) and (found := self._member(base, node)) is not None:
+            return found
         if base.taints:
             taints = base.taints
             if node.attr in self._safe_options and all(taint.name.endswith("parse_args()") for taint in taints):
@@ -792,6 +815,8 @@ class FlowAnalyzer:
             if base.kind == "path" and node.attr in {"name", "stem", "suffix"}:
                 rules = self.rules.sanitized_by_call("os.path.basename")
                 taints = tuple(taint.clear(rules, f".{node.attr}") for taint in taints)
+            if node.attr in {"hostname", "netloc"}:
+                taints = tuple(replace(taint, part="host") for taint in taints)
             kind = "path" if base.kind == "path" and node.attr == "parent" else ""
             return Value(taints=taints, parts=(Part(None, node, taints),), kind=kind)
         if base.kind in {"self", "request"} and node.attr.lstrip("_")[:1].islower():
@@ -799,6 +824,20 @@ class FlowAnalyzer:
             value = self._outside(what, node.lineno)
             return replace(value, parts=(Part(None, node, value.taints),))
         return Value(refs=(full,), kind="path" if base.kind == "path" and node.attr == "parent" else "")
+
+    def _member(self, base: Value, node: ast.Attribute) -> Value | None:
+        """An attribute of an object whose class is in this file."""
+        assert isinstance(base.link, Instance)
+        method = base.link.info.method(node.attr)
+        if method is not None and method.is_property:
+            return self.calls.read_property(method, base.link, node)
+        if base.kind == "self":
+            return None  # the attributes of the own object are variables of the scope
+        value = base.link.get(node.attr)
+        if value is not None:
+            return self._loaded(value, node)
+        what = f"the attribute {ast.unparse(node)}"
+        return self._outside(what, node.lineno) if node.attr[:1].islower() else SAFE
 
     def _subscript(self, node: ast.Subscript, env: Env) -> Value:
         key = key_of(node)
@@ -832,7 +871,8 @@ class FlowAnalyzer:
 
     def _any_of(self, values: list[Value], node: ast.expr) -> Value:
         taints = merge_taints(*[value.taints for value in values])
-        return Value(taints=taints, parts=(Part(None, node, taints),) if taints else ())
+        text = "" if taints else "\n".join(value.text for value in values)[:MAX_TEXT]
+        return Value(taints=taints, parts=(Part(None, node, taints),) if taints else (), text=text)
 
     def _element(self, iterable: Value) -> Value:
         """What a loop variable holds."""
@@ -1155,8 +1195,9 @@ class FlowAnalyzer:
         return self.ev(node.value, env)
 
     def _yield(self, node: ast.Yield | ast.YieldFrom, env: Env) -> Value:
-        if node.value is not None:
-            self.ev(node.value, env)
+        value = self.ev(node.value, env) if node.value is not None else SAFE
+        if self.calls.frames:
+            self.calls.frames[-1].yields.append(self._element(value) if isinstance(node, ast.YieldFrom) else value)
         return SAFE
 
     def _walrus(self, node: ast.NamedExpr, env: Env) -> Value:
@@ -1179,6 +1220,9 @@ class FlowAnalyzer:
                 return value.refs[0] if value.refs and value.kind != "class" else node.id
             return self.imports.resolve(node.id)
         if isinstance(node, ast.Attribute):
+            stored = env.get(key_of(node) or "")
+            if stored is not None and stored.refs and stored.refs[0].removesuffix("()") in known.OBJECTS:
+                return stored.refs[0]  # self.client = requests.Session()
             return f"{self.name_of(node.value, env)}.{node.attr}"
         if isinstance(node, ast.Call):
             return self.name_of(node.func, env) + "()"
@@ -1196,7 +1240,24 @@ class FlowAnalyzer:
             receiver_text = name.rsplit(".", 1)[0]
         elif not isinstance(node.func, ast.Name):
             self.ev(node.func, env)
-        call = Call(
+        call = self._read(node, name, local, receiver, receiver_text, env)
+        before = len(self.hits)
+        if not local:
+            for entry in self.rules.call_sinks(Language.PYTHON, name):
+                self._check_call(entry, call, env)
+        reported = {hit.rule.id for hit in self.hits[before:]}
+        start = len(self.hits)
+        result = self._result(call, env)
+        if reported:  # db.execute(text) of a class in this file: the call was already reported
+            self.hits[start:] = [hit for hit in self.hits[start:] if hit.rule.id not in reported]
+        return result
+
+    def read_call(self, node: ast.Call, env: Env, receiver: Value | None) -> Call:
+        full = self.name_of(node.func, env)
+        return self._read(node, full.replace("local:", ""), full.startswith("local:"), receiver, "", env)
+
+    def _read(self, node: ast.Call, name: str, local: bool, receiver: Value | None, receiver_text: str, env: Env) -> Call:
+        return Call(
             node=node,
             name=name,
             args=[self.ev(argument, env) for argument in node.args],
@@ -1206,10 +1267,6 @@ class FlowAnalyzer:
             local=local,
             starred=any(isinstance(argument, ast.Starred) for argument in node.args),
         )
-        if not local:
-            for entry in self.rules.call_sinks(Language.PYTHON, name):
-                self._check_call(entry, call, env)
-        return self._result(call, env)
 
     def _result(self, call: Call, env: Env) -> Value:
         """What a call returns, as far as the engine can tell."""
@@ -1236,6 +1293,10 @@ class FlowAnalyzer:
                 taints = tuple(replace(taint, numeric=True) for taint in taints)
             kind = "num" if name in known.NUMBERS or name in {"len", "bool"} else ""
             return Value(taints=() if name == "len" else taints, parts=(Part(None, node, taints),), kind=kind)
+
+        followed = self.calls.call(call, env)
+        if followed is not None:
+            return self._loaded(followed, node)
 
         if name in {"os.path.join", "posixpath.join", "ntpath.join"} and call.args and not call.starred:
             return self._join_path(call.args, node.args, node)
@@ -1282,8 +1343,10 @@ class FlowAnalyzer:
             built = any(value.built for value in call.args)
             text = "".join(value.text for value in call.args)[:MAX_TEXT]
             taints = tuple(replace(t, is_text=name in {"str", "repr"} or t.is_text) for t in carried)
-            return Value(taints=taints, parts=(Part(None, node, taints),), text=text, built=built, kind=kind)
-        return self._unknown_call(call, name, carried)
+            passed = call.args[0].passed if len(call.args) == 1 else ""
+            return Value(taints=taints, parts=(Part(None, node, taints),), text=text, built=built, kind=kind, passed=passed)
+        result = self._unknown_call(call, name, carried)
+        return replace(result, refs=(f"{name}()",)) if name in known.OBJECTS else result
 
     def _unknown_call(self, call: Call, name: str, carried: tuple[Taint, ...]) -> Value:
         """The engine does not look into other functions, so it says so instead of guessing."""
@@ -1320,6 +1383,8 @@ class FlowAnalyzer:
         node = call.node
         if receiver.kind == "imported":
             return None  # a function of an imported module, not a method of some data
+        if receiver.refs and receiver.refs[0].removesuffix("()") in known.OBJECTS:
+            return None  # the answer of a web request, not the address that was asked for
         if receiver.kind == "markup":
             return self._escaped([receiver, Value(taints=arguments)])
         if method == "format" and (receiver.text or receiver.built or receiver.is_const):
@@ -1372,7 +1437,8 @@ class FlowAnalyzer:
             keeps_shape = method in {"strip", "lower", "upper", "encode", "decode", "replace", "expandtabs"}
             built = receiver.built and keeps_shape or method == "replace" and bool(arguments)
             text_value = receiver.text if keeps_shape else ""
-            return Value(taints=taints, parts=(Part(None, node, taints),), text=text_value, built=built)
+            passed = receiver.passed if keeps_shape else ""
+            return Value(taints=taints, parts=(Part(None, node, taints),), text=text_value, built=built, passed=passed)
         if receiver.is_const or receiver.kind == "regex":
             return Value(taints=arguments, text=receiver.text, built=bool(arguments))
         if not receiver.taints and not arguments and not receiver.refs and receiver.kind != "self":
@@ -1463,7 +1529,8 @@ class FlowAnalyzer:
         uncertain: bool = False,
         strict: bool = False,
     ) -> None:
-        live = [taint for taint in value.taints if taint.live(rule.id, sink.ignore_sanitizers)]
+        reaching = chosen_start(value) if sink.address else value.taints
+        live = [taint for taint in reaching if taint.live(rule.id, sink.ignore_sanitizers)]
         if sink.numeric:
             live = [taint for taint in live if taint.numeric]
         if not live:
@@ -1509,6 +1576,9 @@ class FlowAnalyzer:
                     else:
                         reason = f"The value comes from {taint.name}, which the engine cannot see into."
                     self._report(rule, sink, node, arg, value, taint, Confidence.MEDIUM, reason, shown)
+                    if kind == PARAM and not any(t.kind == OTHER and allowed(t, rule.origins.other) for t in live):
+                        params = [t.origin for t in live if t.kind == PARAM and allowed(t, policy)]
+                        self.hits[-1].extra["params"] = params
                     return
 
     def misplaced(self, rule: Rule, value: Value) -> tuple[Taint, str] | None:
@@ -1565,6 +1635,7 @@ class FlowAnalyzer:
                 arg=arg,
                 value=value,
                 function=self.scope.function,
+                extra={"kind": taint.kind, "origin": taint.origin} if taint else {},
             )
         )
 
@@ -1594,7 +1665,10 @@ class FlowAnalyzer:
             return
         for entry in self.rules.syntax_sinks("index"):
             shown = f"an index into {ast.unparse(node.value)[:40]}"
+            before = len(self.hits)
             self._judge(entry.rule, entry.sink, node, node.slice, index, shown)
+            for hit in self.hits[before:]:
+                hit.extra["list"] = base.kind in {"list", "tuple"}
 
     def _check_repeat(self, node: ast.BinOp, left: Value, right: Value) -> None:
         for sequence, count, count_node in ((left, right, node.right), (right, left, node.left)):

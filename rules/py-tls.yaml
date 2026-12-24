@@ -29,6 +29,8 @@ sinks:
       - "*session.get"
       - "*session.post"
       - "*session.request"
+      - "requests.[Ss]ession().*"
+      - "httpx.*Client().*"
     confidence: High
     when:
       - {kw: verify, equals: false}

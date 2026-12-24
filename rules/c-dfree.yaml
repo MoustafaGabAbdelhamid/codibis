@@ -1,0 +1,37 @@
+id: C-DFREE-001
+name: Double Free
+language: c
+cwe: CWE-415
+owasp: "A06:2025 Insecure Design"
+owasp_note: >-
+  Our mapping. OWASP lists this weakness on its 2025 "Next Steps" page (X01, Memory Management
+  Failures), outside the ten categories. We use A06, as we do for buffer overflows.
+severity: High
+severity_reason: It damages the list of free memory, which can be turned into writing anywhere in the program.
+kind: pattern
+message: "{sink} is freed twice: {source}."
+sinks:
+  - {call: [free, xfree, g_free, kfree], check: free, arg: 0}
+explanation: >
+  The same memory is given back twice. The memory manager keeps a list of free blocks,
+  and the second free() puts the same block on that list again, so two later malloc()
+  calls can receive the same memory.
+exploit: >
+  A broken upload makes the error branch free the buffer, and the common cleanup code
+  frees it again. Two later requests then share one buffer, and one of them can
+  overwrite what the other one stored.
+impact: The program can crash, or an attacker can overwrite memory and run code.
+fix: Free every block in exactly one place, and set the pointer to NULL right after free(). free(NULL) does nothing.
+example_vulnerable: |
+  free(buffer);
+  free(buffer);
+example_fixed: |
+  free(buffer);
+  buffer = NULL;
+  free(buffer);
+autofix:
+  strategy: null_after_free
+  note: Freeing NULL does nothing, so the second call becomes harmless. Remove it if it is not needed.
+references:
+  - https://cwe.mitre.org/data/definitions/415.html
+  - https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/mem30-c

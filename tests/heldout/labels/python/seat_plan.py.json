@@ -1,0 +1,36 @@
+{
+  "file": "python/seat_plan.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 13,
+      "why": "the position comes from the query string",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 42,
+      "why": "any size",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 49,
+      "why": "no upper limit",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 30,
+      "why": "both ends are checked"
+    },
+    {
+      "rule_id": "PY-VALID-001",
+      "line": 36,
+      "why": "clamped by the helper"
+    }
+  ]
+}

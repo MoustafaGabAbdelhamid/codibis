@@ -1,0 +1,31 @@
+{
+  "file": "python/album_files.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 33,
+      "why": "the helper only joins",
+      "scope": "cross"
+    },
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 51,
+      "why": "the album name comes from the form",
+      "scope": "cross"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 26,
+      "why": "generic helper"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-PATH-001",
+      "line": 40,
+      "why": "the helper checks the folder"
+    }
+  ]
+}

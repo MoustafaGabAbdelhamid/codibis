@@ -1,0 +1,40 @@
+{
+  "file": "python/invoice_import.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 17,
+      "why": "external entities are switched on",
+      "scope": "function"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 24,
+      "why": "loads the DTD that the document names",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 31,
+      "why": "entities are off"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 32,
+      "why": "uses the safe parser"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 38,
+      "why": "defusedxml"
+    },
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 44,
+      "why": "a file of the program itself"
+    }
+  ]
+}

@@ -20,9 +20,10 @@ MAX_LINE = 400  # longer lines are cut for display, so one huge line cannot fill
 
 
 class SourceFile:
-    def __init__(self, path: str, text: str) -> None:
+    def __init__(self, path: str, text: str, used_elsewhere: frozenset[str] = frozenset()) -> None:
         self.path = path
         self.text = text
+        self.used_elsewhere = used_elsewhere  # names that other files of the project may call
         self.lines: list[str] = []
         self.starts: list[int] = [0]
         position = 0

@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from ...flow import SOURCE
 from .html_context import ADDRESS
 from .values import Env, Value, key_of
+from .web_address import is_fixed_start
 
 if TYPE_CHECKING:
     from .taint import FlowAnalyzer
@@ -36,6 +37,7 @@ _TEXT_CHECKS = {
 MAX_ALTERNATIVES = 12
 _CHECKER = re.compile(r"(?i)(valid|allowed|safe|permitted|whitelist|allowlist|verif|check|sanit|legal|trusted)")
 _KNOWN_CHECKS = {"os.path.isfile", "os.path.exists"}
+_HOST_CHECKS = {"url_has_allowed_host_and_scheme", "is_safe_url"}  # of Django
 _SAME_TEXT = {"lower", "upper", "strip", "lstrip", "rstrip", "casefold", "title"}
 _CLASS_ESCAPES = {"d": DIGITS, "w": WORD, "s": SPACES}
 
@@ -60,8 +62,15 @@ def refine(flow: "FlowAnalyzer", test: ast.expr, truth: bool, env: Env) -> None:
             env.replace_with(options[0])
     elif isinstance(test, ast.Compare):
         _compare(flow, test, truth, env)
-    elif isinstance(test, ast.Call) and truth:
-        _call(flow, test, env)
+    elif isinstance(test, ast.Call):
+        if flow.name_of(test.func, env) == "bool" and len(test.args) == 1:
+            refine(flow, test.args[0], truth, env)
+        elif not flow.calls.check(test, truth, env):
+            _start(flow, test, truth, env)
+            if truth:
+                _call(flow, test, env)
+    elif isinstance(test, (ast.Name, ast.Attribute)) and not truth:
+        _host_checked(flow, test, env)  # if urlparse(url).netloc: return
     elif isinstance(test, ast.NamedExpr):
         refine(flow, test.value, truth, env)
 
@@ -85,7 +94,47 @@ def _clear(flow: "FlowAnalyzer", key: str | None, env: Env, rule_ids: frozenset[
         env.update(key, value.with_taints(taint.clear(rule_ids, by) for taint in value.taints))
 
 
+def _host_checked(flow: "FlowAnalyzer", node: ast.expr, env: Env) -> None:
+    """``if urlparse(url).hostname not in ALLOWED: return`` is a check of ``url`` itself."""
+    origins = {taint.origin for taint in flow.ev(node, env).taints if taint.part == "host"}
+    if not origins:
+        return
+    rules = flow.rules.guarded("web_host")
+    for key, value in list(env.vars.items()):
+        if any(taint.origin in origins for taint in value.taints):
+            env.vars[key] = value.with_taints(t.clear(rules, "host check") if t.origin in origins else t for t in value.taints)
+
+
+def _start(flow: "FlowAnalyzer", node: ast.Call, truth: bool, env: Env) -> None:
+    """``url.startswith("/") and not url.startswith("//")`` allows only pages of the same site."""
+    func, rules = node.func, flow.rules.guarded("web_host")
+    if truth and flow.name_of(func, env).rsplit(".", 1)[-1] in _HOST_CHECKS and node.args:
+        _clear(flow, _checked(node.args[0]), env, rules, "host check")
+        return
+    if not isinstance(func, ast.Attribute) or not node.args:
+        return
+    first = flow.ev(node.args[0], env)
+    starts = [item.const for item in first.items or (first,)]
+    if func.attr == "endswith" and truth and all(isinstance(text, str) and text.startswith(".") for text in starts):
+        _host_checked(flow, func.value, env)
+    key = _checked(func.value)
+    value = env.get(key) if key else None
+    if func.attr != "startswith" or value is None or not value.taints:
+        return
+    if truth and all(isinstance(text, str) and "/" in text[1:] and is_fixed_start(text) for text in starts):
+        _clear(flow, key, env, rules, "startswith()")
+        return
+    seen = {"^/"} if truth and starts == ["/"] else {"^//"} if not truth and "//" in starts else set()
+    taints = []
+    for taint in value.taints:
+        without = taint.without | seen
+        taint = replace(taint, without=without)
+        taints.append(taint.clear(rules, "startswith()") if {"^/", "^//"} <= without else taint)
+    env.update(key or "", value.with_taints(taints))
+
+
 def _allow_list(flow: "FlowAnalyzer", node: ast.expr, env: Env) -> None:
+    _host_checked(flow, node, env)
     rules = flow.rules.guarded("allow_list")
     _clear(flow, _checked(node), env, rules, "allow-list")
 
@@ -94,6 +143,10 @@ def _compare(flow: "FlowAnalyzer", node: ast.Compare, truth: bool, env: Env) -> 
     operands = [node.left, *node.comparators]
     if len(node.ops) == 1:
         operator, left, right = node.ops[0], operands[0], operands[1]
+        if isinstance(left, ast.Call) and isinstance(right, ast.Constant) and right.value is None:
+            if isinstance(operator, (ast.Is, ast.IsNot, ast.Eq, ast.NotEq)):  # re.fullmatch(...) is not None
+                refine(flow, left, truth == isinstance(operator, (ast.IsNot, ast.NotEq)), env)
+                return
         if isinstance(operator, (ast.In, ast.NotIn)):
             if isinstance(operator, ast.In) == truth:
                 _membership(flow, left, right, env)
@@ -158,6 +211,8 @@ def _equal(flow: "FlowAnalyzer", checked: ast.expr, other: ast.expr, env: Env) -
     known = flow.ev(other, env)
     if known.is_const and known.const is not None:
         _allow_list(flow, checked, env)
+    elif not any(taint.kind == SOURCE for taint in known.taints):
+        _host_checked(flow, checked, env)  # urlparse(url).netloc == request.host
 
 
 def _bounds(

@@ -1,0 +1,55 @@
+id: PY-REDIR-001
+name: Open Redirect
+language: python
+cwe: CWE-601
+owasp: "A01:2025 Broken Access Control"
+severity: Medium
+severity_reason: The victim has to click a link, and the attack continues on another site.
+kind: taint
+message: "{source} chooses the address that {sink} sends the visitor to."
+sinks:
+  - call: [flask.redirect, werkzeug.utils.redirect, quart.redirect, bottle.redirect, django.shortcuts.redirect]
+    arg: 0
+    kw: [location, url, to]
+    address: true
+  - call: [django.http.HttpResponseRedirect, django.http.HttpResponsePermanentRedirect]
+    arg: 0
+    kw: [redirect_to]
+    address: true
+  - call: [fastapi.responses.RedirectResponse, starlette.responses.RedirectResponse]
+    arg: 0
+    kw: [url]
+    address: true
+  - call: [aiohttp.web.HTTPFound, aiohttp.web.HTTPSeeOther, aiohttp.web.HTTPTemporaryRedirect, aiohttp.web.HTTPMovedPermanently]
+    arg: 0
+    kw: [location]
+    address: true
+  - call: self.redirect          # Tornado
+    arg: 0
+    kw: [url]
+    address: true
+sanitizers:
+  - call: [int, float, bool, len, uuid.UUID, UUID, "*.url_for", url_for, django.urls.reverse]
+  - guard: allow_list
+  - guard: charset
+    danger: "/:\\"
+  - guard: web_host             # startswith("/") and not startswith("//"), or a check of the host
+origins: {local: never, param: never, other: never}
+explanation: >
+  The page sends the visitor to an address that is part of the link. The link starts with
+  the name of a site the visitor trusts, and ends on a site the attacker owns.
+exploit: >
+  A link such as https://shop.example/login?next=https://shop-example.net/login asks for the
+  password on the real site, and then shows a copy of the page that asks for it again.
+impact: An attacker can use the good name of the site to steal passwords or spread malware.
+fix: Send visitors only to pages of your own site. Refuse an address that names a host, including one that starts with //.
+example_vulnerable: |
+  return redirect(request.args["next"])
+example_fixed: |
+  target = request.args["next"]
+  if target not in {"/", "/orders", "/profile"}:
+      target = "/"
+  return redirect(target)
+references:
+  - https://cwe.mitre.org/data/definitions/601.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html

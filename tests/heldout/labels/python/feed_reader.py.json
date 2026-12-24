@@ -1,0 +1,25 @@
+{
+  "file": "python/feed_reader.py",
+  "vulnerable": [
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 23,
+      "why": "external general entities are switched on",
+      "scope": "function"
+    }
+  ],
+  "unclear": [
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 42,
+      "why": "depends on the lxml version"
+    }
+  ],
+  "safe": [
+    {
+      "rule_id": "PY-XXE-001",
+      "line": 33,
+      "why": "switched off"
+    }
+  ]
+}

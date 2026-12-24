@@ -1,0 +1,72 @@
+id: PY-SSRF-001
+name: Server-Side Request Forgery
+language: python
+cwe: CWE-918
+owasp: "A01:2025 Broken Access Control"
+severity: High
+severity_reason: The request comes from inside the network, so it reaches services that are closed to the outside.
+kind: taint
+message: "{source} chooses the address that {sink} opens."
+sinks:
+  - call:
+      [requests.get, requests.post, requests.put, requests.patch, requests.delete, requests.head,
+       requests.options, httpx.get, httpx.post, httpx.put, httpx.patch, httpx.delete, httpx.head, httpx.options]
+    arg: 0
+    kw: [url]
+    address: true
+  - call: [requests.request, httpx.request, httpx.stream]
+    arg: 1
+    kw: [url]
+    address: true
+  - call:
+      ["requests.Session().get", "requests.Session().post", "requests.Session().put",
+       "requests.Session().patch", "requests.Session().delete", "requests.Session().head",
+       "requests.Session().options", "requests.session().get", "requests.session().post",
+       "requests.session().put", "requests.session().patch", "requests.session().delete",
+       "requests.session().head", "requests.session().options", "httpx.Client().get", "httpx.Client().post",
+       "httpx.Client().put", "httpx.Client().patch", "httpx.Client().delete", "httpx.Client().head",
+       "httpx.Client().options", "httpx.AsyncClient().get", "httpx.AsyncClient().post",
+       "httpx.AsyncClient().put", "httpx.AsyncClient().patch", "httpx.AsyncClient().delete",
+       "httpx.AsyncClient().head", "httpx.AsyncClient().options", "aiohttp.ClientSession().get",
+       "aiohttp.ClientSession().post", "aiohttp.ClientSession().put", "aiohttp.ClientSession().patch",
+       "aiohttp.ClientSession().delete", "aiohttp.ClientSession().head", "aiohttp.ClientSession().options"]
+    arg: 0
+    kw: [url]
+    address: true
+  - call: ["requests.Session().request", "requests.session().request", "httpx.Client().request", "httpx.AsyncClient().request", "aiohttp.ClientSession().request", "httpx.Client().stream", "httpx.AsyncClient().stream"]
+    arg: 1
+    kw: [url]
+    address: true
+  - call: [urllib.request.urlopen, urllib.request.Request, urllib.request.urlretrieve, urllib2.urlopen]
+    arg: 0
+    kw: [url]
+    address: true
+  - call: [http.client.HTTPConnection, http.client.HTTPSConnection]
+    arg: 0
+    kw: [host]
+    address: true
+sanitizers:
+  - call: [int, float, bool, len, uuid.UUID, UUID]
+  - guard: allow_list
+  - guard: charset
+    danger: "./:@?#\\"
+  - guard: web_host             # urlparse(url).hostname in ALLOWED
+origins: {local: never, param: never, other: never}
+explanation: >
+  The server opens a web address that a visitor chose. The visitor cannot reach the
+  internal network, but the server can, so it becomes a tool for looking around inside.
+exploit: >
+  Sending url=http://169.254.169.254/latest/meta-data/ to a page that previews links makes
+  a cloud server return its own secret access keys.
+impact: An attacker can read internal pages and cloud keys, and can reach services that have no password.
+fix: Keep a list of allowed servers and compare the host name with it before the request. Do not follow redirects blindly.
+example_vulnerable: |
+  page = requests.get(request.args["url"], timeout=5)
+example_fixed: |
+  url = request.args["url"]
+  if urlparse(url).hostname not in ALLOWED_HOSTS:
+      abort(400)
+  page = requests.get(url, timeout=5, allow_redirects=False)
+references:
+  - https://cwe.mitre.org/data/definitions/918.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html

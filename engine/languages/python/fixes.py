@@ -47,6 +47,7 @@ _DRIVERS = {
 }
 _REQUEST_GETTERS = {"get", "getlist", "get_argument"}
 
+SIZE_LIMIT = 1000
 SAFE_JOIN = '''def safe_join(base, name):
     """Join name to base and refuse any path that leaves base."""
     root = os.path.realpath(base)
@@ -92,6 +93,7 @@ class PythonFixer:
             "strong_hash": self.strong_hash,
             "set_argument": self.set_argument,
             "secure_random": self.secure_random,
+            "check_range": self.check_range,
         }
 
     def build(self, strategy: str, hit: Hit) -> FixPlan:
@@ -637,7 +639,8 @@ class PythonFixer:
             raise NoFix("The page is put together in several places. Escape each value where it is added.")
         module = self.need_import("html", plan)
         for part in parts:
-            assert part.node is not None
+            if part.node is None:
+                raise NoFix("The page is put together in another function. Escape the value there, where it is added.")
             if isinstance(part.node, ast.Call) and self.flow.name_of(part.node.func, Env()).endswith("json.dumps"):
                 raise NoFix("This is JSON, not HTML. Return it with jsonify(), so that no browser reads it as a page.")
             text = self.text(part.node)
@@ -657,7 +660,8 @@ class PythonFixer:
             if part.text is not None:
                 text += part.text
                 continue
-            assert part.node is not None
+            if part.node is None:
+                raise NoFix("The template is put together in another function. Keep it constant there.")
             nodes.append(part.node)
             value = self.text(part.node)
             name = value if value.isidentifier() else "content"
@@ -990,10 +994,45 @@ class PythonFixer:
     def set_argument(self, hit: Hit) -> FixPlan:
         assert isinstance(hit.node, ast.Call) and hit.sink is not None
         for test in hit.sink.when:
+            if test.arg is not None and isinstance(test.equals, bool) and test.arg < len(hit.node.args):
+                value = hit.node.args[test.arg]
+                if isinstance(value, ast.Constant):
+                    return FixPlan(main=[self.replace(value, str(not test.equals))])
             for keyword in hit.node.keywords:
                 if keyword.arg == test.kw and isinstance(keyword.value, ast.Constant):
                     return FixPlan(main=[self.replace(keyword.value, str(not test.equals))])
         raise NoFix("The argument is not a plain True or False.")
+
+    def check_range(self, hit: Hit) -> FixPlan:
+        """Limit a size, or refuse a position outside the list."""
+        assert isinstance(hit.node, ast.AST) and isinstance(hit.arg, ast.expr) and hit.sink is not None
+        if hit.sink.syntax != "index":
+            if self._taken("min"):
+                raise NoFix("The name min already means something else in this file.")
+            return FixPlan(
+                main=[self.replace(hit.arg, f"min({self.text(hit.arg)}, {SIZE_LIMIT})")],
+                warning=f"Numbers above {SIZE_LIMIT} are cut to {SIZE_LIMIT} from now on. Choose the limit that fits your program.",
+            )
+        assert isinstance(hit.node, ast.Subscript)
+        if not hit.extra.get("list") or not isinstance(hit.arg, ast.Name) or not isinstance(hit.node.value, (ast.Name, ast.Attribute)):
+            raise NoFix("Store the number in a variable and check it before this line: 0 <= number < len(items).")
+        stmt: ast.AST | None = hit.node
+        while stmt is not None and not isinstance(stmt, ast.stmt):
+            if isinstance(stmt, (ast.IfExp, ast.BoolOp, ast.Lambda, ast.comprehension, ast.ListComp, ast.GeneratorExp, ast.DictComp, ast.SetComp)):
+                raise NoFix("The number is used inside a larger expression. Check it before this line.")
+            stmt = self.parent(stmt)
+        if not isinstance(stmt, (ast.Return, ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Expr)):
+            raise NoFix("Check the number before this line: 0 <= number < len(items).")
+        line, column = self.source.span(stmt)[:2]
+        indent = self.source.line(line)[:column]
+        if indent.strip():
+            raise NoFix("Put this statement on a line of its own first.")
+        name, items = self.text(hit.arg), self.text(hit.node.value)
+        check = f"{indent}if not 0 <= {name} < len({items}):\n{indent}    raise IndexError(\"{name} is out of range\")\n"
+        return FixPlan(
+            main=[self.insert(line, 0, check)],
+            warning="A negative number is refused from now on. Before, it counted from the end of the list.",
+        )
 
     def secure_random(self, hit: Hit) -> FixPlan:
         call = hit.node

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "codibis"
-version = "1.0.0"
+version = "1.1.0"
 description = "A secure coding assistant that finds, explains and fixes security problems in Python, C and JavaScript code"
 readme = "README.md"
 requires-python = ">=3.11"

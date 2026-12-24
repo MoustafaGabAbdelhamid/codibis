@@ -7,7 +7,7 @@ import re
 import tokenize
 
 from ...deadline import Deadline
-from ...fixkit import FixPlan
+from ...fixkit import FixPlan, NoFix
 from ...flow import Hit
 from ...loader import RuleSet
 from ...models import FileIssue, Language
@@ -44,6 +44,8 @@ class PythonAnalysis:
         return self.source.span(hit.node)
 
     def fix(self, strategy: str, hit: Hit) -> FixPlan:
+        if hit.extra.get("advice"):
+            raise NoFix(str(hit.extra["advice"]))
         if self._fixer is None:
             self._fixer = PythonFixer(self._flow, self.hits)
         return self._fixer.build(strategy, hit)

@@ -2,7 +2,7 @@
   "name": "codibis",
   "displayName": "Codibis",
   "description": "Secure coding assistant: finds security problems in Python, C and JavaScript as you type and offers verified fixes.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "codibis",
   "license": "MIT",
   "icon": "icon.png",

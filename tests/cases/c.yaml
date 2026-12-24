@@ -642,8 +642,7 @@
         return 0;
     }
 - name: cmd isalnum ok
-  expect:
-  - C-CMDI-001:High
+  expect: []
   code: |
     #include <stdio.h>
     #include <string.h>
@@ -1011,4 +1010,672 @@
         if (!cmd || !key) return;
         printf(key);
         strcpy(small, key);
+    }
+- name: uaf print
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        puts(p);
+        return 0;
+    }
+- name: uaf order ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        puts(p);
+        free(p);
+        return 0;
+    }
+- name: uaf new value ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        p = malloc(16);
+        puts(p);
+        free(p);
+        return 0;
+    }
+- name: uaf field
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    struct item { int size; };
+    int main(int argc, char *argv[]) {
+        struct item *p = malloc(sizeof *p);
+        free(p);
+        printf("%d", p->size);
+        return 0;
+    }
+- name: uaf through copy
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        char *q = p;
+        free(p);
+        puts(q);
+        return 0;
+    }
+- name: uaf element write
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int *p = malloc(8);
+        free(p);
+        p[0] = 1;
+        return 0;
+    }
+- name: uaf star
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int *p = malloc(8);
+        free(p);
+        printf("%d", *p);
+        return 0;
+    }
+- name: uaf one path
+  expect:
+  - C-UAF-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        if (argc > 2) free(p);
+        puts(p);
+        return 0;
+    }
+- name: uaf early return ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        if (argc > 2) {
+            free(p);
+            return 1;
+        }
+        puts(p);
+        free(p);
+        return 0;
+    }
+- name: uaf print address ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        p = NULL;
+        if (p != NULL) puts(p);
+        return 0;
+    }
+- name: uaf sizeof ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        printf("%zu", sizeof *p);
+        return 0;
+    }
+- name: uaf list next
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    struct node { struct node *next; };
+    static struct node *head;
+    int main(int argc, char *argv[]) {
+        struct node *n = head;
+        for (; n != NULL; n = n->next) free(n);
+        return 0;
+    }
+- name: uaf list next ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    struct node { struct node *next; };
+    static struct node *head;
+    int main(int argc, char *argv[]) {
+        struct node *n = head;
+        while (n != NULL) {
+            struct node *next = n->next;
+            free(n);
+            n = next;
+        }
+        return 0;
+    }
+- name: uaf helper frees
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static void drop(char *s) { free(s); }
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        drop(p);
+        puts(p);
+        return 0;
+    }
+- name: uaf helper uses
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static void show(char *s) { puts(s); }
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        show(p);
+        return 0;
+    }
+- name: uaf return
+  expect:
+  - C-UAF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    char *name(void) {
+        char *p = malloc(8);
+        free(p);
+        return p;
+    }
+- name: dfree twice
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        free(p);
+        return 0;
+    }
+- name: dfree null ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        free(p);
+        p = NULL;
+        free(p);
+        return 0;
+    }
+- name: dfree error branch
+  expect:
+  - C-DFREE-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        if (argc > 3) {
+            free(p);
+        }
+        free(p);
+        return 0;
+    }
+- name: dfree branches ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        if (argc > 3) {
+            free(p);
+        } else {
+            free(p);
+        }
+        return 0;
+    }
+- name: dfree goto cleanup ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        if (p == NULL) goto done;
+        puts(p);
+        done:
+        free(p);
+        return 0;
+    }
+- name: dfree two fields ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    struct item { char *name; char *text; };
+    int main(int argc, char *argv[]) {
+        struct item *p = calloc(1, sizeof *p);
+        free(p->name);
+        free(p->text);
+        free(p);
+        return 0;
+    }
+- name: dfree field
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    struct item { char *name; char *text; };
+    int main(int argc, char *argv[]) {
+        struct item *p = calloc(1, sizeof *p);
+        free(p->name);
+        free(p->name);
+        free(p);
+        return 0;
+    }
+- name: dfree array loop ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *names[4];
+        for (int i = 0; i < 4; i++) names[i] = malloc(8);
+        for (int i = 0; i < 4; i++) free(names[i]);
+        return 0;
+    }
+- name: dfree helper
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static void drop(char *s) { free(s); }
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        drop(p);
+        free(p);
+        return 0;
+    }
+- name: dfree helper sets null ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static void drop(char **s) { free(*s); *s = NULL; }
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        drop(&p);
+        drop(&p);
+        return 0;
+    }
+- name: dfree loop
+  expect:
+  - C-DFREE-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        for (int i = 0; i < 2; i++) free(p);
+        return 0;
+    }
+- name: valid index
+  expect:
+  - C-VALID-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int t[4] = {1, 2, 3, 4};
+        int i = atoi(argv[1]);
+        printf("%d", t[i]);
+        return 0;
+    }
+- name: valid index ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int t[4] = {1, 2, 3, 4};
+        int i = atoi(argv[1]);
+        if (i < 0 || i >= 4) return 1;
+        printf("%d", t[i]);
+        return 0;
+    }
+- name: valid index inside if ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int t[4] = {1, 2, 3, 4};
+        int i = atoi(argv[1]);
+        if (i >= 0 && i < 4) printf("%d", t[i]);
+        return 0;
+    }
+- name: valid index modulo ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int t[4] = {1, 2, 3, 4};
+        unsigned i = strtoul(argv[1], NULL, 10);
+        printf("%d", t[i % 4]);
+        return 0;
+    }
+- name: valid malloc
+  expect:
+  - C-VALID-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        size_t n = strtoul(argv[1], NULL, 10);
+        char *p = malloc(n);
+        free(p);
+        return 0;
+    }
+- name: valid malloc ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        size_t n = strtoul(argv[1], NULL, 10);
+        if (n > 4096) return 1;
+        char *p = malloc(n);
+        free(p);
+        return 0;
+    }
+- name: valid malloc strlen ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(strlen(argv[1]) + 1);
+        free(p);
+        return 0;
+    }
+- name: valid argv index ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        for (int i = 1; i < argc; i++) puts(argv[i]);
+        return 0;
+    }
+- name: valid write
+  expect:
+  - C-VALID-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    int main(int argc, char *argv[]) {
+        int t[4] = {0};
+        t[atoi(argv[1])] = 1;
+        return 0;
+    }
+- name: valid helper checks ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static int inside(int n) { return n >= 0 && n < 4; }
+    int main(int argc, char *argv[]) {
+        int t[4] = {1, 2, 3, 4};
+        int i = atoi(argv[1]);
+        if (!inside(i)) return 1;
+        printf("%d", t[i]);
+        return 0;
+    }
+- name: cross function copy
+  expect:
+  - C-BOF-001:High
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static void store(const char *s) { char b[16]; strcpy(b, s); puts(b); }
+    int main(int argc, char *argv[]) {
+        store(argv[1]);
+        return 0;
+    }
+- name: cross function short text ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    static void store(const char *s) { char b[16]; strcpy(b, s); puts(b); }
+    int main(int argc, char *argv[]) {
+        store("short");
+        return 0;
+    }
+- name: dfree through double pointer
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdlib.h>
+    static void drop(char **s) { free(*s); }
+    int main(void) {
+        char *p = malloc(8);
+        drop(&p);
+        free(p);
+        return 0;
+    }
+- name: uaf double pointer refilled ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    static void fill(char **s) { *s = calloc(1, 8); }
+    int main(void) {
+        char *p = malloc(8);
+        free(p);
+        fill(&p);
+        puts(p);
+        free(p);
+        return 0;
+    }
+- name: dfree goto cleanup
+  expect:
+  - C-DFREE-001:Medium
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char *p = malloc(8);
+        if (p == NULL) goto done;
+        if (argc > 3) {
+            free(p);
+            goto done;
+        }
+        puts(argv[0]);
+    done:
+        free(p);
+        return 0;
+    }
+- name: dfree retry loop ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    int fill(char *text);
+    int main(void) {
+        char *p;
+        while (1) {
+            p = malloc(64);
+            if (p == NULL) return 1;
+            if (fill(p) < 0) {
+                free(p);
+                continue;
+            }
+            break;
+        }
+        puts(p);
+        free(p);
+        return 0;
+    }
+- name: dfree two makers ok
+  expect: []
+  code: |
+    #include <stdlib.h>
+    static char *make(void) {
+        char *p = malloc(8);
+        return p;
+    }
+    int main(void) {
+        char *a = make();
+        char *b = make();
+        free(a);
+        free(b);
+        return 0;
+    }
+- name: uaf cleanup after goto ok
+  expect: []
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    int main(int argc, char *argv[]) {
+        char *a = NULL, *b = NULL;
+        a = malloc(8);
+        if (a == NULL) goto error;
+        b = malloc(8);
+        if (b == NULL) goto error;
+        puts(argv[0]);
+        free(a);
+        free(b);
+        return 0;
+    error:
+        if (a) free(a);
+        free(b);
+        return 1;
+    }
+- name: uaf handed over ok
+  expect: []
+  code: |
+    #include <stdlib.h>
+    char *make(int n) {
+        char *result = NULL;
+        char *buf = malloc(8);
+        if (buf == NULL) goto done;
+        if (n > 3) goto done;
+        result = buf;
+        buf = NULL;
+    done:
+        if (buf) free(buf);
+        return result;
+    }
+- name: dfree elements ok
+  expect: []
+  code: |
+    #include <stdlib.h>
+    void drop(char **list, size_t count) {
+        for (size_t i = 0; i < count; i++) {
+            if (list[i]) free(list[i]);
+        }
+        free(list);
+    }
+- name: uaf parameter field one path
+  expect:
+  - C-UAF-001:Medium
+  code: |
+    #include <stdlib.h>
+    #include <string.h>
+    struct packet { char *data; size_t length; };
+    void retry(struct packet *p, int error) {
+        if (error) {
+            free(p->data);
+        }
+        memset(p->data, 0, p->length);
+    }
+- name: dfree whole object is one report
+  expect:
+  - C-DFREE-001:High
+  code: |
+    #include <stdlib.h>
+    struct config { char *path; };
+    static void drop(struct config *c) {
+        free(c->path);
+        free(c);
+    }
+    int main(void) {
+        struct config *c = calloc(1, sizeof *c);
+        drop(c);
+        drop(c);
+        return 0;
     }

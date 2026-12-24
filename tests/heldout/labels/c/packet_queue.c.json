@@ -1,0 +1,40 @@
+{
+  "file": "c/packet_queue.c",
+  "vulnerable": [
+    {
+      "rule_id": "C-VALID-001",
+      "line": 37,
+      "why": "the peer chooses the size",
+      "scope": "function"
+    },
+    {
+      "rule_id": "C-UAF-001",
+      "line": 92,
+      "why": "freed when error is set",
+      "scope": "function"
+    }
+  ],
+  "unclear": [],
+  "safe": [
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 46,
+      "why": "this path ends here"
+    },
+    {
+      "rule_id": "C-VALID-001",
+      "line": 60,
+      "why": "at most 1500 bytes"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 68,
+      "why": "the other free jumped away"
+    },
+    {
+      "rule_id": "C-DFREE-001",
+      "line": 82,
+      "why": "a different element each time"
+    }
+  ]
+}

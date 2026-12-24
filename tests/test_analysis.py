@@ -182,3 +182,22 @@ def test_score_and_grade(counts, score, grade):
     ]
     assert score_of(findings) == score
     assert grade_of(score) == grade
+
+
+def test_a_function_that_another_file_calls_keeps_its_unknown_parameters():
+    helper = "import os\n\n\ndef run(name):\n    os.system('ls ' + name)\n\n\nrun('fixed')\n"
+    assert analyze({"helper.py": helper}).findings == []
+    [finding] = analyze({"helper.py": helper, "app.py": "from helper import run\nrun(load())\n"}).findings
+    assert (finding.file, finding.line, finding.confidence.value) == ("helper.py", 5, "Medium")
+    assert analyze({"helper.py": helper, "app.py": "import json\nprint(json)\n"}).findings == []
+
+
+def test_the_path_of_a_finding_leads_through_both_functions():
+    code = (
+        "import os\nfrom flask import Flask, request\napp = Flask(__name__)\n\n\ndef ping(host):\n    os.system('ping ' + host)\n\n\n"
+        "@app.route('/')\ndef view():\n    ping(request.args['h'])\n    return {}\n"
+    )
+    [finding] = analyze({"app.py": code}).findings
+    assert finding.line == 7 and finding.confidence.value == "High"
+    assert [step.line for step in finding.path] == [12, 6, 7]
+    assert "arrives in ping() as host" in [step.note for step in finding.path]

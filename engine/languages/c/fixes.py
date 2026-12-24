@@ -35,12 +35,14 @@ class CFixer:
         self.match = parser.match
         self.lexed = parsed.lexed
         self.secrets = [(str(h.extra["name"]), str(h.extra["secret"])) for h in hits if h.extra.get("secret")]
+        self._used_after_free = {h.extra.get("freed") for h in hits if h.sink is not None and h.sink.syntax == "freed_memory"}
         self._assigned: dict[str, str] = {}  # environment variables handed out in this scan
         self._builders: dict[str, Callable[[Hit], FixPlan]] = {
             "bounded_copy": self.bounded_copy,
             "replace_gets": self.replace_gets,
             "literal_format": self.literal_format,
             "env_secret": self.env_secret,
+            "null_after_free": self.null_after_free,
         }
 
     def build(self, strategy: str, hit: Hit) -> FixPlan:
@@ -252,6 +254,24 @@ class CFixer:
         plan = FixPlan(main=[self._replace((low, high), _WIDTH_SLOT.sub(add_width, text))])
         plan.note = "The width is one less than the buffer size, because scanf() adds a closing zero byte."
         return plan
+
+    def null_after_free(self, hit: Hit) -> FixPlan:
+        """``free(p); p = NULL;``: releasing NULL again does nothing."""
+        index = hit.extra.get("freed")
+        assert isinstance(index, int)
+        if hit.extra.get("split"):
+            raise NoFix("The memory is freed in more than one place. Decide which of them stays.")
+        if index in self._used_after_free:
+            raise NoFix("The memory is also used after it was freed. Move that use before the first call.")
+        low, high = index + 2, self.match.get(index + 1, index + 1)
+        name = self._text((low, high))
+        if name != hit.sink_name or not re.fullmatch(r"[A-Za-z_]\w*(?:(?:\.|->)[A-Za-z_]\w*)*", name):
+            raise NoFix("The two calls use different names for the same memory. Decide which one releases it.")
+        before = self.tokens[index - 1].text if index else ""
+        if before not in {"{", ";", "}"} or self.tokens[high + 1].text != ";" or self._around(index) == "(":
+            raise NoFix(f"Release {name} only once, and set it to NULL right after that.")
+        end = self.tokens[high + 1].end
+        return FixPlan(main=[self._edit(end, end, f" {name} = NULL;")])
 
     def replace_gets(self, hit: Hit) -> FixPlan:
         """``gets()`` drops the line break and ``fgets()`` keeps it, so the fix removes it again."""

@@ -48,6 +48,8 @@ example_fixed: |
   if not 0 <= i < len(items):
       abort(400)
   item = items[i]
+autofix:
+  strategy: check_range
 references:
   - https://cwe.mitre.org/data/definitions/20.html
   - https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html

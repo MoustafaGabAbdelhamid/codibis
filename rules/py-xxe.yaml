@@ -1,0 +1,75 @@
+id: PY-XXE-001
+name: XML External Entities
+language: python
+cwe: CWE-611
+owasp: "A02:2025 Security Misconfiguration"
+severity: High
+severity_reason: One XML document is enough to read files of the server.
+kind: call
+message: "{sink} opens the files and addresses that an XML document names."
+sinks:
+  - call: [lxml.etree.XMLParser, lxml.etree.ETCompatXMLParser, lxml.etree.iterparse]
+    confidence: High
+    when:
+      - {kw: resolve_entities, equals: true}
+    unless:
+      - {kw: resolve_entities, names: [internal]}
+  - call: [lxml.etree.XMLParser, lxml.etree.ETCompatXMLParser]
+    confidence: Medium
+    reason: "load_dtd=True makes lxml open the file that the document names as its DTD. What it does with it depends on the version."
+    when:
+      - {kw: load_dtd, equals: true}
+    unless:
+      - {kw: resolve_entities, equals: true}
+    autofix: false
+    note: Leave load_dtd out, unless all documents come from your own program.
+  # The parsers of the standard library stay safe until this feature is switched on
+  - call: ["*.setFeature"]
+    confidence: High
+    when:
+      - {arg: 0, names: ["*feature_external_ges", "*feature_external_pes", "http://xml.org/sax/features/external-*-entities"]}
+      - {arg: 1, equals: true}
+  - call: [lxml.etree.fromstring, lxml.etree.XML, lxml.etree.parse]
+    arg: 0
+    kw: [text, source]
+    sources_only: true
+    confidence: Medium
+    reason: "It depends on the installed version: lxml before 5.0 opens external entities when no parser is given."
+    unless:
+      - {kw: parser, names: ["*"]}
+      - {arg: 1, names: ["*"]}
+    autofix: false
+    note: "Pass a parser that never does it: parser=etree.XMLParser(resolve_entities=False)."
+  - call: [lxml.etree.iterparse]
+    arg: 0
+    kw: [source]
+    sources_only: true
+    confidence: Medium
+    reason: "It depends on the installed version: iterparse() of lxml before 6.1 opens external entities by default."
+    unless:
+      - {kw: resolve_entities, equals: false}
+      - {kw: resolve_entities, equals: true}
+    autofix: false
+    note: Add resolve_entities=False.
+origins: {local: never}
+explanation: >
+  XML has a feature called entities, which are short names for longer text. An external
+  entity takes its text from a file or a web address, and the document itself says which
+  one. A parser that follows them reads whatever the sender of the document asks for.
+exploit: >
+  A document that declares <!ENTITY x SYSTEM "file:///etc/passwd"> and then uses &x; in the
+  customer name gets the content of that file back in the reply.
+impact: An attacker can read files of the server, reach internal addresses, or keep the server busy.
+fix: Switch external entities off with resolve_entities=False, or use the defusedxml package.
+example_vulnerable: |
+  parser = etree.XMLParser(resolve_entities=True)
+  order = etree.fromstring(body, parser)
+example_fixed: |
+  parser = etree.XMLParser(resolve_entities=False)
+  order = etree.fromstring(body, parser)
+autofix:
+  strategy: set_argument
+  note: Entities stay in the document as they are and are not replaced by their text.
+references:
+  - https://cwe.mitre.org/data/definitions/611.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html

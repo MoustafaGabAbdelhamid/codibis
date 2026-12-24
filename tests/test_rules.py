@@ -33,10 +33,10 @@ def test_every_sample_has_a_golden_file():
     assert samples == {item["sample"] for item in GOLDEN}
 
 
-def test_there_are_seventeen_rules_of_eleven_types_and_three_notes():
+def test_there_are_twenty_three_rules_of_sixteen_types_and_three_notes():
     main = [rule for rule in RULES if not rule.hardening]
-    assert len(main) == 17
-    assert len({rule.name for rule in main}) == 11
+    assert len(main) == 23
+    assert len({rule.name for rule in main}) == 16
     assert len(RULES) - len(main) == 3
 
 
@@ -66,8 +66,8 @@ class TestEveryRule:
         assert any("owasp.org" in link or "cmu-sei" in link for link in rule.references)
 
     def test_mapping_that_owasp_does_not_publish_is_marked(self, rule):
-        """OWASP lists no 2025 category for CWE-120 and CWE-134, so the rule must say that the mapping is ours."""
-        assert bool(rule.owasp_note) == (rule.cwe in {"CWE-120", "CWE-134"})
+        """OWASP lists these in no category of its 2025 Top 10, so the rule must say that the mapping is ours."""
+        assert bool(rule.owasp_note) == (rule.cwe in {"CWE-120", "CWE-134", "CWE-415", "CWE-416"})
 
 
 SETUP = {
@@ -78,6 +78,9 @@ SETUP = {
     "PY-DESER-001": "import json, pickle, yaml\ndef view(text, data):\n",
     "PY-CODEI-001": "import ast\ndef view(expr):\n",
     "PY-VALID-001": "from flask import Flask, abort, request\napp = Flask(__name__)\n@app.route('/')\ndef view():\n    items = []\n",
+    "PY-SSRF-001": "import requests\nfrom urllib.parse import urlparse\nfrom flask import Flask, abort, request\nALLOWED_HOSTS = {'a.example'}\napp = Flask(__name__)\n@app.route('/')\ndef view():\n",
+    "PY-REDIR-001": "from flask import Flask, redirect, request\napp = Flask(__name__)\n@app.route('/')\ndef view():\n",
+    "PY-XXE-001": "from lxml import etree\ndef view(body):\n",
     "ALL-SECRET-001": "import os\nif True:\n",
     "ALL-CRYPTO-001": "import hashlib\ndef view(password):\n",
     "PY-TLS-001": "import requests\ndef view(url):\n",
