@@ -24,6 +24,10 @@ sinks:
     arg: 0
     receiver: '^(\$|jQuery)\(\)|(^|\.)\$\w+$'
     receiver_required: true
+  - call: [$, jQuery]
+    arg: 0
+    evidence: *html
+    evidence_required: true
   # On the server. Express sends every text as HTML unless the code says otherwise.
   - call: res.send
     arg: 0

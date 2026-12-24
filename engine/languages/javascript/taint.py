@@ -774,6 +774,8 @@ class JavaScriptFlow:
         if function is None:
             return SAFE
         function = unwrap(function)
+        if function.kind == "sequence_expression" and function.children:  # Babel writes (0, _fs.readFile)(name)
+            function = unwrap(function.children[-1])
         if arguments is not None and arguments.kind == "template_string":
             text = self._e_template_string(arguments, env)
             return text if self.name_of(function, env) == "String.raw" else SAFE  # sql`...${id}` keeps values apart
@@ -928,8 +930,12 @@ class JavaScriptFlow:
             return replace(receiver, built=receiver.built or len(receiver.items or ()) > 1, kind="", items=None, parts=())
         if method == "concat":
             return self._concat([receiver, *values], [None, *(item for item, _ in call.args)])
+        if method in {"replace", "replaceAll"} and len(values) > 1 and values[1].taints:
+            return self._filled(call, receiver, values)
         if method in {"replace", "replaceAll"} and receiver.taints:
             return self._replaced(call, method, receiver, values)
+        if method == "match" and receiver.taints:
+            return self._matched(receiver, values)
         if method in {"bind", "call", "apply"}:
             return receiver if method == "bind" else None
         if method in known.TEXT_METHODS and receiver.taints:
@@ -958,6 +964,25 @@ class JavaScriptFlow:
             env.set(key, joined)
         else:
             self._write(key, joined, env, declare=False)
+
+    def _filled(self, call: Call, receiver: Value, values: list[Value]) -> Value:
+        """``"ping {host}".replace("{host}", host)`` puts a value into a text."""
+        text, wanted, new = receiver.const, values[0].const, values[1]
+        filled = call.args[1][0]
+        if isinstance(text, str) and isinstance(wanted, str) and wanted in text:
+            before, _, after = text.partition(wanted)
+            pieces = [Value(const=before, text=before), new, Value(const=after, text=after)]
+            return self._concat(pieces, [None, filled, None])
+        joined = self._concat([receiver, new], [None, filled])
+        return replace(joined, parts=(Part(None, call.node, joined.taints),))  # type: ignore[arg-type]
+
+    def _matched(self, receiver: Value, values: list[Value]) -> Value:
+        """``url.match(/^([^?]*)/)[1]`` is still a piece of the input, but the pattern may have limited it."""
+        wanted = values[0].const if values else None
+        allowed = wanted.whole_text() if isinstance(wanted, Regex) else None
+        cleared = harmless_for(self, allowed) if allowed is not None else frozenset()
+        taints = tuple(replace(taint.clear(cleared, "match()"), checked_by="match()") for taint in receiver.taints)
+        return Value(taints=taints, kind="list")
 
     def _replaced(self, call: Call, method: str, receiver: Value, values: list[Value]) -> Value:
         """``text.replace(/[^a-z]/g, "")`` keeps only harmless characters; without ``g`` it changes just the first."""

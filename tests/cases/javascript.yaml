@@ -273,3 +273,42 @@
   code: |
     const crypto = require("crypto");
     const token = crypto.createHash(algorithm).update(password);
+# --- found by the test with real npm packages (tests/real_packages)
+- name: call written by Babel
+  expect: [JS-CMDI-001:Medium]
+  code: |
+    var _cp = require("child_process");
+    exports.pid = function (app) { return (0, _cp.execSync)(`adb shell pidof -s ${app}`); };
+- name: value put into a command with replace()
+  expect: [JS-CMDI-001:High]
+  code: |
+    const { exec } = require("child_process");
+    app.get("/", (req, res) => { exec("pico -w out.wav '{text}'".replace("{text}", req.query.text)); });
+- name: constant put into a command with replace()
+  expect: []
+  code: |
+    const { exec } = require("child_process");
+    exec("pico -w {file} hello".replace("{file}", "out.wav"));
+- name: part of the address taken out with match()
+  expect: [JS-PATH-001:Medium]
+  code: |
+    const fs = require("fs");
+    app.get("/", (req, res) => { res.end(fs.readFileSync("www" + req.url.match(/^([^?]*)/)[1])); });
+- name: match() lets only letters and digits through
+  expect: []
+  code: |
+    const fs = require("fs");
+    app.get("/", (req, res) => { const found = req.query.name.match(/^[a-z0-9]+$/); if (found) res.end(fs.readFileSync("www/" + found[0])); });
+- name: address decoded with querystring.unescape()
+  expect: [JS-PATH-001:High]
+  code: |
+    const fs = require("fs"), qs = require("querystring");
+    app.get("/", (req, res) => { res.end(fs.readFileSync("www" + qs.unescape(req.url))); });
+- name: jQuery builds an element from text
+  expect: [JS-XSS-001:High]
+  code: |
+    $("<div>" + location.hash.slice(1) + "</div>").appendTo("body");
+- name: jQuery element with its text set later
+  expect: []
+  code: |
+    $("<div></div>").text(location.hash.slice(1)).appendTo("body");

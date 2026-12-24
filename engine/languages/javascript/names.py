@@ -16,7 +16,7 @@ ELEMENT_LOOKUPS = frozenset(["getElementById", "querySelector"])
 THROUGH = frozenset(
     """String decodeURIComponent decodeURI unescape atob btoa JSON.parse JSON.stringify Object.assign Object.keys
     Object.values Object.entries Object.fromEntries Array.from Array.of structuredClone Promise.resolve Promise.all
-    Buffer.from URL URLSearchParams url.parse querystring.parse qs.parse util.format path.extname path.dirname
+    Buffer.from URL URLSearchParams url.parse querystring.parse querystring.unescape qs.parse util.format path.extname path.dirname
     path.parse Array Object""".split()
 )
 OBJECT_RESULTS = frozenset(
