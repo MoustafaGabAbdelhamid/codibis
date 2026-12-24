@@ -146,19 +146,25 @@ def own_samples() -> Corpus:
 
 
 def blind_sets() -> list[Corpus]:
-    found = []
-    for folder in sorted((ROOT / "tests").glob("blind*")):
-        labels, files = [], []
-        for path in sorted((folder / "labels").rglob("*.json")):
-            data = json.loads(path.read_text(encoding="utf-8"))
-            files.append(data["file"])
-            for kind in ("vulnerable", "unclear", "safe"):
-                labels += [
-                    Label(data["file"], item["line"], item["rule_id"], kind, item.get("scope") == "cross")
-                    for item in data.get(kind, [])
-                ]
-        found.append(Corpus(f"blind set {len(found) + 1}", folder, files, labels))
-    return found
+    return [_labelled(folder, f"blind set {number}") for number, folder in enumerate(sorted((ROOT / "tests").glob("blind*")), 1)]
+
+
+def held_out() -> Corpus:
+    """Written before version 1.1 was built, by the assistant that built it: less independent than the blind sets."""
+    return _labelled(ROOT / "tests" / "heldout", "held-out set for version 1.1")
+
+
+def _labelled(folder: Path, name: str) -> Corpus:
+    labels, files = [], []
+    for path in sorted((folder / "labels").rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        files.append(data["file"])
+        for kind in ("vulnerable", "unclear", "safe"):
+            labels += [
+                Label(data["file"], item["line"], item["rule_id"], kind, item.get("scope") == "cross")
+                for item in data.get(kind, [])
+            ]
+    return Corpus(name, folder, files, labels)
 
 
 # --------------------------------------------------------------------------

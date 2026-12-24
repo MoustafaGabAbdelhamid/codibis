@@ -385,7 +385,7 @@ class CFlow:
         if old is not None and old.is_array:
             return value  # arrays cannot be assigned
         through = self.tokens[self.trim(low, position)[0]].text == "*"  # *out = value
-        if through and self.tokens[self.trim(position + 1, high)[0]].text == "NULL":
+        if through and any(token.text == "NULL" for token in self.tokens[slice(*self.trim(position + 1, high))]):
             value = replace(CONSTANT, null=True)
         elif not value.numeric and not through:
             value = replace(CONSTANT, null=True) if self.memory.is_null(position + 1, high) else self.memory.linked((position + 1, high), value, state)

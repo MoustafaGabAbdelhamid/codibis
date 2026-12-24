@@ -73,7 +73,7 @@ class MemoryChecks:
     def check_free(self, rule: Rule, sink: Sink, call: "CCall", state: State) -> None:
         position = sink.arg or 0
         value = call.value(position)
-        if value is None or value.numeric or value.null:
+        if value is None or value.numeric or value.null or value.is_array:
             return
         span = call.args[position]
         depth = max(self._stars(*span), 0)
