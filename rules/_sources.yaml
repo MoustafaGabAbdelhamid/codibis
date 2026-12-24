@@ -18,6 +18,7 @@ python:
     - request.url
     - request.full_path
     - request.stream
+    - request.referrer
     # Django
     - request.GET
     - request.POST
@@ -31,6 +32,11 @@ python:
     - request.query
     - request.match_info
     - request.rel_url
+    # Tornado
+    - request.uri
+    - request.arguments
+    - request.query_arguments
+    - request.body_arguments
     # Process input
     - sys.argv
     - sys.stdin
@@ -87,6 +93,21 @@ python:
     - Connection
     - Cursor
     - Engine
+  # A parameter of one of these types holds a file that a visitor uploads.
+  upload_types: [FileStorage, UploadFile, UploadedFile]
+  # Functions that an AI model calls. It fills in the arguments, and a text it
+  # reads on the way can tell it what to fill in.
+  tool_decorators: [tool, function_tool]
+  tool_classes: [BaseTool]
+  # File names that whoever made an archive chose freely, "../" included.
+  archive_names:
+    - "zipfile.ZipFile().namelist"
+    - "zipfile.ZipFile().infolist"
+    - "tarfile.open().getnames"
+    - "tarfile.open().getmembers"
+    - "tarfile.open().next"
+  # A loop over one of these gives the entries of the archive.
+  archives: ["tarfile.open()", "libarchive.file_reader()"]
 
 c:
   # Functions whose return value is outside data.

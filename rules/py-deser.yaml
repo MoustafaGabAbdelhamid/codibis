@@ -14,6 +14,9 @@ sinks:
       - cPickle.loads
       - cPickle.load
       - _pickle.loads
+      - pickle.Unpickler
+      - cPickle.Unpickler
+      - _pickle.Unpickler
       - _pickle.load
     arg: 0
     kw: [data, file]
@@ -43,6 +46,13 @@ sinks:
     arg: 0
     kw: [stream]
     confidence: High
+  - call: torch.load
+    arg: 0
+    kw: [f]
+    autofix: false
+    note: Leave weights_only out or set it to True, so that only numbers are loaded.
+    when:
+      - {kw: weights_only, equals: false}
   - call: numpy.load
     arg: 0
     kw: [file]

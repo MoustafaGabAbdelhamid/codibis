@@ -13,9 +13,19 @@ sinks:
   - {call: [printf, wprintf], check: literal, fmt: 0}
   - {call: [fprintf, sprintf, dprintf, syslog, fwprintf], check: literal, fmt: 1}
   - {call: [snprintf, swprintf], check: literal, fmt: 2}
+  - {call: [asprintf, wsprintfA, wsprintfW, errx], check: literal, fmt: 1}
+  - {call: [printk, warnx, g_print, g_printerr, g_strdup_printf], check: literal, fmt: 0}
+  # Libraries for writing Python and Ruby modules in C
+  - {call: PyErr_Format, check: literal, fmt: 1}
+  - {call: PyOS_snprintf, check: literal, fmt: 2}
+  - {call: [PyUnicode_FromFormat, PyBytes_FromFormat, PyString_FromFormat, PySys_WriteStdout, PySys_WriteStderr], check: literal, fmt: 0}
+  - {call: PyErr_WarnFormat, check: literal, fmt: 2}
+  - {call: [rb_sprintf, rb_warn, rb_warning, rb_fatal, rb_bug], check: literal, fmt: 0}
+  - {call: [rb_raise, rb_enc_sprintf, rb_str_catf], check: literal, fmt: 1}
+  - {call: rb_enc_raise, check: literal, fmt: 2}
   # A wrapper may forward its own format parameter, but must not build a new one
   - {call: [vprintf], check: literal, fmt: 0, autofix: false}
-  - {call: [vfprintf, vsprintf, vsyslog], check: literal, fmt: 1, autofix: false}
+  - {call: [vfprintf, vsprintf, vsyslog, vasprintf], check: literal, fmt: 1, autofix: false}
   - {call: [vsnprintf], check: literal, fmt: 2, autofix: false}
 sanitizers:
   - guard: allow_list

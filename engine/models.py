@@ -275,7 +275,7 @@ class Sink(_Strict):
     arg: int | None = None
     kw: list[str] = Field(default_factory=list)
     on_receiver: bool = False
-    form: Literal["value", "shell_argv", "program"] = "value"
+    form: Literal["value", "shell_argv", "shell_args", "program"] = "value"
     when: list[ArgCondition] = Field(default_factory=list)
     unless: list[ArgCondition] = Field(default_factory=list)
     receiver: Regex = ""
@@ -285,6 +285,7 @@ class Sink(_Strict):
     receiver_required: bool = False
     sources_only: bool = False
     remote_only: bool = False  # not for input of the person who runs the program
+    from_param: Confidence | None = None  # report the parameter of a function too, with this confidence
     numeric: bool = False
     address: bool = False
     ignore_sanitizers: list[str] = Field(default_factory=list)
@@ -294,8 +295,8 @@ class Sink(_Strict):
     strategy: str | None = None
     autofix: bool = True
     note: str = ""
-    # C checks
-    check: Literal["always", "copy", "append", "format_copy", "scanf_width", "size", "literal", "free", "amount"] | None = None
+    # "unpack" is for Python archives, the others are for C
+    check: Literal["always", "copy", "append", "format_copy", "scanf_width", "size", "literal", "free", "amount", "unpack"] | None = None
     dst: int | None = None
     src: int | None = None
     size: int | None = None

@@ -46,6 +46,16 @@ class MemoryChecks:
             state[key] = replace(known if known is not None else replace(value, assumed=True), block=value.block)
         return value
 
+    def differs(self, left: Range, right: Range, state: State) -> bool:
+        """``if (now != before) free(now);``: here the two do not point to the same memory, so one of them was replaced."""
+        one, two = self.flow.key(*left), self.flow.key(*right)
+        value, other = state.get(one or ""), state.get(two or "")
+        if one is None or value is None or other is None or not value.block or value.block != other.block:
+            return False
+        self._blocks += 1
+        state[one] = replace(value, block=self._blocks, freed=None)
+        return True
+
     def renewed(self, value: CValue, call: "CCall", state: State) -> CValue:
         """Two calls of the same function return two different pieces of memory."""
         if not value.block or any(argument.block == value.block for argument in call.values):

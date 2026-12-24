@@ -42,6 +42,11 @@ class PythonSources(BaseModel):
     server_attributes: list[str] = Field(default_factory=list)
     json_frameworks: list[str] = Field(default_factory=list)
     injected_types: list[str] = Field(default_factory=list)
+    upload_types: list[str] = Field(default_factory=list)
+    tool_decorators: list[str] = Field(default_factory=list)
+    tool_classes: list[str] = Field(default_factory=list)
+    archive_names: list[str] = Field(default_factory=list)
+    archives: list[str] = Field(default_factory=list)
 
 
 class COutSource(BaseModel):

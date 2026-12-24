@@ -1,0 +1,1645 @@
+[
+ {
+  "set": 1,
+  "name": "aubio",
+  "version": "0.4.6",
+  "registry": "PyPI",
+  "advisory": "CVE-2018-14523",
+  "kind": "size",
+  "lines": {
+   "src/pitch/pitchyinfft.c": [
+    75,
+    90
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/d3/b6/6e5c91ece3935f6f06e370580188c69d4bbb0b6682ff1ff2bcf6c02a41ab/aubio-0.4.6.tar.gz",
+  "sha256": "84d0a48d0eb40a7be48d5cb8d914808138eed12421b8e93f163dd289e87e3454",
+  "repaired": {
+   "version": "0.4.7",
+   "url": "https://files.pythonhosted.org/packages/f5/fe/94ef8f547835bcdb8a8ce66a8acd590b114be7f907861678adb1f4b190f6/aubio-0.4.7.tar.gz",
+   "sha256": "b7cdd757fb10d0f58dd189bc8e9e3faad16b96ca9c3b5e75ead06e2e4bbdbda3"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "bsdiff4",
+  "version": "1.1.9",
+  "registry": "PyPI",
+  "advisory": "CVE-2020-15904",
+  "kind": "size",
+  "lines": {
+   "bsdiff4/core.c": [
+    435,
+    447
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/39/34/bd2ae6cd4b2a5d3af9173a9d7f6ecd2723ea7b0401ad807a0c7e7b50faa3/bsdiff4-1.1.9.tar.gz",
+  "sha256": "a7c48ec58dc1c4a2b9fb5da05637524d5dbb1643a3df7cdc6ed105636909ff79",
+  "repaired": {
+   "version": "1.2.0",
+   "url": "https://files.pythonhosted.org/packages/9b/ca/06cd939630ca78125c36489f92b52918980cbcfee2dcc0969411eb5ae8a8/bsdiff4-1.2.0.tar.gz",
+   "sha256": "3c2f7f5504f41a54d238b54b00b4544d0eb4276179edabf02b9d00415a03cc9d"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "cbor2",
+  "version": "5.7.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2025-64076",
+  "kind": "size",
+  "lines": {
+   "source/decoder.c": [
+    762
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/3a/89/01df16cdc9c60c07956756c90fe92c684021003079e358a78e213bce45a2/cbor2-5.7.0.tar.gz",
+  "sha256": "3f6d843f4db4d0ec501c46453c22a4fbebb1abfb5b740e1bcab34c615cd7406b",
+  "repaired": {
+   "version": "5.7.1",
+   "url": "https://files.pythonhosted.org/packages/a2/b8/c0f6a7d46f816cb18b1fda61a2fe648abe16039f1ff93ea720a6e9fb3cee/cbor2-5.7.1.tar.gz",
+   "sha256": "7a405a1d7c8230ee9acf240aad48ae947ef584e8af05f169f3c1bde8f01f8b71"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "codechecker",
+  "version": "6.26.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2025-40843",
+  "kind": "copy",
+  "lines": {
+   "analyzer/tools/build-logger/src/ldlogger-tool-gcc.c": [
+    218,
+    444
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/8f/a3/35e790522996cc2c7b0e7cb9315ef5256b6f089653d4b32a41629a8fa482/codechecker-6.26.1.tar.gz",
+  "sha256": "f393115cf0c8be34517a9b41403827eabe2c58603ca4d64c44458963cab38351",
+  "repaired": {
+   "version": "6.26.2",
+   "url": "https://files.pythonhosted.org/packages/5e/60/7a768cbcf8867ae7a0a3515a3117cc16ad24c630026350b5f0193e769745/codechecker-6.26.2.tar.gz",
+   "sha256": "6e73eb32e7c61dd1a13ec566b80dec8a7625e211fdd419f1b652da6aaa290249"
+  },
+  "before": true,
+  "first_run": true,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "dulwich",
+  "version": "0.9.8",
+  "registry": "PyPI",
+  "advisory": "CVE-2015-0838",
+  "kind": "size",
+  "lines": {
+   "dulwich/_pack.c": [
+    150
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/de/48/ed3daa6fab00a6a70118ea5f80436849a24f07b1021f05e07634c84a02e7/dulwich-0.9.8.tar.gz",
+  "sha256": "8b1a0a80cc4f54feed4894af5d8e5e05cf30c82fcce28530543c01266cba9d47",
+  "repaired": {
+   "version": "0.9.9",
+   "url": "https://files.pythonhosted.org/packages/d8/e6/ffb02a47cfa863a05d9197d800a3cb4c97fbf973c83d044ebcd8c1a4a341/dulwich-0.9.9.tar.gz",
+   "sha256": "084e762c8d4d0c0002823249db57b8e735c99c409dacc2849565dd3c0c288496"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "libyaml",
+  "version": "0.2.2",
+  "registry": "npm",
+  "advisory": "CVE-2013-6393",
+  "kind": "size",
+  "lines": {
+   "deps/yaml/src/src/scanner.c": [
+    2577
+   ]
+  },
+  "url": "https://registry.npmjs.org/libyaml/-/libyaml-0.2.2.tgz",
+  "sha256": "20bd05a1abc5ba18cc3b5de52bc44095fa59b03c6c3ffb6f46c55bd801cff3db",
+  "repaired": {
+   "version": "0.2.3",
+   "url": "https://registry.npmjs.org/libyaml/-/libyaml-0.2.3.tgz",
+   "sha256": "82984433c693277dc4f4968c822576cb6e7b74f32ef6e6879a54772af3a8ffa2"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "mercurial",
+  "version": "4.6",
+  "registry": "PyPI",
+  "advisory": "CVE-2018-13347",
+  "kind": "size",
+  "lines": {
+   "mercurial/mpatch.c": [
+    76,
+    120
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/27/f1/a83c40781455ffaf04fc9a000c2ddbae21407d4675667563b17d9706e0ea/mercurial-4.6.tar.gz",
+  "sha256": "56ae3b10201adae37ad97fbd759cf3cea4ebe64c57641c059978c7a706ee6b49",
+  "repaired": {
+   "version": "4.6.1",
+   "url": "https://files.pythonhosted.org/packages/12/e7/46894628ed3d6b0ae1e324523b09fdb8a90f0720bebe43cab88e0ea91b39/mercurial-4.6.1.tar.gz",
+   "sha256": "89fa8ecbc8aa6e48e98f9803a1683ba91367124295dba2407b28c34ca621108d"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "mercurial",
+  "version": "4.7.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2018-17983",
+  "kind": "size",
+  "lines": {
+   "mercurial/cext/manifest.c": [
+    45
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/41/d6/0b8776bedcebef6fa5fb5d03031a4196827d455d1c514a7057638fb343c5/mercurial-4.7.1.tar.gz",
+  "sha256": "8503383c1c31842576516b803d07564216470887ca6388719e4c4089663b410c",
+  "repaired": {
+   "version": "4.7.2",
+   "url": "https://files.pythonhosted.org/packages/bf/d9/bf3a0bc84c3012d8790335329ab3cf2e9b79bfa52d60224d4b9f5744e694/mercurial-4.7.2.tar.gz",
+   "sha256": "97f0594216f2348a2e37b2ad8a56eade044e741153fee8c584487e9934ca09fb"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "openexr",
+  "version": "3.4.7",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-34544",
+  "kind": "size",
+  "lines": {
+   "src/lib/OpenEXRCore/internal_b44.c": [
+    346,
+    373,
+    375,
+    382,
+    392,
+    405,
+    407,
+    411,
+    413,
+    414,
+    415,
+    416,
+    492,
+    534,
+    543,
+    546,
+    550,
+    551,
+    552,
+    553,
+    554,
+    609,
+    626,
+    628,
+    635,
+    649
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/0f/75/e74a890a932d0dd89a04b524fe5c822b626c864d369d84a27ad610ec60a0/openexr-3.4.7.tar.gz",
+  "sha256": "691d12b9564e63893fa37561e116bba8325bc337392b0d2830e3d4f9cb29c84f",
+  "repaired": {
+   "version": "3.4.8",
+   "url": "https://files.pythonhosted.org/packages/e7/f0/917cba76c01bbe844b4103f4f1d323958bec0364f795008706c6f3f59d35/openexr-3.4.8.tar.gz",
+   "sha256": "e9462e66b11bc7c70ad0a9ae570ddc12e5419ea180db2de1e65f22f25aab5646"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "10.2.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2024-28219",
+  "kind": "copy",
+  "lines": {
+   "src/_imagingcms.c": [
+    204,
+    205
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f8/3e/32cbd0129a28686621434cbf17bb64bf1458bfb838f1f668262fefce145c/pillow-10.2.0.tar.gz",
+  "sha256": "e87f0b2c78157e12d7686b27d63c070fd65d994e8ddae6f328e0dcf4a0cd007e",
+  "repaired": {
+   "version": "10.3.0",
+   "url": "https://files.pythonhosted.org/packages/ef/43/c50c17c5f7d438e836c169e343695534c38c77f60e7c90389bd77981bc21/pillow-10.3.0.tar.gz",
+   "sha256": "9d2455fbf44c914840c793e89aa82d0e1763a14253a000743719ae5946814b2d"
+  },
+  "before": true,
+  "first_run": true,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "12.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-25990",
+  "kind": "size",
+  "lines": {
+   "src/decode.c": [
+    189
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/d0/02/d52c733a2452ef1ffcc123b68e6606d07276b0e358db70eabad7e40042b7/pillow-12.1.0.tar.gz",
+  "sha256": "5c5ae0a06e9ea030ab786b0251b32c7e4ce10e58d983c0d5c56029455180b5b9",
+  "repaired": {
+   "version": "12.1.1",
+   "url": "https://files.pythonhosted.org/packages/1f/42/5c74462b4fd957fcd7b13b04fb3205ff8349236ea74c7c375766d6c82288/pillow-12.1.1.tar.gz",
+   "sha256": "9ad8fa5937ab05218e2b6a4cff30295ad35afd2f83ac592e68c0d871bb0fdbc4"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "3.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2016-0775",
+  "kind": "size",
+  "lines": {
+   "libImaging/FliDecode.c": [
+    188
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9c/99/f7fbf76e39cab684161243d6ce6c757ca9a06768d117bc0be4e9fa130d7e/Pillow-3.1.0.tar.gz",
+  "sha256": "e15277f0c46347af1d5686c510c80c0a4c4fa4833493e73066f7bb8c1ed1b003",
+  "repaired": {
+   "version": "3.1.1",
+   "url": "https://files.pythonhosted.org/packages/44/4c/c2adc9c7cb3b061d80b8680c006488e2fb0db8c01deca719962d61d46e5f/Pillow-3.1.1.tar.gz",
+   "sha256": "486f4ccddee09429cb1c63ea56c02894aecf9d69acdcaf006c53835df2549fff"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "3.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2016-2533",
+  "kind": "size",
+  "lines": {
+   "libImaging/PcdDecode.c": [
+    50,
+    65
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9c/99/f7fbf76e39cab684161243d6ce6c757ca9a06768d117bc0be4e9fa130d7e/Pillow-3.1.0.tar.gz",
+  "sha256": "e15277f0c46347af1d5686c510c80c0a4c4fa4833493e73066f7bb8c1ed1b003",
+  "repaired": {
+   "version": "3.1.1",
+   "url": "https://files.pythonhosted.org/packages/44/4c/c2adc9c7cb3b061d80b8680c006488e2fb0db8c01deca719962d61d46e5f/Pillow-3.1.1.tar.gz",
+   "sha256": "486f4ccddee09429cb1c63ea56c02894aecf9d69acdcaf006c53835df2549fff"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "3.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2016-4009",
+  "kind": "size",
+  "lines": {
+   "libImaging/Resample.c": [
+    142
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9c/99/f7fbf76e39cab684161243d6ce6c757ca9a06768d117bc0be4e9fa130d7e/Pillow-3.1.0.tar.gz",
+  "sha256": "e15277f0c46347af1d5686c510c80c0a4c4fa4833493e73066f7bb8c1ed1b003",
+  "repaired": {
+   "version": "3.1.1",
+   "url": "https://files.pythonhosted.org/packages/44/4c/c2adc9c7cb3b061d80b8680c006488e2fb0db8c01deca719962d61d46e5f/Pillow-3.1.1.tar.gz",
+   "sha256": "486f4ccddee09429cb1c63ea56c02894aecf9d69acdcaf006c53835df2549fff"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "3.1.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2016-3076",
+  "kind": "size",
+  "lines": {
+   "libImaging/Jpeg2KEncode.c": [
+    474
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/44/4c/c2adc9c7cb3b061d80b8680c006488e2fb0db8c01deca719962d61d46e5f/Pillow-3.1.1.tar.gz",
+  "sha256": "486f4ccddee09429cb1c63ea56c02894aecf9d69acdcaf006c53835df2549fff",
+  "repaired": {
+   "version": "3.1.2",
+   "url": "https://files.pythonhosted.org/packages/8f/79/b4706a4269f27c3474a8bb05e94fc322da5709ac75739c3b42beae5f8164/Pillow-3.1.2.tar.gz",
+   "sha256": "c593622445503ae1ee361d3a6bb40794e043b43d00c96fcb298ba43ecd375905"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "3.3.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2016-9189",
+  "kind": "size",
+  "lines": {
+   "map.c": [
+    345
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/7b/32/e6978aed8fba6398c00eec25f12798fb57647a6cef4f85db1567e3d086ef/Pillow-3.3.1.tar.gz",
+  "sha256": "3491ca65d9fdba4db094ab3f8e17170425e7dd670e507921a665a1975d1b3df1",
+  "repaired": {
+   "version": "3.3.2",
+   "url": "https://files.pythonhosted.org/packages/0d/91/14a87d2e2a988a52874c24de31d00a4634be0675a09d41da01409ecbcb48/Pillow-3.3.2.tar.gz",
+   "sha256": "d50c3414a9ef00bf20df6c7d1bb6522849907cb1aac5121b4ddd2a4ada9fc990"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "6.2.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2020-5310",
+  "kind": "size",
+  "lines": {
+   "src/libImaging/TiffDecode.c": [
+    356
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5b/bb/cdc8086db1f15d0664dd22a62c69613cdc00f1dd430b5b19df1bea83f2a3/Pillow-6.2.1.tar.gz",
+  "sha256": "bf4e972a88f8841d8fdc6db1a75e0f8d763e66e3754b03006cbc3854d89f1cb1",
+  "repaired": {
+   "version": "6.2.2",
+   "url": "https://files.pythonhosted.org/packages/b3/d0/a20d8440b71adfbf133452d4f6e0fe80de2df7c2578c9b498fb812083383/Pillow-6.2.2.tar.gz",
+   "sha256": "db9ff0c251ed066d367f53b64827cc9e18ccea001b986d08c265e53625dab950"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "6.2.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2020-5311",
+  "kind": "size",
+  "lines": {
+   "src/libImaging/SgiRleDecode.c": [
+    28
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5b/bb/cdc8086db1f15d0664dd22a62c69613cdc00f1dd430b5b19df1bea83f2a3/Pillow-6.2.1.tar.gz",
+  "sha256": "bf4e972a88f8841d8fdc6db1a75e0f8d763e66e3754b03006cbc3854d89f1cb1",
+  "repaired": {
+   "version": "6.2.2",
+   "url": "https://files.pythonhosted.org/packages/b3/d0/a20d8440b71adfbf133452d4f6e0fe80de2df7c2578c9b498fb812083383/Pillow-6.2.2.tar.gz",
+   "sha256": "db9ff0c251ed066d367f53b64827cc9e18ccea001b986d08c265e53625dab950"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "6.2.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2020-5312",
+  "kind": "size",
+  "lines": {
+   "src/libImaging/PcxDecode.c": [
+    26,
+    47
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5b/bb/cdc8086db1f15d0664dd22a62c69613cdc00f1dd430b5b19df1bea83f2a3/Pillow-6.2.1.tar.gz",
+  "sha256": "bf4e972a88f8841d8fdc6db1a75e0f8d763e66e3754b03006cbc3854d89f1cb1",
+  "repaired": {
+   "version": "6.2.2",
+   "url": "https://files.pythonhosted.org/packages/b3/d0/a20d8440b71adfbf133452d4f6e0fe80de2df7c2578c9b498fb812083383/Pillow-6.2.2.tar.gz",
+   "sha256": "db9ff0c251ed066d367f53b64827cc9e18ccea001b986d08c265e53625dab950"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "6.2.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2020-5313",
+  "kind": "size",
+  "lines": {
+   "src/libImaging/FliDecode.c": [
+    46
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5b/bb/cdc8086db1f15d0664dd22a62c69613cdc00f1dd430b5b19df1bea83f2a3/Pillow-6.2.1.tar.gz",
+  "sha256": "bf4e972a88f8841d8fdc6db1a75e0f8d763e66e3754b03006cbc3854d89f1cb1",
+  "repaired": {
+   "version": "6.2.2",
+   "url": "https://files.pythonhosted.org/packages/b3/d0/a20d8440b71adfbf133452d4f6e0fe80de2df7c2578c9b498fb812083383/Pillow-6.2.2.tar.gz",
+   "sha256": "db9ff0c251ed066d367f53b64827cc9e18ccea001b986d08c265e53625dab950"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "8.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2021-25293",
+  "kind": "size",
+  "lines": {
+   "src/libImaging/SgiRleDecode.c": [
+    28
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/73/59/3192bb3bc554ccbd678bdb32993928cb566dccf32f65dac65ac7e89eb311/Pillow-8.1.0.tar.gz",
+  "sha256": "887668e792b7edbfb1d3c9d8b5d8c859269a0f0eba4dda562adb95500f60dbba",
+  "repaired": {
+   "version": "8.1.1",
+   "url": "https://files.pythonhosted.org/packages/a6/24/1346f8c70dae5daf58e22435a1f1f4696682b4f85321eb4d18ca1d81c0c2/Pillow-8.1.1.tar.gz",
+   "sha256": "f6fc18f9c9c7959bf58e6faf801d14fafb6d4717faaf6f79a68c8bb2a13dcf20"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "8.2.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2021-34552",
+  "kind": "copy",
+  "lines": {
+   "src/libImaging/Convert.c": [
+    1599,
+    1651
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/21/23/af6bac2a601be6670064a817273d4190b79df6f74d8012926a39bc7aa77f/Pillow-8.2.0.tar.gz",
+  "sha256": "a787ab10d7bb5494e5f76536ac460741788f1fbce851068d73a87ca7c35fc3e1",
+  "repaired": {
+   "version": "8.3.0",
+   "url": "https://files.pythonhosted.org/packages/dc/c2/72349bb3a995fda8f4a064ee5dc92903b21886f27be4f5f1ed8c7b7174e4/Pillow-8.3.0.tar.gz",
+   "sha256": "803606e206f3e366eea46b1e7ab4dac74cfac770d04de9c35319814e11e47c46"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "pillow",
+  "version": "9.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2022-30595",
+  "kind": "size",
+  "lines": {
+   "src/libImaging/TgaRleDecode.c": [
+    121
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/4b/83/090146d7871d90a2643d469c319c1d014e41b315ab5cf0f8b4b6a764ef31/Pillow-9.1.0.tar.gz",
+  "sha256": "f401ed2bbb155e1ade150ccc63db1a4f6c1909d3d378f7d1235a44e90d75fb97",
+  "repaired": {
+   "version": "9.1.1",
+   "url": "https://files.pythonhosted.org/packages/43/6e/59853546226ee6200f9ba6e574d11604b60ad0754d2cbd1c8f3246b70418/Pillow-9.1.1.tar.gz",
+   "sha256": "7502539939b53d7565f3d11d87c78e7ec900d3c72945d4ee0e2f250d598309a0"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "pillow-heif",
+  "version": "1.2.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-28231",
+  "kind": "size",
+  "lines": {
+   "pillow_heif/_pillow_heif.c": [
+    145,
+    331,
+    436
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/22/f4/68bd0465dc0494c22e23334dde0a9c52dec5afe98cf5a40abb47f75e1b08/pillow_heif-1.2.1.tar.gz",
+  "sha256": "29be44d636269e2d779b4aec629bc056ec7260b734a16b4d3bb284c49c200274",
+  "repaired": {
+   "version": "1.3.0",
+   "url": "https://files.pythonhosted.org/packages/cd/58/2df4fc42840633e01c97b75965cb1bc6e14425973b92382391650e97e4b7/pillow_heif-1.3.0.tar.gz",
+   "sha256": "af8d2bda85e395677d5bb50d7bda3b5655c946cc95b913b5e7222fabacbb467f"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pocketsphinx",
+  "version": "5.1.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-54559",
+  "kind": "copy",
+  "lines": {
+   "src/mdef.c": [
+    305,
+    310,
+    325,
+    340,
+    347,
+    375,
+    384,
+    392,
+    400,
+    421
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/67/dd/d58951dce63d91c373b83fa41bbbbb885817623d8264fba85255cb7bc656/pocketsphinx-5.1.0.tar.gz",
+  "sha256": "982778456a9c7658294c2c8998acf66daeb4e4ca5e1f342afd71de2c36b519ab",
+  "repaired": {
+   "version": "5.1.1",
+   "url": "https://files.pythonhosted.org/packages/61/e7/13e0e787ff467218de880310d79cba14424f13b87171ac44af0bde1e428c/pocketsphinx-5.1.1.tar.gz",
+   "sha256": "675778b309a22dfc9b7d37f7621976bba491d2a5f8c59696bd77fd6d07271355"
+  },
+  "before": true,
+  "first_run": true,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "psutil",
+  "version": "5.6.5",
+  "registry": "PyPI",
+  "advisory": "CVE-2019-18874",
+  "kind": "lifetime",
+  "lines": {
+   "psutil/_psutil_linux.c": [
+    246,
+    460
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/03/9a/95c4b3d0424426e5fd94b5302ff74cea44d5d4f53466e1228ac8e73e14b4/psutil-5.6.5.tar.gz",
+  "sha256": "d051532ac944f1be0179e0506f6889833cf96e466262523e57a871de65a15147",
+  "repaired": {
+   "version": "5.6.6",
+   "url": "https://files.pythonhosted.org/packages/5f/dc/edf6758183afc7591a16bd4b8a44d8eea80aca1327ea60161dd3bad9ad22/psutil-5.6.6.tar.gz",
+   "sha256": "ad21281f7bd6c57578dd53913d2d44218e9e29fd25128d10ff7819ef16fa46e7"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pycryptodome",
+  "version": "3.6.5",
+  "registry": "PyPI",
+  "advisory": "CVE-2018-15560",
+  "kind": "size",
+  "lines": {
+   "src/AESNI.c": [
+    225,
+    334
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f7/e2/1a9beb4e838b9ab91fcf95b3801f07fa0d6c627fec479f286e8e497db324/pycryptodome-3.6.5.tar.gz",
+  "sha256": "99d653f3a92f35e3c768a142aa83c8c7b104a787655c51e25dca89ed778960b8",
+  "repaired": {
+   "version": "3.6.6",
+   "url": "https://files.pythonhosted.org/packages/94/7f/33b748dd22ea889fcb1a6c6f1f30ad1e5a70066cd7615dbce7d9a6392106/pycryptodome-3.6.6.tar.gz",
+   "sha256": "b3cb4af317d9b84f6df50f0cfa6840ba69556af637a83fd971537823e13d601a"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pymongo",
+  "version": "4.18.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-96749",
+  "kind": "size",
+  "lines": {
+   "bson/buffer.c": [
+    108
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/77/56/8c52e7f57719051748378fe534fbf916440b1eb8fdb8053c9b43003c9865/pymongo-4.18.1.tar.gz",
+  "sha256": "d04134ff4ea0e7d14b6e2ef23dbfe06112a99318c9578b213d2dee9060b23dce",
+  "repaired": {
+   "version": "4.18.2",
+   "url": "https://files.pythonhosted.org/packages/dc/04/455039b475bb8afa5af9b8c363fb773a45d898016f04ee40c1c75003a3f9/pymongo-4.18.2.tar.gz",
+   "sha256": "1bd4321cc63c06954953eae9eb8fb5d9075296b96c0e3ed34ccb91a0dcce31a5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "pymongo",
+  "version": "4.18.2",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-106435",
+  "kind": "size",
+  "lines": {
+   "bson/_cbsonmodule.c": [
+    2469
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/dc/04/455039b475bb8afa5af9b8c363fb773a45d898016f04ee40c1c75003a3f9/pymongo-4.18.2.tar.gz",
+  "sha256": "1bd4321cc63c06954953eae9eb8fb5d9075296b96c0e3ed34ccb91a0dcce31a5",
+  "repaired": {
+   "version": "4.18.3",
+   "url": "https://files.pythonhosted.org/packages/42/d8/2421a5ae0d6dcdaad2a0fb75d4071eaede9f764e73b829c62b6185c3ee6b/pymongo-4.18.3.tar.gz",
+   "sha256": "5dd6e659b6014288a1c53458929402a58f44a032e6f29bcef44e7477c5268e48"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "pymongo",
+  "version": "4.6.2",
+  "registry": "PyPI",
+  "advisory": "CVE-2024-5629",
+  "kind": "size",
+  "lines": {
+   "bson/_cbsonmodule.c": [
+    2427
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/e6/bb/696f6db3a1e8b696f9a1a4859352a065534a6c70d8070c73a9d7ce134485/pymongo-4.6.2.tar.gz",
+  "sha256": "ab7d01ac832a1663dad592ccbd92bb0f0775bc8f98a1923c5e1a7d7fead495af",
+  "repaired": {
+   "version": "4.6.3",
+   "url": "https://files.pythonhosted.org/packages/6f/5d/b05b09299f0b03219db9e31ea404e89c056f55a0aafbb403f6710391c44d/pymongo-4.6.3.tar.gz",
+   "sha256": "400074090b9a631f120b42c61b222fd743490c133a5d2f99c0208cefcccc964e"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "python-cjson",
+  "version": "1.0.5",
+  "registry": "PyPI",
+  "advisory": "CVE-2010-1666",
+  "kind": "size",
+  "lines": {
+   "cjson.c": [
+    626
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f6/dc/433557b4501813339b92aa9c41bae72b789f1c80ea65a6fdfa164d829258/python-cjson-1.0.5.tar.gz",
+  "sha256": "85bbe7a9fb6617e24bb4dbef528af8ef6eae07f8809dcd05ec926142feca7714",
+  "repaired": {
+   "version": "1.1.0",
+   "url": "https://files.pythonhosted.org/packages/16/3c/2f66665fc72bf348c240dfbf0a0712ed416d403ce26a2575ed698db9b8e8/python-cjson-1.1.0.tar.gz",
+   "sha256": "a01fabb7593728c3d851e1cd9a3efbd18f72650a31a5aa8a74018640da3de8b3"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "rockhopper",
+  "version": "0.1.2",
+  "registry": "PyPI",
+  "advisory": "CVE-2022-4969",
+  "kind": "size",
+  "lines": {
+   "rockhopper/src/ragged_array.c": [
+    63
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9b/2e/ed195c3e00420439fbe477930ca4dbe457d310eb550c951638a3f5dd0615/rockhopper-0.1.2.tar.gz",
+  "sha256": "38ca8302f944759173721a923c9cbf6de7a34d2d0ad4ff66666b881c11c5a538",
+  "repaired": {
+   "version": "0.2.0",
+   "url": "https://files.pythonhosted.org/packages/8d/a0/5dc6a9d367dd08b22dd3783afc54aa222dfde87b45a516504f62f19c2566/rockhopper-0.2.0.tar.gz",
+   "sha256": "470a396fdf8b85b77aed045fc90111b97595b5d88f30963dd32264bf8d80e905"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 1,
+  "name": "tornado",
+  "version": "6.5.5",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-49854",
+  "kind": "size",
+  "lines": {
+   "tornado/speedups.c": [
+    20
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f8/f1/3173dfa4a18db4a9b03e5d55325559dab51ee653763bb8745a75af491286/tornado-6.5.5.tar.gz",
+  "sha256": "192b8f3ea91bd7f1f50c06955416ed76c6b72f96779b962f07f911b91e8d30e9",
+  "repaired": {
+   "version": "6.5.6",
+   "url": "https://files.pythonhosted.org/packages/50/57/6d7303a77ae439d9189108f76c0c4fd89ee5e2cc8387bffb55232565c4ed/tornado-6.5.6.tar.gz",
+   "sha256": "9a365179fe8ff6b8766f602c0f67c185d778193e9bdd828b19f0b6ed7764177d"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "typed-ast",
+  "version": "1.3.1",
+  "registry": "PyPI",
+  "advisory": "CVE-2019-19274",
+  "kind": "size",
+  "lines": {
+   "ast3/Python/ast.c": [
+    1448,
+    1647
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/fc/c6/61d6410fc70fda073bd1810f9b7f7022f00146b108f278a0c00041bfe5b0/typed-ast-1.3.1.tar.gz",
+  "sha256": "606d8afa07eef77280c2bf84335e24390055b478392e1975f96286d99d0cb424",
+  "repaired": {
+   "version": "1.3.2",
+   "url": "https://files.pythonhosted.org/packages/17/87/9a04174f68273388e2eaca66398fe17771d217e27eb6c130b90f8d6e261b/typed-ast-1.3.2.tar.gz",
+   "sha256": "244bc007c2da0750e323657da76dab686327939fe4ff77b23ce49a01b0a85da7"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "ujson",
+  "version": "5.11.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2026-32875",
+  "kind": "size",
+  "lines": {
+   "src/ujson/lib/ultrajsonenc.c": [
+    747,
+    792
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/43/d9/3f17e3c5773fb4941c68d9a37a47b1a79c9649d6c56aefbed87cc409d18a/ujson-5.11.0.tar.gz",
+  "sha256": "e204ae6f909f099ba6b6b942131cee359ddda2b6e4ea39c12eb8b991fe2010e0",
+  "repaired": {
+   "version": "5.12.0",
+   "url": "https://files.pythonhosted.org/packages/cb/3e/c35530c5ffc25b71c59ae0cd7b8f99df37313daa162ce1e2f7925f7c2877/ujson-5.12.0.tar.gz",
+   "sha256": "14b2e1eb528d77bc0f4c5bd1a7ebc05e02b5b41beefb7e8567c9675b8b13bcf4"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 1,
+  "name": "ujson",
+  "version": "5.3.0",
+  "registry": "PyPI",
+  "advisory": "CVE-2022-31117",
+  "kind": "lifetime",
+  "lines": {
+   "lib/ultrajsondec.c": [
+    382
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/92/38/a8c8d8cdacd586e0e66673ca60daf295a79cd5b4fae72a25f1bfa482554d/ujson-5.3.0.tar.gz",
+  "sha256": "ab938777b3ac0372231ee654a7f6a13787e587b1ca268d8aa7e6fb6846e477d0",
+  "repaired": {
+   "version": "5.4.0",
+   "url": "https://files.pythonhosted.org/packages/fb/94/44fbbb059fe5d295f1f73e731a0b9c2e1b5073c2c6b58bb9c068715e9b72/ujson-5.4.0.tar.gz",
+   "sha256": "6b953e09441e307504130755e5bd6b15850178d591f66292bba4608c4f7f9b00"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "cgi",
+  "version": "0.3.0",
+  "registry": "RubyGems",
+  "advisory": "CVE-2021-41816",
+  "kind": "size",
+  "lines": {
+   "ext/cgi/escape/escape.c": [
+    39
+   ]
+  },
+  "url": "https://rubygems.org/downloads/cgi-0.3.0.gem",
+  "sha256": "84b7ed32aa73b22b6f6ebda8362568833f2f9571aaea9e16590101e6515efa45",
+  "repaired": {
+   "version": "0.3.1",
+   "url": "https://rubygems.org/downloads/cgi-0.3.1.gem",
+   "sha256": "56032abb072ffaa66339ae35824aeab47a486e2e8f1b53681b1d056d5179c8ef"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "commonmarker",
+  "version": "0.23.2",
+  "registry": "RubyGems",
+  "advisory": "CVE-2024-22051",
+  "kind": "size",
+  "lines": {
+   "ext/commonmarker/table.c": [
+    164
+   ]
+  },
+  "url": "https://rubygems.org/downloads/commonmarker-0.23.2.gem",
+  "sha256": "3adf02bef0de13daa867e1ad648f7433a50bf05529aef19d1e673eb92bd2506b",
+  "repaired": {
+   "version": "0.23.4",
+   "url": "https://rubygems.org/downloads/commonmarker-0.23.4.gem",
+   "sha256": "95d9cb050576376374a66d71a4feab3562e0955aab9d80a3e8606a5cf5e9c7ce"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "json",
+  "version": "2.10.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2025-27788",
+  "kind": "size",
+  "lines": {
+   "ext/json/ext/parser/parser.c": [
+    603
+   ]
+  },
+  "url": "https://rubygems.org/downloads/json-2.10.1.gem",
+  "sha256": "ddc88ad91a1baf3f0038c174f253af3b086d30dc74db17ca4259bbde982f94dc",
+  "repaired": {
+   "version": "2.10.2",
+   "url": "https://rubygems.org/downloads/json-2.10.2.gem",
+   "sha256": "34e0eada93022b2a0a3345bb0b5efddb6e9ff5be7c48e409cfb54ff8a36a8b06"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "json",
+  "version": "2.18.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-141523",
+  "kind": "size",
+  "lines": {
+   "ext/json/ext/parser/parser.c": [
+    756
+   ]
+  },
+  "url": "https://rubygems.org/downloads/json-2.18.1.gem",
+  "sha256": "fe112755501b8d0466b5ada6cf50c8c3f41e897fa128ac5d263ec09eedc9f986",
+  "repaired": {
+   "version": "2.18.2",
+   "url": "https://rubygems.org/downloads/json-2.18.2.gem",
+   "sha256": "8cef622ee09dedb219c79ff99c7f711de800b66d818e8c61a67b04aff35a57c3"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "json",
+  "version": "2.19.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-33210",
+  "kind": "format",
+  "lines": {
+   "ext/json/ext/parser/parser.c": [
+    441,
+    898
+   ]
+  },
+  "url": "https://rubygems.org/downloads/json-2.19.1.gem",
+  "sha256": "dd94fdc59e48bff85913829a32350b3148156bc4fd2a95a2568a78b11344082d",
+  "repaired": {
+   "version": "2.19.2",
+   "url": "https://rubygems.org/downloads/json-2.19.2.gem",
+   "sha256": "e7e1bd318b2c37c4ceee2444841c86539bc462e81f40d134cf97826cb14e83cf"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "json",
+  "version": "2.19.8",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54696",
+  "kind": "size",
+  "lines": {
+   "ext/json/ext/fbuffer/fbuffer.h": [
+    115,
+    118
+   ]
+  },
+  "url": "https://rubygems.org/downloads/json-2.19.8.gem",
+  "sha256": "6354310fd76ef69b87d5bd1f38b40d730613baf90b6803d2d0a48f618d32dfaa",
+  "repaired": {
+   "version": "2.19.9",
+   "url": "https://rubygems.org/downloads/json-2.19.9.gem",
+   "sha256": "9b9025b7cdddafa38d316eca0b2358488e42d417045c1b90d216a9fefe46b79a"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "json",
+  "version": "2.21.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-71847",
+  "kind": "lifetime",
+  "lines": {
+   "ext/json/ext/parser/parser.c": [
+    2568
+   ]
+  },
+  "url": "https://rubygems.org/downloads/json-2.21.1.gem",
+  "sha256": "13a43df75d95641443f5702dff350f237164a9d811ff0f2c2800d4d980220583",
+  "repaired": {
+   "version": "2.21.2",
+   "url": "https://rubygems.org/downloads/json-2.21.2.gem",
+   "sha256": "1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "msgpack",
+  "version": "1.8.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54522",
+  "kind": "lifetime",
+  "lines": {
+   "ext/msgpack/buffer.c": [
+    136
+   ]
+  },
+  "url": "https://rubygems.org/downloads/msgpack-1.8.1.gem",
+  "sha256": "3fef787cd3965fd119c08a22724a56a93ca25008c3421fc15039f603a8b7c86c",
+  "repaired": {
+   "version": "1.8.2",
+   "url": "https://rubygems.org/downloads/msgpack-1.8.2.gem",
+   "sha256": "e440d11c99d6dfe8b2fbc4feb74c3518c1ba024357c70bbd734d9bb1a44d0d25"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-57235",
+  "kind": "size",
+  "lines": {
+   "ext/nokogiri/xml_node_set.c": [
+    307
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.3.gem",
+  "sha256": "78312cbac32a40c812780d9678221b79d51288eec00054c1a8d15f7ce05960e8",
+  "repaired": {
+   "version": "1.19.4",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+   "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-57236",
+  "kind": "lifetime",
+  "lines": {
+   "ext/nokogiri/xml_document.c": [
+    322,
+    325
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.3.gem",
+  "sha256": "78312cbac32a40c812780d9678221b79d51288eec00054c1a8d15f7ce05960e8",
+  "repaired": {
+   "version": "1.19.4",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+   "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-57435",
+  "kind": "lifetime",
+  "lines": {
+   "ext/nokogiri/xml_attr.c": [
+    22
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.3.gem",
+  "sha256": "78312cbac32a40c812780d9678221b79d51288eec00054c1a8d15f7ce05960e8",
+  "repaired": {
+   "version": "1.19.4",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+   "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-57436",
+  "kind": "lifetime",
+  "lines": {
+   "ext/nokogiri/xml_document.c": [
+    260
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.3.gem",
+  "sha256": "78312cbac32a40c812780d9678221b79d51288eec00054c1a8d15f7ce05960e8",
+  "repaired": {
+   "version": "1.19.4",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+   "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-57437",
+  "kind": "lifetime",
+  "lines": {
+   "ext/nokogiri/xml_xpath_context.c": [
+    24
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.3.gem",
+  "sha256": "78312cbac32a40c812780d9678221b79d51288eec00054c1a8d15f7ce05960e8",
+  "repaired": {
+   "version": "1.19.4",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+   "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-57438",
+  "kind": "lifetime",
+  "lines": {
+   "ext/nokogiri/xml_node.c": [
+    2171
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.3.gem",
+  "sha256": "78312cbac32a40c812780d9678221b79d51288eec00054c1a8d15f7ce05960e8",
+  "repaired": {
+   "version": "1.19.4",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+   "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "nokogiri",
+  "version": "1.19.4",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-126064",
+  "kind": "lifetime",
+  "lines": {
+   "ext/nokogiri/xml_node.c": [
+    1267
+   ]
+  },
+  "url": "https://rubygems.org/downloads/nokogiri-1.19.4.gem",
+  "sha256": "50c951611c92bca05c51411aef45f1cbc50f2821c4802758c5c6d34696533ab5",
+  "repaired": {
+   "version": "1.19.5",
+   "url": "https://rubygems.org/downloads/nokogiri-1.19.5.gem",
+   "sha256": "d7ff830dfbe32fa03191412d8ef9dbf0d2db77bc4587e683dc38ec55813c8e03"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54500",
+  "kind": "size",
+  "lines": {
+   "ext/oj/intern.c": [
+    72
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54502",
+  "kind": "size",
+  "lines": {
+   "ext/oj/oj.c": [
+    769
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54592",
+  "kind": "size",
+  "lines": {
+   "ext/oj/fast.c": [
+    1501
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54897",
+  "kind": "lifetime",
+  "lines": {
+   "ext/oj/fast.c": [
+    1065
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54898",
+  "kind": "lifetime",
+  "lines": {
+   "ext/oj/parser.c": [
+    1402
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54900",
+  "kind": "size",
+  "lines": {
+   "ext/oj/usual.c": [
+    203
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": true
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54901",
+  "kind": "lifetime",
+  "lines": {
+   "ext/oj/usual.c": [
+    641
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "oj",
+  "version": "3.17.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54903",
+  "kind": "size",
+  "lines": {
+   "ext/oj/parse.c": [
+    397
+   ]
+  },
+  "url": "https://rubygems.org/downloads/oj-3.17.1.gem",
+  "sha256": "b00687f10bf68a32bfb633b87624174faf0989a5c96aff2f3f96f992717ce782",
+  "repaired": {
+   "version": "3.17.3",
+   "url": "https://rubygems.org/downloads/oj-3.17.3.gem",
+   "sha256": "ebe3967b0bb7ac4f206561d0d9ac8875b9973f778600d7b61b5c355662a707ed"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "ox",
+  "version": "2.8.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2017-16229",
+  "kind": "size",
+  "lines": {
+   "ext/ox/sax.c": [
+    451
+   ]
+  },
+  "url": "https://rubygems.org/downloads/ox-2.8.1.gem",
+  "sha256": "99b1dd8a4fdb0814723076aed66672b9fcf1a03d26c0a09cd26a8107033d0550",
+  "repaired": {
+   "version": "2.8.2",
+   "url": "https://rubygems.org/downloads/ox-2.8.2.gem",
+   "sha256": "d3d4d590ba4225927c5ae8994e8cb04a03bff7c7906175b7f2707cdcbec46049"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "rdiscount",
+  "version": "2.2.7.3",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-35201",
+  "kind": "size",
+  "lines": {
+   "ext/rdiscount.c": [
+    97,
+    136
+   ]
+  },
+  "url": "https://rubygems.org/downloads/rdiscount-2.2.7.3.gem",
+  "sha256": "8a4844f930916fc7215dc369932626be85f2da13cdf48185b836055b63126113",
+  "repaired": {
+   "version": "2.2.7.4",
+   "url": "https://rubygems.org/downloads/rdiscount-2.2.7.4.gem",
+   "sha256": "482eb55016c431dc75ae6145e6361674cf8d49a4f818ddf0e97ad0b142bb178b"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "redcarpet",
+  "version": "3.3.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2015-5147",
+  "kind": "copy",
+  "lines": {
+   "ext/redcarpet/html.c": [
+    272,
+    284,
+    286,
+    293
+   ]
+  },
+  "url": "https://rubygems.org/downloads/redcarpet-3.3.1.gem",
+  "sha256": "8aeff3e02a4327b4ad9e0e45883f17c84459454f689b60fc39911d7e9cded8cc",
+  "repaired": {
+   "version": "3.3.2",
+   "url": "https://rubygems.org/downloads/redcarpet-3.3.2.gem",
+   "sha256": "d5e66126a19f09f5334bd257d53ace49dcca251d6e59f9254cfb49c4b22dc9f5"
+  },
+  "before": true,
+  "first_run": true,
+  "flawfinder": true
+ },
+ {
+  "set": 2,
+  "name": "sha3",
+  "version": "1.0.4",
+  "registry": "RubyGems",
+  "advisory": "CVE-2022-37454",
+  "kind": "size",
+  "lines": {
+   "ext/sha3/digest.c": [
+    128
+   ]
+  },
+  "url": "https://rubygems.org/downloads/sha3-1.0.4.gem",
+  "sha256": "f0a19a6ab7f7588f34c5ba33ad62f787bb92e531aaca15dae6dd005f3466573d",
+  "repaired": {
+   "version": "1.0.5",
+   "url": "https://rubygems.org/downloads/sha3-1.0.5.gem",
+   "sha256": "e6193f950d26f0309b3d8a505abb3dd0d20e888852d97a2edd1576d4a54c90fd"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "sqlite3",
+  "version": "2.9.4",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54619",
+  "kind": "lifetime",
+  "lines": {
+   "ext/sqlite3/database.c": [
+    531
+   ]
+  },
+  "url": "https://rubygems.org/downloads/sqlite3-2.9.4.gem",
+  "sha256": "6161c5b9c17886b289558e6c8082b28a22a814736d2433c9a67f4c6bfcde5c97",
+  "repaired": {
+   "version": "2.9.5",
+   "url": "https://rubygems.org/downloads/sqlite3-2.9.5.gem",
+   "sha256": "04572973a3f943ad50a8adfffc8dd752a5f06e4c3db2026f71838fed8a982606"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "sqlite3",
+  "version": "2.9.4",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-54620",
+  "kind": "lifetime",
+  "lines": {
+   "ext/sqlite3/database.c": [
+    201,
+    215
+   ]
+  },
+  "url": "https://rubygems.org/downloads/sqlite3-2.9.4.gem",
+  "sha256": "6161c5b9c17886b289558e6c8082b28a22a814736d2433c9a67f4c6bfcde5c97",
+  "repaired": {
+   "version": "2.9.5",
+   "url": "https://rubygems.org/downloads/sqlite3-2.9.5.gem",
+   "sha256": "04572973a3f943ad50a8adfffc8dd752a5f06e4c3db2026f71838fed8a982606"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "stringio",
+  "version": "3.0.1",
+  "registry": "RubyGems",
+  "advisory": "CVE-2024-27280",
+  "kind": "size",
+  "lines": {
+   "ext/stringio/stringio.c": [
+    987
+   ]
+  },
+  "url": "https://rubygems.org/downloads/stringio-3.0.1.gem",
+  "sha256": "2c1059769d7300a367d6d46ca7f20798e831b828bcda6a500bd3e0a1709366e3",
+  "repaired": {
+   "version": "3.0.1.1",
+   "url": "https://rubygems.org/downloads/stringio-3.0.1.1.gem",
+   "sha256": "8df15a9c188b409dab51e9b625f65e886ea481bfa9260fab9b7a0f1f75bf57ac"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "yajl-ruby",
+  "version": "1.3.0",
+  "registry": "RubyGems",
+  "advisory": "CVE-2017-16516",
+  "kind": "size",
+  "lines": {
+   "ext/yajl/yajl_encode.c": [
+    166
+   ]
+  },
+  "url": "https://rubygems.org/downloads/yajl-ruby-1.3.0.gem",
+  "sha256": "f1941b3606aa8da0800ab0a5560929454a1ba9c7ec41cb5a2905eabb2f155069",
+  "repaired": {
+   "version": "1.3.1",
+   "url": "https://rubygems.org/downloads/yajl-ruby-1.3.1.gem",
+   "sha256": "60bc04e0e58ce689a4f37787ba152b037a960da48f8b229a072929e8129bc4e6"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "yajl-ruby",
+  "version": "1.4.2",
+  "registry": "RubyGems",
+  "advisory": "CVE-2022-24795",
+  "kind": "size",
+  "lines": {
+   "ext/yajl/yajl_buf.c": [
+    119
+   ]
+  },
+  "url": "https://rubygems.org/downloads/yajl-ruby-1.4.2.gem",
+  "sha256": "8228a1de1b53e346de619c5dcb0ed2ac82cc4c9ca6b0a41fc5bae98ee2c7cc51",
+  "repaired": {
+   "version": "1.4.3",
+   "url": "https://rubygems.org/downloads/yajl-ruby-1.4.3.gem",
+   "sha256": "8c974d9c11ae07b0a3b6d26efea8407269b02e4138118fbe3ef0d2ec9724d1d2"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ },
+ {
+  "set": 2,
+  "name": "zlib",
+  "version": "3.2.2",
+  "registry": "RubyGems",
+  "advisory": "CVE-2026-27820",
+  "kind": "size",
+  "lines": {
+   "ext/zlib/zlib.c": [
+    868
+   ]
+  },
+  "url": "https://rubygems.org/downloads/zlib-3.2.2.gem",
+  "sha256": "908e61263f99c1371b5422581e2d6663bd37c6b04ae13b5f8cb10b0d09379f40",
+  "repaired": {
+   "version": "3.2.3",
+   "url": "https://rubygems.org/downloads/zlib-3.2.3.gem",
+   "sha256": "5bd316698b32f31a64ab910a8b6c282442ca1626a81bbd6a1674e8522e319c20"
+  },
+  "before": false,
+  "first_run": false,
+  "flawfinder": false
+ }
+]

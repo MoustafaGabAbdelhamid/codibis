@@ -25,29 +25,36 @@ All first runs together: precision 94.0%, recall 89.2%.
 
 ## own samples
 
-100 files, 118 vulnerable places.
+128 files, 155 vulnerable places.
 
 | Rule           | Problem                     | Found | Missed | False alarms | Precision | Recall | F1     |
 |----------------|-----------------------------|-------|--------|--------------|-----------|--------|--------|
 | C-BOF-001      | Buffer Overflow             | 15    | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | C-CMDI-001     | OS Command Injection        | 6     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-CMDI-001    | OS Command Injection        | 5     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-CODEI-001   | Code Injection              | 3     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-SQLI-001    | SQL Injection               | 3     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-CMDI-001    | OS Command Injection        | 10    | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-CODEI-001   | Code Injection              | 6     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-DESER-001   | Insecure Deserialization    | 6     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-SQLI-001    | SQL Injection               | 10    | 0      | 0            | 100.0%    | 100.0% | 100.0% |
-| ALL-SECRET-001 | Hardcoded Credentials       | 11    | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| ALL-SECRET-001 | Hardcoded Credentials       | 15    | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | C-DFREE-001    | Double Free                 | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | C-FMT-001      | Format String               | 5     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | C-UAF-001      | Use After Free              | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | C-VALID-001    | Improper Input Validation   | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-PATH-001    | Path Traversal              | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-SSRF-001    | Server-Side Request Forgery | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-XSS-001     | Cross-Site Scripting        | 6     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-PATH-001    | Path Traversal              | 8     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-SSRF-001    | Server-Side Request Forgery | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-XSS-001     | Cross-Site Scripting        | 5     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-XXE-001     | XML External Entities       | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
-| ALL-CRYPTO-001 | Weak Cryptography           | 8     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| ALL-CRYPTO-001 | Weak Cryptography           | 12    | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| JS-REDIR-001   | Open Redirect               | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-REDIR-001   | Open Redirect               | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 | PY-VALID-001   | Improper Input Validation   | 4     | 0      | 0            | 100.0%    | 100.0% | 100.0% |
-| All            |                             | 118   | 0      | 0            | 100.0%    | 100.0% | 100.0% |
+| All            |                             | 155   | 0      | 0            | 100.0%    | 100.0% | 100.0% |
 
 ### Python files: Codibis and Bandit
 
@@ -325,14 +332,14 @@ Flawfinder: precision 37.5%, recall 17.6%. Codibis on the same files: precision 
 
 | What                                         | Measured | Target       |
 |----------------------------------------------|----------|--------------|
-| Live scan of an 80-line file                 | 11.9 ms  | under 150 ms |
-| Single C file                                | 5.5 ms   | under 300 ms |
-| Project with 200 files                       | 0.55 s   | under 10 s   |
+| Live scan of an 80-line file                 | 13.0 ms  | under 150 ms |
+| Single C file                                | 6.2 ms   | under 300 ms |
+| Project with 200 files                       | 0.64 s   | under 10 s   |
 | One file with 5,000 lines and 1,000 findings | 0.69 s   | no target    |
 
 ## Real code: the Python standard library
 
-540 files with 278,201 lines were scanned in 14.2 seconds (slowest file: 1947 ms). This code is old and well reviewed, so a High report is most likely a false alarm. Codibis gave 9 of them:
+540 files with 278,201 lines were scanned in 15.2 seconds (slowest file: 2504 ms). This code is old and well reviewed, so a High report is most likely a false alarm. Codibis gave 9 of them:
 
 * _pyrepl/pager.py, line 142: PY-CMDI-001
 * _pyrepl/pager.py, line 175: PY-CMDI-001

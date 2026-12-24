@@ -1,0 +1,4038 @@
+[
+ {
+  "set": 1,
+  "name": "apache-airflow-providers-mysql",
+  "version": "6.1.0",
+  "advisory": "https://github.com/advisories/GHSA-hhm6-jjf4-6pm3",
+  "problem": "Apache Airflow MySQL Provider is Vulnerable to SQL Injection",
+  "kind": "sql",
+  "lines": {
+   "src/airflow/providers/mysql/hooks/mysql.py": [
+    245,
+    256,
+    321
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/16/c6/d79a16551dc6ed086c6c69f67bb421afd92c44648012396248eb30f0ad3b/apache_airflow_providers_mysql-6.1.0.tar.gz",
+  "sha256": "2c6db2acf1be12c57606fdeaa3ff4d14ab4f4f6ac2b4aa638b82401593762a17",
+  "repaired": {
+   "version": "6.2.0",
+   "url": "https://files.pythonhosted.org/packages/98/02/214f88d0e1a9edaad4f532ffa880c7088ccb7b8252e17aa5c8a9a13fcbad/apache_airflow_providers_mysql-6.2.0.tar.gz",
+   "sha256": "e3fdfc5854bb298980be8aeceb15c8c55a03f74e28701bf5d56e2c4f621197d1"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "aqt",
+  "version": "25.9.2",
+  "advisory": "https://github.com/advisories/GHSA-869j-r97x-hx2g",
+  "problem": "Anki's local HTTP server does not sufficiently validate requests",
+  "kind": "path",
+  "lines": {
+   "aqt/mediasrv.py": [
+    232,
+    260
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/e5/d4/26016857a780290264866e1818b1a408106c379906fbd186a0aa26eb1054/aqt-25.9.2-py3-none-any.whl",
+  "sha256": "9a36c7aed6d62d1e7f47bb7ab40d111f9eecff0b057ea88ac2fbe2492a8bfd69",
+  "repaired": {
+   "version": "25.9.3",
+   "url": "https://files.pythonhosted.org/packages/54/a3/d5d68ed478b02d44dec3a4a7ba0d671be271dd2203d8ba1d49318b2221ef/aqt-25.9.3-py3-none-any.whl",
+   "sha256": "b696145e12c86b840b109ce572399bc535220861fba44ba2e3dac864168a6e44"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "aws-sam-cli",
+  "version": "1.133.0",
+  "advisory": "https://github.com/advisories/GHSA-pp64-wj43-xqcr",
+  "problem": "AWS SAM CLI Path Traversal allows file copy to local cache",
+  "kind": "path",
+  "lines": {
+   "samcli/lib/utils/osutils.py": [
+    183
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/1c/d1/a7eb32712ea926684f294d0b6dcb3bb87f909f50b935ae284580a471206c/aws_sam_cli-1.133.0.tar.gz",
+  "sha256": "db4bffe87593368173dcc41808f8d1c756c69b0672b4e4bb3665399ef05b7827",
+  "repaired": {
+   "version": "1.134.0",
+   "url": "https://files.pythonhosted.org/packages/2f/73/aa0dad3ac023852cc66d331e114732258458954e7097fb1ad5e6b04487cf/aws_sam_cli-1.134.0.tar.gz",
+   "sha256": "247cd8b9ff64d146cd95e10a51b7c5b44f5c5e404149fd0b0fab183b412a69ef"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "banks",
+  "version": "2.4.2",
+  "advisory": "https://github.com/advisories/GHSA-64vx-6h2c-rjh7",
+  "problem": "Banks: Unsafe importlib.import_module of attacker-controlled Tool.import_path in CompletionExtension allows RCE",
+  "kind": "code",
+  "lines": {
+   "src/banks/extensions/completion.py": [
+    95
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/bd/51/08fb68d23f4b0f6256fe85dc86e9576941550f890b079352fba719e07b39/banks-2.4.2.tar.gz",
+  "sha256": "cda6013bd377ea7b701933578bfb9370fc21ad70bc13cedfc3f5cb2c034ca3dc",
+  "repaired": {
+   "version": "2.4.3",
+   "url": "https://files.pythonhosted.org/packages/04/3a/99a41a17cd3bfafa4cf1e479e678e4a7f4357546b7e2f0ec10be591ce07a/banks-2.4.3.tar.gz",
+   "sha256": "07ae40dd08577857830428ba77ead477fe62fbb13e26d567635b880c88f50e81"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "bentoml",
+  "version": "1.4.18",
+  "advisory": "https://github.com/advisories/GHSA-mrmq-3q62-6cc8",
+  "problem": "BentoML SSRF Vulnerability in File Upload Processing",
+  "kind": "ssrf",
+  "lines": {
+   "src/_bentoml_impl/serde.py": [
+    169,
+    195
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/84/fc/abf61452b631f8839e0baaf1245735a50f052b14efa1f8f0f9f930a608ce/bentoml-1.4.18.tar.gz",
+  "sha256": "0a2213313ba6f6361cd715a687b21d7220a0d61d354a6ab4e6ca119737f1d211",
+  "repaired": {
+   "version": "1.4.19",
+   "url": "https://files.pythonhosted.org/packages/c6/61/e411d7948fbbe2873a73a21c4f5fd605066bdfd0135cdff64b96f0fdafa4/bentoml-1.4.19.tar.gz",
+   "sha256": "845e6d344f10a0e28dea5cb960775a51b0239ff48caab50d327d3dac4336d5d6"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "bikeshed",
+  "version": "2.4.7",
+  "advisory": "https://github.com/advisories/GHSA-hf6p-4rv2-9qrp",
+  "problem": "Path Traversal in bikshed",
+  "kind": "path",
+  "lines": {
+   "bikeshed/InputSource.py": [
+    169
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ed/b8/82e5db6950959f39c98f19724410ec6700c3fa743174327cbbfab01449da/bikeshed-2.4.7.tar.gz",
+  "sha256": "bb8aac87797fc84a2550ef021fcc7b36393d1e2dc86af4f70892ab34b5271f77",
+  "repaired": {
+   "version": "3.0.0",
+   "url": "https://files.pythonhosted.org/packages/b1/d3/8463c2ea444ac7da3058c8bd93bb544b045993bb722de22212c741e6a9bf/bikeshed-3.0.0.tar.gz",
+   "sha256": "0f278a4c98451b2b75dee3a8ff947bdb4cd027f71ea485a1a22ecdc8d146f287"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "cookiecutter",
+  "version": "2.1.0",
+  "advisory": "https://github.com/advisories/GHSA-f4q6-9qm4-h8j4",
+  "problem": "OS Command Injection in cookiecutter",
+  "kind": "command",
+  "lines": {
+   "cookiecutter/vcs.py": [
+    101
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/eb/d4/71191a5c76da517a965517fe6d4edcc41208f758b6a7fc7df6004faf421b/cookiecutter-2.1.0.tar.gz",
+  "sha256": "eca3133ebd0d138f226616c38dc456caafae7da45d6d33a3eeb83bf7f56f9c64",
+  "repaired": {
+   "version": "2.1.1",
+   "url": "https://files.pythonhosted.org/packages/96/43/65a3dad94dceaaaa12807ce4d4eff1064db6e91a8c6fb6945e3e61e63552/cookiecutter-2.1.1.tar.gz",
+   "sha256": "f3982be8d9c53dac1261864013fdec7f83afd2e42ede6f6dd069c5e149c540d5"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "crewai-tools",
+  "version": "1.15.0",
+  "advisory": "https://github.com/advisories/GHSA-mr4r-hcgx-8p4h",
+  "problem": "crewai-tools SSRF redirect bypass exposes internal services",
+  "kind": "ssrf",
+  "lines": {
+   "src/crewai_tools/rag/loaders/docs_site_loader.py": [
+    29
+   ],
+   "src/crewai_tools/rag/loaders/docx_loader.py": [
+    46
+   ],
+   "src/crewai_tools/rag/loaders/pdf_loader.py": [
+    50
+   ],
+   "src/crewai_tools/rag/loaders/utils.py": [
+    37
+   ],
+   "src/crewai_tools/rag/loaders/webpage_loader.py": [
+    28
+   ],
+   "src/crewai_tools/tools/scrape_element_from_website/scrape_element_from_website.py": [
+    87
+   ],
+   "src/crewai_tools/tools/scrape_website_tool/scrape_website_tool.py": [
+    79
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9a/9a/b04fd2b1d40ac8d29e0d7792f1620c38f6c41e0a025516550e3c8be9a48e/crewai_tools-1.15.0.tar.gz",
+  "sha256": "a1ce3a7d880329595c733a52113b331bfee0271e80b472f9d3707d9da2431263",
+  "repaired": {
+   "version": "1.15.1",
+   "url": "https://files.pythonhosted.org/packages/5f/90/08c7cd4bf2f537b4e869b3e855f9a09bf3dd18b3f11ad87f6652bc91fcd7/crewai_tools-1.15.1.tar.gz",
+   "sha256": "609978c82a134436df9e106295cf627b8497cf05b1b94a08b671e2fcc4dea126"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "datachain",
+  "version": "0.34.1",
+  "advisory": "https://github.com/advisories/GHSA-6px8-mr29-cj4r",
+  "problem": "DataChain Vulnerable to Deserialization of Untrusted Data from Environment Variables",
+  "kind": "deser",
+  "lines": {
+   "src/datachain/data_storage/serializer.py": [
+    28
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/b5/15/68792fd7a12df69609e7d1545003257d18a304ec92ecf1c1f5217b875ec6/datachain-0.34.1.tar.gz",
+  "sha256": "7d7b821102ca92780e895057bbbcaa587cb0c2c54c467f6d8797d40039b0e212",
+  "repaired": {
+   "version": "0.34.2",
+   "url": "https://files.pythonhosted.org/packages/b6/58/1ae6e76fc28888bd174c8a176b2261c241d35ed5ed11cbc57a897329f597/datachain-0.34.2.tar.gz",
+   "sha256": "9524bbf2807a7a66408458cc58d4557fd73b0d3aec118d3c8f951edf0d0778aa"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "diffoscope",
+  "version": "75",
+  "advisory": "https://github.com/advisories/GHSA-8p5c-f328-9fvv",
+  "problem": "Diffoscope may write to arbitrary locations due to an untrusted archive",
+  "kind": "path",
+  "lines": {
+   "diffoscope/comparators/utils/libarchive.py": [
+    219,
+    221
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/cb/dc/3e91f353388456d393a348f7b79abe42015d94ceced626eeea252bb37837/diffoscope-75.tar.gz",
+  "sha256": "2df2f5bfa5544cbdad4e7ff22742e76ec6523068154563d84446ef46d5a72f1a",
+  "repaired": {
+   "version": "76",
+   "url": "https://files.pythonhosted.org/packages/e2/74/fa79c14a99782c86b4fc694ab3404344639e7f68dba15e2e5b9747c328aa/diffoscope-76.tar.gz",
+   "sha256": "f710aeb3c80d543a78a612ed1a81b4bdebc057dc521bfff1c10b7fe3edaa5a83"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "django-spirit",
+  "version": "0.12.2",
+  "advisory": "https://github.com/advisories/GHSA-5p9j-w2wx-qx4c",
+  "problem": "Open Redirect in django-spirit",
+  "kind": "redirect",
+  "lines": {
+   "spirit/admin/views.py": [
+    28
+   ],
+   "spirit/comment/flag/views.py": [
+    21
+   ],
+   "spirit/comment/like/views.py": [
+    31,
+    55
+   ],
+   "spirit/comment/poll/views.py": [
+    38,
+    58,
+    61
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/0b/e1/7c5fef99165ddfc1c48a7b3264c67b1c9c1dd06f826e842cc4c842176a53/django-spirit-0.12.2.tar.gz",
+  "sha256": "8f76a75074030cddf93d7e0326c02a0668a2a8d4477861ff8322af6f4148e91c",
+  "repaired": {
+   "version": "0.12.3",
+   "url": "https://files.pythonhosted.org/packages/bb/69/f2994a2c6eb842dacff57578079c3dd151a6c4bd37b2ed8c095c13373af3/django-spirit-0.12.3.tar.gz",
+   "sha256": "42d78e9e22252b7d0240c4594ea426d3a0ca5356087739cafd2a5e6aa3a183b8"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "django-tastypie",
+  "version": "0.9.9",
+  "advisory": "https://github.com/advisories/GHSA-qgvw-qc2q-gv5q",
+  "problem": "Django Tastypie Improper Deserialization of YAML Data",
+  "kind": "deser",
+  "lines": {
+   "tastypie/serializers.py": [
+    353
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/bb/da/c24c7520dac9da4f8abc2a70820990360b842d0c58c1903cf8abf12fb93a/django-tastypie-0.9.9.tar.gz",
+  "sha256": "c72ac7eea348b0be9c4cf517312be4904f68706fa021148d858f44b5e44e64d9",
+  "repaired": {
+   "version": "0.9.10",
+   "url": "https://files.pythonhosted.org/packages/d1/0d/85e90924fd710cb138f3745da700266131bf75aca44acc4463710bf8a61e/django-tastypie-0.9.10.tar.gz",
+   "sha256": "e72497c3e5af3be15551c6085a70978aae424d49caa83053ff94361bbf17f990"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "django-termsandconditions",
+  "version": "2.0.10",
+  "advisory": "https://github.com/advisories/GHSA-6rmf-cv6p-4h27",
+  "problem": "Terms and Conditions Module vulnerable to Open Redirect",
+  "kind": "redirect",
+  "lines": {
+   "termsandconditions/pipeline.py": [
+    36
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/6c/31/38b33f3d25d6167049b886971555002c51353a532be0302d303cb4c774eb/django-termsandconditions-2.0.10.tar.gz",
+  "sha256": "f9bf4cb8c3e3a4e65410789f99f3a4f33a055b10a4ba032af42e40d676bc0f08",
+  "repaired": {
+   "version": "2.0.11",
+   "url": "https://files.pythonhosted.org/packages/f7/09/98f9cfde3fa823010d1a9c0b59d4151b1b2b0bab16ec01b9c57b8d567667/django_termsandconditions-2.0.11.tar.gz",
+   "sha256": "31a7b3b3249fc61f4c37edcd965bc04e0fa03b4c5239b045e068facd560d06fe"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "donfig",
+  "version": "0.3.0",
+  "advisory": "https://github.com/advisories/GHSA-3qr5-h7w4-3gx3",
+  "problem": "Donfig Command Injection in collect_yaml method",
+  "kind": "deser",
+  "lines": {
+   "donfig/config_obj.py": [
+    184
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/29/67/11855809ffeef950fbcccb4a0e8b5c65981f3a70f2813f4d32d2b00d64af/donfig-0.3.0.tar.gz",
+  "sha256": "96931a22d1c8e7a4eaa2e27e175d6eac231e1968dea5b554caaa6eadd3abf9bd",
+  "repaired": {
+   "version": "0.4.0",
+   "url": "https://files.pythonhosted.org/packages/b9/48/47350c1e09c16da4db7a22b446459f72b5f69999def9520c126e1084bb42/donfig-0.4.0.tar.gz",
+   "sha256": "671d663ccab53199562b38c1996e9bd87e29660543813c4d40d44df85604d0f3"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "esphome",
+  "version": "2024.2.1",
+  "advisory": "https://github.com/advisories/GHSA-9p43-hj5j-96h5",
+  "problem": "esphome vulnerable to stored Cross-site Scripting in edit configuration file API",
+  "kind": "xss",
+  "lines": {
+   "esphome/dashboard/web_server.py": [
+    823
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c6/52/9a42b50185859c67f004eb5b9e5d64b71b4114a00396343766afc23fd828/esphome-2024.2.1.tar.gz",
+  "sha256": "65fa0bf0f855bae5abb2c645c5747cc5ae006ba62f2f6b86aa98d0b78847e202",
+  "repaired": {
+   "version": "2024.2.2",
+   "url": "https://files.pythonhosted.org/packages/85/6c/def19ffaec3e24db1f651b4a34880a94a59ac1b65bd4c92a8fc917eef10d/esphome-2024.2.2.tar.gz",
+   "sha256": "4611dab7f4de0f5f68e70a3abbdec6c6d45f7710640bddc63791502a9eadb4b3"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "flask-reuploaded",
+  "version": "1.4.0",
+  "advisory": "https://github.com/advisories/GHSA-65mp-fq8v-56jr",
+  "problem": "Flask-Reuploaded vulnerable to Remote Code Execution via Server-Side Template Injection",
+  "kind": "path",
+  "lines": {
+   "src/flask_uploads/flask_uploads.py": [
+    340
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ba/f8/ee264a233a0df7cdde32bc78e8309ceaa6f552bcf0f6038a28ab7187a0d1/Flask-Reuploaded-1.4.0.tar.gz",
+  "sha256": "2f04e788b925e7c2110c9451ea5993955607b01de272a9b041c6923000b58c7b",
+  "repaired": {
+   "version": "1.5.0",
+   "url": "https://files.pythonhosted.org/packages/e7/f7/c80fe59a796f51028fbe145ef154e3b58e85e511cb30499a72e89a64338e/flask_reuploaded-1.5.0.tar.gz",
+   "sha256": "e5dc9da2a52e3d72131538388c227212f6130448010e369e24479d226cd66b2d"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "flask-security",
+  "version": "5.8.0",
+  "advisory": "https://github.com/advisories/GHSA-w2j7-f3c6-g8cw",
+  "problem": "Flask-Security has an Open Redirect issue",
+  "kind": "redirect",
+  "lines": {
+   "flask_security/oauth_glue.py": [
+    214
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/2f/1f/ffd67a759e70ee39a316796e62290e06701e76b087d6fc85d9fb7e048c1b/flask_security-5.8.0.tar.gz",
+  "sha256": "7296feec06d9046d61fefbbb3fccd4bd3387a244e3715594e8f277e1baf65024",
+  "repaired": {
+   "version": "5.8.1",
+   "url": "https://files.pythonhosted.org/packages/12/7f/8565385530ade315a56d9adbcac87678dd797ee39aef8b1f94e5c8fa74df/flask_security-5.8.1.tar.gz",
+   "sha256": "cba0f38c27fff3f1aa2767279d98913145513a7b2ad140686cdd6ae34d55b67b"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "fsspec",
+  "version": "2026.4.0",
+  "advisory": "https://github.com/advisories/GHSA-27vj-qcqg-25rc",
+  "problem": "fsspec: Server-Side Template Injection in ReferenceFileSystem leads to Remote Code Execution",
+  "kind": "template",
+  "lines": {
+   "fsspec/implementations/reference.py": [
+    1018,
+    1051,
+    1075,
+    1076,
+    1079,
+    1082
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/d5/8d/1c51c094345df128ca4a990d633fe1a0ff28726c9e6b3c41ba65087bba1d/fsspec-2026.4.0.tar.gz",
+  "sha256": "301d8ac70ae90ef3ad05dcf94d6c3754a097f9b5fe4667d2787aa359ec7df7e4",
+  "repaired": {
+   "version": "2026.6.0",
+   "url": "https://files.pythonhosted.org/packages/10/a1/ae4e3e5003468d6391d2c77b6fa1cd73bd5d13511d81c642d7b28ac90ed4/fsspec-2026.6.0.tar.gz",
+   "sha256": "f5bac145310fe30e16e1471bd6840b2d990d609e872251d7e674241822abf01a"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "gdown",
+  "version": "5.2.1",
+  "advisory": "https://github.com/advisories/GHSA-76hw-p97h-883f",
+  "problem": "gdown Affected by Arbitrary File Write via Path Traversal in gdown.extractall",
+  "kind": "path",
+  "lines": {
+   "gdown/extractall.py": [
+    46
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f4/cf/919a9fa16faf8e4572a24d941353edaf4d54e3ddcd048e6c1aeb8c7a9903/gdown-5.2.1.tar.gz",
+  "sha256": "247c2ad1f579db5b66b54c04e6a871995fc8fd7021708b950b8ba7b32cf90323",
+  "repaired": {
+   "version": "5.2.2",
+   "url": "https://files.pythonhosted.org/packages/5d/e2/831920e510e3cce91627adab9997944b32842f7cd0dc4c023f24655531e0/gdown-5.2.2.tar.gz",
+   "sha256": "a4bafbaa627d67bdaa68d274e9e957127ba810b4bcf4505e2b57ea45aa0aa1e6"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "gemini-bridge",
+  "version": "1.3.0",
+  "advisory": "https://github.com/advisories/GHSA-c5px-58j2-7fqp",
+  "problem": "gemini-bridge vulnerable to arbitrary local file read via consult_gemini_with_files inline mode",
+  "kind": "path",
+  "lines": {
+   "src/mcp_server.py": [
+    156
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/dc/35/acf44d099e4d0b46cfb6ccbcb6d852dc299d3e864d1b88d4fe0e47f24f3a/gemini_bridge-1.3.0.tar.gz",
+  "sha256": "bb4b48ffd245090f97c478ed32c8c1881f1c092a34af53f6402a1d3606fc7d31",
+  "repaired": {
+   "version": "1.3.1",
+   "url": "https://files.pythonhosted.org/packages/e7/5c/bb63762b6beaf2bbad73b4a3fd55e667a0e9e86f2c1aea91793aee4c262c/gemini_bridge-1.3.1.tar.gz",
+   "sha256": "f305a282a793e120f02420d12d813f5180f2710764dc6ce136d12579df4cc520"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "gitpython",
+  "version": "3.1.47",
+  "advisory": "https://github.com/advisories/GHSA-7545-fcxq-7j24",
+  "problem": "GitPython reference APIs has a path traversal vulnerability that allows arbitrary file write and delete outside the repository",
+  "kind": "path",
+  "lines": {
+   "git/refs/remote.py": [
+    67,
+    71
+   ],
+   "git/refs/symbolic.py": [
+    637
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c1/bd/50db468e9b1310529a19fce651b3b0e753b5c07954d486cba31bbee9a5d5/gitpython-3.1.47.tar.gz",
+  "sha256": "dba27f922bd2b42cb54c87a8ab3cb6beb6bf07f3d564e21ac848913a05a8a3cd",
+  "repaired": {
+   "version": "3.1.48",
+   "url": "https://files.pythonhosted.org/packages/a6/c3/e4a9656f3cdb280f5dc65a68cc6fc46e79f897d27c1a36bbb4f0f47aaac5/gitpython-3.1.48.tar.gz",
+   "sha256": "b7c49ff4a49946fce38ac84116efa311b15e7dad06dc3787fc9e206bf9ef75e1"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "isponsorblocktv",
+  "version": "2.10.0",
+  "advisory": "https://github.com/advisories/GHSA-56v3-jrq2-4q9m",
+  "problem": "iSponsorBlockTV: SSRF via Malicious SSDP Response Spoofing in Local Device Discovery",
+  "kind": "ssrf",
+  "lines": {
+   "src/iSponsorBlockTV/dial_client.py": [
+    131,
+    142,
+    164
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/3a/40/4254cec42fe47a4e5ebecded067f5d25e11b4ad05a544379e0af57ed156f/isponsorblocktv-2.10.0.tar.gz",
+  "sha256": "3f7437336bbfdca1136e21baedf1029f7d572533e74032b8ebb847b2f33856f8",
+  "repaired": {
+   "version": "2.11.0",
+   "url": "https://files.pythonhosted.org/packages/0d/2a/5355d641aaf481b00da635aa128ce5fc5f6937af96e49ad4996d9849880f/isponsorblocktv-2.11.0.tar.gz",
+   "sha256": "48b7004b91682fc24f4c77e619a0102bd64518006e45f7766157e409c3bb4df9"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "jaraco-context",
+  "version": "6.0.2",
+  "advisory": "https://github.com/advisories/GHSA-58pv-8j8x-9vj2",
+  "problem": "jaraco.context Has a Path Traversal Vulnerability",
+  "kind": "path",
+  "lines": {
+   "jaraco/context/__init__.py": [
+    80
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/8d/7d/41acf8e22d791bde812cb6c2c36128bb932ed8ae066bcb5e39cb198e8253/jaraco_context-6.0.2.tar.gz",
+  "sha256": "953ae8dddb57b1d791bf72ea1009b32088840a7dd19b9ba16443f62be919ee57",
+  "repaired": {
+   "version": "6.1.0",
+   "url": "https://files.pythonhosted.org/packages/cb/9c/a788f5bb29c61e456b8ee52ce76dbdd32fd72cd73dd67bc95f42c7a8d13c/jaraco_context-6.1.0.tar.gz",
+   "sha256": "129a341b0a85a7db7879e22acd66902fda67882db771754574338898b2d5d86f"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "jinja2",
+  "version": "3.1.2",
+  "advisory": "https://github.com/advisories/GHSA-h5c8-rqwp-cp95",
+  "problem": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+  "kind": "xss",
+  "lines": {
+   "src/jinja2/filters.py": [
+    287
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/7a/ff/75c28576a1d900e87eb6335b063fab47a8ef3c8b4d88524c4bf78f670cce/Jinja2-3.1.2.tar.gz",
+  "sha256": "31351a702a408a9e7595a8fc6150fc3f43bb6bf7e319770cbc0db9df9437e852",
+  "repaired": {
+   "version": "3.1.3",
+   "url": "https://files.pythonhosted.org/packages/b2/5e/3a21abf3cd467d7876045335e681d276ac32492febe6d98ad89562d1a7e1/Jinja2-3.1.3.tar.gz",
+   "sha256": "ac8bd6544d4bb2c9792bf3a159e80bba8fda7f07e81bc3aed565432d5925ba90"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "langchain-experimental",
+  "version": "0.0.20",
+  "advisory": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+  "problem": "langchain-experimental vulnerable to Arbitrary Code Execution",
+  "kind": "code",
+  "lines": {
+   "langchain_experimental/sql/vector_sql.py": [
+    81
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/89/c1/be260dbf20b9cc380e9ed236e0c1a16a374c50434be81751de4309864505/langchain_experimental-0.0.20.tar.gz",
+  "sha256": "5a1577714035012a1a4122aa875a5fbb04fb14254d9a9a88639060dc6828c48f",
+  "repaired": {
+   "version": "0.0.21",
+   "url": "https://files.pythonhosted.org/packages/ea/60/ae3ad58a2cf687f9e854b453abc1fbc1a5b1585f4cf03aa10c499498a4d4/langchain_experimental-0.0.21.tar.gz",
+   "sha256": "ad90dc25cf1cc80c1a6cb35e7393ba7fca8c00cc08f57cff4b93d4105f8c8902"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "langchain-nvidia-ai-endpoints",
+  "version": "1.4.1",
+  "advisory": "https://github.com/advisories/GHSA-g28h-2cmm-rj9x",
+  "problem": "langchain-nvidia-ai-endpoints has local file disclosure through VLM image inputs",
+  "kind": "path",
+  "lines": {
+   "langchain_nvidia_ai_endpoints/_utils.py": [
+    41
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f9/26/cae8babfecb9b7b503dbf5d6c0d98df74149c3151247d20e7bbfd17ca461/langchain_nvidia_ai_endpoints-1.4.1.tar.gz",
+  "sha256": "8835f7e56d559b370b87164f937c1eb048ab837f25de91598f00555a705c2d16",
+  "repaired": {
+   "version": "1.4.2",
+   "url": "https://files.pythonhosted.org/packages/68/8c/cfd23ba98f57d83ca801f9312c195a40a06ea4aa5a2846186efd270386f0/langchain_nvidia_ai_endpoints-1.4.2.tar.gz",
+   "sha256": "7499f622d222a4103fa8d6b35e50ff82c14ae0c9a4e2a08bd0155a7be7dfd766"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "langchain-openai",
+  "version": "1.1.13",
+  "advisory": "https://github.com/advisories/GHSA-r7w7-9xr2-qq2r",
+  "problem": "langchain-openai: Image token counting SSRF protection can be bypassed via DNS rebinding",
+  "kind": "ssrf",
+  "lines": {
+   "langchain_openai/chat_models/base.py": [
+    3671
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c3/63/0fed7cae7103e4b7aced76208aa92c02ae78bdf1be48bd9d83e4051d6c31/langchain_openai-1.1.13.tar.gz",
+  "sha256": "88e13342407016785bd3c48be32ded1f28b992403bbb82505b558d81b038adc2",
+  "repaired": {
+   "version": "1.1.14",
+   "url": "https://files.pythonhosted.org/packages/8e/f5/b1a56f703fb90952b07ff9fb5507123a39df1267d62a7f2bb821c5dbb628/langchain_openai-1.1.14.tar.gz",
+   "sha256": "71b4262932fabe506ce79c175dbc956cc48f24d81e20b27662df493147750643"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "langchain-text-splitters",
+  "version": "1.1.1",
+  "advisory": "https://github.com/advisories/GHSA-fv5p-p927-qmxr",
+  "problem": "LangChain Text Splitters: HTMLHeaderTextSplitter.split_text_from_url SSRF Redirect Bypass",
+  "kind": "ssrf",
+  "lines": {
+   "langchain_text_splitters/html.py": [
+    213
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/85/38/14121ead61e0e75f79c3a35e5148ac7c2fe754a55f76eab3eed573269524/langchain_text_splitters-1.1.1.tar.gz",
+  "sha256": "34861abe7c07d9e49d4dc852d0129e26b32738b60a74486853ec9b6d6a8e01d2",
+  "repaired": {
+   "version": "1.1.2",
+   "url": "https://files.pythonhosted.org/packages/26/9f/6c545900fefb7b00ddfa3f16b80d61338a0ec68c31c5451eeeab99082760/langchain_text_splitters-1.1.2.tar.gz",
+   "sha256": "782a723db0a4746ac91e251c7c1d57fd23636e4f38ed733074e28d7a86f41627"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "langgraph-checkpoint-sqlite",
+  "version": "2.0.10",
+  "advisory": "https://github.com/advisories/GHSA-7p73-8jqx-23r8",
+  "problem": "LangGraph SQLite Checkpoint Filter Key SQL Injection POC for SqliteStore",
+  "kind": "sql",
+  "lines": {
+   "langgraph/checkpoint/sqlite/__init__.py": [
+    335
+   ],
+   "langgraph/checkpoint/sqlite/aio.py": [
+    432
+   ],
+   "langgraph/store/sqlite/base.py": [
+    1308,
+    1333,
+    1380
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/7b/38/5d44b91fa21e06309be8f1658ae966f5c717443401df005b20d9af91b6b5/langgraph_checkpoint_sqlite-2.0.10.tar.gz",
+  "sha256": "c8a55a268b857761dc77f123df48addaf8e9a40b72c4eaddb7c551ddced1c5b6",
+  "repaired": {
+   "version": "2.0.11",
+   "url": "https://files.pythonhosted.org/packages/d2/aa/5f9e9de74a6d0a9b77c703db0068d0f0cdc8dbc2e9b292ae95f4de115a44/langgraph_checkpoint_sqlite-2.0.11.tar.gz",
+   "sha256": "e9337204c27b01a29edff65c1ecb7da0ca8ac7f1bd66b405617459043ac6c3ed"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "llama-index-cli",
+  "version": "0.4.0",
+  "advisory": "https://github.com/advisories/GHSA-g99h-56mw-8263",
+  "problem": "LLama-Index CLI OS command injection vulnerability",
+  "kind": "command",
+  "lines": {
+   "llama_index/cli/rag/base.py": [
+    200,
+    291
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/0a/52/81e1448d4dcff5beb1453f397f34f9ac769b7fcdb6b7c8fbd4c20b73e836/llama_index_cli-0.4.0.tar.gz",
+  "sha256": "d6ab201359962a8a34368aeda3a49bbbe67e9e009c59bd925c4fb2be4ace3906",
+  "repaired": {
+   "version": "0.4.1",
+   "url": "https://files.pythonhosted.org/packages/4e/01/2155f7b830b84d09b98e6fd8094b333d39b0a0e4d2d28c9d2b0b6262757d/llama_index_cli-0.4.1.tar.gz",
+   "sha256": "3f97f1f8f5f401dfb5b6bc7170717c176dcd981538017430073ef12ffdcbddfa"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "magic-wormhole",
+  "version": "0.23.0",
+  "advisory": "https://github.com/advisories/GHSA-cf92-gfcw-6v53",
+  "problem": "Magic Wormhole: receive, with --output pointing at an existing directory can be path-traversed",
+  "kind": "path",
+  "lines": {
+   "src/wormhole/cli/cmd_receive.py": [
+    474
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/02/0e/b00b4a0de6d82b25f30a2405e3640c508b18dd3544d0104efe2d6c161719/magic_wormhole-0.23.0.tar.gz",
+  "sha256": "4cd8f48a5c47f70578be7063f892988177681ab66845f4d6ad2d5eb03ce82acf",
+  "repaired": {
+   "version": "0.24.0",
+   "url": "https://files.pythonhosted.org/packages/d7/8c/964308aeed7b828ca726da4bbfcc8f2bc89713b39ba768e24ce6331b30f3/magic_wormhole-0.24.0.tar.gz",
+   "sha256": "c01b4815878e5fbcad7a22cfa190c529349bf271164189a0ad955a34a8d4cde0"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "mail-parser",
+  "version": "4.5.0",
+  "advisory": "https://github.com/advisories/GHSA-fr3h-cpq2-9496",
+  "problem": "mail-parser: Path Traversal vulnerability in attachment extraction",
+  "kind": "path",
+  "lines": {
+   "src/mailparser/utils.py": [
+    809,
+    812
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/4e/4d/5fe2ab8505a0f1fe2160e4fdd42500dac32a7ea41a55709aeb2025ba4dbd/mail_parser-4.5.0.tar.gz",
+  "sha256": "9ce06b44332115d43b82ee6d21a77a4e2a25cc42e219efe43730534b70c77a7e",
+  "repaired": {
+   "version": "4.6.0",
+   "url": "https://files.pythonhosted.org/packages/4e/62/54e04e45102517d564142e1cc3e0fa4a9a9db32f1c5dd2aff82b02f47220/mail_parser-4.6.0.tar.gz",
+   "sha256": "d4251ff1eef58bf2ed2d39007e83762e8edd6be2df01334ff24aad9c1a75605d"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "manila-ui",
+  "version": "2.5.0",
+  "advisory": "https://github.com/advisories/GHSA-vq76-5ghr-9p4v",
+  "problem": "Openstack Manila Persistent XSS in Metadata field",
+  "kind": "xss",
+  "lines": {
+   "manila_ui/dashboards/admin/shares/tabs.py": [
+    110
+   ],
+   "manila_ui/dashboards/project/shares/shares/tables.py": [
+    153
+   ],
+   "manila_ui/dashboards/project/shares/shares/tabs.py": [
+    49
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/89/e7/7cae0b44d4077cdb658e16b030750bdc38941be519d5a61f54bc3532f11d/manila-ui-2.5.0.tar.gz",
+  "sha256": "c9aa2666c7d84ea931523be2dae1b615864f552462ff8daf7e84b73c5eaa3037",
+  "repaired": {
+   "version": "2.5.1",
+   "url": "https://files.pythonhosted.org/packages/d3/26/4de62eddd572a7d623019abc6e53d96fec502cbb00bed563d3b45d7770b9/manila-ui-2.5.1.tar.gz",
+   "sha256": "19d28122bf41b306b15124e4d863ac6096bacb7f3cd267650f8030816f1990ba"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "mat2",
+  "version": "0.12.4",
+  "advisory": "https://github.com/advisories/GHSA-f33p-9287-h552",
+  "problem": "mat2 before 0.13.0 allows directory traversal during the ZIP archive cleaning process.",
+  "kind": "path",
+  "lines": {
+   "libmat2/archive.py": [
+    193
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ac/54/6357691ec9d10f2a0b260de457e33bd72ac9cdd2c1b29c80b2f845c1f2ab/mat2-0.12.4.tar.gz",
+  "sha256": "dba69367c9b3d6a40fb7e5ec83b49463f6663cd27202218b900b558e40d5e8e6",
+  "repaired": {
+   "version": "0.13.0",
+   "url": "https://files.pythonhosted.org/packages/8f/cf/f715a7772807a5b31f5a06e177df27da051df397acf73001afb298650011/mat2-0.13.0.tar.gz",
+   "sha256": "1e361473966a0d90e5a5c10e479bdb7361420b4c6caec56c91340b2bdd33737e"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "mkdocs",
+  "version": "1.2.2",
+  "advisory": "https://github.com/advisories/GHSA-qh9q-34h6-hcv9",
+  "problem": "Directory traversal in mkdocs",
+  "kind": "path",
+  "lines": {
+   "mkdocs/livereload/__init__.py": [
+    202
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ff/cf/724004ec05e9a5558fcdd5787d6c2d6828fa5a4957c5a1d305689ab6c172/mkdocs-1.2.2.tar.gz",
+  "sha256": "a334f5bd98ec960638511366eb8c5abc9c99b9083a0ed2401d8791b112d6b078",
+  "repaired": {
+   "version": "1.2.3",
+   "url": "https://files.pythonhosted.org/packages/0a/93/caaf7db71f730011e583d1977bef355b9a06c21b3967395ea2f3ce73ae5b/mkdocs-1.2.3.tar.gz",
+   "sha256": "89f5a094764381cda656af4298727c9f53dc3e602983087e1fe96ea1df24f4c1"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "netbox-data-flows",
+  "version": "1.5.0",
+  "advisory": "https://github.com/advisories/GHSA-v7qw-hx66-4w9x",
+  "problem": "netbox-data-flows has stored XSS in ObjectAlias names rendered inside DataFlow tables",
+  "kind": "xss",
+  "lines": {
+   "netbox_data_flows/utils/helpers.py": [
+    15
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/7c/0b/988523589df722d57ff8e6aa96398f14670ce12cd976a8deedebb5c5598d/netbox_data_flows-1.5.0.tar.gz",
+  "sha256": "ad67e2fbb7c739b8472215b5bc85c47298e1fb63edb6a233ff4900d7c9bb9554",
+  "repaired": {
+   "version": "1.5.1",
+   "url": "https://files.pythonhosted.org/packages/14/28/c94527eb6dc172f2a81d36fa341445d552777914529be64e218a435eabca/netbox_data_flows-1.5.1.tar.gz",
+   "sha256": "aad99b82ca8a720c3aeb12de4ad7e8b33a12b1ee07c0fde7e2bd7c9eb7bb4769"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "parsl",
+  "version": "2025.12.29",
+  "advisory": "https://github.com/advisories/GHSA-f2mf-q878-gh58",
+  "problem": "Parsl Monitoring Visualization Vulnerable to SQL Injection",
+  "kind": "sql",
+  "lines": {
+   "parsl/monitoring/visualization/views.py": [
+    148,
+    169
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f6/38/05b5c488ca23154f63173db289498ae1e7a671eac229c67603eca924f3c4/parsl-2025.12.29.tar.gz",
+  "sha256": "0c5571092697750eaa41ed2a635cba6639859dc371827780e631ffc23ac036f2",
+  "repaired": {
+   "version": "2026.1.5",
+   "url": "https://files.pythonhosted.org/packages/19/d7/7f8cc847bedde25f7f1e749d96c26e8808c3943a549f453591d5ae832c7e/parsl-2026.1.5.tar.gz",
+   "sha256": "19ee5e0214a823c00e99e7499e48a38d88983782c8b92e0822657a8eda666eef"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pdfminer-six",
+  "version": "20251229",
+  "advisory": "https://github.com/advisories/GHSA-f83h-ghpp-7wcc",
+  "problem": "Insecure Deserialization (pickle) in pdfminer.six CMap Loader — Local Privesc",
+  "kind": "deser",
+  "lines": {
+   "pdfminer/cmapdb.py": [
+    245
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9d/d0/c62b1802f1eebe04648e720b3a04ced58b4a7f1387923cf5f1b175ded86b/pdfminer_six-20251229.tar.gz",
+  "sha256": "60c6d8745de92e02a06cff7edc82125aed70b88f139cde72c3a22a45d044c6c6",
+  "repaired": {
+   "version": "20251230",
+   "url": "https://files.pythonhosted.org/packages/46/9a/d79d8fa6d47a0338846bb558b39b9963b8eb2dfedec61867c138c1b17eeb/pdfminer_six-20251230.tar.gz",
+   "sha256": "e8f68a14c57e00c2d7276d26519ea64be1b48f91db1cdc776faa80528ca06c1e"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pikepdf",
+  "version": "2.9.2",
+  "advisory": "https://github.com/advisories/GHSA-ccgm-3xw4-h5p8",
+  "problem": "Improper Restriction of XML External Entity Reference in pikepdf",
+  "kind": "xxe",
+  "lines": {
+   "src/pikepdf/models/metadata.py": [
+    416,
+    419,
+    423
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/36/db/7d6ab33f7fc4e0d750379a9b05b5cdc40ed6183aff5934b8e787fd1d3c98/pikepdf-2.9.2.tar.gz",
+  "sha256": "7dd6bad55da7b41b37f678058fa586b73d9052f46aa0ba78ad7b1bc61e854088",
+  "repaired": {
+   "version": "2.10.0",
+   "url": "https://files.pythonhosted.org/packages/21/5f/7eab2618ff00814d0a806f006f839bae734157f905dd6e676ce230208f22/pikepdf-2.10.0.tar.gz",
+   "sha256": "7a804515942049f846d548d3b817317f8136e06938737ff64b79c82d61908e27"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "products-pluggableauthservice",
+  "version": "2.6.0",
+  "advisory": "https://github.com/advisories/GHSA-p44j-xrqg-4xrr",
+  "problem": "URL Redirection to Untrusted Site ('Open Redirect') in Products.PluggableAuthService",
+  "kind": "redirect",
+  "lines": {
+   "src/Products/PluggableAuthService/PluggableAuthService.py": [
+    1156
+   ],
+   "src/Products/PluggableAuthService/plugins/CookieAuthHelper.py": [
+    241,
+    284
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/76/d1/8cfc0efeef122c7ba0b362d365a8ec112771c394c1e468708b9cd0aff576/Products.PluggableAuthService-2.6.0.tar.gz",
+  "sha256": "c03262b549652ecf8ab86159de520ddd732cec9fc6f714912351e023257de5ef",
+  "repaired": {
+   "version": "2.6.1",
+   "url": "https://files.pythonhosted.org/packages/4c/ae/22ff8219445b639fcc0ff248169028a35db328996530a21a7c4dcbf1198a/Products.PluggableAuthService-2.6.1.tar.gz",
+   "sha256": "1a4b9ee214e67db8ce052b54f0e6a9a607e274211967c50caedcd8ef48811762"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "psiturk",
+  "version": "3.2.0",
+  "advisory": "https://github.com/advisories/GHSA-9mq4-9556-6qxq",
+  "problem": "NYUCCL psiTurk IS vulnerable to Improper Neutralization of Special Elements",
+  "kind": "template",
+  "lines": {
+   "psiturk/experiment.py": [
+    384,
+    410
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5d/10/9949dae7eed5f6154f60e6dd110891410d7ee687810a72c88fb3f051468b/PsiTurk-3.2.0.tar.gz",
+  "sha256": "9ac1744cc5e79247c5fed57763b5e128bc15c016c68558b66ad60614576e711c",
+  "repaired": {
+   "version": "3.2.1",
+   "url": "https://files.pythonhosted.org/packages/ea/64/d46277d789193e0dde8919b8013d901634befedb1f7d45ed9fa82550c9d8/PsiTurk-3.2.1.tar.gz",
+   "sha256": "5d1af8b021fe318f7e206b823e3c58759075ede07ff962bddaf8dcb742f39b35"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pyamf",
+  "version": "0.7.2",
+  "advisory": "https://github.com/advisories/GHSA-m7m4-4vm8-55wg",
+  "problem": "PyAMF vulnerable to XML external entity (XXE)",
+  "kind": "xxe",
+  "lines": {
+   "pyamf/amf0.py": [
+    383
+   ],
+   "pyamf/amf3.py": [
+    1082
+   ],
+   "pyamf/xml.py": [
+    169
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/45/d0/b85db94d862874a6ed8c17b5daa2cfaca4d17d97095fc9dedb2fbc515d24/PyAMF-0.7.2.tar.gz",
+  "sha256": "3e39d43989f75a4d35f4c2a591d8163637f67eaf856bdae749bd8b64b1c1b672",
+  "repaired": {
+   "version": "0.8.0",
+   "url": "https://files.pythonhosted.org/packages/a0/06/43976c0e3951b9bf7ba0d7d614a8e3e024eb5a1c6acecc9073b81c94fb52/PyAMF-0.8.0.tar.gz",
+   "sha256": "0455d68983e3ee49f82721132074877428d58acec52f19697a88c03b5fba74e4"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pydantic-settings",
+  "version": "2.14.1",
+  "advisory": "https://github.com/advisories/GHSA-4xgf-cpjx-pc3j",
+  "problem": "pydantic-settings: NestedSecretsSettingsSource follows symlinks outside secrets_dir, enabling local file read and bypassing secrets_dir_max_size",
+  "kind": "path",
+  "lines": {
+   "pydantic_settings/sources/providers/nested_secrets.py": [
+    156
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/07/60/1d1e59c9c90d54591469ada7d268251f71c24bdb765f1a8a832cee8c6653/pydantic_settings-2.14.1.tar.gz",
+  "sha256": "e874d3bec7e787b0c9958277956ed9b4dd5de6a80e162188fdaff7c5e26fd5fa",
+  "repaired": {
+   "version": "2.14.2",
+   "url": "https://files.pythonhosted.org/packages/5c/b5/8f48e906c3e0205276e8bd8cb7512217a87b2685304d64be27cad5b3019f/pydantic_settings-2.14.2.tar.gz",
+   "sha256": "c19dd64b19097f1de80184f0cc7b0272a13ae6e170cbf240a3e27e381ed14a5f"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pylint",
+  "version": "4.0.8",
+  "advisory": "https://github.com/advisories/GHSA-22qq-2fwx-7p67",
+  "problem": "Pylint: Arbitrary code execution via pickle deserialization of the stats cache in PYLINT_HOME",
+  "kind": "deser",
+  "lines": {
+   "pylint/lint/caching.py": [
+    42
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5c/2e/424cbfcb3af792a6b7da6e5c640de463b98c8d3a49fbd8882f38e83d4232/pylint-4.0.8.tar.gz",
+  "sha256": "1c1b2128bde5ff5e966801413080b6384d42a5782718d528c906dbb6beab94ed",
+  "repaired": {
+   "version": "4.0.9",
+   "url": "https://files.pythonhosted.org/packages/e0/5e/d5ec2c861010cf8577a3e5baaf2405fdf1004f1657d9245c4efb006c1dfd/pylint-4.0.9.tar.gz",
+   "sha256": "6f1305780229ae720e89b8aff2b3ff857cbb268fbab98c8b586960267667ad34"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Low",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Low",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pymdown-extensions",
+  "version": "10.21.3",
+  "advisory": "https://github.com/advisories/GHSA-9xwg-3r6f-jcx2",
+  "problem": "PyMdown Extensions: Path traversal in the b64 extension lets <img src> read files outside base_path",
+  "kind": "path",
+  "lines": {
+   "pymdownx/b64.py": [
+    86
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9e/26/d1015444da4d952a1ca487a236b522eb979766f0295a0bd0c5fc089989a9/pymdown_extensions-10.21.3.tar.gz",
+  "sha256": "72cfcf55f07aea0d4af2c4f11dd4e52466ddfb1bb819673146398e0bd3a77354",
+  "repaired": {
+   "version": "11.0",
+   "url": "https://files.pythonhosted.org/packages/47/67/f1e79672a5f91985577c7984c9709ca110e4fd37fe7fd167b60422e6ccc2/pymdown_extensions-11.0.tar.gz",
+   "sha256": "8269cef0247f9e2d0a62fcea10860aba05c1cbab5470fd4b63230b96434dc589"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "pyod",
+  "version": "3.6.1",
+  "advisory": "https://github.com/advisories/GHSA-997v-r4v7-9f3g",
+  "problem": "PyOD persistence.load deserializes untrusted artifacts before validation",
+  "kind": "deser",
+  "lines": {
+   "pyod/utils/persistence.py": [
+    215
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/98/e6/462a2947437ff5acfc8de698630693d73f58355b4b5b69cda00d98c0ab59/pyod-3.6.1.tar.gz",
+  "sha256": "a3081ec589d0d99d33b84efe8da1b82ae22022fd83f3721f30b19ac950f427c3",
+  "repaired": {
+   "version": "3.6.2",
+   "url": "https://files.pythonhosted.org/packages/e7/fa/e4cdc9ff3c64ff5cd8bc3a98fe0bbd9890a5cc98fa448069d594227668e2/pyod-3.6.2.tar.gz",
+   "sha256": "b6c660a0878bfab357d617ef72ea3d79cf695ed7545fa326b7ae2b520acfab83"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "pywebdav",
+  "version": "0.9.4",
+  "advisory": "https://github.com/advisories/GHSA-69vw-jfq7-935g",
+  "problem": "PyWebDAV SQL Injection vulnerability",
+  "kind": "sql",
+  "lines": {
+   "DAVServer/mysqlauth.py": [
+    37
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9a/42/5040f056007156804229424674f7538fb40fbb3cc899c674c51c1f8830ac/PyWebDAV-0.9.4.tar.gz",
+  "sha256": "75d7ab9ed75fbccd0999cc69f73f65cb11a9cae23152ca8a03c02cf95458a826",
+  "repaired": {
+   "version": "0.9.4.1",
+   "url": "https://files.pythonhosted.org/packages/3e/cf/91f4dd05457b5269876ab8ecb2ece19165e7002320054b2c5bcb162c9db3/PyWebDAV-0.9.4.1.tar.gz",
+   "sha256": "c35da6fb4343971dbe23e7d9999c177d9a1e97fea08ac9020aa47236c5fb0fc2"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "s3scanner",
+  "version": "2.0.1",
+  "advisory": "https://github.com/advisories/GHSA-qppg-v75c-r5ff",
+  "problem": "S3Scanner allows Directory Traversal",
+  "kind": "path",
+  "lines": {
+   "S3Scanner/S3Service.py": [
+    314
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/e8/2d/1aa067149da8c05fc3fe0f1ef47eb2ee2d6d6f1480e2c7baf13b95c6089b/S3Scanner-2.0.1.tar.gz",
+  "sha256": "426f7c55f82303d54eccbd3a42ee3b3761d3ecfd8d55c43e5fb0cd4e3bee2e61",
+  "repaired": {
+   "version": "2.0.2",
+   "url": "https://files.pythonhosted.org/packages/7c/28/20af6edde8edee3e44cbaeaab0cbe0fb1dd64d9f613bd1f68b678cee944b/S3Scanner-2.0.2.tar.gz",
+   "sha256": "451c76bbe3c7c5c7629de990a1e904c47dbe4d4f9bac626e77b5e6799dc045ce"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "searchor",
+  "version": "2.4.1",
+  "advisory": "https://github.com/advisories/GHSA-66m2-493m-crh2",
+  "problem": "Searchor CLI's Search vulnerable to Arbitrary Code using Eval",
+  "kind": "code",
+  "lines": {
+   "src/searchor/main.py": [
+    32
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ea/fd/65720c7b1f1d160c17798cb3abd75792a697307758c92df878b10082d652/searchor-2.4.1.tar.gz",
+  "sha256": "71fa7c7a9221ddfcaa825bdbf668fa68d309fdbb05ae388afd46c296eae1e03c",
+  "repaired": {
+   "version": "2.4.2",
+   "url": "https://files.pythonhosted.org/packages/e1/f4/afbe0730ad5e84548e6c1699a8f7c8d6b61675750934d05d5aa8d5b1e06b/searchor-2.4.2.tar.gz",
+   "sha256": "1c973795c1941fd16e80ec3eca5c7f3fe6b2dfff9231468a10b1ef89974a37f3"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "setuptools",
+  "version": "84.0.0",
+  "advisory": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w",
+  "problem": "setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+  "kind": "path",
+  "lines": {
+   "setuptools/wheel.py": [
+    259,
+    261
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz",
+  "sha256": "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73",
+  "repaired": {
+   "version": "84.1.0",
+   "url": "https://files.pythonhosted.org/packages/73/eb/7e5f628ee2eb168fecbf8026de7856b2543d6d609cc85f086b9a91ac93d6/setuptools-84.1.0.tar.gz",
+   "sha256": "23657205b63d4d31395ab917815247f694aafad28cd21316bf5fd45a51048ea0"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "shiny",
+  "version": "1.6.3",
+  "advisory": "https://github.com/advisories/GHSA-47c3-hpmg-7j6p",
+  "problem": "Shiny for Python has path traversal in bookmark restore",
+  "kind": "path",
+  "lines": {
+   "shiny/bookmark/_bookmark_state.py": [
+    17
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f2/4e/73e3d4058356394d385ad997967488c75a3701986f1ab7f6235759a24335/shiny-1.6.3.tar.gz",
+  "sha256": "29997e112413be71548725cb4eda64a199e4a5a7814467fa8f438a5cd5bd5619",
+  "repaired": {
+   "version": "1.6.4",
+   "url": "https://files.pythonhosted.org/packages/80/a9/28499cf1afa127ede99d1784ad4bfcbb892837e5c9a2b8b5bf294bec9d78/shiny-1.6.4.tar.gz",
+   "sha256": "52b83800f165b9fb5740606913b3a6af77ddef4b3ff588e26be2b79f17fa9921"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "skops",
+  "version": "0.12.0",
+  "advisory": "https://github.com/advisories/GHSA-378x-6p4f-8jgm",
+  "problem": "SKOPS Card.get_model happily allows arbitrary code execution",
+  "kind": "deser",
+  "lines": {
+   "skops/card/_model_card.py": [
+    262
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/3c/2a/5cee7b05c6fd905c3409ac8f72305aea9b96bfccec502e8f6404842bbff9/skops-0.12.0.tar.gz",
+  "sha256": "fb4ee3378c2590f9eb35912b4a3639091472f2c54933d8c98b36b72f62fca11a",
+  "repaired": {
+   "version": "0.13.0",
+   "url": "https://files.pythonhosted.org/packages/b5/0c/5ec987633e077dd0076178ea6ade2d6e57780b34afea0b497fb507d7a1ed/skops-0.13.0.tar.gz",
+   "sha256": "66949fd3c95cbb5c80270fbe40293c0fe1e46cb4a921860e42584dd9c20ebeb1"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "svglib",
+  "version": "0.9.3",
+  "advisory": "https://github.com/advisories/GHSA-3vcg-8p79-jpcv",
+  "problem": "SVGlib Vulnerable to XXE Attacks",
+  "kind": "xxe",
+  "lines": {
+   "svglib/svglib.py": [
+    1434
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f4/46/a3d3ae2e04222ef70e8b9fd19296afe2d79ce1c818a754b7621a87dfd632/svglib-0.9.3.tar.gz",
+  "sha256": "91e6becb5698c4328584ce86642d9024be1db043741b0af5518d4420bd3e5d5e",
+  "repaired": {
+   "version": "0.9.4",
+   "url": "https://files.pythonhosted.org/packages/07/65/d25d6eff2d2ecbeb7504df70f818fd6d285156d74c2d1b69db4965fbbea6/svglib-0.9.4.tar.gz",
+   "sha256": "76585caf5800823f93c150098876ba85d2f6925947122b28a3780bb94e5bf180"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "torchgeo",
+  "version": "0.6.0",
+  "advisory": "https://github.com/advisories/GHSA-ghq9-vc6f-8qjf",
+  "problem": "TorchGeo Remote Code Execution Vulnerability",
+  "kind": "code",
+  "lines": {
+   "torchgeo/models/api.py": [
+    113
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/8d/3d/6afd8f2e13ba938b5f5cec342eb921b6c02858e9f9d9b5eae7d860345ceb/torchgeo-0.6.0.tar.gz",
+  "sha256": "c5b073b3c9ac06cd68e45620bab3a78fb7637fa3563aae4f75f4781ba57aee5a",
+  "repaired": {
+   "version": "0.6.1",
+   "url": "https://files.pythonhosted.org/packages/56/87/64746a478bd669d390e8d096dea183759b345bde62a5f97a1dcc87ec36a6/torchgeo-0.6.1.tar.gz",
+   "sha256": "38c930917ea341d05a7a611ff74c017f29482df7455d50e287ea79dec7d0a14b"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "untangle",
+  "version": "1.2.0",
+  "advisory": "https://github.com/advisories/GHSA-f83q-2cp7-qrjg",
+  "problem": "untangle vulnerable to Improper Restriction of XML External Entity Reference",
+  "kind": "xxe",
+  "lines": {
+   "untangle.py": [
+    202,
+    205,
+    207
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/43/18/2086eec49e2a83d51a3c48f96725fe1655b5195229e8fa54283ce45ad3b5/untangle-1.2.0.tar.gz",
+  "sha256": "dda75a60bfe69d76f116c3aea91c478885d25288d798f290201daa1400c1b5d4",
+  "repaired": {
+   "version": "1.2.1",
+   "url": "https://files.pythonhosted.org/packages/a1/69/4fbd17bc16143343c022d845fd0fc2fc3bd89f85a5dce897cf00ad2c0e70/untangle-1.2.1.tar.gz",
+   "sha256": "ae76522472722b31b303d5100c3c6f8b7dd4952b7b6c9d31e6d7b4a56f1a6d30"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 1,
+  "name": "vcrpy",
+  "version": "8.2.0",
+  "advisory": "https://github.com/advisories/GHSA-rpj2-4hq8-938g",
+  "problem": "VCR.py: Arbitrary code execution via unsafe YAML deserialization of cassette files",
+  "kind": "deser",
+  "lines": {
+   "vcr/serializers/yamlserializer.py": [
+    12
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/b7/28/07d5ca0e4c21114f85ee98c030a4e20ab48231ca34f643644827c2c03379/vcrpy-8.2.0.tar.gz",
+  "sha256": "0315f92a397ad8ceca431b6ffa8d58fcb9bb20796127d9b576fdc389cf83ddd0",
+  "repaired": {
+   "version": "8.2.1",
+   "url": "https://files.pythonhosted.org/packages/08/db/08183b845b0040bb877dad2bd7e4e0976fc232bb3476d7ee369c6c4f8b5a/vcrpy-8.2.1.tar.gz",
+   "sha256": "d73a6e4eb6dae8148e659764b7a00e68cc51ba29ba9e6a85e1f0790ad96b97df"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 1,
+  "name": "yamale",
+  "version": "3.0.7",
+  "advisory": "https://github.com/advisories/GHSA-435p-f82x-mxwm",
+  "problem": "Command injection in Yamale",
+  "kind": "code",
+  "lines": {
+   "yamale/syntax/parser.py": [
+    14
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/de/e3/e58d1be44981b4f2233f48d82df316f53685fcc8d821c4dcfa6366425e8a/yamale-3.0.7.tar.gz",
+  "sha256": "847ae1b02647ad4510a238dbab5fccda2dd4db1afbe6b507190449cf1d032089",
+  "repaired": {
+   "version": "3.0.8",
+   "url": "https://files.pythonhosted.org/packages/b3/e1/ef63bbfe4a4661ec080713415e2b4d2dc18e9b61d90d82f36a1fd8153658/yamale-3.0.8.tar.gz",
+   "sha256": "1468f90f5019a82a77ff3f101bb001930765ef4b5e8d7fe658c1d2967e775f9a"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "amazon-braket-sdk",
+  "version": "1.116.0",
+  "advisory": "https://github.com/advisories/GHSA-g697-2xrc-gc46",
+  "problem": "amazon-braket-sdk vulnerable to Insecure Deserialization via pickle.loads()",
+  "kind": "deser",
+  "lines": {
+   "src/braket/jobs/serialization.py": [
+    62
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/52/86/2936306546dccce3cdddad5ff18962fb1bf8b3370f5a063be3f0f63c22c9/amazon_braket_sdk-1.116.0.tar.gz",
+  "sha256": "1ad9f4eed169b6938b3f3b8e861e515abe6d88a115d1708439c035cf7d2d2e4d",
+  "repaired": {
+   "version": "1.117.0",
+   "url": "https://files.pythonhosted.org/packages/15/3b/4d2f3565b703202a8acad9494774819cf7cd3e2b0c13711b54ee3fb68ad1/amazon_braket_sdk-1.117.0.tar.gz",
+   "sha256": "ba37873556b6bc6865caebe8815b77635d8b75954981347cffbb81586751ac03"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "ansible-vault",
+  "version": "1.0.4",
+  "advisory": "https://github.com/advisories/GHSA-c2w9-48qc-qpj4",
+  "problem": "Code injection in ansible",
+  "kind": "deser",
+  "lines": {
+   "ansible_vault/api.py": [
+    18
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/4e/8e/7f7b7d90d0f4745c9c1ee45192997bc7db515b1f8c2abc142ed279b01084/ansible-vault-1.0.4.tar.gz",
+  "sha256": "81e64a941961bb9fc62ef8339d63d62d1d8c6866841fecc58ffc5a8c78d5a05c",
+  "repaired": {
+   "version": "1.0.5",
+   "url": "https://files.pythonhosted.org/packages/bb/4c/a79617e7a43a4b1d3b75e6352e0b6b8aac9cdbdce05b3acd4ea31d0b990e/ansible-vault-1.0.5.tar.gz",
+   "sha256": "b0a059add6a246d60db3cb947a2fec4b3d08228e979ac62c7b155ee38f83e6d7"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "archivy",
+  "version": "1.7.0",
+  "advisory": "https://github.com/advisories/GHSA-28mg-98xm-q493",
+  "problem": "Open Redirect in archivy",
+  "kind": "redirect",
+  "lines": {
+   "archivy/routes.py": [
+    267
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/3c/97/94571b4572c452b06a87de4552cd6ff94b04bada43fd729870b92d9142b6/archivy-1.7.0.tar.gz",
+  "sha256": "30582d53f7e6b4394b19941881dfa4f8af07d781d997e0a350873d8b667d83e1",
+  "repaired": {
+   "version": "1.7.1",
+   "url": "https://files.pythonhosted.org/packages/a8/8a/d629462580a2e8cd4db73c07932a84c0449fa7b253bf98f94eacff0b1433/archivy-1.7.1.tar.gz",
+   "sha256": "50d1a5e4397f137fae4381c8c731d89621c5e25a83dc661d7a82fe0eda94c02a"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "babel",
+  "version": "2.9.0",
+  "advisory": "https://github.com/advisories/GHSA-h4m5-qpfp-3mpv",
+  "problem": "Directory Traversal in Babel",
+  "kind": "path",
+  "lines": {
+   "babel/localedata.py": [
+    123
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/41/1b/5ed6e564b9ca54318df20ebe5d642ab25da4118df3c178247b8c4b26fa13/Babel-2.9.0.tar.gz",
+  "sha256": "da031ab54472314f210b0adcff1588ee5d1d1d0ba4dbd07b94dba82bde791e05",
+  "repaired": {
+   "version": "2.9.1",
+   "url": "https://files.pythonhosted.org/packages/17/e6/ec9aa6ac3d00c383a5731cc97ed7c619d3996232c977bb8326bcbb6c687e/Babel-2.9.1.tar.gz",
+   "sha256": "bc0c176f9f6a994582230df350aa6e05ba2ebe4b3ac317eab29d9be5d2768da0"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "cg",
+  "version": "60.2.10",
+  "advisory": "https://github.com/advisories/GHSA-w228-rfpx-fhm4",
+  "problem": "cg vulnerable to an Open Redirect Vulnerability on Referer Header",
+  "kind": "redirect",
+  "lines": {
+   "cg/server/invoices/views.py": [
+    173
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/47/64/4a1ae46c975c52765db8b2e9c318bbdab373c602791bc7e54fe6d38a34bd/cg-60.2.10.tar.gz",
+  "sha256": "5b9b0c7841ae445dc5427a79ce82a928f6bb67207b2f662e784f31602ddf1a60",
+  "repaired": {
+   "version": "60.2.12",
+   "url": "https://files.pythonhosted.org/packages/2f/b1/7775b4ad579d9b5eae40f1b6c1125a44009f6943e7b2070a4c755950b017/cg-60.2.12.tar.gz",
+   "sha256": "904b167c8e17fbd0c9906d99f429803ff28a9e9089b4c9e9b6b9fde97fa943e8"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "changedetection-io",
+  "version": "0.50.3",
+  "advisory": "https://github.com/advisories/GHSA-hwpg-x5hw-vpv9",
+  "problem": "ChangeDetection.io XSS in watch overview",
+  "kind": "xss",
+  "lines": {
+   "changedetectionio/model/Watch.py": [
+    686,
+    688,
+    691,
+    696,
+    698
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/99/71/4e58cc4f0114f4d829010a87dea45f9d5a60d57b23283d3fd380ac379996/changedetection_io-0.50.3.tar.gz",
+  "sha256": "982f185149d8aa4bfe9a1fa903703d6a7405a1de2f09bf233864bd71dce3a8db",
+  "repaired": {
+   "version": "0.50.4",
+   "url": "https://files.pythonhosted.org/packages/30/b1/8e6f5943bd1df162e0434e45055228d9bdcfb2a453b3d8c1f952911c81ef/changedetection_io-0.50.4.tar.gz",
+   "sha256": "5bd47e1100efa6ec4b59ebd32b42f659ac3aa9ed820129a14f31ae902a5a961b"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "ckan",
+  "version": "2.10.4",
+  "advisory": "https://github.com/advisories/GHSA-g9ph-j5vj-f8wm",
+  "problem": "Potential access to sensitive URLs via CKAN extensions (SSRF)",
+  "kind": "ssrf",
+  "lines": {
+   "ckanext/resourceproxy/blueprint.py": [
+    48,
+    54,
+    69
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/b2/e7/b768ecb9da63ad9c26cd168f04197e82b017b4741b1b0b3a3f03f09180b8/ckan-2.10.4.tar.gz",
+  "sha256": "d379f782ad7519bebe046acdeac27361cd4cc6a1d38c2c6c5374a95e28020860",
+  "repaired": {
+   "version": "2.10.5",
+   "url": "https://files.pythonhosted.org/packages/20/36/29a53d5fe0840be6f44946117b235f4cf9051e781f7e8b0a042965eec41d/ckan-2.10.5.tar.gz",
+   "sha256": "4e7d77a4df2fe91de1663ca366dcd3d0f668a9e1be3c44379d5c5412eebc1fe6"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "clickmigrate",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-vgf9-9mxx-hq54",
+  "problem": "ClickMigrate has Path Traversal in \"revision -m\" argument",
+  "kind": "path",
+  "lines": {
+   "src/clickmigrate/manager.py": [
+    113
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/85/db/ce96556d3dfa3092a68ea651452ef838b05f5bf5e5054e6f73e0a0260b2e/clickmigrate-1.0.0.tar.gz",
+  "sha256": "6effbcfab34175d52848bc9b530b4e81ebec7bf3a17cfe28b1e41acf87937570",
+  "repaired": {
+   "version": "1.0.3",
+   "url": "https://files.pythonhosted.org/packages/ca/46/8a69f6a968dbc4d0047310da98a570b4a965870e05b2890d3a3a765fc38b/clickmigrate-1.0.3.tar.gz",
+   "sha256": "5fc582d1757fca1c739785c82533893d74ccb773f7675d60d0851d479f8ad42d"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "coderedcms",
+  "version": "0.22.2",
+  "advisory": "https://github.com/advisories/GHSA-h454-rq3m-89rc",
+  "problem": "Wagtail CRX CodeRed Extensions vulnerable to Path Traversal",
+  "kind": "path",
+  "lines": {
+   "coderedcms/views.py": [
+    117
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/92/83/8086f3d4f69e9193a918032d85a5f2865b0dcceb214251e60233d34fcccb/coderedcms-0.22.2.tar.gz",
+  "sha256": "d5cd1a6bc728c7d47238dbd74d78216f6f269726b4619b84215a8f8c77b0cbe3",
+  "repaired": {
+   "version": "0.22.3",
+   "url": "https://files.pythonhosted.org/packages/ca/4e/0f0b209cbb3f6a95de992d92654c64567b4f9d257e8711f3d263582c75b4/coderedcms-0.22.3.tar.gz",
+   "sha256": "c170bd699b830720206e722655320784d0c5d6652787482bfc09f7c347cbab32"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "consoleme",
+  "version": "1.3.1",
+  "advisory": "https://github.com/advisories/GHSA-3783-62vc-jr7x",
+  "problem": "ConsoleMe has an Arbitrary File Read Vulnerability via Limited Git command",
+  "kind": "path",
+  "lines": {
+   "consoleme/lib/templated_resources/requests.py": [
+    85
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/37/18/a6338debc9edfd96a97da0d78eb4bd7e93f60606e782a5f3ccbe0ed2bfb7/consoleme-1.3.1.tar.gz",
+  "sha256": "2f55b7579538412732a9d02382d95bc7f44fd47dee8d50492964e8cbc5a9017d",
+  "repaired": {
+   "version": "1.4.0",
+   "url": "https://files.pythonhosted.org/packages/85/7e/40cecadddac9e12f4318a788de9e113e7ab93ceb351601635f97e6613852/consoleme-1.4.0.tar.gz",
+   "sha256": "d8822c159463e74e8ff853abec491f590c40f2e33e1bd60bbd59ccc29dbcc26f"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "dcnnt",
+  "version": "0.9.0",
+  "advisory": "https://github.com/advisories/GHSA-8p42-7597-p2f6",
+  "problem": "dcnnt-py is vulnerable to command injection via Notification Handler",
+  "kind": "command",
+  "lines": {
+   "dcnnt/plugins/notifications.py": [
+    58
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/1b/b4/3a499fc5edf402a69828bdfe03f8ede0a3d70224d830d84163aaaf9e76a6/dcnnt-0.9.0.tar.gz",
+  "sha256": "606f8d2ca23d733f14bb6cbe52ddaafaf9faec4c53c9ad345e31e5591024b33f",
+  "repaired": {
+   "version": "0.9.1",
+   "url": "https://files.pythonhosted.org/packages/9e/93/c7a17057d469bfedd84ff2e227b3169af90b193c0ed196cc942ea83a93ae/dcnnt-0.9.1-py3-none-any.whl",
+   "sha256": "a9229373a9c53ce648230b296fb24b38bbb4f654c91cafa6013b72c28c2241aa"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "django-grappelli",
+  "version": "2.15.1",
+  "advisory": "https://github.com/advisories/GHSA-9x43-5qcq-h79q",
+  "problem": "Django Grappelli Open Redirect vulnerability",
+  "kind": "redirect",
+  "lines": {
+   "grappelli/views/switch.py": [
+    39,
+    43,
+    50,
+    54,
+    69
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/67/d2/b1dcc2f1d2fb0482200f0045ff701011baee795728059f014dac5e121808/django-grappelli-2.15.1.tar.gz",
+  "sha256": "bc38e7c2585c20b6c8c6a4d984beb4c0fe62ae13421d1fe6614d04dda2096014",
+  "repaired": {
+   "version": "2.15.2",
+   "url": "https://files.pythonhosted.org/packages/ac/d6/68330cf3eba28674980bed4d88c65ed4f258925f2768834ce4bf705a1b20/django-grappelli-2.15.2.tar.gz",
+   "sha256": "c5a066c2a40124d293a906f8ce374fa0a2ea9b559cb324c35023e3d56a09d446"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "django-s3file",
+  "version": "7.0.1",
+  "advisory": "https://github.com/advisories/GHSA-67qg-7284-2277",
+  "problem": "django-s3file is vulnerable to relative path traversal",
+  "kind": "path",
+  "lines": {
+   "s3file/middleware.py": [
+    57
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f6/a7/02e9d374c52720d14aa1a9c13d8855df9bd485f7cafd837e866d6e6e3a7d/django_s3file-7.0.1.tar.gz",
+  "sha256": "c29aee4b29af9c7562977896f990dbdf21f1f8c72ffcbce8dd9cab09d66aeb22",
+  "repaired": {
+   "version": "7.0.2",
+   "url": "https://files.pythonhosted.org/packages/56/7a/ca21c511cecdfc275bcbd1a3743bbc8643f49dbbb2ea7bf5552069977714/django_s3file-7.0.2.tar.gz",
+   "sha256": "37e91300194acb1732557cfac7748a7db99c913bbfa67595b54b188030dc47a4"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "ebookmeta",
+  "version": "1.2.7",
+  "advisory": "https://github.com/advisories/GHSA-hx54-pf28-7xch",
+  "problem": "ebookmeta XML External Entity vulnerability",
+  "kind": "xxe",
+  "lines": {
+   "ebookmeta/epub2.py": [
+    29,
+    35
+   ],
+   "ebookmeta/fb2.py": [
+    30,
+    34
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/13/1e/3e72673daf65a101618e3cff37883b225b13b47aee348cb222180152191a/ebookmeta-1.2.7.tar.gz",
+  "sha256": "6b27c8f98378ddbdb491e7254a528b64a514197e3b03626cf289de295804e3c2",
+  "repaired": {
+   "version": "1.2.8",
+   "url": "https://files.pythonhosted.org/packages/65/cd/bf7895e6ace5e4ae88cfde52bf7429105d91e947adeb0d82ce91956694fe/ebookmeta-1.2.8.tar.gz",
+   "sha256": "759ad07b26ddbe9355c5f4348795ce87fc118185efe9ee026b416c5f5a1fde81"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Low",
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "emmett",
+  "version": "2.8.0",
+  "advisory": "https://github.com/advisories/GHSA-pr46-2v3c-5356",
+  "problem": "Emmett has a path traversal in internal assets handler",
+  "kind": "path",
+  "lines": {
+   "emmett/rsgi/handlers.py": [
+    46
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/3e/79/b9eb41548184ef5674ba4eb11b569995db4b5cc0f1c6f3aa0e27de64c7e7/emmett-2.8.0.tar.gz",
+  "sha256": "de28cba11852a5ca19733b8738f40c39bd69b77f273e74e820ea5367b0219229",
+  "repaired": {
+   "version": "2.8.1",
+   "url": "https://files.pythonhosted.org/packages/6f/2b/433c7a496b23c1d32d68145793e7704b78c76df5fec9d7b26959bff57e9a/emmett-2.8.1.tar.gz",
+   "sha256": "1f5824b4f329c06bd8868036c5a8c64a3c76a91a08d27701b756eb0e0c980efc"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "epyt-flow",
+  "version": "0.16.0",
+  "advisory": "https://github.com/advisories/GHSA-74vm-8frp-7w68",
+  "problem": "EPyT-Flow vulnerable to unsafe JSON deserialization (__type__)",
+  "kind": "code",
+  "lines": {
+   "epyt_flow/serialization.py": [
+    280
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f2/3c/7a41dd8a9da18fa58391102a6dce866b56bb29bf548e8556a12f8e372b76/epyt_flow-0.16.0.tar.gz",
+  "sha256": "15d0e66e9e07f98135365a66d6ccc9384cc94452571f72add845bc2470ebf391",
+  "repaired": {
+   "version": "0.16.1",
+   "url": "https://files.pythonhosted.org/packages/f7/30/3201d4a40225537e94d7bedafd829d3575e6b61c650434977591616266ec/epyt_flow-0.16.1.tar.gz",
+   "sha256": "7db843fd39855245b1e9466efbe5ecc9ce476b839c8a70afb4ea1f158b4c0304"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "fast-mcp-telegram",
+  "version": "0.19.0",
+  "advisory": "https://github.com/advisories/GHSA-rxw2-pc8j-vxwm",
+  "problem": "fast-mcp-telegram: Bearer token path traversal bypasses reserved Telegram session protection",
+  "kind": "path",
+  "lines": {
+   "src/client/connection.py": [
+    400,
+    487
+   ],
+   "src/server_components/web_setup.py": [
+    190,
+    283
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/2a/c0/bf54e3fa12777540560ea7496c5fcf6e44f67df50ff7f183465ff519d3e1/fast_mcp_telegram-0.19.0.tar.gz",
+  "sha256": "beb5e751b4aeddf4f1a5b1a25d75e9a8175940470632e9a6cdfefd4522d558d6",
+  "repaired": {
+   "version": "0.19.1",
+   "url": "https://files.pythonhosted.org/packages/4c/f4/aba073899d6c75ed2a7423fafa77a98a2863efdf323118316389fd1a18c7/fast_mcp_telegram-0.19.1.tar.gz",
+   "sha256": "866b01062fc48c391c022badd260e9853b51f4fc317dc7b046fd134186a13b64"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "geopandas",
+  "version": "1.1.1",
+  "advisory": "https://github.com/advisories/GHSA-6497-prx7-gpmq",
+  "problem": "geopandas SQL Injection Vulnerability in to_postgis() Allows Information Disclosure",
+  "kind": "sql",
+  "lines": {
+   "geopandas/io/sql.py": [
+    433,
+    434
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/8c/76/e1960ba846f153ab109575242abf89dc98f8e057faa32f3decf4cce9247a/geopandas-1.1.1.tar.gz",
+  "sha256": "1745713f64d095c43e72e08e753dbd271678254b24f2e01db8cdb8debe1d293d",
+  "repaired": {
+   "version": "1.1.2",
+   "url": "https://files.pythonhosted.org/packages/8d/24/5eb5685d7bf89d64218919379f882d19a60f8219d66d833c83b1cf264c95/geopandas-1.1.2.tar.gz",
+   "sha256": "33f7b33565c46a45b8459a2ab699ec943fdbb5716e58e251b3c413cf7783106c"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "gerapy",
+  "version": "0.9.8",
+  "advisory": "https://github.com/advisories/GHSA-756h-r2c9-qp5j",
+  "problem": "An authenticated user can execute arbitrary command in Gerapy",
+  "kind": "path",
+  "lines": {
+   "gerapy/server/core/views.py": [
+    595,
+    612,
+    629
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/01/2d/421902cdd38aad4a19044f9cf5e137ff9210b1142e96192ef2b84123d18f/gerapy-0.9.8.tar.gz",
+  "sha256": "3c3022f4c554d25e5f8b6474da84d4413cf7853d0a4635f4a846692130a3dd61",
+  "repaired": {
+   "version": "0.9.9",
+   "url": "https://files.pythonhosted.org/packages/66/91/85e552e3fdcefed7f6c42107ad3beb13623d342a6771f6c38bf6d06c1a0d/gerapy-0.9.9.tar.gz",
+   "sha256": "f0ce6a367eef55ccc4efd0396a30877bd89640716b7c789f0892acac9c712e13"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "gradio",
+  "version": "2.4.6",
+  "advisory": "https://github.com/advisories/GHSA-rhq2-3vr9-6mcr",
+  "problem": "Files on the host computer can be accessed from the Gradio interface",
+  "kind": "path",
+  "lines": {
+   "gradio/networking.py": [
+    142,
+    380,
+    386
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/23/bb/87df0dd6fae315a28a339ca3d01cb2b22654b40f7b4556dc25205f619ac7/gradio-2.4.6.tar.gz",
+  "sha256": "8ee5e1c44b47f2a0a8737bfd19f76682f7c133d496b550a3a6238b0c68634a37",
+  "repaired": {
+   "version": "2.5.0",
+   "url": "https://files.pythonhosted.org/packages/a9/01/ff2b2086acee0f3b1ff1312f79dae8fb774f17fb896c345fb74ba70fb444/gradio-2.5.0.tar.gz",
+   "sha256": "48d893bfd21d2670928effc815e8b7019b5e272dae3e6d9ab48dfa283648a384"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "gramps-webapi",
+  "version": "3.11.0",
+  "advisory": "https://github.com/advisories/GHSA-m5gr-86j6-99jp",
+  "problem": "gramps-webapi: Zip Slip Path Traversal in Media Archive Import",
+  "kind": "path",
+  "lines": {
+   "gramps_webapi/api/media_importer.py": [
+    105
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ff/74/1ad846abe9f2346a917070b9bff74da32dfe0917b925e18150ca284c7f39/gramps_webapi-3.11.0.tar.gz",
+  "sha256": "a84e2cfd43a80d847fe81686255b60ee3a67e22194bd81d702816a0f6274c7c0",
+  "repaired": {
+   "version": "3.11.1",
+   "url": "https://files.pythonhosted.org/packages/49/e8/c135c250e382c6b794b8d69d9468667f1b72ab631c7cc904b764f5c51f74/gramps_webapi-3.11.1.tar.gz",
+   "sha256": "2e6c0214be0409b5a46df1b0db7821cf30ef91070c2d126e573fbb50061c6295"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "guarddog",
+  "version": "0.1.7",
+  "advisory": "https://github.com/advisories/GHSA-78m5-jpmf-ch7v",
+  "problem": "GuardDog vulnerable to arbitrary file write when scanning a specially-crafted remote PyPI package",
+  "kind": "path",
+  "lines": {
+   "guarddog/scanners/package_scanner.py": [
+    158
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/a8/63/315826812f957960a8ea96f254637c4bdf0784ea6111e317707928bdc89f/guarddog-0.1.7.tar.gz",
+  "sha256": "543ce714fcc40babc57a2da4488b0881198e9e47442dc796ea962a0230ba8d3c",
+  "repaired": {
+   "version": "0.1.8",
+   "url": "https://files.pythonhosted.org/packages/e9/00/4379b16f0283d783fcd51192dd7a82a033e3bed3577e4388c61aa83ed71e/guarddog-0.1.8.tar.gz",
+   "sha256": "ee1346bf4935ac3756b7a12faa4da980ee17f399f7d80415fc1ac92edce210e2"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "holocron-sync",
+  "version": "1.4.0",
+  "advisory": "https://github.com/advisories/GHSA-wwxm-35r5-c6vw",
+  "problem": "Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)",
+  "kind": "path",
+  "lines": {
+   "src/holocron/mirror.py": [
+    57,
+    83
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/3d/1b/e4f405f4bc2ede9528b372d864cca21388cf1c2efb988b218cbd67b89ff6/holocron_sync-1.4.0.tar.gz",
+  "sha256": "d13a0fdf9c959981f1065d0e1cf2aff27dd689410f0c6fad6773480a3f2d8ee3",
+  "repaired": {
+   "version": "1.4.1",
+   "url": "https://files.pythonhosted.org/packages/1b/b6/98e5a7f228c4dc7ffb3a7c00dd0515e75bd20136ad75ad1bdc15f69e7a28/holocron_sync-1.4.1.tar.gz",
+   "sha256": "ee3b40a95a4bf1bff03e0b392aba7453123b087bc1dac2f312a048cc13da80b3"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "hyper-bump-it",
+  "version": "0.5.0",
+  "advisory": "https://github.com/advisories/GHSA-xc27-f9q3-4448",
+  "problem": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in hyper-bump-it",
+  "kind": "path",
+  "lines": {
+   "hyper_bump_it/_hyper_bump_it/files.py": [
+    49,
+    90
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/71/e6/60883c61535e0fee25aa0762eebcd7d19f6969996251abe4ba6fc7bc3181/hyper-bump-it-0.5.0.tar.gz",
+  "sha256": "7957fa0e36c9f4bda8814a18ad1c5d4361673d0f725148c27c1c859b67071dec",
+  "repaired": {
+   "version": "0.5.1",
+   "url": "https://files.pythonhosted.org/packages/9b/81/f52e62e2c8fc3e95809db42e0b8b999b7f8960a7b57bf705d8e40c78d86d/hyper-bump-it-0.5.1.tar.gz",
+   "sha256": "06521182a24747e0d2fe8c46d909b630a5a76404907aad6825a224e22d4d24f4"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "internetarchive",
+  "version": "5.5.0",
+  "advisory": "https://github.com/advisories/GHSA-wx3r-v6h7-frjp",
+  "problem": "internetarchive Vulnerable to Directory Traversal in File.download()",
+  "kind": "path",
+  "lines": {
+   "internetarchive/files.py": [
+    350,
+    352
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/dc/28/697345467ee99b82850aa5d0277db0b047e7c9cfd0ef4bbdf9a754df07e4/internetarchive-5.5.0.tar.gz",
+  "sha256": "692d3601c52197b5604c3bc9ddbc0119f7ac53987329a2ec81d80d7a56cb8e8a",
+  "repaired": {
+   "version": "5.5.1",
+   "url": "https://files.pythonhosted.org/packages/f4/b6/f5843e65fe1d30871931d26b10f1e4f28b597f9e1a4b7cda221a1bd638ea/internetarchive-5.5.1.tar.gz",
+   "sha256": "e49b1681222ca9b4ff6db333b79c60ac3a1f16f0a87216431b4208adac8e5aaa"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "ipython",
+  "version": "8.9.0",
+  "advisory": "https://github.com/advisories/GHSA-29gw-9793-fvw7",
+  "problem": "IPython vulnerable to command injection via set_term_title",
+  "kind": "command",
+  "lines": {
+   "IPython/utils/terminal.py": [
+    112
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/2a/48/7a2caa38a3103d18725fc809a379a4c8047b304d0731fde5f7c4bbf6bbe9/ipython-8.9.0.tar.gz",
+  "sha256": "71618e82e6d59487bea059626e7c79fb4a5b760d1510d02fab1160db6fdfa1f7",
+  "repaired": {
+   "version": "8.10.0",
+   "url": "https://files.pythonhosted.org/packages/05/a1/7dd9b71ede281a4433b10005ad07aeeb8d114cf6f6424ee48c2bcf082799/ipython-8.10.0.tar.gz",
+   "sha256": "b13a1d6c1f5818bd388db53b7107d17454129a70de2b87481d555daede5eb49e"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "jupyter-server",
+  "version": "2.7.1",
+  "advisory": "https://github.com/advisories/GHSA-r726-vmfq-j9j3",
+  "problem": "Open Redirect Vulnerability in jupyter-server",
+  "kind": "redirect",
+  "lines": {
+   "jupyter_server/auth/login.py": [
+    61
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/e6/d6/af2115cf5cbbb01536afae5a88d668689d20dc13bf0ef5d17449d58d26da/jupyter_server-2.7.1.tar.gz",
+  "sha256": "76b4ae0b568c331acc9aa904fc4a1194ef9bdefa69f232deb3f3cae802528c05",
+  "repaired": {
+   "version": "2.7.2",
+   "url": "https://files.pythonhosted.org/packages/19/69/7caaff071f0f6095ffdda22975835c0c03ff5854b6b6e485580a24e4446c/jupyter_server-2.7.2.tar.gz",
+   "sha256": "d64fb4e593907290e5df916e3c9399c15ab2cd7bdb71cbcd1d36452dbfb30523"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "langchain-core",
+  "version": "1.2.21",
+  "advisory": "https://github.com/advisories/GHSA-qh6h-p6c9-ff54",
+  "problem": "LangChain Core has Path Traversal vulnerabilites in legacy `load_prompt` functions",
+  "kind": "path",
+  "lines": {
+   "langchain_core/prompts/loading.py": [
+    56,
+    70,
+    168,
+    171
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/8b/e4/135ef5bbb5b97bdf15f777b86d7fba2ef8a162723ae96b3c7c1add9891a9/langchain_core-1.2.21.tar.gz",
+  "sha256": "1a121d13976dc0908d5a8222262810ea483a4cf2b05006bdba75df5b11b554b3",
+  "repaired": {
+   "version": "1.2.22",
+   "url": "https://files.pythonhosted.org/packages/b1/a3/c4cd6827a1df46c821e7214b7f7b7a28b189e6c9b84ef15c6d629c5e3179/langchain_core-1.2.22.tar.gz",
+   "sha256": "8d8f726d03d3652d403da915126626bb6250747e8ba406537d849e68b9f5d058"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "llama-index-retrievers-duckdb-retriever",
+  "version": "0.3.0",
+  "advisory": "https://github.com/advisories/GHSA-339r-cjv9-x78g",
+  "problem": "LlamaIndex Retrievers Integration: DuckDBRetriever SQL Injection",
+  "kind": "sql",
+  "lines": {
+   "llama_index/retrievers/duckdb_retriever/base.py": [
+    97,
+    113
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f2/f7/49418f4e7500cf43dcc5bf8c64723b9e14554de23dd49c4174b8a8c7c8d0/llama_index_retrievers_duckdb_retriever-0.3.0.tar.gz",
+  "sha256": "b23ef77ea696606b886c9b2f325ebc4ddde2c14a41e996e98f6ee0e078cf2d76",
+  "repaired": {
+   "version": "0.4.0",
+   "url": "https://files.pythonhosted.org/packages/b2/76/59beb3291678f3d78f7b6522f4f488ed8153ad5aa86d8d3cae2bfbd09a44/llama_index_retrievers_duckdb_retriever-0.4.0.tar.gz",
+   "sha256": "fe7ad5cb73d034907b5396948397cb9713b10c338f313f9599179c03980f69c6"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "meta-ads-mcp",
+  "version": "1.0.113",
+  "advisory": "https://github.com/advisories/GHSA-45gf-fjxp-cjpq",
+  "problem": "meta-ads-mcp: Server-Side Request Forgery (SSRF) in `upload_ad_image` via Unrestricted `image_url` Fetch",
+  "kind": "ssrf",
+  "lines": {
+   "meta_ads_mcp/core/utils.py": [
+    168,
+    215,
+    228
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c2/8f/e4c3236f7d961ae60cafc53d35360583965fb2159d86dc4284de716c82f0/meta_ads_mcp-1.0.113.tar.gz",
+  "sha256": "cc122ae3bd5209d6558d4f2d9eab4d61d8e9088c1710fe07cdee8d4bcb26bf5e",
+  "repaired": {
+   "version": "1.0.115",
+   "url": "https://files.pythonhosted.org/packages/da/c3/f872c4b95d8c5776ccc7f9e301d4963304eae356e2f4399fd4324dd88e63/meta_ads_mcp-1.0.115.tar.gz",
+   "sha256": "b6cc876d37035098d85b8f0d016027be0f85f5ab546c7d88c78a81d9ad30d527"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "mezzanine",
+  "version": "6.1.0",
+  "advisory": "https://github.com/advisories/GHSA-7pr5-w74r-jjj7",
+  "problem": "Mezzanine CMS has a Stored Cross-Site Scripting (XSS) vulnerability in the displayable_links_js function",
+  "kind": "xss",
+  "lines": {
+   "mezzanine/core/views.py": [
+    186
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/95/11/51f61804d42b16bd642514593224c5b63f4e82a63fd16fd8b28bb7521727/mezzanine-6.1.0.tar.gz",
+  "sha256": "30f53c2d12c5acfe0dd070bd2410eece3ad75440435d9cbcab0b204ea0759680",
+  "repaired": {
+   "version": "6.1.1",
+   "url": "https://files.pythonhosted.org/packages/5b/f9/eecc05ad98584337c75e9702a85d1d706ea52f542184f0f9b49a3fc4577c/mezzanine-6.1.1.tar.gz",
+   "sha256": "459ffd96dbd9533d5e5f179a56a4bd644ebdf9af575ade9fc4c72cb3ec9354fe"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "mobsfscan",
+  "version": "0.3.7",
+  "advisory": "https://github.com/advisories/GHSA-wfgj-wrgh-h3r3",
+  "problem": "SSRF Vulnerability on assetlinks_check(act_name, well_knowns)",
+  "kind": "ssrf",
+  "lines": {
+   "mobsfscan/manifest.py": [
+    324
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/a7/ea/753a9268b9a3c8e7176167e6171fb83a04a82672ac1b7dd01d31a7205a6e/mobsfscan-0.3.7.tar.gz",
+  "sha256": "1d79e5552e8af95ae79616990878a2cdbd237422b9e39d93c8eb37e742de6bba",
+  "repaired": {
+   "version": "0.3.8",
+   "url": "https://files.pythonhosted.org/packages/f8/dc/2a8f55424ec9ad6ee8f5b964e0e886cbd57b71b4fc018860d28660c4496f/mobsfscan-0.3.8.tar.gz",
+   "sha256": "d3f75bd3fe19498f0b94644670f253777ee7e2db031071f1f2969bfcdae2c8cf"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "mofh",
+  "version": "1.0.0",
+  "advisory": "https://github.com/advisories/GHSA-7r9x-qrpr-3cxw",
+  "problem": "mofh Vulnerable to Improper Restriction of XML External Entity Reference",
+  "kind": "xxe",
+  "lines": {
+   "src/mofh/main.py": [
+    66,
+    396
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/9c/30/30961a2d3700c1046c9e62783f746d966efefd4b2d00d2a9b61b8a2ff802/mofh-1.0.0.tar.gz",
+  "sha256": "d1cb1a50e6a3558e5ab12da87ca025ea2feaec0d3897b8b28b1ba66f142e1304",
+  "repaired": {
+   "version": "1.0.1",
+   "url": "https://files.pythonhosted.org/packages/24/29/cdbfd0fbd6b5cf1a62b22d3c2749d8d05963c633ae94403cafe20cfa77de/mofh-1.0.1.tar.gz",
+   "sha256": "678b0bd88490c0f46ffa6774875aed52a2d4d2141da2242d1f1f2d3930486bc5"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "owslib",
+  "version": "0.28.0",
+  "advisory": "https://github.com/advisories/GHSA-8h9c-r582-mggc",
+  "problem": "OWSLib vulnerable to XML External Entity (XXE) Injection",
+  "kind": "xxe",
+  "lines": {
+   "owslib/wcs.py": [
+    34
+   ],
+   "owslib/swe/observation/sos100.py": [
+    136,
+    193,
+    317,
+    327
+   ],
+   "owslib/util.py": [
+    192,
+    220,
+    573
+   ],
+   "owslib/waterml/wml.py": [
+    26,
+    85,
+    115
+   ],
+   "owslib/waterml/wml11.py": [
+    15
+   ],
+   "owslib/catalogue/csw2.py": [
+    222
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/e4/bb/d17ea95e3c9ceca2f3587c5c96a928514f1bf9bffe0342566bdc20c97318/OWSLib-0.28.0.tar.gz",
+  "sha256": "dad03f5d955c16a763954d554f63318cd3037aef7abd08fc564f5e83f72fab94",
+  "repaired": {
+   "version": "0.28.1",
+   "url": "https://files.pythonhosted.org/packages/4f/c8/8810d088c4a05b4cd0ef048785855a7765ef12748fe94cbb06f1fa1bb7e6/OWSLib-0.28.1.tar.gz",
+   "sha256": "d482bca2070a0b744a479a66038c7206731af8e3873aa90ab25d1076c13f9368"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "pandasai",
+  "version": "0.8.0",
+  "advisory": "https://github.com/advisories/GHSA-w832-v3c6-m6rg",
+  "problem": "pandasai vulnerable to prompt injection",
+  "kind": "code",
+  "lines": {
+   "pandasai/__init__.py": [
+    321
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/4d/5f/81819a22aa1fc306e08c41d2ad7b3c24a7b1003221304265de33b9a43f3f/pandasai-0.8.0.tar.gz",
+  "sha256": "e7e87cb34813a253a3021e6bf18a3622ed75b50b52a45894917fb877918616b5",
+  "repaired": {
+   "version": "0.8.1",
+   "url": "https://files.pythonhosted.org/packages/43/02/e34ba5dc7edb320a1cbf69972637288b5218ad28f17c2adfcbe3b89e3f98/pandasai-0.8.1.tar.gz",
+   "sha256": "94eec75cf7a168eaaff575bb0f8a96419c51f71f544b68b00a11f863a3012ef8"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "petl",
+  "version": "1.6.7",
+  "advisory": "https://github.com/advisories/GHSA-f5gc-p5m3-v347",
+  "problem": "XXE in petl",
+  "kind": "xxe",
+  "lines": {
+   "petl/io/xml.py": [
+    172
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/5a/b5/51687bceff4148813a32cbafd953acdb435870c9dcb25667210087778ded/petl-1.6.7.tar.gz",
+  "sha256": "5185712705f7be4757276a98757cc8d749045c4576ca80c1da2a27d3fba33863",
+  "repaired": {
+   "version": "1.6.8",
+   "url": "https://files.pythonhosted.org/packages/da/d0/2f3a75f682b75f23223bdea7846a642d6a130a8f5d5c26986661c4be0442/petl-1.6.8.tar.gz",
+   "sha256": "6ae127469b3403029f8431490ac584ab3091b174512b5161494cd4bf85753d92"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "piccolo",
+  "version": "1.1.0",
+  "advisory": "https://github.com/advisories/GHSA-xq59-7jf3-rjc6",
+  "problem": "piccolo SQL Injection via named transaction savepoints",
+  "kind": "sql",
+  "lines": {
+   "piccolo/engine/postgres.py": [
+    239
+   ],
+   "piccolo/engine/sqlite.py": [
+    416
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/06/d1/323a4feed152658a54482e5e491059541e576171dc32a8a2e494b984e9f6/piccolo-1.1.0.tar.gz",
+  "sha256": "815afca4c47232178f68dd09b2de056ea8be43ffb6ddbc04ee7dd345340213c0",
+  "repaired": {
+   "version": "1.1.1",
+   "url": "https://files.pythonhosted.org/packages/e7/35/0d091cad92699e81184be8e99d8df453ff336697236b2ba9a367ff845f5b/piccolo-1.1.1.tar.gz",
+   "sha256": "3e7ecb2c676deec0ccf16186fdbc506d33788f34e969efd17d899f60b073ab3c"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "playwrightcapture",
+  "version": "1.39.5",
+  "advisory": "https://github.com/advisories/GHSA-687h-xw6f-q2qw",
+  "problem": "Playwright Capture permits access to local files and internal network resources during page capture",
+  "kind": "ssrf",
+  "lines": {
+   "playwrightcapture/capture.py": [
+    1282
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ac/74/57b541e9e63b3997c4e36e5c68a45b4414c1f3708d4e497d50f92c6d794e/playwrightcapture-1.39.5.tar.gz",
+  "sha256": "cbf3422f77676dcce94df9700cfa825cd23fa59315de63d58279c9ee0c07dea2",
+  "repaired": {
+   "version": "1.39.6",
+   "url": "https://files.pythonhosted.org/packages/74/8f/9dfe33a8eb70d0b7e7ff3a9cf81e4273939bbc1ce226ce8021dd01815056/playwrightcapture-1.39.6.tar.gz",
+   "sha256": "941e5faa0a85a5065f3f1474c2394bf4645f27fc48995300c2c20ed61cd1286f"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "pptagent",
+  "version": "1.1.35",
+  "advisory": "https://github.com/advisories/GHSA-89g2-xw5c-v95p",
+  "problem": "PPTAgent: Arbitrary Code Execution via Python eval() of LLM-Generated Code with Builtins in Scope",
+  "kind": "code",
+  "lines": {
+   "pptagent/apis.py": [
+    185
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/51/3d/f982aff341a36e992ccbcee581988d55efb7a386b5438d19c20774368c49/pptagent-1.1.35.tar.gz",
+  "sha256": "59c06820abd49c6f8664d7b296dace418a21173b9e4334c25478ade31b5c852d",
+  "repaired": {
+   "version": "1.1.36",
+   "url": "https://files.pythonhosted.org/packages/7a/c9/8d36ff525dcc6c67512cbb158b8b311afb1b33670d2a9fef03ebb1438ec2/pptagent-1.1.36.tar.gz",
+   "sha256": "15b8078dd8d62f2b080aff86509e7107e8a411789aca24de5751849eaf46687c"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "pyanyapi",
+  "version": "0.6.0",
+  "advisory": "https://github.com/advisories/GHSA-vg8g-jpm9-jh8r",
+  "problem": "Unsafe pyyaml load usage in PyAnyAPI",
+  "kind": "deser",
+  "lines": {
+   "pyanyapi/interfaces.py": [
+    277
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/bb/c7/10d95365bd0421715f2d57f9b002e41a7ccc6d87798e89258b0feb4cee70/pyanyapi-0.6.0.tar.gz",
+  "sha256": "c9f43190509e4154944b31bd0855a85d525f23b4dc3d5867a4490c2ff9aed064",
+  "repaired": {
+   "version": "0.6.1",
+   "url": "https://files.pythonhosted.org/packages/16/bb/9ea6fc90399356e4568a464fe468ccc3b6e6fe1620a0b255c41941ae3183/pyanyapi-0.6.1.tar.gz",
+   "sha256": "7b98af3539da8ae2c72fe6b0f013947acc1245608a307c6a54660dedaf7b0d6d"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "pyjwt",
+  "version": "2.12.1",
+  "advisory": "https://github.com/advisories/GHSA-993g-76c3-p5m4",
+  "problem": "PyJWKClient: missing scheme allowlist enables CVE-2024-21643-class SSRF + token forgery via file://, ftp://, data: schemes",
+  "kind": "ssrf",
+  "lines": {
+   "jwt/jwks_client.py": [
+    108
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c2/27/a3b6e5bf6ff856d2509292e95c8f57f0df7017cf5394921fc4e4ef40308a/pyjwt-2.12.1.tar.gz",
+  "sha256": "c74a7a2adf861c04d002db713dd85f84beb242228e671280bf709d765b03672b",
+  "repaired": {
+   "version": "2.13.0",
+   "url": "https://files.pythonhosted.org/packages/3b/81/58d0ac84e1ef3a3843791d6954d94c0b33d526c75eeb1efbce9d0a4c4077/pyjwt-2.13.0.tar.gz",
+   "sha256": "41571c89ca91598c79e8ef18a2d07367d4810fbbd6f637794879baf1b7703423"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "rasa",
+  "version": "2.8.9",
+  "advisory": "https://github.com/advisories/GHSA-4365-fhm5-qcrx",
+  "problem": "Maliciously Crafted Model Archive Can Lead To Arbitrary File Write",
+  "kind": "path",
+  "lines": {
+   "rasa/model.py": [
+    232
+   ],
+   "rasa/nlu/persistor.py": [
+    107
+   ],
+   "rasa/utils/io.py": [
+    91,
+    96
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/81/47/79832173127080e2adaa141971f0b88315214a0c4cc975dcef8b70707911/rasa-2.8.9.tar.gz",
+  "sha256": "3ba409672c58183bee067a485d0b92e0c5141153c0136167769933e465f4f9a4",
+  "repaired": {
+   "version": "2.8.10",
+   "url": "https://files.pythonhosted.org/packages/ab/6f/a4351dcbbb780c9a8825b7b498d2451042b34dea76aec0120be69cd1c959/rasa-2.8.10.tar.gz",
+   "sha256": "9d8873de5951f2ffe9bedfad04236acb2ce2783507db40a2e231955503b1bf18"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "rediswrapper",
+  "version": "0.2.1",
+  "advisory": "https://github.com/advisories/GHSA-vrcf-g539-x6h3",
+  "problem": "Uncontrolled deserialization of a pickled object in rediswrapper allows attackers to execute arbitrary scripts",
+  "kind": "deser",
+  "lines": {
+   "rediswrapper/models.py": [
+    206
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/4f/12/96a379b041e40d96cc53ae7912e50dd05dff38b52da532aba9588afeabfa/rediswrapper-0.2.1.tar.gz",
+  "sha256": "dde0a7344a34f9f8cbb0795a69de90b6fefd6c187af6274bf965fd1b9067dc97",
+  "repaired": {
+   "version": "0.3.0",
+   "url": "https://files.pythonhosted.org/packages/eb/4c/f5121ffb85c71018d3df744e7552e191111ba6d611aa634bf62ced7cf2d6/rediswrapper-0.3.0.tar.gz",
+   "sha256": "08bb42f99453c6939bb27ecaba911a0cb4d9910ca6b3524942d4856fd425f627"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "redshift-connector",
+  "version": "2.1.13",
+  "advisory": "https://github.com/advisories/GHSA-29h4-r29x-hchv",
+  "problem": "amazon-redshift-python-driver vulnerable to Remote Code Execution via eval() Injection",
+  "kind": "code",
+  "lines": {
+   "redshift_connector/utils/type_utils.py": [
+    86
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/10/34/70b2a5e47c246955e06aae93071112c8ce5a2d58ea72160478e9a544ea52/redshift_connector-2.1.13-py3-none-any.whl",
+  "sha256": "f9bffcd359d7205964355e571963daa99e81fc9fdcca5e360076dbaabac838e4",
+  "repaired": {
+   "version": "2.1.14",
+   "url": "https://files.pythonhosted.org/packages/21/ac/2df7f48b0d5eb963d59ef3cce794267d47c362095bcf2f6a89fddd993e1a/redshift_connector-2.1.14-py3-none-any.whl",
+   "sha256": "986fd6b6a09a828025a43e44a7b6f5c6ec3f41a47ce23bf075b7be324de484b3"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "simiki",
+  "version": "1.6.2.1",
+  "advisory": "https://github.com/advisories/GHSA-w873-xcqq-x922",
+  "problem": "Command Injection in Simiki",
+  "kind": "deser",
+  "lines": {
+   "simiki/config.py": [
+    64
+   ],
+   "simiki/generators.py": [
+    211
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/d9/02/0d690cb9e7288cc433ee66b56487270c5f519e25992b53e9a12c4c45726c/simiki-1.6.2.1.tar.gz",
+  "sha256": "e3d00bfaacf76c8b0773dac1e48bfb0b295622f12021b47ea861d43462de5b9c",
+  "repaired": {
+   "version": "1.6.2.2",
+   "url": "https://files.pythonhosted.org/packages/38/6d/ef6a60bc0e685c63fa79f72ddb3e275665c71c6a39a444c9a5fc6b34b54d/simiki-1.6.2.2.tar.gz",
+   "sha256": "4a22c99f08969ecda94771d325791c7fae4260f9339e558e6160b20ca289c176"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "spacy-llm",
+  "version": "0.7.2",
+  "advisory": "https://github.com/advisories/GHSA-793v-gxfp-9q9h",
+  "problem": "Spacy-LLM Server-Side Template Injection (SSTI) vulnerability",
+  "kind": "template",
+  "lines": {
+   "spacy_llm/tasks/builtin_task.py": [
+    68
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/32/a6/c9a65b1d7765778af02b2d43fa2b2ba0453d1580255f7f0eaad8487a834f/spacy_llm-0.7.2.tar.gz",
+  "sha256": "cf0fa43d28849f4fdf48ad23a6e68d921d06cb29e2f9c84445551e80c16a01f8",
+  "repaired": {
+   "version": "0.7.3",
+   "url": "https://files.pythonhosted.org/packages/9c/d9/930a1fbfad023931a4dc0d18a328c368c01ccd84fa098facb36d34605c74/spacy_llm-0.7.3.tar.gz",
+   "sha256": "6721affe16cec127a6249ad0cb39236c14fa804fad4842e816b55c6f051ea389"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "taguette",
+  "version": "1.4.1",
+  "advisory": "https://github.com/advisories/GHSA-g9qw-g6rv-3889",
+  "problem": "Taguette vulnerable to cross-site scripting via tag name, tag description, document name and document description",
+  "kind": "xss",
+  "lines": {
+   "taguette/web/views.py": [
+    721,
+    730,
+    746
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/ac/31/9d4b4d6ec996f1927fa59ac94603b96fdfa4a81800c0c7dfbc7400e9150f/taguette-1.4.1.tar.gz",
+  "sha256": "977fa989a33e32139f82e9d76ccdf887936bab44fefdd7b0e906eeefa95d2513",
+  "repaired": {
+   "version": "1.5.0",
+   "url": "https://files.pythonhosted.org/packages/e7/23/51fee311299b6d7c41024af56d1d7473e0dd3e32cea617f38ca577f92a7b/taguette-1.5.0.tar.gz",
+   "sha256": "3db6349d503a73a67aaf1f2f01dbfb99e46a4fa9374c95424351dcaf3a0dcca0"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "termux-sync",
+  "version": "1.2.3",
+  "advisory": "https://github.com/advisories/GHSA-259w-wmqg-fp76",
+  "problem": "termux-sync: Arbitrary file write during restore via attacker-controlled manifest source path",
+  "kind": "path",
+  "lines": {
+   "src/termux_sync/__init__.py": [
+    286,
+    291
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/21/7e/f386cd36c49478f36ff4a63c5a1dd439ee01c670581bd04d317613d4275c/termux_sync-1.2.3.tar.gz",
+  "sha256": "a50cc0f50b36be1d42b821e83bd52447aad562f93d017e55aecca420a525492a",
+  "repaired": {
+   "version": "1.2.4",
+   "url": "https://files.pythonhosted.org/packages/74/84/950b44861201a710bebb037aa27be255f5c25c4f4c8500eca19a5dc44344/termux_sync-1.2.4.tar.gz",
+   "sha256": "43d2d7c5e8a035394f0a1b66ab5507963d95a3dde0b4d26534172af61f73f5c3"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "tornado",
+  "version": "6.6",
+  "advisory": "https://github.com/advisories/GHSA-5cjw-f85j-cv6r",
+  "problem": "Tornado: Open redirect via triple-slash redirect paths",
+  "kind": "redirect",
+  "lines": {
+   "tornado/web.py": [
+    2195,
+    2223
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/d0/02/5f549b1ad5da6267ed1e1fac2eef69257b1979cc812497002499b7895ff9/tornado-6.6.tar.gz",
+  "sha256": "34c4aa916d7f2b2d5cadee2c6850f5a4a7f3d688cbf58399ea9bd3057af4abd5",
+  "repaired": {
+   "version": "6.6.1",
+   "url": "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz",
+   "sha256": "28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": true
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "transmute-core",
+  "version": "1.13.4",
+  "advisory": "https://github.com/advisories/GHSA-w9cp-3x79-2p8p",
+  "problem": "transmute-core unsafe YAML deserialization vulnerability",
+  "kind": "deser",
+  "lines": {
+   "transmute_core/contenttype_serializers/yaml_serializer.py": [
+    30
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/e4/58/62e340c60532ae602e3cb21d7e182031aea0ac3e860e46f750e344e4b6a4/transmute-core-1.13.4.tar.gz",
+  "sha256": "fd69f0bbb203cd89e71ee438870d6d373a04201b39ba056a3c94649f9982ad66",
+  "repaired": {
+   "version": "1.13.5",
+   "url": "https://files.pythonhosted.org/packages/80/96/e02deada2b10340d9a92abfd5b21e00d835220a0f165bede1b14a7b1b289/transmute-core-1.13.5.tar.gz",
+   "sha256": "fead99a2d1c5715d691eaf3e24d829cbbd2e49855063091963753a1d9277b0f4"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "High",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "tuitse-tsusin",
+  "version": "1.3.1",
+  "advisory": "https://github.com/advisories/GHSA-m4m5-j36m-8x72",
+  "problem": "html injection vulnerability in the `tuitse_html` function.",
+  "kind": "xss",
+  "lines": {
+   "tuitse/html.py": [
+    60
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/06/cf/ef94b6aed7713234cb99bec7bec48bb8d8139d784179a85657b7df5d6fc5/TuiTse-TsuSin-1.3.1.tar.gz",
+  "sha256": "3165375315b308b31dc53fb6edc4f0f4427c466ab8e9ce8533db6b4f5dfbe06c",
+  "repaired": {
+   "version": "1.3.2",
+   "url": "https://files.pythonhosted.org/packages/93/49/d2f4eb80fea623f06341b87a7b928a76da4a27bb503188fd90c70d78995c/TuiTse-TsuSin-1.3.2.tar.gz",
+   "sha256": "d726dfe77fe1400b05e9f60e9a5e8d5a3d32b75943a001af5a13dd368d5c48c2"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "ubi-reader",
+  "version": "0.8.2",
+  "advisory": "https://github.com/advisories/GHSA-hc37-84v3-8gmq",
+  "problem": "UBI Reader vulnerable to Path Traversal",
+  "kind": "path",
+  "lines": {
+   "ubireader/ubifs/output.py": [
+    75,
+    114,
+    124,
+    169
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c3/86/76bcb06d94e3d258e729fbf55294b3945ebda87809a624d5a3842a90cfe2/ubi_reader-0.8.2.tar.gz",
+  "sha256": "5af7440487623667a6f9d545c4171ef262ece3b848f3327f846ed7f7d8a066c1",
+  "repaired": {
+   "version": "0.8.5",
+   "url": "https://files.pythonhosted.org/packages/9b/01/3d7249f5503ec9a02479115569c404be80c1bd4c907e8f8809b75d7aa1c5/ubi_reader-0.8.5.tar.gz",
+   "sha256": "0d1467e582a1c9ba574bb1f941e45fb74f92ab8acfcba1586a8a464b0432e81e"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "utcp-cli",
+  "version": "1.1.1",
+  "advisory": "https://github.com/advisories/GHSA-33p6-5jxp-p3x4",
+  "problem": "utcp-cli Vulnerable to Command Injection via Unsanitized Argument Substitution in CLI Communication Protocol",
+  "kind": "command",
+  "lines": {
+   "src/utcp_cli/cli_communication_protocol.py": [
+    363
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/c8/bc/dbc88a0b82c6235521e0d0ad8340ce5d9ee21d9c95b1ec773dfd4ec16836/utcp_cli-1.1.1.tar.gz",
+  "sha256": "d87bb938f1117f92880a14ed19fb2e1335175ddb93f836edbc1e309fc17b96a9",
+  "repaired": {
+   "version": "1.1.2",
+   "url": "https://files.pythonhosted.org/packages/9c/44/44f4c27558780dab83403c04598e0bdcf7c1aad28c2e1ed133e08a7df6fc/utcp_cli-1.1.2.tar.gz",
+   "sha256": "32317d29a10d11d16784aa51cbe8b6a906121857979b4e6159c67f891300100a"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "vault-cli",
+  "version": "2.2.0",
+  "advisory": "https://github.com/advisories/GHSA-q34h-97wf-8r8j",
+  "problem": "vault-cli contains possible RCE when reading user-defined data",
+  "kind": "template",
+  "lines": {
+   "vault_cli/client.py": [
+    599
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/42/f8/78db58673742e53a395c7ec60b1b56260c72608fc8d009bd03403db28845/vault-cli-2.2.0.tar.gz",
+  "sha256": "62da11356d1170b3980acd5238505520a1a675a1968b77c35dd66a56a2d0d19e",
+  "repaired": {
+   "version": "3.0.0",
+   "url": "https://files.pythonhosted.org/packages/71/18/a501d6d98bab7f665dfa1cedd37f84a1122f45707d52f3b982f098c3c868/vault-cli-3.0.0.tar.gz",
+   "sha256": "63b22d2887aae2ae7e709d2ae5217ad4a6274fc5f8bd0466af5a8dbd86952186"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Low",
+   "still_reported": true
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "wlc",
+  "version": "1.17.1",
+  "advisory": "https://github.com/advisories/GHSA-mmwx-79f6-67jg",
+  "problem": "Weblate wlc path traversal vulnerability: Unsanitized API slugs in download command",
+  "kind": "path",
+  "lines": {
+   "wlc/main.py": [
+    663
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/72/cb/54cc41a3b1db914203e6538e3c2f5f4460e193fa0f0f4ef91bf1d9910a74/wlc-1.17.1.tar.gz",
+  "sha256": "16dc49d5c95fbc90a0820e21f4bcf0ab84b82b27a3271a698eb0778bb262cbf6",
+  "repaired": {
+   "version": "1.17.2",
+   "url": "https://files.pythonhosted.org/packages/71/79/749133403cb3438e523b3b8a85316bb67739f9ac083a51dd4802a4fbfeec/wlc-1.17.2.tar.gz",
+   "sha256": "f41336c4d6e2372f1e7e99198c4850d8e4a5d112623864aeb75ea8f32300d780"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ },
+ {
+  "set": 2,
+  "name": "wsgidav",
+  "version": "4.3.4",
+  "advisory": "https://github.com/advisories/GHSA-p6gw-4frg-j7jw",
+  "problem": "WsgiDAV MySQL provider has a blind SQL injection",
+  "kind": "sql",
+  "lines": {
+   "wsgidav/samples/mysql_dav_provider.py": [
+    230,
+    339,
+    376,
+    391,
+    404
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/fb/4e/c1735e63878be360cd13fbb64617a709e25b508ad0f1e79e06113acd051a/wsgidav-4.3.4.tar.gz",
+  "sha256": "96c87b43599b3a6f19f5b57e4596f6b5c544351cb5cec28311badf2f537a557f",
+  "repaired": {
+   "version": "4.3.5",
+   "url": "https://files.pythonhosted.org/packages/f5/c7/5591a7f0590bf1f9aff6f7cb9256fa5b0f1d132bdc3a38a5f8115e8ce7b4/wsgidav-4.3.5.tar.gz",
+   "sha256": "2f2055a949f69db3e8c1f37d787f6ffd076ea29d561dda68918289a2a5d41a93"
+  },
+  "first_run": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "before": {
+   "found": true,
+   "confidence": "Medium",
+   "still_reported": true
+  },
+  "bandit": {
+   "found": true,
+   "still_reported": true
+  }
+ },
+ {
+  "set": 2,
+  "name": "zodb3",
+  "version": "3.8.1",
+  "advisory": "https://github.com/advisories/GHSA-4x83-5gw5-q346",
+  "problem": "Zope Object Database (ZODB) vulnerable to arbitrary Python code execution in ZEO storage servers",
+  "kind": "deser",
+  "lines": {
+   "src/ZEO/zrpc/marshal.py": [
+    49
+   ]
+  },
+  "url": "https://files.pythonhosted.org/packages/f6/bb/ff36152c2fbb6f511adf213a3eba7ff20475b63b5c9b655c1cc9c945b1d5/ZODB3-3.8.1.tar.gz",
+  "sha256": "c910bb4c9b73cd108462132c14387f4461ea49424e6c4bf0f2e4e3b446d17d5b",
+  "repaired": {
+   "version": "3.8.2",
+   "url": "https://files.pythonhosted.org/packages/bc/0b/a66ffc6e29ed7fe2a3b4a8ecc11d5a55502db9e3f6a40344f890b547f817/ZODB3-3.8.2.tar.gz",
+   "sha256": "8686fb7e10d1d4ec7f07c4ec7256f0d17b0583aea2cba4d62e012fa034ecfcab"
+  },
+  "first_run": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "before": {
+   "found": false,
+   "confidence": null,
+   "still_reported": false
+  },
+  "bandit": {
+   "found": false,
+   "still_reported": false
+  }
+ }
+]

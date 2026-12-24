@@ -23,6 +23,14 @@ sinks:
     autofix: false
     sources_only: true
     note: Compiled user input becomes code as soon as it is run.
+  - call: [importlib.import_module, builtins.__import__, __import__]
+    arg: 0
+    kw: [name]
+    sources_only: true
+    remote_only: true
+    cwe: CWE-94
+    autofix: false
+    note: Importing a module runs its code. Look the module up in a fixed list instead.
 sanitizers:
   - call: [int, float, bool, len]
   - guard: allow_list

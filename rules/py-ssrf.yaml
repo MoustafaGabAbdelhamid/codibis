@@ -45,6 +45,12 @@ sinks:
     arg: 0
     kw: [host]
     address: true
+  - call: "*.goto"               # Playwright and pyppeteer open the address in a browser
+    arg: 0
+    kw: [url]
+    receiver: '(?i)(^|[._])(page|tab|frame)$'
+    receiver_required: true
+    address: true
 sanitizers:
   - call: [int, float, bool, len, uuid.UUID, UUID]
   - guard: allow_list

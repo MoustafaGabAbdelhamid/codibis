@@ -7,13 +7,14 @@ These points are also tested automatically with a real browser: `cd web`, then `
 | Check | Expected |
 |---|---|
 | Upload `samples/demo/corner-shop.zip` | Score 0/100, grade F, 3 files, 25 problems, a note about README.md |
-| Upload a single `.py` or `.c` file | The problems of this file |
+| Upload a single `.py`, `.c` or `.js` file | The problems of this file |
 | Choose another language | Only files of that language are scanned |
 | Click a row | The file opens at this line, the attack path appears in the margin and on the right |
 | Filter and sort | The table changes, **Clear filters** brings everything back |
 | **Fix it** | The change is shown first. **Keep my code** changes nothing, **Apply the fix** removes the problem |
 | Fix Code Injection | A yellow box explains what the program will accept |
 | Fix a whole file, then Ctrl+Z | The fixes are applied and can be undone |
+| Choose **JavaScript** and type the second example of the [demo script](demo-script.md) | Cross-Site Scripting is marked, and **Fix it** adds the escaping |
 | Type a problem | It is marked after half a second and disappears when it is fixed |
 | **Report** | HTML, JSON and SARIF can be saved, **Before and after** compares two scans |
 | Dark and Large text | Both are remembered, Large text also changes the report |
@@ -35,6 +36,8 @@ Also tested automatically: `cd web`, then `node e2e/vscode.mjs`. It uses its own
 | "Codibis: Open Security Report" | The report opens inside VS Code |
 | Stop the server and type | Status "Codibis offline" and one message with the way to start it |
 | Start the server again | The extension continues within 10 seconds |
+
+JavaScript files are scanned too, but this was not tried in a real VS Code yet. Open `samples/javascript/js-xss/vulnerable.js` once to check it.
 
 ## Before you hand it in
 

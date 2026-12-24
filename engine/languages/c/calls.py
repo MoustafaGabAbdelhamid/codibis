@@ -15,9 +15,9 @@ from typing import TYPE_CHECKING
 
 from ...flow import PARAM, Hit, Taint
 from ...models import Confidence
-from .lexer import IDENT
+from .lexer import IDENT, STRING, Token
 from .parser import Function, Range
-from .state import CValue, State, join, merge
+from .state import CValue, Scope, State, join, merge
 
 if TYPE_CHECKING:
     from .checks import CCall, CFlow
@@ -55,6 +55,7 @@ class CCallFollower:
         self._followed: dict[str, set[int]] = defaultdict(set)
         self._calls: dict[str, set[int]] = defaultdict(set)
         self._mentioned: set[str] = set()
+        self._in_macros: set[str] = set()
         self._bodies = {f.name: self._body(f) for f in functions}
         definitions = {(f.name, f.line) for f in functions}
         tokens = flow.tokens
@@ -67,12 +68,16 @@ class CCallFollower:
             elif (token.text, token.line) not in definitions:
                 self._mentioned.add(token.text)
         for macro in flow.macros.values():
-            self._mentioned.update(token.text for token in macro.body if token.kind == IDENT)
+            self._in_macros.update(token.text for token in macro.body if token.kind == IDENT)
         self._reassigned = {f.name: self._pointers_moved(f) for f in functions}
 
     @staticmethod
     def _body(function: Function) -> tuple[int, int]:
-        spans = [stmt.span for stmt in function.body if stmt.span != (0, 0)]
+        spans, waiting = [], list(function.body)
+        while waiting:
+            stmt = waiting.pop()
+            spans += [span for span in (stmt.span, stmt.cond, stmt.init, stmt.step) if span and span[0] < span[1]]
+            waiting += stmt.body + stmt.orelse
         return (min(low for low, _ in spans), max(high for _, high in spans)) if spans else (0, 0)
 
     def _pointers_moved(self, function: Function) -> set[str]:
@@ -133,7 +138,7 @@ class CCallFollower:
                 return moved.step(place, "flows", there, f"arrives in {function.name}() as {name}")
 
             def carry(value: CValue) -> CValue:
-                return replace(value, taints=tuple(move(t) for t in value.taints), alias="", fits=frozenset(), assumed=False)
+                return replace(value, taints=tuple(move(t) for t in value.taints), alias="", fits=frozenset(), tight=frozenset(), counts=frozenset(), assumed=False)
 
             # A pointer that was freed before is reported at the call, not inside the function.
             entered[parameter.name] = replace(carry(value), is_array=False, freed=None)
@@ -154,6 +159,7 @@ class CCallFollower:
         start = len(flow.hits)
         flow.function, flow._breaks, flow._continues, flow._gotos, flow._checked, flow._seen = function, [], [], {}, [], set()
         self.frames.append(frame)
+        flow._scopes.append(Scope())
         try:
             if not flow.walk(function.body, state):
                 frame.exits.append(state)
@@ -162,6 +168,7 @@ class CCallFollower:
             return None
         finally:
             self.frames.pop()
+            flow._scopes.pop()
             flow.function, flow._statement, flow._breaks, flow._continues, flow._gotos, flow._checked, flow._seen = kept
         if not frame.exits:
             return Outcome(CValue(), {}, returns=False)
@@ -171,7 +178,7 @@ class CCallFollower:
         value = frame.returns[0] if frame.returns else CValue()
         for other_value in frame.returns[1:]:
             value = join(value, other_value)
-        return Outcome(replace(value, alias="", fits=frozenset(), assumed=False), final)
+        return Outcome(replace(value, alias="", fits=frozenset(), tight=frozenset(), counts=frozenset(), assumed=False), final)
 
     def check(self, call: "CCall", truth: bool, state: State) -> None:
         """``if (!valid_index(i)) return 1;``: what the function compared is known afterwards."""
@@ -197,6 +204,11 @@ class CCallFollower:
         del flow.hits[start:]
         if not possible:
             return
+        names = {parameter.name for parameter in function.params}
+        if not any(v.freed and re.split(r"[.\[]", key, maxsplit=1)[0] in names for after in possible for key, v in after.items()):
+            for key, value in list(state.items()):  # if (load(&text)) return 1; load() frees the text only when it fails
+                if value.freed is not None and value.freed.index == call.index:
+                    state[key] = replace(value, freed=None)
         final = possible[0]
         for other in possible[1:]:
             merge(final, other)
@@ -239,7 +251,7 @@ class CCallFollower:
                 before = old if old is not None else call.values[number]
                 if before.numeric == new.numeric or by_address or before.empty:
                     changed = replace(
-                        new, is_array=before.is_array, capacity=before.capacity, alias=before.alias, fits=before.fits,
+                        new, is_array=before.is_array, capacity=before.capacity, alias=before.alias, fits=before.fits, spare=before.spare, exact=before.exact, tight=before.tight,
                         block=new.block if by_address else before.block or new.block,
                         freed=None if by_address and new.freed is None else before.freed,
                         null=new.null if by_address else before.null,
@@ -255,20 +267,72 @@ class CCallFollower:
 
     # -- after the whole file ----------------------------------------------
 
+    def _macro_calls(self, name: str, depth: int = 0) -> list[list[list[Token]]] | None:
+        """The arguments ``name`` gets through macros such as ``#define FAIL(why) fail(1, why)``, None if that is not clear."""
+        found: list[list[list[Token]]] = []
+        tokens, match = self.flow.tokens, self.flow.match
+        for title, macro in self.flow.macros.items():
+            places = [index for index, token in enumerate(macro.body) if token.text == name]
+            if not places or title == name:
+                continue
+            uses = [index for index, token in enumerate(tokens) if token.text == title]
+            spans = [self.flow.parser.split(index + 2, match.get(index + 1, index + 2), ",") for index in uses]
+            outer = self._macro_calls(title, depth + 1) if depth < 5 else None  # one macro may use another
+            if outer is None:
+                return None
+            calls = [[tokens[low:high] for low, high in args] for args in spans] + outer
+            if calls and (len(places) > 1 or macro.params is None):
+                return None
+            wanted = _arguments(macro.body, places[0] + 1)
+            for args in calls:
+                given = dict(zip(macro.params or [], args))
+                found.append([[piece for token in argument for piece in given.get(token.text, [token])] for argument in wanted])
+        return found
+
     def settle(self, hits: list[Hit], used_elsewhere: frozenset[str]) -> list[Hit]:
         """Drop guesses about parameters when every call was followed with its real values."""
         closed: set[tuple[str, int]] = set()
+        tokens, match = self.flow.tokens, self.flow.match
         for name, function in self.functions.items():
             calls = self._calls.get(name, set())
-            if name in self._mentioned or name in used_elsewhere or name == "main" or not calls:
+            if name in self._mentioned or name in used_elsewhere or name == "main":
                 continue
-            if calls <= self._followed.get(name, set()):
-                closed |= {(parameter.name, parameter.line) for parameter in function.params}
+            private = function.static and not self.flow.source.path.endswith((".h", ".hpp"))
+            if not calls and not private or name in self._in_macros and not private:
+                continue
+            missed = calls - self._followed.get(name, set())  # not reached, or too deep
+            spans = [self.flow.parser.split(index + 2, match.get(index + 1, index + 2), ",") for index in missed]
+            given = [[tokens[low:high] for low, high in args] for args in spans]
+            if name in self._in_macros:
+                expanded = self._macro_calls(name)
+                if expanded is None:
+                    continue
+                given += expanded
+            for number, parameter in enumerate(function.params):
+                if all(number < len(args) and all(t.kind == STRING for t in args[number]) for args in given):
+                    closed.add((parameter.name, parameter.line))
         return [
             hit
             for hit in hits
-            if hit.confidence is Confidence.HIGH and not hit.extra.get("only_params") or not any(origin[1:] in closed for origin in hit.extra.get("params", ()))  # type: ignore[attr-defined]
+            if hit.confidence is Confidence.HIGH and not hit.extra.get("only_params")
+            or getattr(hit.arg, "name", "") == "vsprintf" and hit.sink and hit.sink.dst is not None  # the values behind "..." are not followed
+            or not any(origin[1:] in closed for origin in hit.extra.get("params", ()))  # type: ignore[attr-defined]
         ]
+
+
+def _arguments(tokens: list[Token], opening: int) -> list[list[Token]]:
+    """The arguments of a call in the body of a macro, where brackets are not matched yet."""
+    found: list[list[Token]] = [[]]
+    depth = 0
+    for token in tokens[opening:]:
+        depth += (token.text in {"(", "[", "{"}) - (token.text in {")", "]", "}"})
+        if depth <= 0:
+            break
+        if token.text == "," and depth == 1:
+            found.append([])
+        elif depth > 1 or token.text != "(":
+            found[-1].append(token)
+    return found
 
 
 def parameters_of(*values: CValue | None) -> list[tuple[str, str, int]]:

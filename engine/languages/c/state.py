@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from ...flow import SOURCE, Taint, merge_taints
 
@@ -31,6 +31,10 @@ class CValue:
     is_array: bool = False  # sizeof gives the size of the storage
     length: int | None = None  # longest text stored here
     fits: frozenset[str] = frozenset()  # storage was made with strlen() of these texts, plus one
+    spare: int = 0  # how much more than that: 1 is enough for the zero at the end
+    counts: frozenset[str] = frozenset()  # this number is at least the strlen() of these texts, plus ``spare``
+    exact: bool = False  # exactly that much, not only at least
+    tight: frozenset[str] = frozenset()  # storage with no room for the zero at the end of these texts
     alias: str = ""  # pointer that started as a copy of this variable
     empty: bool = False  # declared but never filled
     measured: bool = False  # strlen() was compared with a size that is only known at run time
@@ -54,6 +58,14 @@ NOTHING = CValue()
 CONSTANT = CValue(literal=True)
 NUMBER = CValue(numeric=True)
 State = dict[str, CValue]
+
+
+@dataclass(slots=True)
+class Scope:
+    """A block in braces: what the names that are declared in it meant outside, and the ``goto`` targets in it."""
+
+    hidden: dict[str, State] = field(default_factory=dict)
+    labels: frozenset[str] | None = None  # None: the whole function
 
 
 def _largest(a: int | None, b: int | None) -> int | None:
@@ -91,6 +103,10 @@ def join(a: CValue, b: CValue) -> CValue:
         is_array=a.is_array and b.is_array,
         length=_largest(0 if a.empty else a.length, 0 if b.empty else b.length),
         fits=a.fits & b.fits,
+        spare=min(a.spare, b.spare),
+        counts=a.counts if a.counts == b.counts else frozenset(),
+        exact=a.exact and b.exact,
+        tight=a.tight & b.tight,
         alias=a.alias if a.alias == b.alias else "",
         empty=a.empty and b.empty,
         measured=a.measured and b.measured,

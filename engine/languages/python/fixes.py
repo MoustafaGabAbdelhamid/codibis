@@ -634,7 +634,8 @@ class PythonFixer:
                 continue
             if place in ADVICE and (place != ADDRESS or any(taint.live(ADDRESS) for taint in dangerous)):
                 raise NoFix(ADVICE[place])
-            parts.append(part)
+            if part.node is None or all(part.node is not known.node for known in parts):
+                parts.append(part)
         if not parts:
             raise NoFix("The page is put together in several places. Escape each value where it is added.")
         module = self.need_import("html", plan)
