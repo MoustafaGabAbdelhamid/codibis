@@ -177,9 +177,9 @@ The 6 are all the copies without a size check and the one format string problem.
 In 745,615 other lines of C from 25 packages it gives 69 reports. We read the 33 with High confidence or about freed memory: 9 are right, 7 need an extremely long folder name, 17 are wrong.
 In psutil 7.2.2 four reports about freed memory are real mistakes: [details](docs/evaluation/real-c-code.md).
 
-**Python's standard library.** In 540 files with 278,201 lines (without its tests and IDLE) Codibis gives 9 reports with High and 127 with Medium confidence.
+**Python's standard library.** In 540 files with 278,201 lines (without its tests and IDLE) Codibis gives 9 reports with High and 136 with Medium confidence.
 
-A live scan of an 80-line file takes about 12 ms, a project with 200 files about 0.6 seconds.
+A live scan of an 80-line file takes about 13 ms, a project with 200 files about 0.6 seconds.
 All tables, also per rule, are in [docs/evaluation/results.md](docs/evaluation/results.md).
 
 **JavaScript.** Measured in another way, on 214 real npm packages with a published security problem, so the numbers cannot be compared with the table above.
