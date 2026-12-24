@@ -34,11 +34,6 @@ const score = async () => (await page.locator(".score-number").innerText()).repl
 const scoreIs = (wanted) => page.waitForFunction((text) => document.querySelector(".score-number")?.textContent === text, `${wanted}/100`);
 const rows = () => page.locator(".rows tbody tr");
 const editorText = () => page.locator(".view-lines").innerText().then((text) => text.replaceAll("\u00a0", " "));
-/** Monaco draws a moment after the click, so this waits for the text. A wrong text stays wrong and still fails. */
-const editorShows = async (wanted) => {
-  for (let tries = 0; tries < 30 && !wanted.test(await editorText()); tries += 1) await page.waitForTimeout(100);
-  assert.match(await editorText(), wanted);
-};
 const upload = async (...files) => {
   const done = page.waitForResponse((response) => response.url().endsWith("/api/analyze"));
   await page.locator("input[type=file]").first().setInputFiles(files);
@@ -208,9 +203,9 @@ test("a second upload with the same file names keeps every text in its own file"
   await page.waitForTimeout(900); // longer than the live delay: no scan may change the result
   assert.equal(await score(), "100");
   await page.locator(".file", { hasText: "accounts.py" }).click();
-  await editorShows(/Accounts of the Corner Shop/);
+  assert.match(await editorText(), /Accounts of the Corner Shop/);
   await page.locator(".file", { hasText: "app.py" }).click();
-  await editorShows(/the corrected version of the demo application/);
+  assert.match(await editorText(), /the corrected version of the demo application/);
   assert.match(await page.locator(".progress").innerText(), /From 0 to 100 points\s+25 fixed, 0 still open, 0 new/);
 });
 
