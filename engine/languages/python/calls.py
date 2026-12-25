@@ -27,6 +27,7 @@ if TYPE_CHECKING:
 
 MAX_CALL_DEPTH = 5
 MAX_CALL_STATEMENTS = 15_000  # statements walked inside calls, for one file
+MAX_QUIET_STATEMENTS = 3_000  # after this many, only calls that may carry input are followed
 _CONTEXT_MANAGERS = {"contextmanager", "asynccontextmanager"}
 _RECORDS = {"BaseModel", "NamedTuple", "Schema", "Struct"}  # classes that build __init__ from their fields
 _FunctionNode = ast.FunctionDef | ast.AsyncFunctionDef
@@ -113,6 +114,19 @@ def read_fields(stmt: ast.ClassDef) -> list[tuple[str, ast.expr | None]] | None:
     ]
 
 
+def _carries_input(values: list[Value], depth: int = 0) -> bool:
+    """True when one of the values, or something inside it, comes from a known input."""
+    for value in values:
+        if any(taint.kind == SOURCE for taint in value.taints):
+            return True
+        inner = [*(value.items or ()), *(item for _, item in value.mapping or ())]
+        if isinstance(value.link, Instance):
+            inner += [item for _, item in value.link.fields]
+        if inner and (depth >= 4 or _carries_input(inner, depth + 1)):
+            return True
+    return False
+
+
 def _bare(value: Value, passed: str = "", depth: int = 0) -> Value:
     """The value without links to the code that built it: a fix must not mix the code of two functions."""
     parts = tuple(Part(part.text, None, part.taints, part.plain) for part in value.parts) if value.built else ()
@@ -168,6 +182,7 @@ class CallFollower:
         self.frames: list[Frame] = []
         self.statements = 0
         self._known: dict[tuple, Outcome] = {}
+        self._quiet: set[int] = set()  # functions that brought no input when they were followed
         self._followed: dict[int, set[int]] = defaultdict(set)  # function -> calls that were followed
         self._received: dict[tuple[str, int], set[object]] = defaultdict(set)  # parameter -> origins it got
         self._relocated: set[tuple[str, int]] = set()  # helper lines that are reported at the caller
@@ -351,9 +366,15 @@ class CallFollower:
         except TypeError:  # an odd constant that cannot be compared
             memo, known = None, None
         if known is None:
+            quiet = not _carries_input([*given.values(), *(value for _, value in fields)])
+            if quiet and self.statements > MAX_QUIET_STATEMENTS and id(info) in self._quiet:
+                return None  # a long file: spend the time on calls that can lead to a finding
+            hits = len(flow.hits)
             known = self._walk(info, values, fields, instance if bound else None, given, call, truth)
             if known is None:
                 return None
+            if quiet and len(flow.hits) == hits and not _carries_input([known.value, *(value for _, value in known.fields)]):
+                self._quiet.add(id(info))
             if memo is not None:
                 self._known[memo] = known
         if truth is None:

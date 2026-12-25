@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 
 from .models import Confidence, Rule, Sink
 
 SOURCE = "source"  # known input: request.args, input(), argv ...
 PARAM = "param"  # parameter of a normal function, caller unknown
 OTHER = "other"  # result of code the engine cannot see into
+
+# How a check looks that compares with "/srv/up" and not with "/srv/up/".
+OPEN_FOLDER = "a folder name without a separator at the end"
 
 MAX_TAINTS = 8
 MAX_STEPS = 25
@@ -46,12 +49,26 @@ class Taint:
 
     def clear(self, rule_ids: Iterable[str], by: str) -> "Taint":
         added = frozenset((rule, by) for rule in rule_ids)
-        return self if added <= self.cleared else replace(self, cleared=self.cleared | added)
+        return self if added <= self.cleared else self._with(self.steps, self.cleared | added)
 
     def step(self, line: int, label: str, code: str, note: str = "") -> "Taint":
         if len(self.steps) >= MAX_STEPS or any(s.line == line for s in self.steps):
             return self
-        return replace(self, steps=(*self.steps, Step(line, label, code, note)))
+        return self._with((*self.steps, Step(line, label, code, note)), self.cleared)
+
+    def _with(self, steps: tuple[Step, ...], cleared: frozenset[tuple[str, str]]) -> "Taint":
+        """Like ``dataclasses.replace``, but several times faster. This runs for every assignment and every check."""
+        return Taint(
+            self.kind, self.name, self.phrase, steps, self.local, cleared, self.numeric, self.normalized,
+            self.is_text, self.without, self.checked_by, self.part,
+        )  # fmt: skip
+
+    @property
+    def doubt(self) -> str:
+        """Why a checked value is still reported, with less confidence."""
+        if self.checked_by == OPEN_FOLDER:
+            return "The check also accepts neighbours: /srv/up-old starts with /srv/up too. Compare with the folder plus a separator."
+        return f"The value is checked by {self.checked_by}, but the engine cannot see what that check does."
 
     @property
     def origin(self) -> tuple[str, str, int]:
@@ -60,12 +77,14 @@ class Taint:
 
 def merge_taints(*groups: Iterable[Taint]) -> tuple[Taint, ...]:
     """Union that keeps one entry per origin and protection, known sources first."""
+    taints = [taint for group in groups for taint in group]
+    if len(taints) <= 1:
+        return tuple(taints)
     seen: dict[tuple, Taint] = {}
-    for group in groups:
-        for taint in group:
-            key = (taint.origin, taint.cleared, taint.numeric, taint.normalized)
-            if key not in seen or len(taint.steps) < len(seen[key].steps):
-                seen[key] = taint
+    for taint in taints:
+        key = (taint.origin, taint.cleared, taint.numeric, taint.normalized)
+        if key not in seen or len(taint.steps) < len(seen[key].steps):
+            seen[key] = taint
     if len(seen) <= 1:
         return tuple(seen.values())
     order = {SOURCE: 0, PARAM: 1, OTHER: 2}

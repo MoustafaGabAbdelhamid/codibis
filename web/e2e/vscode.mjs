@@ -39,6 +39,7 @@ writeFileSync(
     "security.workspace.trust.enabled": false,
     "git.enabled": false,
     "editor.minimap.enabled": false,
+    "editor.stickyScroll.enabled": false,
     "editor.fontSize": 15,
     "editor.hover.delay": 100,
     "window.titleBarStyle": "custom",
@@ -101,18 +102,18 @@ try {
   assert.match(await status.innerText(), /Codibis \d+ [A-F]/);
   check("squiggles and the score of the file appear when a file is opened");
 
-  await goToLine(26, 12);
+  await goToLine(28, 12);
   const word = page.locator(".view-line", { hasText: "database().execute(query)" }).locator("span", { hasText: "execute" }).last();
   await word.hover();
   const hover = page.locator(".monaco-hover", { hasText: "Attack path" }).first();
   await hover.waitFor({ timeout: 10_000 });
   const text = await hover.innerText();
-  for (const part of ["SQL Injection", "CWE-89", "Severity: Critical", "Confidence: High", "line 24", "line 26", "Secure version"]) assert.ok(text.includes(part), part);
+  for (const part of ["SQL Injection", "CWE-89", "Severity: Critical", "Confidence: High", "line 26", "line 28", "Secure version"]) assert.ok(text.includes(part), part);
   await shot("vscode-hover");
   check("the hover shows name, CWE, severity, confidence, explanation, attack path and fix");
 
   await page.keyboard.press("Escape");
-  await goToLine(26, 30);
+  await goToLine(28, 30);
   await page.keyboard.press("Control+.");
   await page.getByText("Apply secure fix: SQL Injection").first().waitFor({ timeout: 10_000 });
   await page.getByText("Suppress this finding").first().waitFor();
@@ -125,7 +126,7 @@ try {
   await page.locator(".markers-panel .monaco-list-row").nth(3).waitFor({ timeout: 10_000 });
   await command("Codibis: Scan Workspace");
   await page.locator(".notification-toast", { hasText: "Codibis scanned" }).waitFor({ timeout: 20_000 });
-  assert.match(await page.locator(".notification-toast", { hasText: "Codibis scanned" }).innerText(), /scanned 3 files: 18 findings/);
+  assert.match(await page.locator(".notification-toast", { hasText: "Codibis scanned" }).innerText(), /scanned 3 files: 24 findings/);
   await shot("vscode-problems");
   const filter = page.locator(".panel input[placeholder^='Filter']").first();
   await filter.fill("label_printer"); // the list shows only the rows that fit, so ask for the C file
@@ -134,7 +135,7 @@ try {
   check("the workspace scan fills the Problems panel for all files");
 
   await command("Notifications: Clear All Notifications");
-  await goToLine(39, 10);
+  await goToLine(41, 10);
   await page.keyboard.press("Control+.");
   await page.getByText("Suppress this finding").first().waitFor();
   await page.keyboard.press("ArrowDown");

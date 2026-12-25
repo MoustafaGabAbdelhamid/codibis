@@ -31,7 +31,7 @@ from .guards import contained, harmless_for, kept_characters, refine
 from .html_context import ADDRESS, WHY, places
 from .parser import Imports, collect_imports
 from .web_address import chosen_start
-from .values import MAX_TEXT, SAFE, UNKNOWN, Env, Part, Value, join_values, key_of
+from .values import FOLDER, MAX_TEXT, SAFE, UNKNOWN, Env, Part, Value, join_values, key_of
 
 log = logging.getLogger("codibis.engine")
 
@@ -1346,7 +1346,7 @@ class FlowAnalyzer:
         if name in known.NORMALIZERS and call.args:
             inner = call.args[0]
             taints = tuple(replace(taint, normalized=True) for taint in inner.taints)
-            return replace(inner, taints=taints, const=UNKNOWN, kind="path")
+            return replace(inner, taints=taints, const=UNKNOWN, kind="path", refs=inner.refs if taints else FOLDER)
         if name == "re.compile" and call.args:
             text = call.args[0].const
             return Value(kind="regex", text=text) if isinstance(text, str) else SAFE
@@ -1453,7 +1453,7 @@ class FlowAnalyzer:
                 return SAFE
         if method in known.NORMALIZING_METHODS and (receiver.kind == "path" or not node.args):
             taints = tuple(replace(taint, normalized=True) for taint in receiver.taints)
-            return replace(receiver, taints=taints, kind="path")
+            return replace(receiver, taints=taints, kind="path", refs=receiver.refs if taints else FOLDER)
         if method == "joinpath":
             return self._join_path([receiver, *call.args], [node.func.value, *node.args], node)
         if method in known.LISTING_METHODS and receiver.kind == "path":
@@ -1612,7 +1612,7 @@ class FlowAnalyzer:
                 confidence, reason = Confidence.MEDIUM, "One argument of the call is not constant, so the call may be safe."
             elif taint.checked_by:
                 confidence = Confidence.MEDIUM
-                reason = f"The value is checked by {taint.checked_by}, but the engine cannot see what that check does."
+                reason = taint.doubt
             elif sink.receiver and not sink.receiver_required and proof is False:
                 confidence, reason = Confidence.MEDIUM, "The input reaches this call, but it may not be a database call."
             else:

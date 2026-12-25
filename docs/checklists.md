@@ -37,14 +37,14 @@ Also tested automatically: `cd web`, then `node e2e/vscode.mjs`. It uses its own
 | Stop the server and type | Status "Codibis offline" and one message with the way to start it |
 | Start the server again | The extension continues within 10 seconds |
 
-JavaScript files are scanned too, but this was not tried in a real VS Code yet. Open `samples/javascript/js-xss/vulnerable.js` once to check it.
+JavaScript files are scanned too. This was tried by hand in a real VS Code: the squiggle appears and the quick fix is applied.
 
 ## Before you hand it in
 
 * [ ] Team names, course and date are filled in: cover of the report, slide 1
 * [ ] The line "Use of AI" on the cover of the report says what your course asks for
 * [ ] The demo was rehearsed twice with a timer
-* [ ] The demo is recorded, following [demo-script.md](demo-script.md), and saved as `docs/demo-recording.mp4`
+* [ ] The demo is recorded, following [demo-script.md](demo-script.md), and saved as `docs/demo-recording.mp4`. Or use the finished [demo-video.mp4](demo-video.mp4) as the backup
 * [ ] The zip files and the recording are on a USB stick
 * [ ] The project was started once on the computer of the demo, following the README. So far it was tested in a new folder on one computer only
 * [ ] Code, report, slides and recording are handed in, and the repository is on GitHub if your course wants that

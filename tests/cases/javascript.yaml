@@ -784,3 +784,32 @@
   code: |
     const { exec } = require("child_process");
     app.post("/", async (req, res) => { const { dir } = await readBody(req); exec("ls " + dir); });
+- name: the folder is compared without a separator
+  expect: [JS-PATH-001:Medium]
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const file = path.join("/srv/up", req.query.name);
+      if (!file.startsWith("/srv/up")) return res.sendStatus(403);
+      res.end(fs.readFileSync(file));
+    });
+- name: the resolved folder is compared without a separator
+  expect: [JS-PATH-001:Medium]
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const base = path.resolve("up"), file = path.resolve(base, req.query.name);
+      if (!file.startsWith(base)) return res.sendStatus(403);
+      res.end(fs.readFileSync(file));
+    });
+- name: the folder ends with a separator
+  expect: []
+  code: |
+    const fs = require("fs"), path = require("path");
+    app.get("/", (req, res) => {
+      const base = path.resolve("up"), file = path.resolve(base, req.query.name);
+      if (!file.startsWith(base + path.sep)) return res.sendStatus(403);
+      const other = path.join(__dirname, "up", req.query.other);
+      if (!other.startsWith(path.join(__dirname, "up/"))) return res.sendStatus(403);
+      res.end(fs.readFileSync(file) + fs.readFileSync(other));
+    });

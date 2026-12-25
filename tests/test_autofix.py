@@ -62,6 +62,8 @@ JS_FIXES = {
     "mysql": ('const mysql = require("mysql2");\n' + JS_ROUTE.format("db.query('SELECT * FROM u WHERE id = ' + req.query.id, done);"), "db.query('SELECT * FROM u WHERE id = ?', [req.query.id], done);"),
     "postgres": ('import pg from "pg";\n' + JS_ROUTE.format("pool.query(`SELECT * FROM u WHERE a = ${req.query.a} AND b = '${req.query.b}'`);"), "pool.query('SELECT * FROM u WHERE a = $1 AND b = $2', [req.query.a, req.query.b]);"),
     "like": ('const mysql = require("mysql");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE a LIKE '%${req.query.a}%' LIMIT 5`);"), "db.query('SELECT * FROM u WHERE a LIKE ? LIMIT 5', [`%${req.query.a}%`]);"),
+    "row count": ('const mysql = require("mysql2");\n' + JS_ROUTE.format("db.query('SELECT * FROM u LIMIT ' + req.query.n);"), "db.query('SELECT * FROM u LIMIT ?', [Number(req.query.n)]);"),
+    "text in a list": ('const mysql = require("mysql2");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE a IN ('${req.query.a}')`);"), "db.query('SELECT * FROM u WHERE a IN (?)', [req.query.a]);"),
     "page": (JS_ROUTE.format("res.send(`<p>${req.query.name}</p>`);"), "res.send(`<p>${escapeHtml(req.query.name)}</p>`);"),
     "element": ("box.innerHTML = location.hash;\n", "box.textContent = location.hash;"),
     "eval": (JS_ROUTE.format("res.json(eval(req.query.x));"), "res.json(JSON.parse(req.query.x));"),
@@ -83,6 +85,9 @@ def test_javascript_fixes(name):
 
 JS_REFUSED = {
     "unknown driver": (JS_ROUTE.format("db.query('SELECT * FROM u WHERE id = ' + req.query.id);"), "placeholder"),
+    "list": ('const mysql = require("mysql2");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE id IN (${req.query.ids})`);"), "one placeholder per element"),
+    "end of a list": ('const pg = require("pg");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE id IN (1, ${req.query.ids})`);"), "one placeholder per element"),
+    "row count, prepared": ('const mysql = require("mysql2");\n' + JS_ROUTE.format("db.execute('SELECT * FROM u LIMIT ' + req.query.n);"), "Number()"),
     "table name": ('const mysql = require("mysql");\n' + JS_ROUTE.format("db.query('SELECT * FROM ' + req.query.t);"), "table"),
     "part of a text": ('const mysql = require("mysql");\n' + JS_ROUTE.format("db.query(`SELECT * FROM u WHERE a = 'x-${req.query.t}'`);"), "part of a text"),
     "script": (JS_ROUTE.format("res.send(`<script>let a = '${req.query.t}'</script>`);"), "script"),

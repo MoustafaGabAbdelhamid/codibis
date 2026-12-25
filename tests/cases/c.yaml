@@ -2031,3 +2031,14 @@
             }
         }
     }
+- name: main with other parameter names
+  expect: [C-VALID-001:High]
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    int main(int c, char **v) {
+        int a[10] = {0};
+        int i = atoi(v[1]);
+        printf("%d", a[i]);
+        return 0;
+    }

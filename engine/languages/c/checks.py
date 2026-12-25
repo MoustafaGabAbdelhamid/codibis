@@ -155,12 +155,13 @@ class CFlow:
         return names
 
     def _bind_parameters(self, function: Function, state: State) -> None:
-        for parameter in function.params:
+        for index, parameter in enumerate(function.params):
             code = self.source.code(parameter.line)
             name = parameter.name
             (self._pointers.add if parameter.pointer else self._pointers.discard)(name)
             self._bytes.discard(name)
-            if function.name in {"main", "wmain"} and name in self.rules.sources.c.main_params:
+            # main(int c, char **v): the second and third parameter are input, whatever they are called.
+            if function.name in {"main", "wmain"} and (index in {1, 2} or name in self.rules.sources.c.main_params):
                 step = Step(parameter.line, "source", code, "arguments typed by the person who starts the program")
                 taint = Taint(SOURCE, name, f"Input from {name}", (step,))
             else:
@@ -1337,7 +1338,7 @@ class CFlow:
                 return  # log_message(const char *fmt, ...) passes on what it was given
         if taint.checked_by:
             confidence = Confidence.MEDIUM
-            reason = f"The value is checked by {taint.checked_by}, but the engine cannot see what that check does."
+            reason = taint.doubt
         elif taint.kind == SOURCE:
             confidence = Confidence.HIGH
             reason = f"The value was followed from {taint.name} to {call.name}() and is not checked on the way."

@@ -22,7 +22,7 @@ from ...source import SourceFile
 from ..python.guards import kept_characters
 from ..python.html_context import ADDRESS, WHY, places
 from ..python.knowledge import shell_text_index
-from ..python.values import MAX_TEXT, SAFE, UNKNOWN, Env, Part, Value, join_values
+from ..python.values import FOLDER, MAX_TEXT, SAFE, UNKNOWN, Env, Part, Value, join_values
 from ..python.web_address import chosen_start
 from . import names as known
 from .calls import LOCAL_CLASS, CallFollower, Capture, FunctionInfo, leaves, parameters
@@ -1063,7 +1063,9 @@ class JavaScriptFlow:
         """``path.join(base, name)`` resolves ``..`` but can still end up outside of ``base``."""
         joined = self._concat([value for _, value in call.args], [item for item, _ in call.args])
         if not joined.taints:
-            return replace(joined, parts=(), built=False, const=UNKNOWN)
+            last = call.args[-1][1].const if call.args else UNKNOWN
+            may_end = method != "resolve" and not (isinstance(last, str) and last and not last.endswith(("/", "\\")))  # with a /
+            return replace(joined, parts=(), built=False, const=UNKNOWN, refs=() if may_end else FOLDER)
         contained = self.rules.guarded("contained_path", javascript=True)
         # path.join(folder, path.normalize("/" + name)): nothing climbs above "/", so this stays in the folder.
         inside = method == "join" and joined.taints and not call.args[0][1].taints
@@ -1311,7 +1313,7 @@ class JavaScriptFlow:
                 confidence, reason = Confidence.MEDIUM, "One argument of the call is not constant, so the call may be safe."
             elif taint.checked_by:
                 confidence = Confidence.MEDIUM
-                reason = f"The value is checked by {taint.checked_by}, but the engine cannot see what that check does."
+                reason = taint.doubt
             elif taint in asked and rule.origins.asked == "built":
                 confidence = Confidence.MEDIUM
                 reason = "The address that was just asked for can start with //, and a browser then opens another server."

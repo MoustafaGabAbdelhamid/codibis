@@ -13,9 +13,9 @@ import string
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ...flow import SOURCE
+from ...flow import OPEN_FOLDER, SOURCE, Taint
 from .html_context import ADDRESS
-from .values import Env, Value, key_of
+from .values import FOLDER, Env, Value, key_of
 from .web_address import is_fixed_start
 
 if TYPE_CHECKING:
@@ -199,8 +199,9 @@ def _equal(flow: "FlowAnalyzer", checked: ast.expr, other: ast.expr, env: Env) -
         name = flow.name_of(checked.func, env)
         if name in {"os.path.commonpath", "os.path.commonprefix"} and checked.args:
             group = checked.args[0]
+            is_open = name == "os.path.commonprefix" and _open_folder(flow, other, env)  # compares letters, not folders
             for element in getattr(group, "elts", []):
-                contained(flow, element, env)
+                contained(flow, element, env, is_open)
             return
         if name == "os.path.dirname" and checked.args:
             contained(flow, checked.args[0], env)
@@ -228,22 +229,38 @@ def _bounds(
     _clear(flow, _checked(bounded), env, flow.rules.guarded("range_check"), "range check")
 
 
-def contained(flow: "FlowAnalyzer", node: ast.expr, env: Env) -> None:
+def _open_folder(flow: "FlowAnalyzer", node: ast.expr, env: Env) -> bool:
+    """True for ``"/srv/up"`` and ``os.path.realpath("up")``: ``/srv/up-old`` starts with them as well."""
+    if isinstance(node, (ast.Tuple, ast.List)):
+        return any(_open_folder(flow, element, env) for element in node.elts)
+    if isinstance(node, ast.Call) and len(node.args) == 1 and flow.name_of(node.func, env) in {"str", "os.fspath"}:
+        node = node.args[0]
+    start = flow.ev(node, env)
+    if isinstance(start.const, str):
+        return len(start.const) > 1 and not start.const.endswith(("/", "\\"))
+    return start.refs == FOLDER
+
+
+def contained(flow: "FlowAnalyzer", node: ast.expr, env: Env, is_open: bool = False) -> None:
     """A containment check counts only when the path was resolved first.
 
-    ``uploads/../../etc/passwd`` starts with ``uploads/`` too.
+    ``uploads/../../etc/passwd`` starts with ``uploads/`` too. ``is_open`` says that the
+    folder was compared without a separator at its end, so its neighbours pass as well.
     """
     key = _checked(node)
     value = env.get(key) if key else None
     if value is None or not value.taints:
         return
     rules = flow.rules.guarded("contained_path")
-    env.update(
-        key,
-        value.with_taints(
-            taint.clear(rules, "containment check") if taint.normalized else taint for taint in value.taints
-        ),
-    )
+
+    def checked(taint: Taint) -> Taint:
+        if not taint.normalized:
+            return taint
+        if is_open and taint.kind == SOURCE:
+            return replace(taint, checked_by=OPEN_FOLDER)
+        return taint.clear(rules, "containment check")
+
+    env.update(key, value.with_taints(checked(taint) for taint in value.taints))
 
 
 def _call(flow: "FlowAnalyzer", node: ast.Call, env: Env) -> None:
@@ -254,7 +271,7 @@ def _call(flow: "FlowAnalyzer", node: ast.Call, env: Env) -> None:
             _charset(flow, func.value, _TEXT_CHECKS[func.attr], env, f"{func.attr}()")
             return
         if func.attr in {"startswith", "is_relative_to"} and node.args:
-            contained(flow, func.value, env)
+            contained(flow, func.value, env, func.attr == "startswith" and _open_folder(flow, node.args[0], env))
             if _web_address_start(node.args[0]):
                 _clear(flow, _checked(func.value), env, frozenset([ADDRESS]), "startswith()")
             return

@@ -61,7 +61,11 @@ class Value:
         return not self.taints
 
     def with_taints(self, taints: Iterable[Taint]) -> "Value":
-        return replace(self, taints=tuple(taints))
+        # Like dataclasses.replace(), but several times faster. This runs for every assignment and every call.
+        return Value(
+            tuple(taints), self.lead, self.const, self.text, self.built, self.parts, self.kind, self.refs,
+            self.items, self.mapping, self.origin, self.link, self.passed,
+        )  # fmt: skip
 
     def lookup(self, key: object) -> "Value | None":
         for known, value in self.mapping or ():
@@ -71,6 +75,7 @@ class Value:
 
 
 SAFE = Value()
+FOLDER = ("resolved folder",)  # refs of a path of the program itself that never ends with a separator
 
 
 def join_values(first: Value, second: Value) -> Value:

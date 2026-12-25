@@ -1,7 +1,7 @@
 # Demo script
 
 About 11 minutes with the slides. It covers all 18 main rules for Python and C, one example in JavaScript, and the whole loop: scan, explain, fix, scan again.
-Record the same steps once before the presentation, as a backup. Save the video as `docs/demo-recording.mp4`.
+Record the same steps once before the presentation, as a backup. Save the video as `docs/demo-recording.mp4`. The finished [demo-video.mp4](demo-video.mp4) (3 minutes) also works as a backup.
 
 ## Before you start
 

@@ -2153,3 +2153,61 @@
     import os
     def fetch(client, bucket, folder, key):
         client.download_file(bucket, key, os.path.join(folder, key))
+- name: the folder is compared without a separator
+  expect: [PY-PATH-001:Medium]
+  code: |
+    from flask import request
+    import os
+    from pathlib import Path
+    def page():
+        path = os.path.realpath("/srv/up/" + request.args["n"])
+        if not path.startswith("/srv/up"): return "no"
+        return open(path).read()
+- name: the resolved folder is compared without a separator
+  expect: [PY-PATH-001:Medium]
+  code: |
+    from flask import request
+    import os
+    from pathlib import Path
+    def page():
+        base = os.path.realpath("up")
+        path = os.path.realpath(os.path.join(base, request.args["n"]))
+        if not path.startswith(base): return "no"
+        return open(path).read()
+- name: a resolved Path is compared as text
+  expect: [PY-PATH-001:Medium]
+  code: |
+    from flask import request
+    import os
+    from pathlib import Path
+    def page():
+        base = Path("up").resolve()
+        path = (base / request.args["n"]).resolve()
+        if not str(path).startswith(str(base)): return "no"
+        return path.read_text()
+- name: commonprefix compares letters
+  expect: [PY-PATH-001:Medium]
+  code: |
+    from flask import request
+    import os
+    from pathlib import Path
+    def page():
+        base = os.path.realpath("up")
+        path = os.path.realpath(os.path.join(base, request.args["n"]))
+        if os.path.commonprefix([path, base]) != base: return "no"
+        return open(path).read()
+- name: the folder ends with a separator
+  expect: []
+  code: |
+    from flask import request
+    import os
+    from pathlib import Path
+    def page():
+        base = os.path.realpath("up")
+        path = os.path.realpath(os.path.join(base, request.args["n"]))
+        if not path.startswith(base + os.sep): return "no"
+        other = os.path.realpath(os.path.join(base, request.args["m"]))
+        if not other.startswith("/srv/up/"): return "no"
+        third = os.path.realpath(os.path.join(base, request.args["o"]))
+        if not third.startswith(os.path.join(base, "")): return "no"
+        return open(path).read() + open(other).read() + open(third).read()

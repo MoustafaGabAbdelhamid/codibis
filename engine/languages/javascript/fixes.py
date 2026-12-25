@@ -28,6 +28,8 @@ _NODE = re.compile(r"\b(require\s*\(|process\.|module\.exports|__dirname)|\bfrom
 _QUESTION_MARK = re.compile(r"""["'](mysql2?(/promise)?|sqlite3?|better-sqlite3|node:sqlite)["']""")
 _NUMBERED = re.compile(r"""["'](pg|pg-promise|postgres)["']""")
 _VALUE_PLACE = re.compile(r"(?i)([=<>]|\blike|\bin\s*\(|\bvalues\s*\([^)]*|\bset\b.*=.*|\blimit|\boffset|\bbetween(\s+\S+\s+and)?)\s*$")
+_IN_LIST = re.compile(r"(?i)\bin\s*\((\s*[^()]*,)?\s*$")
+_ROW_COUNT = re.compile(r"(?i)\b(limit|offset)\s*$")
 
 
 class JavaScriptFixer:
@@ -92,7 +94,7 @@ class JavaScriptFixer:
             raise NoFix("The database driver is not visible in this file, so the right placeholder (? or $1) is not known.")
         if hit.sink_name.rsplit(".", 1)[-1] in {"prepare()", "exec()"}:
             raise NoFix("Put a placeholder into the text, and pass the value in the call that runs the statement.")
-        text, values = self._with_placeholders(value.parts, bool(numbered))
+        text, values = self._with_placeholders(value.parts, bool(numbered), hit.sink_name.endswith("execute()"))
         plan = FixPlan(note=hit.rule.autofix.note)
         plan.main = [self.replace(arg, f"{self._literal_like(text, arg)}, [{', '.join(values)}]")]
         return plan
@@ -102,7 +104,7 @@ class JavaScriptFixer:
             return "`" + text.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${") + "`"
         return self._quoted(text, arg)
 
-    def _with_placeholders(self, parts: tuple[Part, ...], numbered: bool) -> tuple[str, list[str]]:
+    def _with_placeholders(self, parts: tuple[Part, ...], numbered: bool, prepared: bool) -> tuple[str, list[str]]:
         text, values = "", []
         texts = [part.text for part in parts]
         for index, part in enumerate(parts):
@@ -120,6 +122,12 @@ class JavaScriptFixer:
                 texts[index + 1] = after[closed.end() :]
                 if opened[1] or closed[1]:
                     value = f"`{opened[1]}${{{value}}}{closed[1]}`"
+            elif _IN_LIST.search(text):  # "1,2,3" would become one text
+                raise NoFix("A list for IN (...) needs one placeholder per element.")
+            elif _ROW_COUNT.search(text):  # MySQL refuses LIMIT '10'
+                if prepared and not numbered:
+                    raise NoFix("Drivers do not agree on a placeholder after LIMIT here. Put Number() around the value instead.")
+                value = f"Number({value})"
             if text.count("'") % 2:
                 raise NoFix("The value is only a part of a text in quotes. Pass the whole text as one value.")
             if not _VALUE_PLACE.search(text):

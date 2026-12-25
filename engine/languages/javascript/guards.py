@@ -8,10 +8,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
-from ...flow import PARAM, SOURCE
+from ...flow import OPEN_FOLDER, PARAM, SOURCE
 from ..python.guards import DIGITS, LETTERS, _character_class, kept_characters, pattern_characters
 from ..python.html_context import ADDRESS
-from ..python.values import Env, Value
+from ..python.values import FOLDER, Env, Value
 from ..python.web_address import is_fixed_start
 from .names import CHECKER, LOCAL, NO_DOUBLE_SLASH, SAME_TEXT
 from .parser import Node, literal, unwrap
@@ -323,7 +323,17 @@ def _starts_with(flow: "JavaScriptFlow", subject: Node, prefix: Node, truth: boo
         clear(flow, subject, env, [ADDRESS], "check of the address")
     if text is None or len(text) > 1:
         contained = flow.rules.guarded("contained_path", javascript=True)
-        _change(flow, subject, env, lambda taint: taint.clear(contained, "folder check") if taint.normalized else taint)
+        # "/srv/up-old" starts with "/srv/up" as well, only "/srv/up/" at the start keeps the path inside.
+        is_open = start.refs == FOLDER or flow.text(prefix) == "__dirname" if text is None else not text.endswith(("/", "\\"))
+
+        def checked(taint: Taint) -> Taint:
+            if not taint.normalized:
+                return taint
+            if is_open and taint.kind == SOURCE:
+                return replace(taint, checked_by=OPEN_FOLDER)
+            return taint.clear(contained, "folder check")
+
+        _change(flow, subject, env, checked)
 
 
 def _left_over(regex: Regex) -> frozenset[str] | None:
